@@ -62,6 +62,7 @@ jobs:
           cp watsy/build/outputs/apk/debug/watsy-debug.apk watsy.apk
           cp darbi/build/outputs/apk/debug/darbi-debug.apk darbi.apk
           cp lanshari/build/outputs/apk/debug/lanshari-debug.apk lanshari.apk
+          cp fakhama/build/outputs/apk/debug/fakhama-debug.apk fakhama.apk
           python3 updates/make_versions.py
 
       - name: Hammil engine info
@@ -100,6 +101,7 @@ jobs:
             watsy.apk
             darbi.apk
             lanshari.apk
+            fakhama.apk
             versions.json
           make_latest: true
 
