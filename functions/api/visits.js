@@ -16,8 +16,20 @@ export async function onRequestGet({ request, env }) {
     const ip = request.headers.get('CF-Connecting-IP') || '';
     const day = new Date().toISOString().slice(0, 10);
     // كل جهاز ينحسب مرة وحدة في اليوم
-    await db.prepare('INSERT OR IGNORE INTO visits (day, who) VALUES (?, ?)').bind(day, await hash(ip + '|' + (request.headers.get('User-Agent') || ''))).run();
+    const who = await hash(ip + '|' + (request.headers.get('User-Agent') || ''));
+    await db.prepare('INSERT OR IGNORE INTO visits (day, who) VALUES (?, ?)').bind(day, who).run();
+    // الدولة فقط (بدون أي اسم أو رقم) — من Cloudflare نفسه
+    const cc = String((request.cf && request.cf.country) || '').toUpperCase().replace(/[^A-Z]/g, '').slice(0, 2);
+    if (cc && cc !== 'XX' && cc !== 'T1') {
+      await db.prepare('CREATE TABLE IF NOT EXISTS visit_geo (day TEXT NOT NULL, who TEXT NOT NULL, cc TEXT NOT NULL, PRIMARY KEY(day, who))').run();
+      await db.prepare('INSERT OR IGNORE INTO visit_geo (day, who, cc) VALUES (?, ?, ?)').bind(day, who, cc).run();
+    }
   }
   const r = await db.prepare('SELECT COUNT(*) c FROM visits').first();
-  return json({ value: r ? r.c : 0 });
+  let countries = [];
+  try {
+    const g = await db.prepare('SELECT cc, COUNT(*) n FROM visit_geo GROUP BY cc ORDER BY n DESC LIMIT 30').all();
+    countries = g.results.map(x => ({ cc: x.cc, n: x.n }));
+  } catch (e) { /* الجدول لسا ما انسوى */ }
+  return json({ value: r ? r.c : 0, countries });
 }
