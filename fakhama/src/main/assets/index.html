@@ -426,7 +426,14 @@ body.night .app{filter:brightness(.78)}
 <div class="ov" id="yvOv"><div class="pn" style="width:min(860px,100%)"><h3>اختر نسخة يوتيوب <button class="x" data-close>✕</button></h3>
   <h4 style="margin:4px 0 10px;color:var(--soft)">تشتغل داخل فخامة (ويطلع اسم الأغنية)</h4><div class="yvs" id="yvIn"></div>
   <h4 style="margin:18px 0 10px;color:var(--soft)">نسخ يوتيوب المثبتة في شاشتك (تنفتح بصفحتها)</h4><div class="yvs" id="yvApps"></div>
-  <p style="color:var(--soft);font-size:14px;margin:14px 0 0">💡 اللي تختاره يصير هو اللي يفتح من زر «▶️» في بطاقة الوسائط</p></div></div>
+  <p style="color:var(--soft);font-size:14px;margin:14px 0 0">💡 اللي تختاره يصير هو اللي يفتح من زر «▶️» في بطاقة الوسائط</p>
+  <div class="grp" style="margin-top:14px"><h4>📌 عشان النسخ المثبتة تفتح داخل فخامة (نفس الشاشة)</h4>
+    <p style="line-height:1.9">الأندرويد ما يخلّي تطبيق يفتح داخل تطبيق ثاني إلا إذا شغّلت «وضع النوافذ» مرة وحدة:<br>
+    ١. افتح <b>الإعدادات</b> ← <b>حول الجهاز</b>، واضغط على <b>رقم الإصدار (Build number)</b> ٧ مرات<br>
+    ٢. ارجع واضغط الزر تحت يفتح لك <b>خيارات المطوّر</b><br>
+    ٣. شغّل <b>Enable freeform windows</b> و<b>Force activities to be resizable</b><br>
+    ٤. طفّ الشاشة وشغّلها، وبعدها النسخة تفتح داخل مربع فخامة</p>
+    <div class="row"><button class="pill p" id="devB">⚙️ افتح خيارات المطوّر</button></div></div></div></div>
 <div class="ov" id="qOv"><div class="pn" style="width:min(780px,100%)"><h3>إعدادات سريعة <button class="x" data-close>✕</button></h3><div class="qg" id="qg"></div></div></div>
 <div class="ov" id="pOv"><div class="pn" style="width:min(640px,100%)"><h3>مين يسوق؟ <button class="x" data-close>✕</button></h3><div class="profs" id="pList"></div></div></div>
 <div class="ov" id="cOv"><div class="pn" style="width:min(820px,100%)"><h3>🧘 برامج الراحة <button class="x" data-close>✕</button></h3><p style="color:var(--soft);margin:0 0 14px">إضاءة وصوت هادي وتنفّس، تريّحك وأنت تسوق أو واقف</p><div class="cpg" id="cpg"></div></div></div>
@@ -713,8 +720,14 @@ let MV=store.get('yv','m'),mvLast='';if(!UV[MV])MV='m';
 function ytApps(){return apps().filter(a=>/youtube|يوتيوب|tube|vanced|newpipe|revanced|libretube|songtube|smarttube/i.test(a.n+' '+a.pkg)&&!/manager|microg|mgoogle|gms|settings|installer/i.test(a.n+' '+a.pkg))}
 function yvName(){const ap=store.get('yvApp','');if(ap){const a=apps().find(x=>x.pkg===ap);if(a)return a.n}return (YVS.find(v=>v[0]===MV)||YVS[0])[1]}
 function yvLabels(){$('ytInT').textContent=yvName();$('mvVerT').textContent=(YVS.find(v=>v[0]===MV)||YVS[0])[1]}
-function openYtApp(a){closeO();const r=$('mvBox').getBoundingClientRect(),d=(window.devicePixelRatio||1)*(window.FIT||1);
-  if(NATIVE&&Native.openSide&&Native.openSide(a.pkg)){toast('يفتح '+a.n+'…');return}openApp(a)}
+let EXT=null;
+function openYtApp(a){closeO();EXT=a;$('mv').classList.add('show');$('mvVerT').textContent=a.n;
+  $('mvBox').querySelector('.ph').innerHTML='▶️<span></span>';$('mvBox').querySelector('.ph span').textContent=a.n+' يفتح هنا… (لو طلع كامل الشاشة، شغّل وضع النوافذ من «🔄 اختر نسخة يوتيوب»)';
+  mvLast='';mvSync();
+  setTimeout(()=>{const r=$('mvBox').getBoundingClientRect(),d=(window.devicePixelRatio||1)*(window.FIT||1);
+    if(NATIVE&&Native.openInBox&&Native.openInBox(a.pkg,Math.round(r.left*d),Math.round(r.top*d),Math.round(r.width*d),Math.round(r.height*d))){toast('يفتح '+a.n+'…');return}
+    if(NATIVE&&Native.openSide&&Native.openSide(a.pkg)){toast('يفتح '+a.n+'…');return}openApp(a)},350)}
+$('devB').onclick=()=>{if(!act('android.settings.APPLICATION_DEVELOPMENT_SETTINGS'))toast('افتح الإعدادات ← خيارات المطوّر')};
 function yvDraw(){const I=$('yvIn'),A=$('yvApps');I.innerHTML='';A.innerHTML='';const ap=store.get('yvApp','');
   YVS.forEach(([k,n,d,e])=>{const b=document.createElement('button');b.className=!ap&&k===MV?'on':'';b.innerHTML='<i>'+e+'</i><span><b></b><small></small></span>';b.querySelector('b').textContent=n;b.querySelector('small').textContent=d;
     b.onclick=()=>{store.set('yvApp','');closeO();mvOpen(k);yvLabels();toast('صار المشغّل: '+n)};I.appendChild(b)});
@@ -722,9 +735,9 @@ function yvDraw(){const I=$('yvIn'),A=$('yvApps');I.innerHTML='';A.innerHTML='';
   L.forEach(a=>{const b=document.createElement('button');b.className=ap===a.pkg?'on':'';b.innerHTML='<i>'+(a.img?'<img src="'+a.img+'">':'▶️')+'</i><span><b></b><small>مثبتة في الشاشة</small></span>';b.querySelector('b').textContent=a.n;
     b.onclick=()=>{store.set('yvApp',a.pkg);yvLabels();openYtApp(a)};A.appendChild(b)})}
 function yvOpen(){yvDraw();$('yvOv').classList.add('show')}
-function mvOpen(v){if(v&&v!==MV){MV=v;store.set('yv',v);if(HASYT)YT.setMode(UV[v][0],UV[v][1])}if(typeof yvLabels==='function')yvLabels();$('mv').classList.add('show');document.querySelectorAll('[data-yv]').forEach(b=>b.classList.toggle('on',b.dataset.yv===MV));if(HASYT&&!mvLast)YT.setMode(UV[MV][0],UV[MV][1]);mvSync()}
-function mvClose(){$('mv').classList.remove('show');mvSync()}
-function mvSync(){if(!HASYT)return;const show=$('mv').classList.contains('show')&&!document.querySelector('.ov.show')&&!$('cp').classList.contains('show')&&!document.hidden;
+function mvOpen(v){if(EXT){EXT=null;$('mvBox').querySelector('.ph').innerHTML='▶️<span>يوتيوب يطلع هنا داخل التطبيق على الشاشة</span>'}if(v&&v!==MV){MV=v;store.set('yv',v);if(HASYT)YT.setMode(UV[v][0],UV[v][1])}if(typeof yvLabels==='function')yvLabels();$('mv').classList.add('show');document.querySelectorAll('[data-yv]').forEach(b=>b.classList.toggle('on',b.dataset.yv===MV));if(HASYT&&!mvLast)YT.setMode(UV[MV][0],UV[MV][1]);mvSync()}
+function mvClose(){$('mv').classList.remove('show');if(EXT){EXT=null;$('mvBox').querySelector('.ph').innerHTML='▶️<span>يوتيوب يطلع هنا داخل التطبيق على الشاشة</span>';yvLabels()}mvSync()}
+function mvSync(){if(!HASYT)return;const show=!EXT&&$('mv').classList.contains('show')&&!document.querySelector('.ov.show')&&!$('cp').classList.contains('show')&&!document.hidden;
   const r=$('mvBox').getBoundingClientRect(),d=(window.devicePixelRatio||1)*(window.FIT||1);const key=show?[r.left,r.top,r.width,r.height].map(v=>Math.round(v*d)).join(','):'off';
   if(key===mvLast)return;mvLast=key;if(show){const[x,y,w,h]=key.split(',').map(Number);YT.show(x,y,w,h)}else YT.hide()}
 setInterval(mvSync,600);addEventListener('resize',mvSync);document.addEventListener('visibilitychange',mvSync);
