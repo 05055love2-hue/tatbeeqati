@@ -24,18 +24,18 @@
 <title>فخامة</title>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--ac:#4fc3ff;--ac2:#7b5cff;--txt:#eef3fb;--soft:#8d9ab0;--glass:rgba(255,255,255,.045);--line:rgba(255,255,255,.09)}
+:root{--ac:#4fc3ff;--ac2:#7b5cff;--txt:#eef3fb;--soft:#bcc7da;--glass:rgba(255,255,255,.08);--line:rgba(255,255,255,.16)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
 html,body{height:100%;margin:0;overflow:hidden;background:#000}
 body{font-family:'Tajawal',system-ui,sans-serif;color:var(--txt);
-  background:radial-gradient(900px 420px at 50% 115%,color-mix(in srgb,var(--ac) 22%,transparent),transparent 70%),
-             radial-gradient(700px 380px at 85% -20%,color-mix(in srgb,var(--ac2) 14%,transparent),transparent 70%),
-             linear-gradient(180deg,#05070c,#020306 60%,#000)}
+  background:radial-gradient(900px 420px at 50% 115%,color-mix(in srgb,var(--ac) 34%,transparent),transparent 70%),
+             radial-gradient(700px 380px at 85% -20%,color-mix(in srgb,var(--ac2) 24%,transparent),transparent 70%),
+             linear-gradient(180deg,#0b1220,#060a14 60%,#02040a)}
 svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
 /* ===== إضاءة المقصورة ===== */
-.amb{position:fixed;left:0;right:0;top:0;height:2px;z-index:6;background:linear-gradient(90deg,transparent,var(--ac2),var(--ac),var(--ac2),transparent);background-size:200% 100%;animation:ambM 9s linear infinite;box-shadow:0 0 18px var(--ac),0 0 40px color-mix(in srgb,var(--ac) 50%,transparent)}
+.amb{position:fixed;left:0;right:0;top:0;height:3px;z-index:6;background:linear-gradient(90deg,transparent,var(--ac2),var(--ac),var(--ac2),transparent);background-size:200% 100%;animation:ambM 9s linear infinite;box-shadow:0 0 22px var(--ac),0 0 60px color-mix(in srgb,var(--ac) 65%,transparent)}
 @keyframes ambM{to{background-position:200% 0}}
-.app{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;padding:10px 18px 12px;gap:8px}
+.app{position:relative;z-index:1;height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;padding:10px 18px 12px;gap:8px}
 /* ===== الشريط اللي فوق ===== */
 .top{display:flex;align-items:center;gap:16px;height:44px;padding:0 6px}
 .top .tm{font-size:28px;font-weight:300;letter-spacing:1px;direction:ltr;font-variant-numeric:tabular-nums}
@@ -52,8 +52,8 @@ svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.7;stroke
 .rail{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px calc(50% - var(--cw)/2);scrollbar-width:none;--cw:min(46vw,470px);align-items:stretch}
 .rail::-webkit-scrollbar{display:none}
 .cd{flex:0 0 var(--cw);scroll-snap-align:center;border-radius:30px;position:relative;overflow:hidden;padding:22px 24px;display:flex;flex-direction:column;gap:10px;
-  background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.02) 45%,rgba(0,0,0,.2));border:1px solid var(--line);
-  box-shadow:0 30px 60px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.08);transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .35s,box-shadow .35s;transform:scale(.92);opacity:.55;cursor:pointer}
+  background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.06) 45%,rgba(10,16,28,.35));backdrop-filter:blur(6px);border:1px solid var(--line);
+  box-shadow:0 30px 60px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.08);transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .35s,box-shadow .35s;transform:scale(.94);opacity:.85;cursor:pointer}
 .cd.cur{transform:scale(1);opacity:1;box-shadow:0 30px 70px rgba(0,0,0,.6),0 0 0 1px color-mix(in srgb,var(--ac) 45%,transparent),0 0 50px color-mix(in srgb,var(--ac) 18%,transparent),inset 0 1px 0 rgba(255,255,255,.1)}
 .cd h2{margin:0;font-size:15px;font-weight:700;color:var(--soft);display:flex;align-items:center;gap:8px;letter-spacing:.3px}
 .cd h2 svg{font-size:20px;color:var(--ac)}
@@ -97,7 +97,7 @@ svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.7;stroke
 /* بطاقة التطبيقات */
 .agrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;align-content:start}
 .ag{display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;color:var(--txt);font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;min-width:0}
-.ag i{width:clamp(46px,9vh,60px);height:clamp(46px,9vh,60px);border-radius:18px;overflow:hidden;background:rgba(255,255,255,.07);display:grid;place-items:center;font-style:normal;font-size:24px;box-shadow:0 8px 20px rgba(0,0,0,.4)}
+.ag i{width:clamp(46px,9vh,60px);height:clamp(46px,9vh,60px);border-radius:18px;overflow:hidden;background:rgba(255,255,255,.13);display:grid;place-items:center;font-style:normal;font-size:24px;box-shadow:0 8px 20px rgba(0,0,0,.4)}
 .ag i img{width:100%;height:100%}
 .ag span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ag.all i{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#04121f}
@@ -108,7 +108,7 @@ svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.7;stroke
 .dots i{width:7px;height:7px;border-radius:5px;background:rgba(255,255,255,.2);transition:.3s}
 .dots i.on{width:26px;background:var(--ac);box-shadow:0 0 10px var(--ac)}
 /* ===== الشريط اللي تحت ===== */
-.dk{display:flex;justify-content:center;gap:6px;padding:8px;border-radius:26px;background:rgba(255,255,255,.04);border:1px solid var(--line);backdrop-filter:blur(20px);margin:0 auto;width:min(100%,860px)}
+.dk{display:flex;justify-content:center;gap:6px;padding:8px;border-radius:26px;background:rgba(20,28,44,.55);border:1px solid var(--line);backdrop-filter:blur(20px);margin:0 auto;width:min(100%,860px)}
 .dk button{flex:1;border:0;background:none;color:var(--soft);font-family:inherit;font-size:12px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px;border-radius:18px;cursor:pointer;transition:.25s}
 .dk button svg{font-size:26px}
 .dk button.on{color:var(--txt);background:linear-gradient(180deg,color-mix(in srgb,var(--ac) 22%,transparent),transparent)}
@@ -131,7 +131,7 @@ svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.7;stroke
 .sw.on{border-color:#fff;box-shadow:0 0 0 3px var(--ac)}
 .toast{position:fixed;bottom:120px;left:50%;transform:translateX(-50%);background:rgba(10,14,22,.95);border:1px solid var(--line);color:#fff;padding:11px 20px;border-radius:16px;font-size:15px;font-weight:700;opacity:0;transition:.3s;z-index:30;pointer-events:none}
 .toast.show{opacity:1}
-.cred{position:fixed;bottom:3px;left:12px;z-index:5;font-size:11px;font-weight:700;color:#fff;opacity:.4;pointer-events:none}
+.cred{position:fixed;bottom:3px;left:12px;z-index:5;font-size:11px;font-weight:700;color:#fff;opacity:.75;pointer-events:none}
 /* ===== الشعار ===== */
 .logo{display:grid;place-items:center;overflow:hidden}
 .logo img{width:100%;height:100%;object-fit:contain}
@@ -175,7 +175,7 @@ svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.7;stroke
 .sts .mic{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#04121f;border-radius:50%;width:38px;height:38px;justify-content:center;box-shadow:0 0 16px color-mix(in srgb,var(--ac) 60%,transparent)}
 .sts .mic.on{animation:mp 1s ease-in-out infinite}
 @keyframes mp{50%{box-shadow:0 0 0 10px color-mix(in srgb,var(--ac) 25%,transparent)}}
-.amb2{position:fixed;left:8%;right:8%;bottom:0;height:2px;z-index:6;background:linear-gradient(90deg,transparent,var(--ac),transparent);box-shadow:0 0 22px var(--ac),0 0 50px color-mix(in srgb,var(--ac) 40%,transparent)}
+.amb2{position:fixed;left:8%;right:8%;bottom:0;height:3px;z-index:6;background:linear-gradient(90deg,transparent,var(--ac),transparent);box-shadow:0 0 22px var(--ac),0 0 50px color-mix(in srgb,var(--ac) 40%,transparent)}
 .amb,.amb2{opacity:calc(var(--ag,1) * var(--ab,1))}
 /* ===== اليوم ===== */
 .pnext{text-align:center;padding:6px 0}
@@ -233,10 +233,10 @@ body.S-sport .gauge .n b{font-style:italic;font-weight:800}
 body.S-sport .cd.cur{box-shadow:0 30px 70px rgba(0,0,0,.6),0 0 0 2px var(--ac),0 0 60px color-mix(in srgb,var(--ac) 35%,transparent)}
 body.S-sport .dk{border-radius:12px}
 body.S-calm .cd.cur{box-shadow:0 20px 40px rgba(0,0,0,.5),0 0 0 1px var(--line)}
-body.S-calm .amb,body.S-calm .amb2{--ab:.35}
-body.S-calm .cd{opacity:.35}body.S-calm .cd.cur{opacity:.92}
+body.S-calm .amb,body.S-calm .amb2{--ab:.6}
+body.S-calm .cd{opacity:.6}body.S-calm .cd.cur{opacity:1}
 body.S-calm .dk button.on svg{filter:none}
-body.night .app{filter:brightness(.78)}
+body.night .app{filter:brightness(.93)}
 @media (max-width:1100px){.top .dt{display:none}.nxp{font-size:13px}}
 /* ===== اسم الأغنية في بطاقة الوسائط ===== */
 #npIdle{display:flex;flex-direction:column;gap:10px;flex:1}
@@ -260,10 +260,26 @@ body.night .app{filter:brightness(.78)}
 .yvs button i img{width:100%;height:100%}
 .yvs button b{display:block;font-size:16px}.yvs button small{color:var(--soft);font-size:12px}
 .yvs button.on{border-color:var(--ac);box-shadow:0 0 0 2px color-mix(in srgb,var(--ac) 40%,transparent)}
+.gbg{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.gbg .st{position:absolute;top:0;left:0;width:2px;height:2px;border-radius:50%;animation:twk 5s ease-in-out infinite}
+@keyframes twk{50%{opacity:.45}}
+.globe{--gs:125vh;position:absolute;width:var(--gs);height:var(--gs);left:50%;top:50vh;margin-left:calc(var(--gs) / -2);border-radius:50%;overflow:hidden;background:#123e78;
+  box-shadow:0 0 60px 10px color-mix(in srgb,var(--ac) 45%,rgba(90,170,255,.4)),0 0 160px 40px color-mix(in srgb,var(--ac) 18%,transparent)}
+.globe .tex{position:absolute;top:0;left:0;height:100%;width:calc(var(--gs) * 4);background-image:url(earth.jpg);background-repeat:repeat-x;background-size:auto 100%;animation:spinE 120s linear infinite;will-change:transform;filter:brightness(1.15) saturate(1.1)}
+.globe .lt{display:none;background-image:url(lights.png);mix-blend-mode:screen;filter:none}
+@keyframes spinE{from{transform:translateX(0)}to{transform:translateX(calc(var(--gs) * -2))}}
+.globe::after{content:'';position:absolute;inset:0;border-radius:50%;
+  background:radial-gradient(circle at 50% 8%,rgba(255,255,255,.22) 0%,transparent 30%,rgba(0,0,0,.15) 55%,rgba(0,0,0,.75) 80%);
+  box-shadow:inset 0 0 50px 12px color-mix(in srgb,var(--ac) 55%,rgba(120,190,255,.5))}
+body[data-gl=night] .globe{background:#020611}
+body[data-gl=night] .globe .tex:not(.lt){filter:brightness(.3) saturate(.7)}
+body[data-gl=night] .globe .lt{display:block}
+body[data-gl=off] .gbg{display:none}
 .bg-paused *,.bg-paused *::before,.bg-paused *::after{animation-play-state:paused!important}
 </style>
 </head>
 <body>
+<div class="gbg" id="gbg"><i class="st" id="gst"></i><div class="globe"><div class="tex"></div><div class="tex lt"></div></div></div>
 <div class="amb"></div><div class="amb2"></div>
 <div class="app">
   <header class="top">
@@ -396,6 +412,7 @@ body.night .app{filter:brightness(.78)}
   <div class="grp" data-t="amb"><h4>💡 إضاءة المقصورة — ٦٤ لون</h4><p>اختر لون الإضاءة، ويتلوّن كل شي معه</p><div class="hues" id="hues"></div></div>
   <div class="grp" data-t="amb"><h4>حركة الإضاءة</h4><p>ثابتة، أو تتدرّج بين الألوان، أو ترقص مع الموسيقى</p><div class="row" id="ambM"></div>
     <h4 style="margin-top:14px">قوة الإضاءة</h4><div class="row" id="ambB"></div></div>
+  <div class="grp" data-t="amb"><h4>🌍 الخلفية</h4><p>كرة أرضية تدور ورا الشاشة</p><div class="row" id="glR"></div></div>
   <div class="grp" data-t="amb"><h4>🏁 وضع العرض</h4><p>كلاسيكي فخم، أو رياضي أحمر وحاد، أو هادئ وخفيف على العين</p><div class="row" id="styR"></div></div>
   <div class="grp" data-t="me"><h4>شعارك</h4><p>يطلع في بطاقة القيادة وفي شاشة البداية. اضغط «＋ أضف شعارك» واختر أي صورة أو شعار من جوالك</p><div class="ems" id="emRow"></div>
     <div class="row" id="myAct" style="margin-top:10px" hidden><button class="pill" id="wbB">🪄 شيل الخلفية البيضاء</button><button class="pill" id="bbB">🪄 شيل الخلفية السودا</button></div><input type="file" id="lgFile" accept="image/*" hidden>
@@ -651,6 +668,9 @@ function hueApply(){if(!CPRUN)setAcc(AM==='flow'?Math.round(flowH):HUE);B.style.
   const w=document.createElement('button');w.dataset.h='w';w.style.background='#f1f5fb';H.appendChild(w);
   [...H.children].forEach(b=>b.onclick=()=>{HUE=b.dataset.h;store.set('hue',HUE);flowH=+HUE||0;if(AM==='flow'){AM='static';store.set('ambm','static');ambUI()}hueApply()})})();
 function ambUI(){optRow('ambM',[['static','ثابتة'],['flow','🌈 تتدرّج'],['music','🎵 ترقص مع الموسيقى']],AM,v=>{AM=v;store.set('ambm',v);if(v==='music'&&HX)X.waveStart();hueApply()})}
+B.dataset.gl=store.get('globe','day');
+optRow('glR',[['day','🌍 الأرض'],['night','🌃 الأرض بالليل'],['off','بدون']],B.dataset.gl,v=>{store.set('globe',v);B.dataset.gl=v});
+(function(){let s=[];for(let i=0;i<170;i++){const a=(Math.random()*.6+.3).toFixed(2);s.push(Math.round(Math.random()*innerWidth*1.2)+'px '+Math.round(Math.random()*innerHeight*.7)+'px 0 '+(Math.random()<.15?'1px':'0')+' rgba(255,255,255,'+a+')')}$('gst').style.boxShadow=s.join(',')})();
 ambUI();optRow('ambB',[['.4','خفيفة'],['1','عادية'],['1.6','قوية']],AB,v=>{AB=v;store.set('ambb',v);hueApply()});
 let lastAm=0;
 function ambLoop(ts){requestAnimationFrame(ambLoop);if(document.hidden||ts-lastAm<60)return;lastAm=ts;

@@ -20,6 +20,7 @@ jobs:
           curl -fsSL -o app/src/main/assets/earth.jpg $T/earth_atmos_2048.jpg
           curl -fsSL -o app/src/main/assets/lights.png $T/earth_lights_2048.png
           cp app/src/main/assets/earth.jpg app/src/main/assets/lights.png sayarati/src/main/assets/
+          cp app/src/main/assets/earth.jpg app/src/main/assets/lights.png fakhama/src/main/assets/
           ls -la app/src/main/assets
 
       - name: Arabic fonts for watsy cards
@@ -115,6 +116,9 @@ jobs:
           shot earthc  "layout=ring&theme=ocean&bg=earthc&wxMode=city"
           shot earthn  "layout=sport&theme=gold&bg=earthn&icons=glow&wxMode=city"
           shot dash    "layout=dash&theme=sea&bg=earth&wxMode=city"
+          F=fakhama/src/main/assets
+          sed 's#</style>#\#spl{display:none!important}</style>#' $F/index.html > $F/_shot.html
+          google-chrome --headless=new --no-sandbox --hide-scrollbars --window-size=1280,600 --virtual-time-budget=9000 --user-data-dir=/tmp/p-fk --screenshot=/tmp/shots/fakhama.png "file://$PWD/$F/_shot.html"
           ls -la /tmp/shots
 
       - name: Save screenshots
