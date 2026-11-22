@@ -394,9 +394,17 @@ public class MainActivity extends Activity {
                             } catch (Exception ignored) { }
                         }
                     });
+                    // اسم الأغنية والفنان والصورة (لبطاقة الوسائط)
+                    yt.evaluateJavascript("(function(){try{var m=navigator.mediaSession&&navigator.mediaSession.metadata,v=document.querySelector('video'),a=m&&m.artwork&&m.artwork.length?m.artwork[m.artwork.length-1].src:'';"
+                        + "return JSON.stringify({t:(m&&m.title)||document.title.replace(/ - YouTube( Music)?$/,''),a:(m&&m.artist)||'',i:a,p:!!(v&&!v.paused&&!v.ended),d:v?Math.floor(v.duration||0):0,c:v?Math.floor(v.currentTime||0):0,u:location.href})}catch(e){return ''}})()", val -> {
+                        try {
+                            if (val == null || val.equals("null") || val.length() < 3) return;
+                            ex.ytInfo = new org.json.JSONTokener(val).nextValue().toString();
+                        } catch (Exception ignored) { }
+                    });
                 }
             } catch (Exception ignored) { }
-            ytH.postDelayed(this, 5000);
+            ytH.postDelayed(this, 2000);
         }
     };
 

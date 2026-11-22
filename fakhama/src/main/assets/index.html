@@ -238,6 +238,22 @@ body.S-calm .cd{opacity:.35}body.S-calm .cd.cur{opacity:.92}
 body.S-calm .dk button.on svg{filter:none}
 body.night .app{filter:brightness(.78)}
 @media (max-width:1100px){.top .dt{display:none}.nxp{font-size:13px}}
+/* ===== اسم الأغنية في بطاقة الوسائط ===== */
+#npIdle{display:flex;flex-direction:column;gap:10px;flex:1}
+.npv{flex:1;display:flex;flex-direction:column;gap:8px;min-height:0}
+.npv[hidden]{display:none}
+.npi{width:100%;flex:1;min-height:0;border-radius:22px;background:#111 center/cover no-repeat;box-shadow:0 18px 40px rgba(0,0,0,.5),0 0 0 1px var(--line);display:grid;place-items:center;font-size:44px;cursor:pointer;position:relative;overflow:hidden}
+.npi:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.55))}
+.npi.has span{display:none}
+.npt b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:clamp(17px,3.4vh,22px);font-weight:800;line-height:1.3}
+.npt span{display:block;color:var(--soft);font-size:14px;font-weight:700;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.npbar{height:4px;border-radius:4px;background:rgba(255,255,255,.1);overflow:hidden;direction:ltr}
+.npbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ac2),var(--ac));box-shadow:0 0 8px var(--ac);transition:width 1s linear}
+.nptm{display:flex;justify-content:space-between;direction:ltr;font-size:12px;color:var(--soft);font-weight:700;margin-top:-4px}
+.npc{display:flex;gap:10px;justify-content:center;direction:ltr}
+.npc button{width:54px;height:48px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--txt);font-size:20px;cursor:pointer}
+.npc .pl{width:70px;background:linear-gradient(135deg,var(--ac),var(--ac2));color:#04121f;border:0}
+.npb span:last-child{max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .bg-paused *,.bg-paused *::before,.bg-paused *::after{animation-play-state:paused!important}
 </style>
 </head>
@@ -292,9 +308,17 @@ body.night .app{filter:brightness(.78)}
 
     <section class="cd" data-k="media">
       <h2 data-ic="music">الوسائط</h2>
+      <div class="npv" id="npV" hidden>
+        <div class="npi" id="npImg"><span>▶️</span></div>
+        <div class="npt"><b id="npT"></b><span id="npA"></span></div>
+        <div class="npbar"><i id="npP"></i></div><div class="nptm"><span id="npC">0:00</span><span id="npD">0:00</span></div>
+        <div class="npc"><button data-n="prev">⏮</button><button data-n="play" class="pl" id="npPl">⏸</button><button data-n="next">⏭</button><button data-n="open">⤢</button></div>
+      </div>
+      <div id="npIdle">
       <div class="art"><svg class="i"><use href="#i-music"/></svg></div>
       <div class="acts" style="justify-content:center"><button class="pill p" id="ytIn">▶️ يوتيوب داخل فخامة</button><button class="pill" id="ytMu">🎵 يوتيوب ميوزك</button></div>
       <div class="mapps" id="mapps"></div>
+      </div>
     </section>
 
     <section class="cd" data-k="wx">
@@ -795,6 +819,24 @@ async function oLoop(){if(OBD.busy)return;OBD.busy=true;while(OBD.on){let r=ocl(
   OBD.busy=false;$('oSt').textContent='انقطع الاتصال';setTimeout(()=>{if(OBD.addr&&store.get('obdOff','0')!=='1')oGo()},60000)}
 $('oScan').onclick=e=>{e.stopPropagation();oScan()};$('oOff').onclick=e=>{e.stopPropagation();store.set('obdOff','1');OBD.on=false;if(HX)X.obdOff();$('oSt').textContent='مفصول'};
 setTimeout(()=>{oDevs();if(OBD.addr&&store.get('obdOff','0')!=='1')oGo()},5000);
+
+/* ---------- اسم الأغنية اللي تشتغل ---------- */
+const fmtT=x=>{x=Math.max(0,x|0);const h=Math.floor(x/3600),m=Math.floor(x%3600/60),s=x%60;return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(s).padStart(2,'0')};
+let NPI={},npImgLast='';
+function ytId(u){const m=String(u||'').match(/[?&]v=([\w-]{11})|\/shorts\/([\w-]{11})|youtu\.be\/([\w-]{11})/);return m?(m[1]||m[2]||m[3]):''}
+function npTick(){let I=null;try{if(HX&&X.ytInfo){const s=X.ytInfo();if(s)I=JSON.parse(s)}}catch(e){}
+  if(!HX&&window.__npDemo)I=window.__npDemo;
+  const on=!!(I&&I.t&&(ytId(I.u)||I.p));$('npV').hidden=!on;$('npIdle').style.display=on?'none':'';
+  if(!on){$('npb').querySelector('span:last-child').textContent='يشتغل الحين';return}
+  NPI=I;$('npT').textContent=I.t;$('npA').textContent=I.a||(MV==='music'?'يوتيوب ميوزك':'يوتيوب');
+  const id=ytId(I.u),img=I.i||(id?'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg':'');
+  if(img!==npImgLast){npImgLast=img;$('npImg').style.backgroundImage=img?'url("'+img+'")':'';$('npImg').classList.toggle('has',!!img)}
+  $('npP').style.width=(I.d>0?Math.min(100,I.c/I.d*100):0)+'%';$('npC').textContent=fmtT(I.c);$('npD').textContent=fmtT(I.d);
+  $('npPl').textContent=I.p?'⏸':'▶';
+  $('npb').querySelector('span:last-child').textContent=I.t;$('npI').textContent=I.p?'🎵':'⏸'}
+setInterval(npTick,1500);npTick();
+document.querySelectorAll('#npV [data-n]').forEach(b=>b.onclick=e=>{e.stopPropagation();const n=b.dataset.n;if(n==='open'){mvOpen();return}ytc(n);setTimeout(npTick,400)});
+$('npImg').onclick=e=>{e.stopPropagation();mvOpen()};
 
 styApply();
 

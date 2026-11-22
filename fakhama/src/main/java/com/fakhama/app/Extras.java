@@ -49,6 +49,7 @@ public class Extras {
     private InputStream in;
     private OutputStream out;
     volatile boolean ytPlaying;
+    volatile String ytInfo = "";
     // بلوتوث الجديد (BLE) — قطع مثل KONNWEI بلوتوث 5.0
     private android.bluetooth.BluetoothGatt gatt;
     private android.bluetooth.BluetoothGattCharacteristic wCh;
@@ -329,6 +330,10 @@ public class Extras {
 
     @JavascriptInterface
     public boolean ytPlaying() { return ytPlaying; }
+
+    /** اسم الأغنية اللي تشتغل في يوتيوب */
+    @JavascriptInterface
+    public String ytInfo() { return ytInfo; }
 
     /* ---------- موجات الصوت ---------- */
     @JavascriptInterface
