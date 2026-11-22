@@ -415,7 +415,10 @@ body.noSt .spd{top:6px;height:auto;background:rgba(0,0,0,.45);padding:4px 12px;b
       <div class="vcx"><span>افتح يوتيوب</span><span>شغّل الخرائط</span><span>وديني الحرم</span><span>شغّل محمد عبده</span><span>افتح واتساب</span><span>ارفع الصوت</span><span>وطّ الصوت</span><span>وقّف</span><span>كمّل</span><span>اللي بعده</span><span>كم الساعة</span><span>كيف الجو</span><span>مؤقت ٥ دقايق</span><span>شاشة سودا</span><span>اتصال</span><span>الصيانة</span></div>
       <div class="cuh" style="margin-top:12px">يرد عليك بصوت</div><div class="row" id="vReply"></div>
       <div class="row" style="margin-top:12px"><button class="opt on" onclick="closeOvs();startVoice()">🎙️ جرّب الحين</button></div></div>
-    <div class="grp"><h4>🎵 موجات الصوت</h4><p class="hint2">موجات ملوّنة ترقص مع الأغنية ورا أزرار المشغّل. أول مرة يطلب إذن الميكروفون عشان يحس بالصوت (ما يسجّل شي)</p><div class="row" id="wvRow"></div></div>
+    <div class="grp"><h4>🎵 موجات الصوت</h4><p class="hint2">موجات ملوّنة ترقص مع الأغنية ورا أزرار المشغّل. أول مرة يطلب إذن الميكروفون عشان يحس بالصوت (ما يسجّل شي)</p><div class="row" id="wvRow"></div>
+      <div class="cuh" style="margin-top:12px">الشكل</div><div class="wvs" id="wvSty"></div>
+      <div class="cuh" style="margin-top:12px">الألوان</div><div class="row" id="wvCol"></div>
+      <div class="cuh" style="margin-top:12px">قوة الظهور</div><div class="row" id="wvOp"></div></div>
   </section>
   <section data-sp="smart">
     <h2>مميزات ذكية</h2>
@@ -424,8 +427,8 @@ body.noSt .spd{top:6px;height:auto;background:rgba(0,0,0,.45);padding:4px 12px;b
     <div class="grp"><h4>🎵 يكمّل آخر أغنية أو فيديو</h4><p class="hint2">إذا طفّيت السيارة وشغّلتها، يرجع لنفس المقطع ومن نفس المكان</p><div class="row" id="rsRow"></div></div>
     <div class="grp"><h4>🔧 قطعة الفحص (OBD2)</h4><p class="hint2">إذا عندك قطعة ELM327 بلوتوث مركّبة في السيارة، يطلع فوق حرارة المكينة 🌡️ والبنزين ⛽ وفولت البطارية 🔋، وينبّهك إذا المكينة سخنت</p>
       <p class="hint2" id="obdSt">غير متصل</p>
-      <div class="cuh">اختر القطعة (لازم تكون مقرونة بالبلوتوث)</div><div class="row" id="obdDevs"></div>
-      <div class="row" style="margin-top:10px"><button class="opt on" id="obdGo">🔗 اتصل</button><button class="opt" id="obdStop">⛔ افصل</button><button class="opt" id="obdRef">🔄 حدّث القائمة</button></div></div>
+      <div class="cuh">شغّل السيارة، واضغط «دوّر على القطعة»، واختر اسمها (مثل KONNWEI أو OBD)</div><div class="row" id="obdDevs"></div>
+      <div class="row" style="margin-top:10px"><button class="opt on" id="obdGo">🔗 اتصل</button><button class="opt" id="obdStop">⛔ افصل</button><button class="opt" id="obdRef">🔍 دوّر على القطعة</button></div></div>
   </section>
   <section data-sp="home">
     <h2>الشاشة الرئيسية</h2>
@@ -1247,7 +1250,11 @@ body.hasWp{background:#000}
 .ctrl{position:relative}
 .ctrl .cb{z-index:1}
 #wave{position:absolute;left:0;top:-6px;width:100%;height:calc(100% + 12px);pointer-events:none;z-index:0;opacity:0;transition:opacity .6s}
-body.wvOn #wave{opacity:.6}
+body.wvOn #wave{opacity:var(--wvo,.6)}
+.wvs{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.wvs button{border:2px solid var(--line);background:rgba(0,0,0,.25);color:var(--txt);border-radius:14px;padding:6px;font-family:inherit;font-size:14px;font-weight:800;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer}
+.wvs button.on{border-color:var(--ac);box-shadow:0 0 0 2px color-mix(in srgb,var(--ac) 40%,transparent)}
+.wvs canvas{width:100%;height:44px;display:block}
 /* الترحيب */
 #wel{z-index:30;background:radial-gradient(800px 500px at 50% 40%,color-mix(in srgb,var(--ac) 30%,transparent),rgba(0,0,0,.82));backdrop-filter:blur(10px);flex-direction:column;gap:10px;text-align:center;color:#fff;opacity:0;transition:opacity .6s}
 #wel.show{display:flex}#wel.in{opacity:1}
@@ -1336,7 +1343,7 @@ const HX=!!window.X;
 const B=document.body;
 const say=(t,voice)=>{toast(t);if(voice!==false&&HX&&store.get('vrep','1')==='1')X.speak(t.replace(/[\u{1F300}-\u{1FAFF}☀-➿✅⚠️]/gu,''))};
 window.openSet=sec=>{$('setOv').classList.add('show');const b=document.querySelector('.snav [data-st="'+sec+'"]');if(b)b.click()};
-document.querySelectorAll('#setOv .snav [data-st]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.st==='smart'){obdList();asCheck()}}));
+document.querySelectorAll('#setOv .snav [data-st]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.st==='smart'){obdList();asCheck();if(!OBD.addr&&!OSCAN.length)obdScan()}}));
 
 /* ══ ألوانك الخاصة ══ */
 const CUA=['#38bdf8','#22d3ee','#34d399','#a3e635','#facc15','#fb923c','#f87171','#f472b6','#c084fc','#818cf8','#ffffff','#94a3b8'];
@@ -1442,23 +1449,77 @@ function runCmd(t){const n=norm(t);
   say('ما فهمت «'+t+'» — قل مثلاً: افتح يوتيوب')}
 window.runCmd=runCmd;
 
-/* ══ موجات الصوت ══ */
+/* ══ موجات الصوت: أشكال وألوان كثيرة ══ */
 const cv=$('wave'),cx=cv.getContext('2d');let WV=store.get('wv','1'),REAL=false,vals=new Array(24).fill(0),tg=new Array(24).fill(0),lastF=0,playing=false;
-function wvApply(){B.classList.toggle('wvOn',WV==='1');if(WV==='1'){REAL=HX&&X.waveStart()}else if(HX)X.waveStop()}
-window.onMicPerm=ok=>{if(ok&&WV==='1')REAL=X.waveStart();if(ok&&recWant){recWant=false;recToggle()}if(!ok)toast('بدون إذن الميكروفون الموجات تكون شكلية بس')};
+let WS=store.get('wvs','bars'),WC=store.get('wvc','theme');const HIST=new Array(140).fill(0);
+const WSTY=[['bars','أعمدة'],['bottom','معادل'],['mirror','انعكاس'],['blocks','مكعبات'],['dots','نقاط LED'],['wave','موجة ناعمة'],['line','خط نيون'],['circle','هالة'],['bubbles','فقاعات'],['pulse','نبض القلب'],['spark','نجوم'],['ribbon','شريط']];
+const WCOL=[['theme','🎨 ألواني'],['rainbow','🌈 قوس قزح'],['white','⚪ أبيض'],['fire','🔥 ناري'],['ice','❄️ ثلجي'],['green','💚 أخضر'],['gold','✨ ذهبي']];
+function wvApply(){B.classList.toggle('wvOn',WV==='1');B.style.setProperty('--wvo',store.get('wvo','.6'));if(WV==='1'){REAL=HX&&X.waveStart()}else if(HX)X.waveStop()}
+window.onMicPerm=ok=>{if(ok&&WV==='1')REAL=X.waveStart();if(ok&&recWant){recWant=false;recToggle()}if(!ok)toast('بدون إذن الميكروفون الموجات تتحرك بشكل تلقائي')};
 opts('wvRow',[['1','🎵 تطلع'],['0','مخفية']],WV,v=>{WV=v;store.set('wv',v);wvApply()});
+opts('wvCol',WCOL,WC,v=>{WC=v;store.set('wvc',v)});
+opts('wvOp',[['.35','خفيف'],['.6','وسط'],['.9','قوي']],store.get('wvo','.6'),v=>{store.set('wvo',v);wvApply()});
+const prevs=[];
+WSTY.forEach(([k,n])=>{const b=document.createElement('button');b.className=k===WS?'on':'';b.innerHTML='<canvas></canvas><span></span>';b.lastChild.textContent=n;
+  b.onclick=()=>{WS=k;store.set('wvs',k);document.querySelectorAll('#wvSty button').forEach(x=>x.classList.toggle('on',x===b));toast('شكل الموجات: '+n)};
+  $('wvSty').appendChild(b);prevs.push([b.firstChild,k])});
 if(HX)setInterval(()=>{playing=X.ytPlaying()},1000);else playing=true;
-function wvFrame(ts){requestAnimationFrame(wvFrame);if(WV!=='1'||document.hidden||document.documentElement.classList.contains('bg-paused'))return;if(ts-lastF<33)return;lastF=ts;
+function colors(c,i,N,h,ts){const g=(a,b)=>{const x=c.createLinearGradient(0,h,0,0);x.addColorStop(0,a);x.addColorStop(1,b);return x};
+  const st=getComputedStyle(B);
+  switch(WC){case 'rainbow':return 'hsl('+((i/N*320+ts/25)%360)+',95%,62%)';case 'white':return '#ffffff';case 'fire':return g('#ff2a00','#ffd23a');
+    case 'ice':return g('#0091ff','#e0fbff');case 'green':return g('#00c853','#b9ff6b');case 'gold':return g('#b8860b','#fff3a0');
+    default:return g(st.getPropertyValue('--ac').trim()||'#38bdf8',st.getPropertyValue('--ac2').trim()||'#f472b6')}}
+function rr(c,x,y,w,h,r){c.beginPath();if(c.roundRect)c.roundRect(x,y,w,h,Math.min(r,w/2,h/2));else c.rect(x,y,w,h);c.fill()}
+/* يرسم الموجات بأي شكل — v: ٢٤ رقم من ٠ إلى ١٠٠ */
+function drawW(c,w,h,v,sty,ts){c.clearRect(0,0,w,h);const N=24,M=N*2,bw=w/M,mid=w/2;
+  const at=j=>v[j<N?N-1-j:j-N];/* ترتيب: الأقوى في النص */
+  const avg=v.reduce((a,b)=>a+b,0)/N;
+  c.shadowBlur=0;c.globalAlpha=1;
+  if(sty==='bars'||sty==='mirror'||sty==='bottom'||sty==='blocks'||sty==='dots'){
+    for(let j=0;j<M;j++){const val=at(j),x=j*bw,bwi=bw*.62,ox=x+(bw-bwi)/2;c.fillStyle=colors(c,j,M,h,ts);
+      if(sty==='bars'){const bh=Math.max(3,val/100*h*.95);rr(c,ox,(h-bh)/2,bwi,bh,bwi/2)}
+      else if(sty==='bottom'){const bh=Math.max(3,val/100*h*.95);rr(c,ox,h-bh,bwi,bh,bwi/2)}
+      else if(sty==='mirror'){const bh=Math.max(2,val/100*h*.6);rr(c,ox,h*.62-bh,bwi,bh,2);c.globalAlpha=.3;rr(c,ox,h*.64,bwi,bh*.55,2);c.globalAlpha=1}
+      else if(sty==='blocks'){const seg=Math.max(4,h/11),n=Math.round(val/100*(h/seg));for(let k=0;k<n;k++){c.globalAlpha=.45+.55*(k/Math.max(1,n));c.fillRect(ox,h-(k+1)*seg+1,bwi,seg-2)}c.globalAlpha=1}
+      else{const r=Math.max(1.5,bwi*.42),step=r*2.6,n=Math.round(val/100*(h/step));for(let k=0;k<n;k++){c.beginPath();c.arc(x+bw/2,h-r-k*step,r,0,7);c.fill()}}}
+    return}
+  if(sty==='wave'||sty==='ribbon'){const pts=[];for(let j=0;j<=M;j++)pts.push([j*bw,at(Math.min(M-1,j))/100]);
+    c.fillStyle=colors(c,0,1,h,ts);c.strokeStyle=c.fillStyle;
+    const k=sty==='ribbon'?.35:.47;c.beginPath();c.moveTo(0,h/2);
+    for(let j=0;j<pts.length-1;j++){const[x1,a1]=pts[j],[x2,a2]=pts[j+1];c.quadraticCurveTo(x1,h/2-a1*h*k,(x1+x2)/2,h/2-(a1+a2)/2*h*k)}
+    c.lineTo(w,h/2);
+    for(let j=pts.length-1;j>0;j--){const[x1,a1]=pts[j],[x2,a2]=pts[j-1];c.quadraticCurveTo(x1,h/2+a1*h*k,(x1+x2)/2,h/2+(a1+a2)/2*h*k)}
+    c.closePath();c.globalAlpha=sty==='ribbon'?.35:.75;c.fill();c.globalAlpha=1;
+    if(sty==='ribbon'){c.lineWidth=2;for(let L=0;L<3;L++){c.beginPath();for(let x=0;x<=w;x+=6){const j=Math.min(M-1,Math.floor(x/bw)),y=h/2+Math.sin(x/40+ts/300+L*2)*at(j)/100*h*.42;x?c.lineTo(x,y):c.moveTo(x,y)}c.stroke()}}
+    return}
+  if(sty==='line'){c.lineWidth=2.5;c.shadowBlur=12;c.lineJoin='round';
+    for(let L=0;L<2;L++){c.strokeStyle=colors(c,L*20,M,h,ts);c.shadowColor=typeof c.strokeStyle==='string'?c.strokeStyle:'#fff';c.globalAlpha=L?.5:1;c.beginPath();
+      for(let j=0;j<M;j++){const x=j*bw+bw/2,y=h/2+(j%2?1:-1)*at(j)/100*h*.45*(L?-.7:1);j?c.lineTo(x,y):c.moveTo(x,y)}c.stroke()}
+    c.globalAlpha=1;c.shadowBlur=0;return}
+  if(sty==='circle'){const cxx=w/2,cyy=h/2,rx=Math.min(w*.12,h*1.1),ry=h*.36;
+    for(let j=0;j<60;j++){const an=j/60*Math.PI*2,val=v[Math.floor((j<30?j:59-j)/30*N)]/100,x0=cxx+Math.cos(an)*rx,y0=cyy+Math.sin(an)*ry,L=val*h*.9;
+      c.strokeStyle=colors(c,j,60,h,ts);c.lineWidth=Math.max(2,rx*.06);c.lineCap='round';c.beginPath();c.moveTo(x0,y0);c.lineTo(x0+Math.cos(an)*L*1.8,y0+Math.sin(an)*L*.5);c.stroke()}
+    for(let j=0;j<M;j++){if(Math.abs(j*bw+bw/2-cxx)<rx*2.2)continue;const val=at(j);c.fillStyle=colors(c,j,M,h,ts);c.globalAlpha=.55;rr(c,j*bw+bw*.3,(h-val/100*h*.7)/2,bw*.4,Math.max(2,val/100*h*.7),3)}
+    c.globalAlpha=1;return}
+  if(sty==='bubbles'){for(let j=0;j<M;j++){const val=at(j),r=Math.max(1.5,val/100*Math.min(h*.48,bw*1.4));c.fillStyle=colors(c,j,M,h,ts);c.globalAlpha=.25+val/160;c.beginPath();c.arc(j*bw+bw/2,h/2+Math.sin(ts/400+j)*h*.12,r,0,7);c.fill()}c.globalAlpha=1;return}
+  if(sty==='pulse'){HIST.push(avg);HIST.shift();c.strokeStyle=colors(c,0,1,h,ts);c.lineWidth=2.5;c.shadowBlur=10;c.shadowColor=typeof c.strokeStyle==='string'?c.strokeStyle:'#ff4d6d';c.beginPath();
+    const n=HIST.length;for(let k=0;k<n;k++){const x=k/(n-1)*w,a=HIST[k]/100,beat=(k%18===9)?-a*h*.9:(k%18===10)?a*h*.6:(k%18===11)?-a*h*.25:0,y=h/2+beat+Math.sin(k*.7)*a*h*.05;k?c.lineTo(x,y):c.moveTo(x,y)}
+    c.stroke();c.shadowBlur=0;return}
+  if(sty==='spark'){for(let j=0;j<M;j++){const val=at(j);if(val<5)continue;const n=1+Math.floor(val/30);c.fillStyle=colors(c,j,M,h,ts);
+      for(let k=0;k<n;k++){const x=j*bw+((j*37+k*53+Math.floor(ts/120))%10)/10*bw,y=((j*91+k*17+Math.floor(ts/90))%100)/100*h,r=1+val/100*2.5;c.globalAlpha=.4+Math.random()*.6;c.beginPath();c.arc(x,y,r,0,7);c.fill()}}c.globalAlpha=1;return}
+}
+function fit(c){const w=c.clientWidth,h=c.clientHeight,dp=window.devicePixelRatio||1;if(!w||!h)return null;if(c.width!==Math.round(w*dp)||c.height!==Math.round(h*dp)){c.width=Math.round(w*dp);c.height=Math.round(h*dp)}const x=c.getContext('2d');x.setTransform(dp,0,0,dp,0,0);return [x,w,h]}
+const demo=new Array(24).fill(0);
+function wvFrame(ts){requestAnimationFrame(wvFrame);if(document.hidden||document.documentElement.classList.contains('bg-paused'))return;if(ts-lastF<33)return;lastF=ts;
+  /* المعاينة في الإعدادات */
+  if($('setOv').classList.contains('show')&&document.querySelector('[data-sp="hello"].on')){for(let i=0;i<24;i++)demo[i]=(30+60*Math.abs(Math.sin(ts/(300+i*41)+i)))*(1-i/36);
+    prevs.forEach(([c,k])=>{const f=fit(c);if(f){const save=HIST.slice();drawW(f[0],f[1],f[2],demo,k,ts);if(k==='pulse'){}else HIST.splice(0,HIST.length,...save)}})}
+  if(WV!=='1')return;
   let got=false;
   if(REAL){const s=X.wave();if(s===''){REAL=false}else if(s==='0'){tg.fill(0);got=true}else{s.split(',').forEach((v,i)=>tg[i]=+v);got=true}}
-  if(!got){for(let i=0;i<24;i++){const base=playing?(28+50*Math.abs(Math.sin(ts/(260+i*37)+i))*(1-i/40))*(.6+Math.random()*.5):0;tg[i]=base}}
-  const w=cv.clientWidth,h=cv.clientHeight,dp=window.devicePixelRatio||1;if(cv.width!==Math.round(w*dp)){cv.width=Math.round(w*dp);cv.height=Math.round(h*dp)}
-  cx.setTransform(dp,0,0,dp,0,0);cx.clearRect(0,0,w,h);
-  const st=getComputedStyle(B),a1=st.getPropertyValue('--ac').trim()||'#38bdf8',a2=st.getPropertyValue('--ac2').trim()||'#f472b6';
-  const gr=cx.createLinearGradient(0,h,0,0);gr.addColorStop(0,a1);gr.addColorStop(1,a2);cx.fillStyle=gr;
-  const N=24,bw=w/(N*2),cxm=w/2;
-  for(let i=0;i<N;i++){vals[i]+=(tg[i]-vals[i])*(tg[i]>vals[i]?.5:.18);const bh=Math.max(3,vals[i]/100*h*.95),y=(h-bh)/2,bwi=bw*.62;
-    [cxm+i*bw+(bw-bwi)/2,cxm-(i+1)*bw+(bw-bwi)/2].forEach(x=>{cx.beginPath();if(cx.roundRect)cx.roundRect(x,y,bwi,bh,bwi/2);else cx.rect(x,y,bwi,bh);cx.fill()})}}
+  if(!got){for(let i=0;i<24;i++)tg[i]=playing?(28+50*Math.abs(Math.sin(ts/(260+i*37)+i))*(1-i/40))*(.6+Math.random()*.5):0}
+  for(let i=0;i<24;i++)vals[i]+=(tg[i]-vals[i])*(tg[i]>vals[i]?.5:.18);
+  const f=fit(cv);if(f)drawW(f[0],f[1],f[2],vals,WS,ts)}
 requestAnimationFrame(wvFrame);setTimeout(wvApply,1500);
 
 /* ══ التشغيل التلقائي ويكمّل آخر مقطع ══ */
@@ -1493,16 +1554,26 @@ async function obdLoop(){if(OBD.busy)return;OBD.busy=true;
     if(OBD.f!=null&&OBD.f<=10&&!OBD.lowF){OBD.lowF=true;say('⛽ البنزين قرّب يخلص، باقي '+OBD.f+' بالمية')}
     await new Promise(z=>setTimeout(z,4000))}
   OBD.busy=false;obdShow();if(!OBD.on){obdSt('انقطع الاتصال — بحاول مرة ثانية بعد شوي');setTimeout(obdAuto,60000)}}
+let OSCAN=[];
+const OBDRX=/obd|elm|v-?link|vgate|icar|konnwei|kw9|maxobd|vlinker|obdii|carista|veepeak|android-vlink/i;
 function obdList(){const c=$('obdDevs');c.innerHTML='';if(!HX){c.innerHTML='<span class="hint2">تشتغل داخل التطبيق</span>';return}
-  let L=[];try{L=JSON.parse(X.obdPaired())}catch(e){}
-  if(!L.length){c.innerHTML='<span class="hint2">ما فيه أجهزة مقرونة. اقرن القطعة من إعدادات البلوتوث (الرمز غالبًا 1234 أو 0000)</span>';return}
-  L.sort((a,b)=>(/obd|elm|v-?link|vgate|icar|konnwei/i.test(b.n)?1:0)-(/obd|elm|v-?link|vgate|icar|konnwei/i.test(a.n)?1:0));
-  L.forEach(d=>{const b=document.createElement('button');b.className='opt'+(d.a===OBD.addr?' on':'');b.textContent=(d.n||d.a);b.onclick=()=>{OBD.addr=d.a;store.set('obdA',d.a);obdList();toast('اخترت '+d.n)};c.appendChild(b)})}
+  let P=[];try{P=JSON.parse(X.obdPaired())}catch(e){}
+  const L=P.map(d=>({n:d.n,a:d.a})),have=new Set(P.map(d=>d.a));
+  OSCAN.forEach(d=>{if(!have.has(d.a))L.push({n:d.n,a:'ble:'+d.a,ble:1})});
+  L.sort((x,y)=>(OBDRX.test(y.n)?1:0)-(OBDRX.test(x.n)?1:0));
+  if(!L.length){c.innerHTML='<span class="hint2">ما لقيت شي للحين — اضغط «دوّر على القطعة» والسيارة شغالة</span>';return}
+  L.forEach(d=>{const b=document.createElement('button');b.className='opt'+(d.a===OBD.addr?' on':'');b.textContent=(OBDRX.test(d.n)?'🔧 ':'')+(d.n||d.a)+(d.ble?' 📶':'');
+    b.onclick=()=>{OBD.addr=d.a;store.set('obdA',d.a);store.set('obdOff','0');obdList();toast('اخترت '+d.n+' — أتصل…');obdGo()};c.appendChild(b)})}
+function obdScan(){if(!HX){toast('تشتغل داخل التطبيق');return}if(X.obdScan&&X.obdScan()){obdSt('🔍 أدوّر على القطعة… (٨ ثواني)');$('obdRef').disabled=true}else obdSt('اسمح للتطبيق باستخدام البلوتوث، وبعدها اضغط «دوّر» مرة ثانية')}
+window.obdScanAgain=()=>obdScan();
+window.onObdScan=(list,err)=>{$('obdRef').disabled=false;if(!list){obdSt('⚠️ '+(err||'ما قدرت أدوّر'));return}
+  OSCAN=list;obdList();const k=list.filter(d=>OBDRX.test(d.n));
+  obdSt(k.length?'✅ لقيت '+k[0].n+' — اضغط عليه عشان أتصل':list.length?'لقيت أجهزة، بس ما عرفت أي وحدة القطعة. تأكد إن السيارة شغالة':'ما لقيت شي. تأكد إن السيارة شغالة والقطعة مركّبة (يولّع فيها ضوء)')};
 function obdGo(){if(!HX){toast('تشتغل داخل التطبيق');return}if(!OBD.addr){toast('اختر القطعة من القائمة أول');return}obdSt('🔄 أتصل…');X.obdConnect(OBD.addr)}
 function obdAuto(){if(HX&&OBD.addr&&!OBD.on&&store.get('obdOff','0')!=='1')obdGo()}
 $('obdGo').onclick=()=>{store.set('obdOff','0');obdGo()};
 $('obdStop').onclick=()=>{store.set('obdOff','1');OBD.on=false;if(HX)X.obdOff();obdSt('مفصول');obdShow()};
-$('obdRef').onclick=obdList;
+$('obdRef').onclick=obdScan;
 setTimeout(obdAuto,6000);
 
 /* ══ الأدوات السريعة ══ */

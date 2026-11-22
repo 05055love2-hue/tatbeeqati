@@ -640,6 +640,7 @@ public class MainActivity extends Activity {
     public void onRequestPermissionsResult(int code, String[] perms, int[] res) {
         super.onRequestPermissionsResult(code, perms, res);
         if (code == 7) web.evaluateJavascript("typeof wxUpdate==='function'&&wxUpdate()", null);
+        if (code == Extras.PERM_BT) web.evaluateJavascript("window.obdScanAgain&&obdScanAgain()", null);
         if (code == Extras.PERM_MIC) {
             boolean ok = res.length > 0 && res[0] == PackageManager.PERMISSION_GRANTED;
             web.evaluateJavascript("window.onMicPerm&&onMicPerm(" + ok + ")", null);
