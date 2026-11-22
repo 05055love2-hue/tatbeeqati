@@ -1,5 +1,5 @@
 // تعليقات وتقييمات موقع تطبيقاتي — برمجة أبو نواف
-const APPS = ['car', 'tv', 'ytcar', 'seasons', 'pay', 'obd', 'hammil', 'store', 'cleaner', 'salati', 'sayarati'];
+const APPS = ['car', 'tv', 'ytcar', 'seasons', 'pay', 'obd', 'hammil', 'store', 'cleaner', 'salati', 'sayarati', 'darbi', 'lanshari', 'fakhama', 'widgety'];
 const CORS = {
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Methods': 'GET,POST,DELETE,OPTIONS',
@@ -17,6 +17,14 @@ async function hash(s) {
   return [...new Uint8Array(d)].slice(0, 12).map(b => b.toString(16).padStart(2, '0')).join('');
 }
 const clean = (s, n) => String(s || '').replace(/[\u0000-\u0008\u000B-\u001F\u007F]/g, '').replace(/\s{3,}/g, '  ').trim().slice(0, n);
+
+// تنبيه على جوال أبو نواف (تطبيق ntfy) — بدون محتوى الرسالة، بس إنه وصل شي جديد
+const NTFY_TOPIC = 'abunawaf-vdytru2gzu';
+function notify(ctx, title, message) {
+  const p = fetch('https://ntfy.sh/', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ topic: NTFY_TOPIC, title, message, tags: ['star'], click: 'https://tatbeeqati-sa.pages.dev/' }) }).catch(() => {});
+  if (ctx && ctx.waitUntil) ctx.waitUntil(p);
+}
 const BAD = /(https?:\/\/|www\.|\.com\b|واتس|سناب|تلقرام|telegram)/i;
 
 export async function onRequestOptions() { return new Response(null, { headers: CORS }); }
@@ -34,7 +42,8 @@ export async function onRequestGet({ env }) {
   return json({ apps: out });
 }
 
-export async function onRequestPost({ request, env }) {
+export async function onRequestPost(ctx) {
+  const { request, env } = ctx;
   if (!env.DB) return json({ error: 'no-db' }, 503);
   let b; try { b = await request.json(); } catch { return json({ error: 'bad' }, 400); }
   const app = String(b.app || ''), stars = Math.round(Number(b.stars));
@@ -50,6 +59,7 @@ export async function onRequestPost({ request, env }) {
   const all = await env.DB.prepare('SELECT COUNT(*) c FROM reviews WHERE ip=? AND t>?').bind(ip, now - 36e5).first();
   if (all.c >= 5) return json({ error: 'slow' }, 429);
   await env.DB.prepare('INSERT INTO reviews (app, stars, name, body, ip, t) VALUES (?,?,?,?,?,?)').bind(app, stars, name, body, ip, now).run();
+  notify(ctx, 'تقييم جديد ' + '⭐'.repeat(stars), 'أحد قيّم تطبيقك في موقع تطبيقاتي');
   return json({ ok: true });
 }
 

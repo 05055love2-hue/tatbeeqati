@@ -1059,7 +1059,7 @@ header.abar{box-shadow:0 1px 0 rgba(0,0,0,.04)}
   <footer><svg class="mark fmark" width="40" height="40" viewBox="0 0 200 200" aria-label="شعار أبو نواف"><defs><linearGradient id="mkF" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a84ff"/><stop offset="1" stop-color="#8e44ff"/></linearGradient></defs><rect x="44" y="44" width="112" height="112" rx="26" transform="rotate(45 100 100)" fill="url(#mkF)"/><path d="M66 100 A34 34 0 0 0 134 100" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round"/><circle cx="100" cy="74" r="10" fill="#fff"/></svg>تطبيقاتي • ثيم هادي وشاشتي ومشغّلي وفصول السنة ومواعيد الصرف وحمّل • مجانية 💚
     <p style="margin:10px auto 0;max-width:640px;line-height:1.8">كل التطبيقات هنا من تطوير المبرمج أبو نواف، وهي مستقلة وغير تابعة لأي جهة حكومية أو شركة. ما تطلب كلمات مرور ولا بيانات بنكية، وما ترسل بياناتك لأي مكان. أسماء الخدمات المذكورة ملك لأصحابها.</p>
     <a class="ttfoot" href="https://www.tiktok.com/@azoozz1407" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#25F4EE" d="M33.5 6h-6v24.3a5.4 5.4 0 1 1-5.4-5.4c.6 0 1.1.1 1.6.2v-6.2a11.5 11.5 0 1 0 9.8 11.4V18.1a14 14 0 0 0 8.2 2.6v-6A8.3 8.3 0 0 1 33.5 6z" transform="translate(-1.2 -1.2)"/><path fill="#FE2C55" d="M33.5 6h-6v24.3a5.4 5.4 0 1 1-5.4-5.4c.6 0 1.1.1 1.6.2v-6.2a11.5 11.5 0 1 0 9.8 11.4V18.1a14 14 0 0 0 8.2 2.6v-6A8.3 8.3 0 0 1 33.5 6z" transform="translate(1.2 1.2)"/><path fill="#fff" d="M33.5 6h-6v24.3a5.4 5.4 0 1 1-5.4-5.4c.6 0 1.1.1 1.6.2v-6.2a11.5 11.5 0 1 0 9.8 11.4V18.1a14 14 0 0 0 8.2 2.6v-6A8.3 8.3 0 0 1 33.5 6z"/></svg>@azoozz1407</a>
-    <p style="margin:12px 0 0;font-weight:800;color:var(--text)">© 2026 جميع الحقوق محفوظة — المبرمج أبو نواف • نسخة الموقع 2.3</p>
+    <p style="margin:12px 0 0;font-weight:800;color:var(--text)">© 2026 جميع الحقوق محفوظة — المبرمج أبو نواف • نسخة الموقع 2.4</p>
     <a href="#inbox" style="display:inline-block;margin-top:10px;font-size:12.5px;color:var(--soft);text-decoration:none">📥 صندوق الرسائل</a></footer>
 </div>
 <div class="inbox" id="inbox"><div class="in">
@@ -1910,7 +1910,7 @@ els.forEach(function(el){el.classList.add('rise');io.observe(el)});
     fetch(BASE+'/api/contact?code='+encodeURIComponent(code)).then(function(r){return r.json()}).then(function(d){
       if(!d.items){note.textContent=d.error==='code'?'الرمز غلط ❌':'ما قدرت أفتح الرسائل الحين';document.getElementById('inGate').style.display='flex';return}
       try{localStorage.setItem('inCode',code)}catch(e){}
-      document.getElementById('inGate').style.display='none';
+      document.getElementById('inGate').style.display='none';if(d.items.length){try{localStorage.setItem('inSeen',String(d.items[0].id))}catch(e){}}var bd=document.getElementById('inBadge');if(bd)bd.remove();
       note.innerHTML=(d.items.length?'عندك '+d.items.length+' رسالة':'ما فيه رسائل للحين 📭')+' • <a href="#" id="inOut" style="color:#ff3b30">قفل الصندوق من هذا الجهاز</a>';document.getElementById('inOut').onclick=function(e){e.preventDefault();code='';try{localStorage.removeItem('inCode')}catch(x){}L.innerHTML='';note.textContent='انقفل ✅';document.getElementById('inGate').style.display='flex'};
       L.innerHTML=d.items.map(function(x){return '<div class="it"><div class="h"><b>'+esc(x.name||'زائر')+'</b>'+(KN[x.kind]||'')+(x.app?' • '+esc(appName(x.app)||x.app):'')+(x.cc?' • '+flag(x.cc)+' '+esc(cname(x.cc)):'')+' • '+new Date(x.t).toLocaleString('ar-SA')+'</div><p>'+esc(x.body)+'</p>'+(x.reach?'<div class="h">للرد: '+esc(x.reach)+'</div>':'')+'<button type="button" data-id="'+x.id+'">حذف</button></div>'}).join('');
       [].forEach.call(L.querySelectorAll('button[data-id]'),function(b){b.onclick=function(){if(!confirm('تحذف الرسالة؟'))return;fetch(BASE+'/api/contact?code='+encodeURIComponent(code)+'&id='+b.dataset.id,{method:'DELETE'}).then(loadIn)}});
@@ -1920,6 +1920,13 @@ els.forEach(function(el){el.classList.add('rise');io.observe(el)});
   document.getElementById('inGo').onclick=function(){code=document.getElementById('inCode').value.trim().toUpperCase();if(code)loadIn()};
   document.getElementById('inboxClose').onclick=function(){history.replaceState(null,'',location.pathname);ib.classList.remove('show');document.body.classList.remove('locked')};
   addEventListener('hashchange',inRoute);inRoute();
+  // نقطة حمرا جنب الشعار إذا فيه رسائل جديدة (تطلع لأبو نواف بس، لأن الرمز محفوظ في جواله)
+  if(code&&location.hash!=='#inbox'){fetch(BASE+'/api/contact?code='+encodeURIComponent(code)).then(function(r){return r.json()}).then(function(d){
+    if(!d.items)return;var seen=0;try{seen=+localStorage.getItem('inSeen')||0}catch(e){}
+    var n=d.items.filter(function(x){return x.id>seen}).length;if(!n)return;
+    var a=document.createElement('a');a.id='inBadge';a.href='#inbox';a.textContent='📩 '+n+' رسالة جديدة';
+    a.style.cssText='position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:9;background:#ff3b30;color:#fff;font-weight:800;font-size:15px;padding:10px 18px;border-radius:999px;text-decoration:none;box-shadow:0 8px 20px rgba(255,59,48,.35)';
+    a.onclick=function(){a.remove()};document.body.appendChild(a)}).catch(function(){})}
   // دخول سريع: اضغط شعار الموقع فوق ٥ مرات ورا بعض
   var taps=0,tt=0,mk=document.querySelector('header.abar .mark');if(mk){mk.style.cursor='pointer';mk.addEventListener('click',function(){clearTimeout(tt);taps++;tt=setTimeout(function(){taps=0},1500);if(taps>=5){taps=0;location.hash='inbox'}})}
 })();

@@ -2,6 +2,14 @@
 // الزائر يرسل اقتراح أو مشكلة، وأبو نواف يقرأها من صفحة #inbox بالرمز السري
 const CODE_HASH = 'b5db82f43b9b4a2495780f003f2c4f5b523fffb3d22abc17e73e96b9e829ae46';
 const KINDS = ['idea', 'bug', 'other'];
+// تنبيه على جوال أبو نواف (تطبيق ntfy) — بدون محتوى الرسالة، بس إنه وصل شي جديد
+const NTFY_TOPIC = 'abunawaf-vdytru2gzu';
+function notify(ctx, title, message) {
+  const p = fetch('https://ntfy.sh/', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ topic: NTFY_TOPIC, title, message, tags: ['envelope'], click: 'https://tatbeeqati-sa.pages.dev/#inbox' }) }).catch(() => {});
+  if (ctx && ctx.waitUntil) ctx.waitUntil(p);
+}
+
 const CORS = {
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Methods': 'GET,POST,DELETE,OPTIONS',
@@ -31,7 +39,8 @@ async function allowed(request, db) {
 
 export async function onRequestOptions() { return new Response(null, { headers: CORS }); }
 
-export async function onRequestPost({ request, env }) {
+export async function onRequestPost(ctx) {
+  const { request, env } = ctx;
   if (!env.DB) return json({ error: 'no-db' }, 503);
   let b; try { b = await request.json(); } catch { return json({ error: 'bad' }, 400); }
   const kind = KINDS.includes(b.kind) ? b.kind : 'other';
@@ -45,6 +54,7 @@ export async function onRequestPost({ request, env }) {
   const cc = String((request.cf && request.cf.country) || '').slice(0, 2);
   await env.DB.prepare('INSERT INTO messages (kind, app, name, reach, body, cc, ip, t) VALUES (?,?,?,?,?,?,?,?)')
     .bind(kind, clean(b.app, 30), clean(b.name, 40) || 'زائر', clean(b.reach, 80), body, cc, ip, now).run();
+  notify(ctx, 'وصلتك رسالة جديدة 📩', ({ idea: 'اقتراح جديد', bug: 'بلاغ عن مشكلة', other: 'رسالة جديدة' })[kind] + ' في موقع تطبيقاتي — اضغط عشان تقرأها');
   return json({ ok: true });
 }
 
