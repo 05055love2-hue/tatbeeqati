@@ -259,6 +259,17 @@ public class MainActivity extends Activity {
             }
         }
 
+        /** أزرار التشغيل تتحكم بأي تطبيق يشغّل صوت (مثل نسخ يوتيوب المثبتة) */
+        @JavascriptInterface
+        public void mediaKey(int code) {
+            try {
+                AudioManager am = (AudioManager) getSystemService(Context.AUDIO_SERVICE);
+                long t = android.os.SystemClock.uptimeMillis();
+                am.dispatchMediaKeyEvent(new android.view.KeyEvent(t, t, android.view.KeyEvent.ACTION_DOWN, code, 0));
+                am.dispatchMediaKeyEvent(new android.view.KeyEvent(t, t, android.view.KeyEvent.ACTION_UP, code, 0));
+            } catch (Exception ignored) { }
+        }
+
         /** حالة الشريط اللي فوق: واي فاي، بلوتوث، موقع، صوت، بطارية */
         @JavascriptInterface
         public String status() {

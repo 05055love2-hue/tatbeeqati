@@ -200,7 +200,7 @@ svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.7;stroke
 .mvh b{font-size:20px}.sp{flex:1}
 .mvb{flex:1;min-height:0;border-radius:22px;overflow:hidden;background:#05070c;box-shadow:0 0 0 2px color-mix(in srgb,var(--ac) 60%,transparent),0 0 40px color-mix(in srgb,var(--ac) 25%,transparent);position:relative}
 .mvb .ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font-size:60px;color:var(--soft)}
-.mvb .ph span{font-size:16px}
+.mvb .ph span{font-size:16px}.mvb .ph small{color:var(--soft)}
 .mvc button{height:58px;min-width:70px;border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.06);color:var(--txt);font-family:inherit;font-size:20px;font-weight:700;cursor:pointer}
 .mvc .pl{min-width:96px;background:linear-gradient(135deg,var(--ac),var(--ac2));color:#04121f;border:0;font-size:26px}
 /* ===== الإعدادات السريعة ===== */
@@ -722,11 +722,17 @@ function yvName(){const ap=store.get('yvApp','');if(ap){const a=apps().find(x=>x
 function yvLabels(){$('ytInT').textContent=yvName();$('mvVerT').textContent=(YVS.find(v=>v[0]===MV)||YVS[0])[1]}
 let EXT=null;
 function openYtApp(a){closeO();EXT=a;$('mv').classList.add('show');$('mvVerT').textContent=a.n;
-  $('mvBox').querySelector('.ph').innerHTML='▶️<span></span>';$('mvBox').querySelector('.ph span').textContent=a.n+' يفتح هنا… (لو طلع كامل الشاشة، شغّل وضع النوافذ من «🔄 اختر نسخة يوتيوب»)';
+  const ph=$('mvBox').querySelector('.ph');ph.innerHTML='▶️<span></span><button class="pill p" style="font-size:18px;padding:14px 26px"></button><small style="font-size:14px;max-width:80%;text-align:center"></small>';
+  ph.querySelector('span').textContent='أزرار التشغيل تحت تتحكم في '+a.n+' حتى لو فتح بصفحته';
+  ph.querySelector('button').textContent='▶️ افتح '+a.n;ph.querySelector('button').onclick=()=>{if(NATIVE)Native.open(a.pkg)};
+  ph.querySelector('small').textContent='💡 عشان يفتح داخل هالمربع: شغّل «وضع النوافذ» من «🔄 اختر نسخة يوتيوب»';
   mvLast='';mvSync();
-  setTimeout(()=>{const r=$('mvBox').getBoundingClientRect(),d=(window.devicePixelRatio||1)*(window.FIT||1);
-    if(NATIVE&&Native.openInBox&&Native.openInBox(a.pkg,Math.round(r.left*d),Math.round(r.top*d),Math.round(r.width*d),Math.round(r.height*d))){toast('يفتح '+a.n+'…');return}
-    if(NATIVE&&Native.openSide&&Native.openSide(a.pkg)){toast('يفتح '+a.n+'…');return}openApp(a)},350)}
+  setTimeout(()=>{const r=$('mvBox').getBoundingClientRect(),d=(window.devicePixelRatio||1)*(window.FIT||1);let ok=false;
+    if(NATIVE&&Native.openInBox)ok=Native.openInBox(a.pkg,Math.round(r.left*d),Math.round(r.top*d),Math.round(r.width*d),Math.round(r.height*d));
+    else if(NATIVE)ok=Native.open(a.pkg);
+    toast(ok?'يفتح '+a.n+'…':'ما قدرت أفتح '+a.n);
+    /* إذا ما طلع شي خلال ثانيتين، نفتحه بالطريقة العادية */
+    setTimeout(()=>{if(!document.hidden&&EXT===a&&NATIVE&&document.hasFocus())Native.open(a.pkg)},2000)},350)}
 $('devB').onclick=()=>{if(!act('android.settings.APPLICATION_DEVELOPMENT_SETTINGS'))toast('افتح الإعدادات ← خيارات المطوّر')};
 function yvDraw(){const I=$('yvIn'),A=$('yvApps');I.innerHTML='';A.innerHTML='';const ap=store.get('yvApp','');
   YVS.forEach(([k,n,d,e])=>{const b=document.createElement('button');b.className=!ap&&k===MV?'on':'';b.innerHTML='<i>'+e+'</i><span><b></b><small></small></span>';b.querySelector('b').textContent=n;b.querySelector('small').textContent=d;
@@ -742,7 +748,8 @@ function mvSync(){if(!HASYT)return;const show=!EXT&&$('mv').classList.contains('
   if(key===mvLast)return;mvLast=key;if(show){const[x,y,w,h]=key.split(',').map(Number);YT.show(x,y,w,h)}else YT.hide()}
 setInterval(mvSync,600);addEventListener('resize',mvSync);document.addEventListener('visibilitychange',mvSync);
 new MutationObserver(mvSync).observe(document.body,{attributes:true,subtree:true,attributeFilter:['class']});
-function ytc(c){if(!HASYT){toast('يشتغل داخل التطبيق');return}const V="var v=document.querySelector('video');";
+const MK={play:85,pause:127,next:87,prev:88,f10:90,b10:89};
+function ytc(c){if(EXT&&NATIVE&&Native.mediaKey){Native.mediaKey(MK[c]);return}if(!HASYT){toast('يشتغل داخل التطبيق');return}const V="var v=document.querySelector('video');";
   ({play:()=>YT.run(V+'if(v){v.paused?v.play():v.pause()}'),pause:()=>YT.run(V+'if(v)v.pause()'),b10:()=>YT.run(V+'if(v)v.currentTime-=10'),f10:()=>YT.run(V+'if(v)v.currentTime+=10'),
     next:()=>YT.run(V+'if(v&&v.duration)v.currentTime=v.duration-0.5'),prev:()=>YT.back()})[c]()}
 function ytSearch(q){const u=MV==='music'?'https://music.youtube.com/search?q='+encodeURIComponent(q):'https://m.youtube.com/results?search_query='+encodeURIComponent(q);if(HASYT&&YT.load){YT.load(u);say('أدوّر لك على '+q+' 🎵')}else toast('البحث يشتغل داخل التطبيق')}
