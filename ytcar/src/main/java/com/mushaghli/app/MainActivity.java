@@ -60,6 +60,9 @@ public class MainActivity extends Activity {
     private View fullView;
     private WebChromeClient.CustomViewCallback fullCb;
     private ValueCallback<Uri[]> fileCallback;
+    private Extras ex;
+    private boolean ytFirst = true;
+    private final android.os.Handler ytH = new android.os.Handler(android.os.Looper.getMainLooper());
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -68,6 +71,7 @@ public class MainActivity extends Activity {
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
 
         web = new WebView(this);
+        ex = new Extras(this, web);
         root = new FrameLayout(this);
         root.addView(web, new FrameLayout.LayoutParams(-1, -1));
         setContentView(root);
@@ -109,6 +113,22 @@ public class MainActivity extends Activity {
                 String path = request.getUrl().getPath();
                 if (path == null || path.equals("/") || path.isEmpty()) path = "/index.html";
                 path = path.substring(1);
+                if (path.startsWith("notes/")) {
+                    // الملاحظات الصوتية المسجلة
+                    try {
+                        String n = path.substring(6);
+                        if (n.contains("/") || n.contains("..")) throw new Exception();
+                        java.io.File f = new java.io.File(Extras.notesDir(MainActivity.this), n);
+                        WebResourceResponse r = new WebResourceResponse("audio/mp4", null, new java.io.FileInputStream(f));
+                        java.util.Map<String, String> h = new java.util.HashMap<>();
+                        h.put("Content-Length", String.valueOf(f.length()));
+                        h.put("Accept-Ranges", "none");
+                        r.setResponseHeaders(h);
+                        return r;
+                    } catch (Exception e) {
+                        return new WebResourceResponse("text/plain", "UTF-8", 404, "Not Found", null, null);
+                    }
+                }
                 String mime = path.endsWith(".html") ? "text/html"
                         : path.endsWith(".jpg") ? "image/jpeg"
                         : path.endsWith(".png") ? "image/png" : "application/octet-stream";
@@ -162,6 +182,7 @@ public class MainActivity extends Activity {
         web.addJavascriptInterface(new BlackScreen.JS(this), "BlackScr");
         web.addJavascriptInterface(new YtBridge(), "YT");
         web.addJavascriptInterface(new MapBridge(), "MP");
+        web.addJavascriptInterface(ex, "X");
         web.loadUrl(BASE + "index.html");
     }
 
@@ -352,6 +373,51 @@ public class MainActivity extends Activity {
         });
         yt.setVisibility(View.GONE);
         root.addView(yt, new FrameLayout.LayoutParams(1, 1));
+        ytH.postDelayed(ytWatch, 5000);
+    }
+
+    /** كل ٥ ثواني: نعرف إذا المقطع شغّال (للموجات) ونحفظ آخر مقطع ومكانه عشان يكمّل بعدين */
+    private final Runnable ytWatch = new Runnable() {
+        @Override
+        public void run() {
+            try {
+                final String url = yt.getUrl();
+                if (url != null) {
+                    yt.evaluateJavascript("(function(){var v=document.querySelector('video');return v?(v.paused||v.ended?'p':'r')+Math.floor(v.currentTime):'n'})()", val -> {
+                        if (val == null) return;
+                        val = val.replace("\"", "");
+                        ex.ytPlaying = val.startsWith("r");
+                        if (val.length() > 1 && (url.contains("watch") || url.contains("/shorts/"))) {
+                            try {
+                                int t = Integer.parseInt(val.substring(1));
+                                Extras.prefs(MainActivity.this).edit().putString("lastYt", url).putString("lastT", String.valueOf(t)).apply();
+                            } catch (Exception ignored) { }
+                        }
+                    });
+                }
+            } catch (Exception ignored) { }
+            ytH.postDelayed(this, 5000);
+        }
+    };
+
+    /** أول ما يفتح التطبيق: يرجع لآخر مقطع كنت تسمعه (إذا الخيار مفعّل) */
+    private String resumeUrl() {
+        android.content.SharedPreferences p = Extras.prefs(this);
+        if (!"1".equals(p.getString("resume", "1"))) return null;
+        String u = p.getString("lastYt", "");
+        if (u.isEmpty()) return null;
+        u = u.replaceAll("([?&])t=\\d+s?", "$1").replaceAll("[?&]$", "");
+        String t = p.getString("lastT", "0");
+        int sec = 0;
+        try { sec = Integer.parseInt(t); } catch (Exception ignored) { }
+        if (sec > 5) u = u + (u.contains("?") ? "&" : "?") + "t=" + Math.max(0, sec - 3) + "s";
+        return u;
+    }
+
+    private void tryPlaySoon() {
+        // نحاول نشغّل المقطع لحاله بعد ما تفتح الصفحة
+        final String js = "(function(){var v=document.querySelector('video');if(v&&v.paused){v.play();return 1}return 0})()";
+        for (int d : new int[]{3000, 6000, 10000}) ytH.postDelayed(() -> yt.evaluateJavascript(js, null), d);
     }
 
     /** الخرائط داخل المربع الثاني (وضع الشاشتين) */
@@ -437,6 +503,12 @@ public class MainActivity extends Activity {
         public void home() {
             runOnUiThread(() -> yt.loadUrl(ytHome));
         }
+        /** يفتح رابط داخل المربع (مثل البحث بالصوت) */
+        @JavascriptInterface
+        public void load(final String url) {
+            if (url == null || !(url.startsWith("https://"))) return;
+            runOnUiThread(() -> { yt.loadUrl(url); tryPlaySoon(); });
+        }
         /** يغيّر نسخة يوتيوب اللي داخل المربع */
         @JavascriptInterface
         public void setMode(final String url, final String ua) {
@@ -448,6 +520,12 @@ public class MainActivity extends Activity {
                     yt.getSettings().setUserAgentString(want);
                     changed = true;
                 }
+                if (ytFirst && yt.getUrl() == null) {
+                    ytFirst = false;
+                    String r = resumeUrl();
+                    if (r != null) { yt.loadUrl(r); tryPlaySoon(); return; }
+                }
+                ytFirst = false;
                 if (changed || yt.getUrl() == null) yt.loadUrl(ytHome);
             });
         }
@@ -542,6 +620,7 @@ public class MainActivity extends Activity {
     @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode == Extras.VOICE) { ex.onResult(requestCode, resultCode, data); return; }
         if (requestCode != PICK_FILE || fileCallback == null) return;
         Uri[] result = null;
         if (resultCode == RESULT_OK && data != null) {
@@ -561,6 +640,10 @@ public class MainActivity extends Activity {
     public void onRequestPermissionsResult(int code, String[] perms, int[] res) {
         super.onRequestPermissionsResult(code, perms, res);
         if (code == 7) web.evaluateJavascript("typeof wxUpdate==='function'&&wxUpdate()", null);
+        if (code == Extras.PERM_MIC) {
+            boolean ok = res.length > 0 && res[0] == PackageManager.PERMISSION_GRANTED;
+            web.evaluateJavascript("window.onMicPerm&&onMicPerm(" + ok + ")", null);
+        }
     }
 
     private String readAsset(String name) {
@@ -598,7 +681,14 @@ public class MainActivity extends Activity {
         if (yt != null && yt.getVisibility() == View.VISIBLE && yt.canGoBack()) { yt.goBack(); return; }
         // التطبيق شاشة رئيسية، فزر الرجوع يسكّر النوافذ بس وما يطلع من التطبيق
         web.evaluateJavascript(
-                "document.querySelectorAll('.overlay.show').forEach(o=>o.classList.remove('show'))", null);
+                "document.querySelectorAll('.ov.show').forEach(o=>o.classList.remove('show'))", null);
+    }
+
+    @Override
+    protected void onDestroy() {
+        ytH.removeCallbacksAndMessages(null);
+        if (ex != null) ex.destroy();
+        super.onDestroy();
     }
 
     /** الشاشة الرئيسية ما تنقفل، فنشيّك على التحديث كل ما ترجع لها */
