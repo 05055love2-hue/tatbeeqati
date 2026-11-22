@@ -25,11 +25,6 @@
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;500;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--ac:#4fc3ff;--ac2:#7b5cff;--txt:#eef3fb;--soft:#8d9ab0;--glass:rgba(255,255,255,.045);--line:rgba(255,255,255,.09)}
-body.A-gold{--ac:#ffc46b;--ac2:#ff7a3d}
-body.A-red{--ac:#ff4d5e;--ac2:#ff9a5c}
-body.A-violet{--ac:#b28cff;--ac2:#ff6ad5}
-body.A-teal{--ac:#3ef0c8;--ac2:#3aa0ff}
-body.A-white{--ac:#e9eef7;--ac2:#8fb4ff}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
 html,body{height:100%;margin:0;overflow:hidden;background:#000}
 body{font-family:'Tajawal',system-ui,sans-serif;color:var(--txt);
@@ -161,23 +156,109 @@ svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.7;stroke
 .ems button{border:2px solid var(--line);background:rgba(255,255,255,.04);color:var(--txt);border-radius:18px;padding:10px 6px;font-family:inherit;font-size:13px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer}
 .ems button.on{border-color:var(--ac);box-shadow:0 0 0 2px color-mix(in srgb,var(--ac) 40%,transparent)}
 .ems .logo{width:52px;height:52px;font-size:26px}
+/* ===== تبويبات الإعدادات ===== */
+.stabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px;margin-bottom:6px;scrollbar-width:none}
+.stabs button{flex:none;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--soft);font-family:inherit;font-size:15px;font-weight:700;border-radius:999px;padding:9px 16px;cursor:pointer}
+.stabs button.on{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#04121f;border-color:transparent}
+.sbody{flex:1;min-height:0;overflow:auto}
+.sbody .grp{display:none}.sbody .grp.on{display:block}
+.hues{display:grid;grid-template-columns:repeat(16,1fr);gap:6px}
+.hues button{aspect-ratio:1;border-radius:50%;border:2px solid transparent;cursor:pointer;padding:0}
+.hues button.on{border-color:#fff;box-shadow:0 0 0 2px var(--ac),0 0 14px var(--ac)}
+.pill.on{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#04121f;border-color:transparent}
+/* ===== الشريط اللي فوق ===== */
+.top .hi{background:none;border:0;font-family:inherit;cursor:pointer;padding:6px 10px;border-radius:12px}
+.npb{display:flex;align-items:center;gap:8px;border:1px solid color-mix(in srgb,var(--ac) 50%,transparent);background:color-mix(in srgb,var(--ac) 12%,transparent);color:var(--txt);border-radius:999px;padding:6px 14px;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.npb[hidden]{display:none}
+.nxp{font-size:14px;color:var(--soft);font-weight:700}
+.nxp b{color:var(--ac)}
+.sts .mic{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#04121f;border-radius:50%;width:38px;height:38px;justify-content:center;box-shadow:0 0 16px color-mix(in srgb,var(--ac) 60%,transparent)}
+.sts .mic.on{animation:mp 1s ease-in-out infinite}
+@keyframes mp{50%{box-shadow:0 0 0 10px color-mix(in srgb,var(--ac) 25%,transparent)}}
+.amb2{position:fixed;left:8%;right:8%;bottom:0;height:2px;z-index:6;background:linear-gradient(90deg,transparent,var(--ac),transparent);box-shadow:0 0 22px var(--ac),0 0 50px color-mix(in srgb,var(--ac) 40%,transparent)}
+.amb,.amb2{opacity:calc(var(--ag,1) * var(--ab,1))}
+/* ===== اليوم ===== */
+.pnext{text-align:center;padding:6px 0}
+.pnext span{display:block;color:var(--soft);font-size:14px;font-weight:700}
+.pnext b{display:block;font-size:clamp(30px,6.5vh,46px);font-weight:800;color:var(--ac)}
+.pnext em{font-style:normal;color:var(--soft);font-size:16px;font-variant-numeric:tabular-nums}
+.prs{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:auto}
+.prs div{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:14px;padding:8px 2px;text-align:center;font-size:12px;color:var(--soft);font-weight:700}
+.prs b{display:block;font-size:16px;color:var(--txt);margin-top:3px;direction:ltr}
+.prs .nx{border-color:var(--ac);box-shadow:0 0 12px color-mix(in srgb,var(--ac) 35%,transparent)}
+/* ===== السيارة ===== */
+.obdg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.obdg div{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:18px;padding:10px;text-align:center}
+.obdg i{font-style:normal;font-size:22px}
+.obdg b{display:block;font-size:clamp(22px,4.6vh,32px);font-weight:800;direction:ltr}
+.obdg span{font-size:12px;color:var(--soft);font-weight:700}
+.obdg .hot b{color:#ff4d5e}
+/* ===== الوسائط داخل التطبيق ===== */
+#mv{position:fixed;inset:0;z-index:15;background:#000;display:none;flex-direction:column;gap:10px;padding:12px 16px}
+#mv.show{display:flex;animation:fi .25s ease}
+.mvh,.mvc{display:flex;align-items:center;gap:10px}
+.mvh b{font-size:20px}.sp{flex:1}
+.mvb{flex:1;min-height:0;border-radius:22px;overflow:hidden;background:#05070c;box-shadow:0 0 0 2px color-mix(in srgb,var(--ac) 60%,transparent),0 0 40px color-mix(in srgb,var(--ac) 25%,transparent);position:relative}
+.mvb .ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font-size:60px;color:var(--soft)}
+.mvb .ph span{font-size:16px}
+.mvc button{height:58px;min-width:70px;border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.06);color:var(--txt);font-family:inherit;font-size:20px;font-weight:700;cursor:pointer}
+.mvc .pl{min-width:96px;background:linear-gradient(135deg,var(--ac),var(--ac2));color:#04121f;border:0;font-size:26px}
+/* ===== الإعدادات السريعة ===== */
+.qg{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.qg button{border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--txt);border-radius:22px;padding:16px 8px;font-family:inherit;font-size:14px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer}
+.qg button i{font-style:normal;font-size:30px}
+.qg button.on{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 14%,transparent)}
+/* ===== الملفات الشخصية ===== */
+.profs{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
+.profs button{border:2px solid var(--line);background:rgba(255,255,255,.04);color:var(--txt);border-radius:22px;padding:16px 8px;font-family:inherit;font-size:16px;font-weight:800;display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer}
+.profs button.on{border-color:var(--ac);box-shadow:0 0 18px color-mix(in srgb,var(--ac) 35%,transparent)}
+.profs i{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:26px;color:#04121f}
+/* ===== برامج الراحة ===== */
+.cpg{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
+.cpg button{border:0;border-radius:24px;padding:22px 10px;color:#fff;font-family:inherit;font-size:17px;font-weight:800;display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer;box-shadow:0 14px 30px rgba(0,0,0,.4)}
+.cpg button i{font-style:normal;font-size:36px}
+.cpg button small{font-size:12px;font-weight:600;opacity:.85}
+#cp{position:fixed;inset:0;z-index:40;display:none;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 50%,color-mix(in srgb,var(--ac) 25%,#000),#000 75%)}
+#cp.show{display:flex;animation:fi .6s ease}
+.cpi{display:flex;flex-direction:column;align-items:center;gap:12px}
+.br{width:min(40vh,260px);height:min(40vh,260px);border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--ac) 70%,#fff),color-mix(in srgb,var(--ac) 40%,transparent) 60%,transparent 72%);box-shadow:0 0 80px var(--ac);transform:scale(.6);transition:transform 4s ease-in-out}
+.br.in{transform:scale(1)}
+.cpi b{font-size:30px}.cpi span{font-size:22px;color:var(--soft)}.cpi em{font-style:normal;font-variant-numeric:tabular-nums;color:var(--soft)}
+/* ===== فقاعة المساعد ===== */
+.vb{position:fixed;top:64px;left:50%;transform:translate(-50%,-16px);opacity:0;transition:.3s;z-index:35;background:rgba(10,14,22,.95);border:1px solid var(--ac);border-radius:20px;padding:12px 22px;font-size:18px;font-weight:700;pointer-events:none;box-shadow:0 0 30px color-mix(in srgb,var(--ac) 35%,transparent);max-width:80vw}
+.vb.show{opacity:1;transform:translate(-50%,0)}
+/* ===== أوضاع العرض ===== */
+body.S-sport .cd{border-radius:16px}
+body.S-sport .gauge .n b{font-style:italic;font-weight:800}
+body.S-sport .cd.cur{box-shadow:0 30px 70px rgba(0,0,0,.6),0 0 0 2px var(--ac),0 0 60px color-mix(in srgb,var(--ac) 35%,transparent)}
+body.S-sport .dk{border-radius:12px}
+body.S-calm .cd.cur{box-shadow:0 20px 40px rgba(0,0,0,.5),0 0 0 1px var(--line)}
+body.S-calm .amb,body.S-calm .amb2{--ab:.35}
+body.S-calm .cd{opacity:.35}body.S-calm .cd.cur{opacity:.92}
+body.S-calm .dk button.on svg{filter:none}
+body.night .app{filter:brightness(.78)}
+@media (max-width:1100px){.top .dt{display:none}.nxp{font-size:13px}}
 .bg-paused *,.bg-paused *::before,.bg-paused *::after{animation-play-state:paused!important}
 </style>
 </head>
 <body>
-<div class="amb"></div>
+<div class="amb"></div><div class="amb2"></div>
 <div class="app">
   <header class="top">
     <div class="tm" id="tm">--:--</div>
     <div class="dt" id="dt"></div>
     <div class="sp"></div>
-    <div class="hi" id="hi"></div>
+    <button class="hi" id="hi" aria-label="الملف الشخصي"></button>
+    <button class="npb" id="npb" hidden><span id="npI">⏸</span><span>يشتغل الحين</span></button>
+    <div class="nxp" id="nxp"></div>
     <div class="sp"></div>
     <div class="sts">
       <button id="sTemp"><span id="sTempN">--°</span></button>
       <button id="sBt"></button>
       <button id="sWifi"></button>
       <button id="sBat" hidden><span id="sBatN"></span></button>
+      <button id="sMic" class="mic" aria-label="يا فخامة"></button>
+      <button id="sQ" aria-label="الإعدادات السريعة"></button>
       <button id="sSet" aria-label="الإعدادات"></button>
     </div>
   </header>
@@ -212,7 +293,7 @@ svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.7;stroke
     <section class="cd" data-k="media">
       <h2 data-ic="music">الوسائط</h2>
       <div class="art"><svg class="i"><use href="#i-music"/></svg></div>
-      <div class="sub" style="text-align:center">اختر وش تبي تسمع</div>
+      <div class="acts" style="justify-content:center"><button class="pill p" id="ytIn">▶️ يوتيوب داخل فخامة</button><button class="pill" id="ytMu">🎵 يوتيوب ميوزك</button></div>
       <div class="mapps" id="mapps"></div>
     </section>
 
@@ -231,6 +312,26 @@ svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.7;stroke
       </div>
     </section>
 
+    <section class="cd" data-k="today">
+      <h2 data-ic="mosque">اليوم</h2>
+      <div class="pnext"><span>الصلاة الجاية</span><b id="pnN">—</b><em id="pnC"></em></div>
+      <div class="prs" id="prs"></div>
+      <div class="sub" id="hij" style="text-align:center"></div>
+    </section>
+
+    <section class="cd" data-k="car">
+      <h2 data-ic="gauge">السيارة</h2>
+      <div class="obdg" id="obdg">
+        <div><i>🌡️</i><b id="oT">--</b><span>حرارة المكينة</span></div>
+        <div><i>⛽</i><b id="oF">--</b><span>البنزين</span></div>
+        <div><i>🔋</i><b id="oV">--</b><span>البطارية</span></div>
+        <div><i>⚙️</i><b id="oR">--</b><span>الدوران</span></div>
+      </div>
+      <div class="sub" id="oSt" style="text-align:center">قطعة الفحص غير متصلة</div>
+      <div class="row" id="oDev" style="justify-content:center"></div>
+      <div class="acts" style="justify-content:center"><button class="pill p" id="oScan">🔍 دوّر على القطعة</button><button class="pill" id="oOff">⛔ افصل</button></div>
+    </section>
+
     <section class="cd" data-k="apps">
       <h2 data-ic="grid">التطبيقات</h2>
       <div class="agrid" id="agrid"></div>
@@ -244,6 +345,8 @@ svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.7;stroke
     <button data-go="nav"><svg class="i"><use href="#i-nav"/></svg>الملاحة</button>
     <button data-go="media"><svg class="i"><use href="#i-music"/></svg>الوسائط</button>
     <button data-go="wx"><svg class="i"><use href="#i-sun"/></svg>الطقس</button>
+    <button data-go="today"><svg class="i"><use href="#i-mosque"/></svg>اليوم</button>
+    <button data-go="car"><svg class="i"><use href="#i-gauge"/></svg>السيارة</button>
     <button data-go="phone"><svg class="i"><use href="#i-phone"/></svg>الهاتف</button>
     <button data-go="apps"><svg class="i"><use href="#i-grid"/></svg>التطبيقات</button>
     <button id="dkBlk"><svg class="i"><use href="#i-moon"/></svg>شاشة سودا</button>
@@ -256,20 +359,45 @@ svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.7;stroke
   <div class="alla" id="alla"></div>
 </div></div>
 
-<div class="ov" id="setOv"><div class="pn" style="width:min(720px,100%)">
+<div class="ov" id="setOv"><div class="pn" style="width:min(860px,100%);height:100%;display:flex;flex-direction:column">
   <h3>الإعدادات <button class="x" data-close>✕</button></h3>
-  <div class="grp"><h4>لون الإضاءة</h4><p>لون الإضاءة والأزرار في كل الواجهة</p><div class="row" id="accRow"></div></div>
-  <div class="grp"><h4>شعارك</h4><p>يطلع في بطاقة القيادة وفي شاشة البداية. اضغط «＋ أضف شعارك» واختر أي صورة أو شعار من جوالك</p><div class="ems" id="emRow"></div>
+  <div class="stabs" id="stabs"><button data-t="amb" class="on">💡 الإضاءة والشكل</button><button data-t="me">🛡️ شعارك واسمك</button><button data-t="prof">👤 الملفات الشخصية</button><button data-t="smart">⚡ مميزات ذكية</button><button data-t="about">ℹ️ عن التطبيق</button></div>
+  <div class="sbody" id="sbody">
+  <div class="grp" data-t="amb"><h4>💡 إضاءة المقصورة — ٦٤ لون</h4><p>اختر لون الإضاءة، ويتلوّن كل شي معه</p><div class="hues" id="hues"></div></div>
+  <div class="grp" data-t="amb"><h4>حركة الإضاءة</h4><p>ثابتة، أو تتدرّج بين الألوان، أو ترقص مع الموسيقى</p><div class="row" id="ambM"></div>
+    <h4 style="margin-top:14px">قوة الإضاءة</h4><div class="row" id="ambB"></div></div>
+  <div class="grp" data-t="amb"><h4>🏁 وضع العرض</h4><p>كلاسيكي فخم، أو رياضي أحمر وحاد، أو هادئ وخفيف على العين</p><div class="row" id="styR"></div></div>
+  <div class="grp" data-t="me"><h4>شعارك</h4><p>يطلع في بطاقة القيادة وفي شاشة البداية. اضغط «＋ أضف شعارك» واختر أي صورة أو شعار من جوالك</p><div class="ems" id="emRow"></div>
     <div class="row" id="myAct" style="margin-top:10px" hidden><button class="pill" id="wbB">🪄 شيل الخلفية البيضاء</button><button class="pill" id="bbB">🪄 شيل الخلفية السودا</button></div><input type="file" id="lgFile" accept="image/*" hidden>
     <h4 style="margin-top:14px">اسم سيارتك</h4><input class="srch" id="carIn" placeholder="مثلاً: كامري 2024" style="margin:0">
     <h4 style="margin-top:14px">شاشة البداية</h4><div class="row" id="splRow"></div></div>
-  <div class="grp"><h4>اسمك</h4><p>يطلع في الترحيب فوق</p><input class="srch" id="nm" placeholder="مثلاً: أبو نواف" style="margin:0"></div>
-  <div class="grp"><h4>خلّه الشاشة الرئيسية للسيارة</h4><p>إذا ضغطت زر البيت في شاشتك يرجع لفخامة</p><div class="row"><button class="pill p" id="setHome">اختر فخامة كشاشة رئيسية</button></div></div>
-  <div class="grp" style="text-align:center"><h4>فخامة</h4><p id="abVer">برمجة أبو نواف</p><p>جميع الحقوق محفوظة © المبرمج أبو نواف</p>
+  <div class="grp" data-t="me"><h4>اسمك</h4><p>يطلع في الترحيب فوق، والمساعد يناديك فيه</p><input class="srch" id="nm" placeholder="مثلاً: أبو نواف" style="margin:0"></div>
+  <div class="grp" data-t="prof"><h4>👤 الملفات الشخصية</h4><p>كل واحد يسوق السيارة له ملفه: اسمه، شعاره، لون إضاءته، تطبيقاته المفضلة. تتنقّل بينها بضغطة</p><div class="profs" id="profs"></div>
+    <div class="row" style="margin-top:12px"><button class="pill p" id="pAdd">＋ أضف ملف جديد</button><button class="pill" id="pDel" style="color:#ff6b6b">🗑️ احذف الملف الحالي</button></div></div>
+  <div class="grp" data-t="smart"><h4>🔌 يفتح تلقائي مع تشغيل السيارة</h4><div class="row" id="asR"></div>
+    <div id="asPerm" hidden><p style="margin-top:10px">⚠️ بعض الشاشات تحتاج إذن «الظهور فوق التطبيقات» عشان يفتح لحاله</p><button class="pill p" onclick="X.openOverlay()">اسمح له</button></div></div>
+  <div class="grp" data-t="smart"><h4>🎵 يكمّل آخر أغنية أو فيديو</h4><p>إذا طفّيت السيارة وشغّلتها، يرجع لنفس المقطع ومن نفس المكان</p><div class="row" id="rsR"></div></div>
+  <div class="grp" data-t="smart"><h4>🚀 يفتح تطبيق أول ما تشغّل</h4><p>مثلاً الخرائط أو سبوتيفاي، يفتح لحاله بعد شاشة البداية</p><div class="row"><button class="pill" id="saB">اختر التطبيق</button><button class="pill" id="saX">بدون</button></div><p id="saT" style="margin:8px 0 0"></p></div>
+  <div class="grp" data-t="smart"><h4>🌙 الوضع الليلي التلقائي</h4><p>بعد المغرب تخف إضاءة الشاشة عشان ما تزعج عيونك</p><div class="row" id="ntR"></div></div>
+  <div class="grp" data-t="smart"><h4>⚠️ تنبيه السرعة</h4><p>ينبّهك بصوت إذا زادت سرعتك عن</p><div class="row" id="spL"></div></div>
+  <div class="grp" data-t="smart"><h4>🎙️ المساعد يرد بصوت</h4><div class="row" id="vR"></div></div>
+  <div class="grp" data-t="smart"><h4>🏠 خلّه الشاشة الرئيسية للسيارة</h4><p>إذا ضغطت زر البيت في شاشتك يرجع لفخامة</p><div class="row"><button class="pill p" id="setHome">اختر فخامة كشاشة رئيسية</button></div></div>
+  <div class="grp" data-t="about" style="text-align:center"><h4>فخامة</h4><p id="abVer">برمجة أبو نواف</p><p>جميع الحقوق محفوظة © المبرمج أبو نواف</p>
     <button class="pill p" style="margin:auto" onclick="if(window.AppUpd)AppUpd.check();else toast('يشتغل داخل التطبيق')">🔄 التحقق من التحديث</button></div>
+  </div>
 </div></div>
 
 <div class="toast" id="toast"></div>
+<div id="mv"><div class="mvh"><button class="x" id="mvX">✕</button><b>الوسائط</b><span class="sp"></span>
+  <button class="pill" data-yv="m">▶️ يوتيوب</button><button class="pill" data-yv="music">🎵 ميوزك</button><button class="pill" id="mvHome">🏠 الرئيسية</button></div>
+  <div class="mvb" id="mvBox"><div class="ph">▶️<span>يوتيوب يطلع هنا داخل التطبيق على الشاشة</span></div></div>
+  <div class="mvc"><button data-c="prev">⏮</button><button data-c="b10">⏪ 10</button><button data-c="play" class="pl">⏯</button><button data-c="f10">10 ⏩</button><button data-c="next">⏭</button><span class="sp"></span><button data-c="vd">🔉</button><button data-c="vu">🔊</button></div>
+</div>
+<div class="ov" id="qOv"><div class="pn" style="width:min(780px,100%)"><h3>إعدادات سريعة <button class="x" data-close>✕</button></h3><div class="qg" id="qg"></div></div></div>
+<div class="ov" id="pOv"><div class="pn" style="width:min(640px,100%)"><h3>مين يسوق؟ <button class="x" data-close>✕</button></h3><div class="profs" id="pList"></div></div></div>
+<div class="ov" id="cOv"><div class="pn" style="width:min(820px,100%)"><h3>🧘 برامج الراحة <button class="x" data-close>✕</button></h3><p style="color:var(--soft);margin:0 0 14px">إضاءة وصوت هادي وتنفّس، تريّحك وأنت تسوق أو واقف</p><div class="cpg" id="cpg"></div></div></div>
+<div id="cp"><div class="cpi"><div class="br" id="cpBr"></div><b id="cpN"></b><span id="cpT">شهيق</span><em id="cpL">05:00</em><button class="pill" id="cpX">إيقاف</button></div></div>
+<div class="vb" id="vb"></div>
 <div id="spl" class="out"><div class="lg logo" id="lgSpl"></div><div class="ln"></div><b id="splT"></b><span id="splS"></span></div>
 <div class="cred">برمجة أبو نواف</div>
 
@@ -291,6 +419,9 @@ svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.7;stroke
   <symbol id="i-work" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2"/></symbol>
   <symbol id="i-fuel" viewBox="0 0 24 24"><path d="M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3 21h12M4 10h10M14 8l3 3v6a1.5 1.5 0 0 0 3 0V9l-3-3"/></symbol>
   <symbol id="i-cup" viewBox="0 0 24 24"><path d="M4 8h13v5a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17M8 3v2M12 3v2"/></symbol>
+  <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4 17a8 8 0 1 1 16 0"/><path d="M12 17l4-5"/><circle cx="12" cy="17" r="1"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></symbol>
   <symbol id="i-mosque" viewBox="0 0 24 24"><path d="M12 3c2.5 2 5 3.5 5 6.5V11H7V9.5C7 6.5 9.5 5 12 3zM5 11h14v10H5zM10 21v-4a2 2 0 0 1 4 0v4M3 21V9M21 21V9"/></symbol>
 </svg>
 
@@ -304,13 +435,7 @@ function go(u){location.href=u}
 document.querySelectorAll('h2[data-ic]').forEach(h=>h.insertAdjacentHTML('afterbegin',ic(h.dataset.ic)));
 $('sSet').innerHTML=ic('set');
 
-/* ===== لون الإضاءة ===== */
-const ACC=[['','#4fc3ff','أزرق'],['A-teal','#3ef0c8','فيروزي'],['A-violet','#b28cff','بنفسجي'],['A-gold','#ffc46b','ذهبي'],['A-red','#ff4d5e','أحمر'],['A-white','#e9eef7','أبيض']];
-let AC=store.get('acc','');
-function accApply(){ACC.forEach(a=>a[0]&&document.body.classList.remove(a[0]));if(AC)document.body.classList.add(AC);
-  [...$('accRow').children].forEach((b,i)=>b.classList.toggle('on',ACC[i][0]===AC))}
-ACC.forEach(([k,c,n])=>{const b=document.createElement('button');b.className='sw';b.style.background='radial-gradient(circle at 35% 30%,#fff8,'+c+' 45%,#000 120%)';b.title=n;b.onclick=()=>{AC=k;store.set('acc',k);accApply();toast('لون الإضاءة: '+n)};$('accRow').appendChild(b)});
-accApply();
+/* ===== لون الإضاءة: انظر قسم المميزات ===== */
 $('nm').value=store.get('name','');$('nm').oninput=()=>{store.set('name',$('nm').value);tick()};
 
 /* ===== الوقت والترحيب ===== */
@@ -462,6 +587,216 @@ function splash(){const sp=$('spl'),h=new Date().getHours(),nm=store.get('name',
   const k=sp.cloneNode(true);sp.replaceWith(k);k.onclick=()=>k.classList.add('out');k.classList.remove('out');
   clearTimeout(window._splT);window._splT=setTimeout(()=>$('spl').classList.add('out'),3200)}
 lgApply();if(store.get('spl','1')==='1')splash();
+
+/* ══════════ مميزات المرسيدس — برمجة أبو نواف ══════════ */
+const HX=!!window.X;const B=document.body;let CPRUN=null;
+const pref=(k,d)=>{if(!HX)return d;const v=X.getPref(k);return v===''?d:v};
+function optRow(id,list,cur,fn,cls){const R=$(id);R.innerHTML='';list.forEach(([v,n])=>{const b=document.createElement('button');b.className='pill'+(String(v)===String(cur)?' on':'');b.textContent=n;
+  b.onclick=()=>{[...R.children].forEach(x=>x.classList.toggle('on',x===b));fn(v)};R.appendChild(b)})}
+const say=(t,v)=>{bub(t);if(v!==false&&HX&&store.get('vrep','1')==='1')X.speak(t.replace(/[\u{1F300}-\u{1FAFF}☀-➿]/gu,''))};
+function bub(t){const b=$('vb');b.textContent=t;b.classList.add('show');clearTimeout(b._t);b._t=setTimeout(()=>b.classList.remove('show'),3500)}
+
+/* ---------- تبويبات الإعدادات ---------- */
+function sTab(t){document.querySelectorAll('#stabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));document.querySelectorAll('#sbody .grp').forEach(g=>g.classList.toggle('on',g.dataset.t===t));$('sbody').scrollTop=0;if(t==='smart')asCheck()}
+document.querySelectorAll('#stabs button').forEach(b=>b.onclick=()=>sTab(b.dataset.t));sTab('amb');
+window.openSet=t=>{$('setOv').classList.add('show');sTab(t||'amb')};
+
+/* ---------- إضاءة المقصورة: ٦٤ لون ---------- */
+let HUE=store.get('hue','200'),AM=store.get('ambm','static'),AB=store.get('ambb','1'),flowH=+HUE||0,ag=1;
+function setAcc(h){if(h==='w'){B.style.setProperty('--ac','#e9eef7');B.style.setProperty('--ac2','#8fb4ff');return}h=+h;
+  B.style.setProperty('--ac','hsl('+h+',92%,64%)');B.style.setProperty('--ac2','hsl('+((h+42)%360)+',88%,62%)')}
+function hueApply(){if(!CPRUN)setAcc(AM==='flow'?Math.round(flowH):HUE);B.style.setProperty('--ab',AB);document.querySelectorAll('#hues button').forEach(b=>b.classList.toggle('on',b.dataset.h===HUE))}
+(function(){const H=$('hues');for(let i=0;i<63;i++){const h=Math.round(i*360/63);const b=document.createElement('button');b.dataset.h=String(h);b.style.background='hsl('+h+',92%,62%)';H.appendChild(b)}
+  const w=document.createElement('button');w.dataset.h='w';w.style.background='#f1f5fb';H.appendChild(w);
+  [...H.children].forEach(b=>b.onclick=()=>{HUE=b.dataset.h;store.set('hue',HUE);flowH=+HUE||0;if(AM==='flow'){AM='static';store.set('ambm','static');ambUI()}hueApply()})})();
+function ambUI(){optRow('ambM',[['static','ثابتة'],['flow','🌈 تتدرّج'],['music','🎵 ترقص مع الموسيقى']],AM,v=>{AM=v;store.set('ambm',v);if(v==='music'&&HX)X.waveStart();hueApply()})}
+ambUI();optRow('ambB',[['.4','خفيفة'],['1','عادية'],['1.6','قوية']],AB,v=>{AB=v;store.set('ambb',v);hueApply()});
+let lastAm=0;
+function ambLoop(ts){requestAnimationFrame(ambLoop);if(document.hidden||ts-lastAm<60)return;lastAm=ts;
+  if(AM==='flow'&&!CPRUN){flowH=(flowH+0.6)%360;setAcc(Math.round(flowH))}
+  if(AM==='music'){let lv=0,got=false;if(HX){const w=X.wave();if(w&&w!==''){const a=w.split(',').map(Number);lv=a.slice(0,6).reduce((x,y)=>x+y,0)/6/100;got=true}}
+    if(!got)lv=(HX&&X.ytPlaying&&X.ytPlaying())||(!HX)?.5+.5*Math.abs(Math.sin(ts/230))*Math.random():.3;
+    ag+=(Math.max(.25,Math.min(1.6,lv*1.8))-ag)*.4;B.style.setProperty('--ag',ag.toFixed(2))}else if(ag!==1){ag=1;B.style.setProperty('--ag',1)}}
+requestAnimationFrame(ambLoop);hueApply();if(AM==='music'&&HX)setTimeout(()=>X.waveStart(),1500);
+
+/* ---------- وضع العرض ---------- */
+let STY=store.get('sty','classic');const STYS=[['classic','✨ كلاسيكي'],['sport','🏁 رياضي'],['calm','🍃 هادئ']];
+function styApply(){B.classList.remove('S-sport','S-calm');if(STY!=='classic')B.classList.add('S-'+STY);if(STY==='sport'&&!CPRUN)setAcc(355);else hueApply()}
+optRow('styR',STYS,STY,v=>{STY=v;store.set('sty',v);styApply();toast('وضع العرض: '+STYS.find(x=>x[0]===v)[1])});
+
+/* ---------- المساعد الصوتي «يا فخامة» ---------- */
+$('sMic').innerHTML=ic('mic');$('sQ').innerHTML=ic('sliders');
+optRow('vR',[['1','🔊 يرد بصوت'],['0','🔇 كتابة بس']],store.get('vrep','1'),v=>store.set('vrep',v));
+window.startVoice=()=>{if(!HX){toast('المساعد يشتغل داخل التطبيق على الشاشة');return}$('sMic').classList.add('on');if(!X.listen()){$('sMic').classList.remove('on');toast('شاشتك ما فيها خدمة الصوت — ثبّت تطبيق Google')}};
+$('sMic').onclick=startVoice;
+window.onVoice=t=>{$('sMic').classList.remove('on');if(!t){toast('ما سمعت شي، جرّب مرة ثانية 🎙️');return}bub('🎙️ «'+t+'»');setTimeout(()=>runCmd(t),300)};
+const norm=s=>String(s||'').replace(/[ً-ْـ]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).toLowerCase().replace(/[^\w؀-ۿ ]+/g,' ').replace(/\s+/g,' ').trim().replace(/^(يا )?فخامه\s*/,'');
+const ALIAS={'واتساب':'whatsapp','واتس':'whatsapp','سناب':'snapchat','تيك توك':'tiktok','تك توك':'tiktok','سبوتيفاي':'spotify','انغامي':'anghami','نتفلكس':'netflix','شاهد':'shahid','تويتر':'twitter','انستقرام':'instagram','قوقل':'google','كروم':'chrome','ويز':'waze','تلقرام':'telegram','الكاميرا':'camera','المتجر':'vending','توكلنا':'tawakkalna','ابشر':'absher','كريم':'careem','اوبر':'uber','جاهز':'jahez'};
+function findApp(q){q=norm(q).replace(/^(تطبيق|برنامج)\s+/,'');if(!q)return null;const lat=ALIAS[q]||Object.keys(ALIAS).filter(k=>q.includes(k)).map(k=>ALIAS[k])[0];let best=null,bs=0;
+  apps().forEach(a=>{const n=norm(a.n),p=a.pkg.toLowerCase();let s=0;if(n===q)s=100;else if(n.startsWith(q)||q.startsWith(n))s=80;else if(n.includes(q)||(n.length>2&&q.includes(n)))s=60;if(lat&&(p.includes(lat)||n.includes(lat)))s=Math.max(s,90);if(s>bs){bs=s;best=a}});return best}
+const HN={'احمر':355,'احمار':355,'برتقالي':25,'ذهبي':42,'اصفر':52,'اخضر':130,'فيروزي':170,'تركوازي':170,'سماوي':195,'ازرق':215,'كحلي':230,'بنفسجي':270,'موف':285,'وردي':325,'زهري':325,'ابيض':'w'};
+function runCmd(t){const n=norm(t);let m;
+  if(/(كم|وش) (الساعه|الوقت)|الساعه كم/.test(n)){const d=new Date();say('الساعة '+(d.getHours()%12||12)+':'+String(d.getMinutes()).padStart(2,'0'));return}
+  if(/طقس|الجو|الحراره برا/.test(n)){say('الجو '+$('wxT').textContent.replace('°',' درجة')+'، '+$('wxC').textContent);goCard('wx');return}
+  if(/الصلاه|صلاه|الاذان|اذان/.test(n)){say($('pnN').textContent!=='—'?'الصلاة الجاية '+$('pnN').textContent+' '+$('pnC').textContent:'ما عرفت مواعيد الصلاة للحين');goCard('today');return}
+  if(/مكينه|محرك|البنزين كم|كم البنزين/.test(n)){say(OBD.on?'حرارة المكينة '+(OBD.t??'—')+' درجة، والبنزين '+(OBD.f??'—')+' بالمية':'قطعة الفحص مو متصلة');goCard('car');return}
+  if(/(ارفع|علي|زود) (الصوت|صوت)/.test(n)){vol(1,3);bub('🔊 رفعت الصوت');return}
+  if(/(وطي|وط|نزل|خفض|اخفض|قلل) (الصوت|صوت)/.test(n)){vol(-1,3);bub('🔉 وطّيت الصوت');return}
+  if(/شاشه سود|طف الشاشه|طفي الشاشه/.test(n)){bub('🌙');setTimeout(blk,600);return}
+  if(/^(وقف|اوقف|ايقاف|بس|اسكت)$/.test(n)){ytc('pause');bub('⏸️ وقّفت');return}
+  if(/^(كمل|استمر|كمل المقطع)$/.test(n)){ytc('play');bub('▶️ كمّلت');return}
+  if(/التالي|اللي بعده|الي بعده/.test(n)){ytc('next');bub('⏭️');return}
+  if((m=n.match(/(?:الاضاءه|اضاءه|لون|اللون)\s*(\S+)/))&&HN[m[1].replace(/^ال/,'')]!==undefined){HUE=String(HN[m[1].replace(/^ال/,'')]);store.set('hue',HUE);AM='static';store.set('ambm',AM);ambUI();hueApply();say('غيّرت الإضاءة 💡');return}
+  if(/وضع رياضي|رياضي/.test(n)){STY='sport';store.set('sty',STY);optRow('styR',STYS,STY,v=>{STY=v;store.set('sty',v);styApply()});styApply();say('الوضع الرياضي 🏁');return}
+  if(/وضع هادي|هادي|هادئ/.test(n)){STY='calm';store.set('sty',STY);optRow('styR',STYS,STY,v=>{STY=v;store.set('sty',v);styApply()});styApply();say('الوضع الهادئ 🍃');return}
+  if(/كلاسيكي/.test(n)){STY='classic';store.set('sty',STY);styApply();say('الوضع الكلاسيكي ✨');return}
+  for(const p of PROGS)if(n.includes(norm(p.n))){cpStart(p);return}
+  if(/برامج الراحه|راحه|استرخ/.test(n)){$('cOv').classList.add('show');return}
+  if(/اعدادات/.test(n)){openSet();return}
+  if((m=n.match(/^(?:ودني|وديني|خذني|روح|وصلني|دلني)(?: علي| الي| ل)? (.+)$/))){say('أبشر، أوديك '+m[1]+' 🧭');nav(m[1]);return}
+  if(/البيت/.test(n)&&/روح|ودني|وديني|خذني/.test(n)){const h=store.get('home','');if(h){nav(h);return}}
+  if(/يوتيوب/.test(n)){const q=n.replace(/يوتيوب ميوزك|يوتيوب|افتح|شغل|ابحث|دور|عن|في|على|علي|لي|من/g,' ').trim();mvOpen(/ميوزك/.test(n)?'music':'m');if(q)ytSearch(q);return}
+  if(/خرائط|خريطه|ماب|الملاحه/.test(n)){$('where').click();return}
+  if(/اتصل|اتصال/.test(n)){$('callB').click();return}
+  if(/بلوتوث/.test(n)){act('android.settings.BLUETOOTH_SETTINGS');return}
+  for(const c of cards){const k=c.dataset.k,nm=norm(c.querySelector('h2').textContent);if(n.includes(nm)&&nm.length>2){goCard(k);bub(c.querySelector('h2').textContent);return}}
+  if((m=n.match(/^(?:افتح|شغل|ابي|افتحلي|شغللي)\s+(.+)$/))){const a=findApp(m[1]);if(a){say('أفتح لك '+a.n);openApp(a);return}
+    if(/^شغل/.test(n)){mvOpen();ytSearch(m[1].replace(/^(اغنيه|اغاني|مقطع|قصيده)\s+/,''));return}say('ما لقيت «'+m[1]+'»');return}
+  const a=findApp(n);if(a&&n.length>2){say('أفتح لك '+a.n);openApp(a);return}
+  say('ما فهمت «'+t+'» — قل مثلاً: افتح يوتيوب')}
+window.runCmd=runCmd;
+function vol(d,k){if(!(window.Native&&Native.vol))return;for(let i=0;i<k;i++)setTimeout(()=>Native.vol(d),i*220)}
+function blk(){$('dkBlk').click()}
+
+/* ---------- الوسائط داخل فخامة (يوتيوب) ---------- */
+const HASYT=!!(window.YT&&YT.show);const UV={m:['https://m.youtube.com/',''],music:['https://music.youtube.com/','']};
+let MV=store.get('yv','m'),mvLast='';
+function mvOpen(v){if(v&&v!==MV){MV=v;store.set('yv',v);if(HASYT)YT.setMode(UV[v][0],UV[v][1])}$('mv').classList.add('show');document.querySelectorAll('[data-yv]').forEach(b=>b.classList.toggle('on',b.dataset.yv===MV));if(HASYT&&!mvLast)YT.setMode(UV[MV][0],UV[MV][1]);mvSync()}
+function mvClose(){$('mv').classList.remove('show');mvSync()}
+function mvSync(){if(!HASYT)return;const show=$('mv').classList.contains('show')&&!document.querySelector('.ov.show')&&!$('cp').classList.contains('show')&&!document.hidden;
+  const r=$('mvBox').getBoundingClientRect(),d=(window.devicePixelRatio||1)*(window.FIT||1);const key=show?[r.left,r.top,r.width,r.height].map(v=>Math.round(v*d)).join(','):'off';
+  if(key===mvLast)return;mvLast=key;if(show){const[x,y,w,h]=key.split(',').map(Number);YT.show(x,y,w,h)}else YT.hide()}
+setInterval(mvSync,600);addEventListener('resize',mvSync);document.addEventListener('visibilitychange',mvSync);
+new MutationObserver(mvSync).observe(document.body,{attributes:true,subtree:true,attributeFilter:['class']});
+function ytc(c){if(!HASYT){toast('يشتغل داخل التطبيق');return}const V="var v=document.querySelector('video');";
+  ({play:()=>YT.run(V+'if(v){v.paused?v.play():v.pause()}'),pause:()=>YT.run(V+'if(v)v.pause()'),b10:()=>YT.run(V+'if(v)v.currentTime-=10'),f10:()=>YT.run(V+'if(v)v.currentTime+=10'),
+    next:()=>YT.run(V+'if(v&&v.duration)v.currentTime=v.duration-0.5'),prev:()=>YT.back()})[c]()}
+function ytSearch(q){const u=MV==='music'?'https://music.youtube.com/search?q='+encodeURIComponent(q):'https://m.youtube.com/results?search_query='+encodeURIComponent(q);if(HASYT&&YT.load){YT.load(u);say('أدوّر لك على '+q+' 🎵')}else toast('البحث يشتغل داخل التطبيق')}
+document.querySelectorAll('.mvc [data-c]').forEach(b=>b.onclick=()=>{const c=b.dataset.c;if(c==='vu')vol(1,1);else if(c==='vd')vol(-1,1);else ytc(c)});
+document.querySelectorAll('[data-yv]').forEach(b=>b.onclick=()=>mvOpen(b.dataset.yv));
+$('mvX').onclick=mvClose;$('mvHome').onclick=()=>{if(HASYT)YT.home()};
+$('ytIn').onclick=e=>{e.stopPropagation();mvOpen('m')};$('ytMu').onclick=e=>{e.stopPropagation();mvOpen('music')};
+$('npb').onclick=()=>mvOpen();
+if(HX)setInterval(()=>{const p=X.ytPlaying();$('npb').hidden=!(p&&!$('mv').classList.contains('show'))},1500);
+
+/* ---------- الإعدادات السريعة ---------- */
+const QT=[['🔉','الصوت -',()=>vol(-1,1)],['🔊','الصوت +',()=>vol(1,1)],['📶','واي فاي',()=>act('android.settings.WIFI_SETTINGS')],['🔵','بلوتوث',()=>act('android.settings.BLUETOOTH_SETTINGS')],
+  ['🎙️','يا فخامة',()=>{closeO();startVoice()}],['▶️','الوسائط',()=>{closeO();mvOpen()}],['🧘','برامج الراحة',()=>{closeO();$('cOv').classList.add('show')}],['🌙','شاشة سودا',()=>{closeO();blk()}],
+  ['💡','حركة الإضاءة',()=>{AM={static:'flow',flow:'music',music:'static'}[AM];store.set('ambm',AM);ambUI();hueApply();toast('الإضاءة: '+{static:'ثابتة',flow:'تتدرّج',music:'ترقص مع الموسيقى'}[AM])}],
+  ['🏁','وضع العرض',()=>{STY={classic:'sport',sport:'calm',calm:'classic'}[STY];store.set('sty',STY);optRow('styR',STYS,STY,v=>{STY=v;store.set('sty',v);styApply()});styApply();toast(STYS.find(x=>x[0]===STY)[1])}],
+  ['👤','مين يسوق؟',()=>{closeO();pPick()}],['⚙️','الإعدادات',()=>{closeO();openSet()}]];
+function closeO(){document.querySelectorAll('.ov.show').forEach(o=>o.classList.remove('show'))}
+QT.forEach(([i,n,f])=>{const b=document.createElement('button');b.innerHTML='<i>'+i+'</i><span></span>';b.lastChild.textContent=n;b.onclick=f;$('qg').appendChild(b)});
+$('sQ').onclick=()=>$('qOv').classList.add('show');
+/* سحب من فوق يفتح الإعدادات السريعة */
+(function(){let y0=null;document.addEventListener('pointerdown',e=>{y0=e.clientY<40?e.clientY:null},{passive:true});document.addEventListener('pointerup',e=>{if(y0!==null&&e.clientY-y0>70)$('qOv').classList.add('show');y0=null},{passive:true})})();
+
+/* ---------- برامج الراحة ---------- */
+const PROGS=[{k:'relax',n:'استرخاء',e:'🌊',h:205,d:'هدوء وتنفّس بطيء',f:[196,247,294]},{k:'fresh',n:'انتعاش',e:'🌿',h:150,d:'نشاط وصفاء',f:[262,330,392]},{k:'warm',n:'دفء',e:'🔥',h:28,d:'إحساس دافي ومريح',f:[147,220,277]},
+  {k:'vital',n:'حيوية',e:'⚡',h:330,d:'طاقة للطريق الطويل',f:[294,370,440]},{k:'focus',n:'تركيز',e:'🎯',h:265,d:'صفاء ذهن وتركيز',f:[220,277,330]},{k:'sleep',n:'هدوء الليل',e:'🌙',h:240,d:'خفيف للمشاوير الليلية',f:[131,165,196]}];
+let cpAud=null,cpT=0,cpEnd=0;
+PROGS.forEach(p=>{const b=document.createElement('button');b.style.background='linear-gradient(150deg,hsl('+p.h+',80%,52%),hsl('+(p.h+40)+',70%,30%))';b.innerHTML='<i>'+p.e+'</i>'+p.n+'<small>'+p.d+'</small>';b.onclick=()=>cpStart(p);$('cpg').appendChild(b)});
+function cpStart(p){closeO();CPRUN=p;setAcc(p.h);$('cpN').textContent=p.e+' '+p.n;$('cp').classList.add('show');cpEnd=Date.now()+5*60000;
+  try{const A=new (window.AudioContext||window.webkitAudioContext)(),M=A.createGain();M.gain.value=0;M.connect(A.destination);M.gain.linearRampToValueAtTime(.12,A.currentTime+3);
+    const lfo=A.createOscillator(),lg=A.createGain();lfo.frequency.value=.1;lg.gain.value=.05;lfo.connect(lg);lg.connect(M.gain);lfo.start();
+    p.f.forEach((f,i)=>{[0,1.5].forEach(dt=>{const o=A.createOscillator();o.type=i?'sine':'triangle';o.frequency.value=f+dt;const g=A.createGain();g.gain.value=.3/(i+1);o.connect(g);g.connect(M);o.start()})});cpAud={A,M}}catch(e){}
+  let inh=true;const br=$('cpBr');const step=()=>{if(!CPRUN)return;br.classList.toggle('in',inh);$('cpT').textContent=inh?'شهيق…':'زفير…';br.style.transitionDuration=inh?'4s':'6s';cpT=setTimeout(step,inh?4000:6000);inh=!inh};step();
+  const tk=()=>{if(!CPRUN)return;const l=Math.max(0,cpEnd-Date.now());$('cpL').textContent=String(Math.floor(l/60000)).padStart(2,'0')+':'+String(Math.floor(l/1000)%60).padStart(2,'0');if(l<=0){cpStop();say('انتهى برنامج '+p.n+'، الله يسعدك');return}setTimeout(tk,500)};tk();
+  say('برنامج '+p.n+' '+p.e,true)}
+function cpStop(){CPRUN=null;clearTimeout(cpT);$('cp').classList.remove('show');if(cpAud){try{cpAud.M.gain.linearRampToValueAtTime(0,cpAud.A.currentTime+1.5);const a=cpAud.A;setTimeout(()=>a.close(),1800)}catch(e){}cpAud=null}styApply()}
+$('cpX').onclick=cpStop;
+
+/* ---------- الملفات الشخصية ---------- */
+const PK=['name','car','lg','my','hue','ambm','ambb','sty','fav','home','spl','startApp','vrep'];
+let PR;try{PR=JSON.parse(store.get('profs','null'))}catch(e){}if(!Array.isArray(PR)||!PR.length)PR=[{d:{}}];let PC=Math.min(+store.get('pc','0')||0,PR.length-1);
+function pSnap(){const d={};PK.forEach(k=>{const v=localStorage.getItem('f_'+k);if(v!==null)d[k]=v});PR[PC].d=d;store.set('profs',JSON.stringify(PR))}
+function pLoad(i){pSnap();PK.forEach(k=>localStorage.removeItem('f_'+k));Object.entries(PR[i].d||{}).forEach(([k,v])=>localStorage.setItem('f_'+k,v));store.set('pc',String(i));store.set('card','drive');location.reload()}
+function pName(p,i){return (i===PC?store.get('name',''):(p.d&&p.d.name))||'ملف '+(i+1)}
+function pHue(p,i){const h=i===PC?HUE:(p.d&&p.d.hue)||'200';return h==='w'?'#e9eef7':'hsl('+h+',90%,62%)'}
+function pDraw(box,pick){box.innerHTML='';PR.forEach((p,i)=>{const b=document.createElement('button');b.className=i===PC?'on':'';const nm=pName(p,i);
+  b.innerHTML='<i style="background:'+pHue(p,i)+'">'+(nm.trim()[0]||'👤')+'</i><span></span>';b.lastChild.textContent=nm;b.onclick=()=>{if(i===PC){if(pick)closeO();return}pLoad(i)};box.appendChild(b)})}
+function pPick(){pDraw($('pList'),true);$('pOv').classList.add('show')}
+$('hi').onclick=pPick;
+$('pAdd').onclick=()=>{if(PR.length>=4){toast('الحد ٤ ملفات');return}const n=prompt('اسم صاحب الملف الجديد:');if(n===null)return;pSnap();PR.push({d:{name:n||'ملف '+(PR.length+1)}});store.set('profs',JSON.stringify(PR));pLoad(PR.length-1)};
+$('pDel').onclick=()=>{if(PR.length<2){toast('ما تقدر تحذف آخر ملف');return}if(!confirm('تحذف ملف «'+pName(PR[PC],PC)+'»؟'))return;PR.splice(PC,1);store.set('profs',JSON.stringify(PR));PK.forEach(k=>localStorage.removeItem('f_'+k));Object.entries(PR[0].d||{}).forEach(([k,v])=>localStorage.setItem('f_'+k,v));store.set('pc','0');location.reload()};
+document.querySelector('#stabs [data-t="prof"]').addEventListener('click',()=>pDraw($('profs')));
+setInterval(pSnap,15000);addEventListener('pagehide',pSnap);
+
+/* ---------- مميزات ذكية ---------- */
+optRow('asR',[['1','✅ يفتح لحاله'],['0','لا']],pref('autostart','1'),v=>{if(HX)X.setPref('autostart',v);asCheck()});
+optRow('rsR',[['1','✅ يكمّل'],['0','يبدأ من جديد']],pref('resume','1'),v=>{if(HX)X.setPref('resume',v)});
+function asCheck(){$('asPerm').hidden=!(HX&&pref('autostart','1')==='1'&&X.canOverlay&&!X.canOverlay())}
+function saT(){const p=store.get('startApp','');const a=p&&apps().find(x=>x.pkg===p);$('saT').textContent=a?'✅ يفتح: '+a.n:'ما فيه تطبيق محدد'}
+let SAPICK=false;$('saB').onclick=()=>{SAPICK=true;closeO();openAll();toast('اختر التطبيق اللي يفتح أول ما تشغّل')};$('saX').onclick=()=>{store.set('startApp','');saT()};saT();
+const _oa=openApp;openApp=function(a){if(SAPICK&&a){SAPICK=false;store.set('startApp',a.pkg);saT();toast('✅ '+a.n+' يفتح أول ما تشغّل');openSet('smart');return}_oa(a)};
+setTimeout(()=>{const p=store.get('startApp','');if(p&&NATIVE){const a=apps().find(x=>x.pkg===p);if(a)_oa(a)}},4200);
+optRow('ntR',[['1','✅ مفعّل'],['0','لا']],store.get('night','1'),v=>{store.set('night',v);ntApply()});
+let SPL=+store.get('spdl','0');optRow('spL',[[0,'بدون'],[80,'80'],[100,'100'],[120,'120'],[140,'140']],SPL,v=>{SPL=+v;store.set('spdl',v)});
+let spBeep=0;const spdEl=$('spd');new MutationObserver(()=>{const v=+spdEl.textContent;if(SPL>0&&v>SPL&&Date.now()-spBeep>30000){spBeep=Date.now();say('⚠️ سرعتك '+v+'، خفّف شوي')}}).observe(spdEl,{childList:true,characterData:true,subtree:true});
+
+/* ---------- مواعيد الصلاة (أم القرى) ---------- */
+function prayT(date,lat,lng){const D=Math.PI/180,R=180/Math.PI,sin=x=>Math.sin(x*D),cos=x=>Math.cos(x*D),tan=x=>Math.tan(x*D);
+  const y=date.getFullYear(),mo=date.getMonth()+1,dd=date.getDate();const a=Math.floor((14-mo)/12),yy=y+4800-a,mm=mo+12*a-3;
+  const jd=dd+Math.floor((153*mm+2)/5)+365*yy+Math.floor(yy/4)-Math.floor(yy/100)+Math.floor(yy/400)-32045-0.5-lng/360;
+  const d=jd-2451545,g=(357.529+.98560028*d)%360,q=(280.459+.98564736*d)%360,L=(q+1.915*sin(g)+.02*sin(2*g))%360,e=23.439-.00000036*d;
+  const RA=Math.atan2(cos(e)*sin(L),cos(L))*R/15,dec=Math.asin(sin(e)*sin(L))*R,eqt=q/15-((RA%24)+24)%24;
+  const tz=-date.getTimezoneOffset()/60,noon=12+tz-lng/15-((eqt+12)%24-12);
+  const T=ang=>Math.acos((-sin(ang)-sin(dec)*sin(lat))/(cos(dec)*cos(lat)))*R/15;
+  const asrA=-Math.atan(1/(1+tan(Math.abs(lat-dec))))*R;
+  const mg=noon+T(.833);return [['الفجر',noon-T(18.5)],['الشروق',noon-T(.833)],['الظهر',noon+.03],['العصر',noon+T(asrA)],['المغرب',mg],['العشاء',mg+1.5]]}
+function loc(){try{const s=JSON.parse(store.get('wx','null'));if(s)return[s[0],s[1]]}catch(e){}return[24.71,46.68]}
+const hm=h=>{let H=Math.floor(h),M=Math.round((h-H)*60);if(M===60){H++;M=0}return ((H%12)||12)+':'+String(M).padStart(2,'0')};
+function prayTick(){const[la,lo]=loc(),now=new Date(),P=prayT(now,la,lo),cur=now.getHours()+now.getMinutes()/60+now.getSeconds()/3600;
+  let nx=P.findIndex(p=>p[0]!=='الشروق'&&p[1]>cur);let nh,nn;if(nx<0){const t=new Date(now.getTime()+864e5);nh=prayT(t,la,lo)[0][1]+24;nn='الفجر';nx=0}else{nh=P[nx][1];nn=P[nx][0]}
+  const left=Math.max(0,nh-cur),lh=Math.floor(left),lm=Math.floor((left-lh)*60);
+  $('pnN').textContent=nn+' '+hm(nh%24);$('pnC').textContent='باقي '+(lh?(lh===1?'ساعة':lh===2?'ساعتين':lh<=10?lh+' ساعات':lh+' ساعة')+' و':'')+(lm===1?'دقيقة':lm===2?'دقيقتين':lm>=3&&lm<=10?lm+' دقايق':lm+' دقيقة');
+  $('prs').innerHTML=P.map((p,i)=>'<div class="'+(i===nx&&p[0]===nn?'nx':'')+'">'+p[0]+'<b>'+hm(p[1])+'</b></div>').join('');
+  $('nxp').innerHTML='🕌 '+nn+' <b>'+hm(nh%24)+'</b>';
+  try{$('hij').textContent=new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric'}).format(now)}catch(e){}
+  if(left*60<=0.5&&left*60>0&&!prayTick._s){prayTick._s=1;say('حان الآن وقت '+nn);setTimeout(()=>prayTick._s=0,120000)}
+  ntApply(P)}
+let NP=null;function ntApply(P){NP=P||NP;if(!NP)return;const n=new Date(),c=n.getHours()+n.getMinutes()/60;B.classList.toggle('night',store.get('night','1')==='1'&&(c>NP[4][1]+.3||c<NP[1][1]))}
+prayTick();setInterval(prayTick,20000);
+
+/* ---------- السيارة: قطعة الفحص (بلوتوث عادي و5.0) ---------- */
+const OBD={on:false,t:null,f:null,v:null,r:null,busy:false,addr:store.get('obdA',''),hotT:0};window.OBD=OBD;
+let oq=0;const ow={};let OSCAN=[];
+const OBDRX=/obd|elm|v-?link|vgate|icar|konnwei|kw9|maxobd|vlinker|obdii|veepeak/i;
+window.onObdResp=(id,t)=>{const f=ow[id];delete ow[id];if(f)f(t)};
+const ocmd=(c,to)=>new Promise(r=>{const id=++oq;ow[id]=r;X.obdSend(id,c);setTimeout(()=>{if(ow[id]){delete ow[id];r('')}},to||5500)});
+const ocl=t=>(t||'').replace(/SEARCHING\.\.\./gi,'').replace(/\s+/g,'').toUpperCase();
+const opid=(r,c,n)=>{const i=r.indexOf('41'+c);if(i<0)return null;const a=[];for(let k=0;k<(n||1);k++){const v=parseInt(r.substr(i+4+k*2,2),16);if(isNaN(v))return null;a.push(v)}return a};
+function oShow(){$('oT').textContent=OBD.t!=null?OBD.t+'°':'--';$('oF').textContent=OBD.f!=null?OBD.f+'%':'--';$('oV').textContent=OBD.v||'--';$('oR').textContent=OBD.r!=null?OBD.r:'--';
+  $('oT').parentElement.classList.toggle('hot',OBD.t!=null&&OBD.t>=105);$('oF').parentElement.classList.toggle('hot',OBD.f!=null&&OBD.f<=12)}
+function oDevs(){const c=$('oDev');c.innerHTML='';if(!HX)return;let P=[];try{P=JSON.parse(X.obdPaired())}catch(e){}
+  const L=P.map(d=>({n:d.n,a:d.a})),have=new Set(P.map(d=>d.a));OSCAN.forEach(d=>{if(!have.has(d.a))L.push({n:d.n,a:'ble:'+d.a})});
+  L.filter(d=>OBDRX.test(d.n)||OSCAN.length).sort((x,y)=>(OBDRX.test(y.n)?1:0)-(OBDRX.test(x.n)?1:0)).slice(0,5).forEach(d=>{const b=document.createElement('button');b.className='pill'+(d.a===OBD.addr?' on':'');b.textContent=(OBDRX.test(d.n)?'🔧 ':'')+d.n;
+    b.onclick=e=>{e.stopPropagation();OBD.addr=d.a;store.set('obdA',d.a);store.set('obdOff','0');oGo()};c.appendChild(b)})}
+function oGo(){if(!HX){toast('يشتغل داخل التطبيق');return}if(!OBD.addr){oScan();return}$('oSt').textContent='🔄 أتصل بالقطعة…';X.obdConnect(OBD.addr)}
+function oScan(){if(!HX){toast('يشتغل داخل التطبيق');return}if(X.obdScan&&X.obdScan())$('oSt').textContent='🔍 أدوّر… (٨ ثواني) — خل السيارة شغالة';else $('oSt').textContent='اسمح بالبلوتوث واضغط «دوّر» مرة ثانية'}
+window.obdScanAgain=oScan;
+window.onObdScan=(list,err)=>{if(!list){$('oSt').textContent='⚠️ '+(err||'ما قدرت أدوّر');return}OSCAN=list;oDevs();const k=list.find(d=>OBDRX.test(d.n));$('oSt').textContent=k?'✅ لقيت '+k.n+' — اضغط عليه':'ما لقيت القطعة، تأكد إن السيارة شغالة'};
+window.onObdConn=async(ok,msg)=>{if(!ok){OBD.on=false;$('oSt').textContent='❌ '+msg;return}$('oSt').textContent='🔄 متصل بـ '+msg+'…';
+  for(const c of ['ATZ','ATE0','ATL0','ATS0','ATH0','ATSP0'])await ocmd(c,c==='ATZ'?4000:2500);OBD.on=true;$('oSt').textContent='✅ متصل بـ '+msg;oLoop()};
+async function oLoop(){if(OBD.busy)return;OBD.busy=true;while(OBD.on){let r=ocl(await ocmd('0105'));if(r==='ERR'){OBD.on=false;break}let v=opid(r,'05');if(v)OBD.t=v[0]-40;
+    r=ocl(await ocmd('012F'));v=opid(r,'2F');if(v)OBD.f=Math.round(v[0]*100/255);r=ocl(await ocmd('010C'));v=opid(r,'0C',2);if(v)OBD.r=Math.round((v[0]*256+v[1])/4);
+    r=(await ocmd('ATRV')).replace(/[^0-9.]/g,'');if(r)OBD.v=parseFloat(r).toFixed(1)+'V';oShow();
+    if(OBD.t!=null&&OBD.t>=108&&Date.now()-OBD.hotT>300000){OBD.hotT=Date.now();say('⚠️ انتبه! حرارة المكينة '+OBD.t+' درجة')}await new Promise(z=>setTimeout(z,3000))}
+  OBD.busy=false;$('oSt').textContent='انقطع الاتصال';setTimeout(()=>{if(OBD.addr&&store.get('obdOff','0')!=='1')oGo()},60000)}
+$('oScan').onclick=e=>{e.stopPropagation();oScan()};$('oOff').onclick=e=>{e.stopPropagation();store.set('obdOff','1');OBD.on=false;if(HX)X.obdOff();$('oSt').textContent='مفصول'};
+setTimeout(()=>{oDevs();if(OBD.addr&&store.get('obdOff','0')!=='1')oGo()},5000);
+
+styApply();
 
 /* ===== النوافذ ===== */
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('.ov').classList.remove('show'));
