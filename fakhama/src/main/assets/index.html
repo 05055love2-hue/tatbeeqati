@@ -424,7 +424,7 @@ body.night .app{filter:brightness(.78)}
   <div class="mvc"><button data-c="prev">⏮</button><button data-c="b10">⏪ 10</button><button data-c="play" class="pl">⏯</button><button data-c="f10">10 ⏩</button><button data-c="next">⏭</button><span class="sp"></span><button data-c="vd">🔉</button><button data-c="vu">🔊</button></div>
 </div>
 <div class="ov" id="yvOv"><div class="pn" style="width:min(860px,100%)"><h3>اختر نسخة يوتيوب <button class="x" data-close>✕</button></h3>
-  <h4 style="margin:4px 0 10px;color:var(--soft)">تشتغل داخل فخامة (ويطلع اسم الأغنية)</h4><div class="yvs" id="yvIn"></div>
+  <h4 style="margin:4px 0 10px;color:var(--soft)">⭐ تشتغل داخل فخامة — بدون إعلانات، ويطلع اسم الأغنية</h4><div class="yvs" id="yvIn"></div>
   <h4 style="margin:18px 0 10px;color:var(--soft)">نسخ يوتيوب المثبتة في شاشتك (تنفتح بصفحتها)</h4><div class="yvs" id="yvApps"></div>
   <p style="color:var(--soft);font-size:14px;margin:14px 0 0">💡 اللي تختاره يصير هو اللي يفتح من زر «▶️» في بطاقة الوسائط</p>
   <div class="grp" style="margin-top:14px"><h4>📌 عشان النسخ المثبتة تفتح داخل فخامة (نفس الشاشة)</h4>
@@ -713,7 +713,7 @@ function blk(){$('dkBlk').click()}
 const HASYT=!!(window.YT&&YT.show);
 const UA_PC='Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36';
 const UA_TV='Mozilla/5.0 (SMART-TV; LINUX; Tizen 6.5) AppleWebKit/537.36 (KHTML, like Gecko) 85.0.4183.93/6.5 TV Safari/537.36';
-const YVS=[['m','يوتيوب','النسخة العادية','▶️','https://m.youtube.com/',''],['pc','يوتيوب الكبير','شكل الكمبيوتر للشاشة العريضة','🖥️','https://www.youtube.com/',UA_PC],
+const YVS=[['m','يوتيوب','بدون إعلانات، داخل الشاشة','▶️','https://m.youtube.com/',''],['pc','يوتيوب الكبير','شكل الكمبيوتر للشاشة العريضة','🖥️','https://www.youtube.com/',UA_PC],
   ['music','يوتيوب ميوزك','أغاني وقوائم تشغيل','🎵','https://music.youtube.com/',''],['tv','يوتيوب التلفزيون','أزرار كبيرة (تجربة)','📺','https://www.youtube.com/tv',UA_TV],['kids','يوتيوب كيدز','للأطفال','🧒','https://www.youtubekids.com/','']];
 const UV={};YVS.forEach(v=>UV[v[0]]=[v[4],v[5]]);
 let MV=store.get('yv','m'),mvLast='';if(!UV[MV])MV='m';

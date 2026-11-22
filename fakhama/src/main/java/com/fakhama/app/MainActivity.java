@@ -352,6 +352,22 @@ public class MainActivity extends Activity {
         }
     }
 
+    /** يوتيوب بدون إعلانات: نمنع روابط الإعلانات وننظّف الصفحة */
+    static final String[] AD_HOSTS = {
+        "doubleclick.net", "googlesyndication.com", "googleadservices.com", "google-analytics.com",
+        "googletagservices.com", "imasdk.googleapis.com", "adservice.google.", "youtube.com/pagead",
+        "youtube.com/api/stats/ads", "youtube.com/ptracking", "youtube.com/get_midroll", "/pagead/",
+        "youtube.com/api/stats/atr"
+    };
+    private String cleanJs = "";
+    private void injectClean() {
+        if (cleanJs.isEmpty()) {
+            String j = readAsset("clean.js");
+            if (j.contains("__shoof")) cleanJs = j;
+        }
+        if (!cleanJs.isEmpty()) yt.evaluateJavascript(cleanJs, null);
+    }
+
     /** يوتيوب الحقيقي داخل مربع المشغل في الواجهة */
     private void setupYouTube() {
         yt = new WebView(this);
@@ -370,6 +386,18 @@ public class MainActivity extends Activity {
                 // نخلي كل شي داخل المربع، وما نفتح تطبيق يوتيوب برا
                 return !(u.startsWith("http://") || u.startsWith("https://"));
             }
+            @Override
+            public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r) {
+                String u = r.getUrl().toString();
+                for (String b : AD_HOSTS) {
+                    if (u.contains(b)) return new WebResourceResponse("text/plain", "utf-8", 204, "No Content", null, new java.io.ByteArrayInputStream(new byte[0]));
+                }
+                return null;
+            }
+            @Override
+            public void onPageStarted(WebView v, String url, Bitmap f) { injectClean(); }
+            @Override
+            public void onPageFinished(WebView v, String url) { injectClean(); }
         });
         yt.setWebChromeClient(new WebChromeClient() {
             @Override
@@ -381,6 +409,8 @@ public class MainActivity extends Activity {
             }
             @Override
             public void onHideCustomView() { exitVideoFull(); }
+            @Override
+            public void onProgressChanged(WebView v, int p) { if (p > 30) injectClean(); }
         });
         yt.setVisibility(View.GONE);
         root.addView(yt, new FrameLayout.LayoutParams(1, 1));
