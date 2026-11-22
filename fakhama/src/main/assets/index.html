@@ -139,7 +139,11 @@ svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.7;stroke
 .cred{position:fixed;bottom:3px;left:12px;z-index:5;font-size:11px;font-weight:700;color:#fff;opacity:.4;pointer-events:none}
 /* ===== الشعار ===== */
 .logo{display:grid;place-items:center;overflow:hidden}
-.logo img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.logo img{width:100%;height:100%;object-fit:contain}
+.ems button.add{border-style:dashed;border-color:color-mix(in srgb,var(--ac) 70%,transparent);background:color-mix(in srgb,var(--ac) 10%,transparent)}
+.ems button.add .logo{font-size:34px;color:var(--ac)}
+.ems button{position:relative}
+.ems .dl{position:absolute;top:-6px;left:-6px;width:26px;height:26px;border-radius:50%;background:#ef4444;color:#fff;font-size:14px;font-weight:900;display:grid;place-items:center;border:2px solid #06080d}
 .logo svg{width:100%;height:100%}
 .cd .lg{position:absolute;top:16px;left:18px;width:58px;height:58px;filter:drop-shadow(0 0 10px color-mix(in srgb,var(--ac) 60%,transparent))}
 .carn{text-align:center;font-size:clamp(18px,3.6vh,26px);font-weight:800;letter-spacing:1px;background:linear-gradient(90deg,var(--txt),var(--ac));-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -255,7 +259,8 @@ svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.7;stroke
 <div class="ov" id="setOv"><div class="pn" style="width:min(720px,100%)">
   <h3>الإعدادات <button class="x" data-close>✕</button></h3>
   <div class="grp"><h4>لون الإضاءة</h4><p>لون الإضاءة والأزرار في كل الواجهة</p><div class="row" id="accRow"></div></div>
-  <div class="grp"><h4>شعارك</h4><p>يطلع في بطاقة القيادة وفي شاشة البداية</p><div class="ems" id="emRow"></div><input type="file" id="lgFile" accept="image/*" hidden>
+  <div class="grp"><h4>شعارك</h4><p>يطلع في بطاقة القيادة وفي شاشة البداية. اضغط «＋ أضف شعارك» واختر أي صورة أو شعار من جوالك</p><div class="ems" id="emRow"></div>
+    <div class="row" id="myAct" style="margin-top:10px" hidden><button class="pill" id="wbB">🪄 شيل الخلفية البيضاء</button><button class="pill" id="bbB">🪄 شيل الخلفية السودا</button></div><input type="file" id="lgFile" accept="image/*" hidden>
     <h4 style="margin-top:14px">اسم سيارتك</h4><input class="srch" id="carIn" placeholder="مثلاً: كامري 2024" style="margin:0">
     <h4 style="margin-top:14px">شاشة البداية</h4><div class="row" id="splRow"></div></div>
   <div class="grp"><h4>اسمك</h4><p>يطلع في الترحيب فوق</p><input class="srch" id="nm" placeholder="مثلاً: أبو نواف" style="margin:0"></div>
@@ -428,16 +433,27 @@ const EMB={
  ring:['حلقات',()=>SV('<circle cx="35" cy="50" r="20"/><circle cx="65" cy="50" r="20"/><circle cx="50" cy="50" r="42" stroke-width="2" opacity=".5"/>')]
 };
 let LG=store.get('lg','shield');
-function lgHtml(){if(LG==='photo'){const d=store.get('lgimg','');return d?'<img src="'+d+'" alt="">':''}if(LG==='none')return '';const e=EMB[LG];return e?e[1]():''}
-function lgApply(){const h=lgHtml();$('lgCard').innerHTML=h;$('lgSpl').innerHTML=h;const c=store.get('car','').trim();$('carN').textContent=c;$('carN').style.display=c?'':'none';emDraw()}
+let MY;try{MY=JSON.parse(store.get('my','[]'))}catch(e){MY=[]}
+(function(){const o=store.get('lgimg','');if(o&&!MY.length){MY.push(o);store.set('my',JSON.stringify(MY));if(LG==='photo')LG='my0'}})();
+function mySave(){try{localStorage.setItem('f_my',JSON.stringify(MY));return true}catch(e){toast('المساحة امتلت، احذف شعار قديم');return false}}
+function lgHtml(){if(LG.startsWith('my')){const d=MY[+LG.slice(2)];return d?'<img src="'+d+'" alt="">':''}if(LG==='none')return '';const e=EMB[LG];return e?e[1]():''}
+function lgApply(){if(LG.startsWith('my')&&!MY[+LG.slice(2)])LG='shield';const h=lgHtml();$('lgCard').innerHTML=h;$('lgSpl').innerHTML=h;const c=store.get('car','').trim();$('carN').textContent=c;$('carN').style.display=c?'':'none';$('myAct').hidden=!LG.startsWith('my');emDraw()}
 function emDraw(){const R=$('emRow');R.innerHTML='';
-  const add=(k,n,h)=>{const b=document.createElement('button');b.className=k===LG?'on':'';b.innerHTML='<span class="logo">'+h+'</span><span></span>';b.lastChild.textContent=n;
-    b.onclick=()=>{if(k==='photo'&&(!store.get('lgimg','')||LG==='photo')){$('lgFile').click();return}LG=k;store.set('lg',k);lgApply();toast('الشعار: '+n)};R.appendChild(b)};
-  Object.keys(EMB).forEach(k=>add(k,EMB[k][0],EMB[k][1]()));
-  const d=store.get('lgimg','');add('photo','📷 من صورك',d?'<img src="'+d+'" alt="">':'📷');add('none','بدون','✕')}
+  const add=(k,n,h,cls)=>{const b=document.createElement('button');b.className=(k===LG?'on ':'')+(cls||'');b.innerHTML='<span class="logo">'+h+'</span><span></span>';b.lastChild.textContent=n;R.appendChild(b);return b};
+  const plus=add('+','أضف شعارك','＋','add');plus.onclick=()=>{if(MY.length>=8){toast('عندك ٨ شعارات، احذف واحد أول');return}$('lgFile').click()};
+  MY.forEach((d,i)=>{const b=add('my'+i,'شعاري '+(i+1),'<img src="'+d+'" alt="">');b.onclick=()=>{LG='my'+i;store.set('lg',LG);lgApply();toast('صار شعارك ✅')};
+    const x=document.createElement('span');x.className='dl';x.textContent='✕';x.onclick=ev=>{ev.stopPropagation();MY.splice(i,1);mySave();if(LG==='my'+i)LG='shield';else if(LG.startsWith('my')&&+LG.slice(2)>i)LG='my'+(+LG.slice(2)-1);store.set('lg',LG);lgApply();toast('انحذف')};b.appendChild(x)});
+  Object.keys(EMB).forEach(k=>{const b=add(k,EMB[k][0],EMB[k][1]());b.onclick=()=>{LG=k;store.set('lg',k);lgApply();toast('الشعار: '+EMB[k][0])}});
+  const n=add('none','بدون','✕');n.onclick=()=>{LG='none';store.set('lg','none');lgApply()}}
 $('lgFile').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{
-  const S=400,c=document.createElement('canvas');c.width=c.height=S;const x=c.getContext('2d'),k=Math.max(S/im.width,S/im.height);x.drawImage(im,(S-im.width*k)/2,(S-im.height*k)/2,im.width*k,im.height*k);
-  try{localStorage.setItem('f_lgimg',c.toDataURL('image/png'))}catch(err){toast('الصورة كبيرة، جرّب ثانية');return}LG='photo';store.set('lg','photo');lgApply();toast('صار شعارك 📷')};im.src=r.result};r.readAsDataURL(f)};
+  const S=420,k=Math.min(S/im.width,S/im.height,1),w=Math.round(im.width*k),h=Math.round(im.height*k),c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);
+  MY.push(c.toDataURL('image/png'));if(!mySave()){MY.pop();return}LG='my'+(MY.length-1);store.set('lg',LG);lgApply();toast('انضاف شعارك ✅')};im.onerror=()=>toast('ما قدرت أفتح الصورة');im.src=r.result};r.readAsDataURL(f)};
+/* يشيل الخلفية البيضاء أو السودا من الشعار */
+function clearBg(white){const i=+LG.slice(2),src=MY[i];if(!src)return;const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const x=c.getContext('2d');x.drawImage(im,0,0);
+  const D=x.getImageData(0,0,c.width,c.height),p=D.data;for(let j=0;j<p.length;j+=4){const r=p[j],g=p[j+1],b=p[j+2],mx=Math.max(r,g,b),mn=Math.min(r,g,b);
+    if(white){if(mn>235)p[j+3]=0;else if(mn>200&&mx-mn<25)p[j+3]=Math.round(p[j+3]*(235-mn)/35)}else{if(mx<22)p[j+3]=0;else if(mx<55&&mx-mn<25)p[j+3]=Math.round(p[j+3]*(mx-22)/33)}}
+  x.putImageData(D,0,0);MY[i]=c.toDataURL('image/png');mySave();lgApply();toast('تم ✨')};im.src=src}
+$('wbB').onclick=()=>clearBg(true);$('bbB').onclick=()=>clearBg(false);
 $('carIn').value=store.get('car','');$('carIn').oninput=()=>{store.set('car',$('carIn').value);lgApply()};
 $('nm').addEventListener('input',()=>{if(LG==='letter')lgApply()});
 (function(){const R=$('splRow');[['1','تطلع'],['0','لا']].forEach(([v,n])=>{const b=document.createElement('button');b.className='pill'+(store.get('spl','1')===v?' p':'');b.textContent=n;b.onclick=()=>{store.set('spl',v);[...R.children].forEach(x=>x.classList.toggle('p',x===b));if(v==='1'){$('setOv').classList.remove('show');splash()}};R.appendChild(b)})})();
