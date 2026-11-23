@@ -12,6 +12,8 @@ import android.hardware.Sensor;
 import android.hardware.SensorEvent;
 import android.hardware.SensorEventListener;
 import android.hardware.SensorManager;
+import android.hardware.GeomagneticField;
+import android.view.Surface;
 import android.location.Location;
 import android.location.LocationListener;
 import android.location.LocationManager;
@@ -73,7 +75,7 @@ public class MainActivity extends Activity implements SensorEventListener {
         if (i != null && i.hasExtra("adhan") && AdhanService.playing) js("window.showAdhan&&showAdhan(" + i.getIntExtra("adhan", 2) + ")");
     }
 
-    @Override protected void onResume() { super.onResume(); js("window.onResumeApp&&onResumeApp()"); }
+    @Override protected void onResume() { super.onResume(); if (compassOn) startCompass(); js("window.onResumeApp&&onResumeApp()"); }
     @Override protected void onPause() { super.onPause(); if (sm != null) sm.unregisterListener(this); }
 
     void js(String code) { ui.post(() -> { try { web.evaluateJavascript(code, null); } catch (Exception ignored) {} }); }
@@ -81,18 +83,96 @@ public class MainActivity extends Activity implements SensorEventListener {
     void changed() { Alarms.schedule(this); Widgets.updateAll(this); }
 
     // ===== البوصلة =====
-    final float[] rot = new float[9], ori = new float[3];
+    final float[] rot = new float[9], rot2 = new float[9], ori = new float[3];
+    float[] grav, mag;
+    boolean compassOn = false, hasRv = false;
+    float decl = 0;      // فرق الشمال المغناطيسي عن الشمال الحقيقي
+    double smX = 0, smY = 0; boolean smInit = false;
+
+    void startCompass() {
+        if (sm == null) sm = (SensorManager) getSystemService(SENSOR_SERVICE);
+        sm.unregisterListener(this);
+        smInit = false;
+        Sensor rv = sm.getDefaultSensor(Sensor.TYPE_ROTATION_VECTOR);
+        Sensor mg = sm.getDefaultSensor(Sensor.TYPE_MAGNETIC_FIELD);
+        Sensor ac = sm.getDefaultSensor(Sensor.TYPE_ACCELEROMETER);
+        hasRv = rv != null;
+        if (hasRv) sm.registerListener(this, rv, SensorManager.SENSOR_DELAY_UI);
+        else if (ac != null) sm.registerListener(this, ac, SensorManager.SENSOR_DELAY_UI);
+        if (mg != null) sm.registerListener(this, mg, SensorManager.SENSOR_DELAY_UI); // للمعايرة (وبديل لو ما فيه حساس الدوران)
+        SharedPreferences p = Core.sp(this);
+        setDecl(p.getFloat("lat", 21.4225f), p.getFloat("lon", 39.8262f));
+    }
+
+    void setDecl(double lat, double lon) {
+        try { decl = new GeomagneticField((float) lat, (float) lon, 0, System.currentTimeMillis()).getDeclination(); } catch (Exception e) { decl = 0; }
+    }
+
     @Override
     public void onSensorChanged(SensorEvent e) {
+        int t = e.sensor.getType();
+        if (t == Sensor.TYPE_ACCELEROMETER) { grav = e.values.clone(); return; }
+        if (t == Sensor.TYPE_MAGNETIC_FIELD) { mag = e.values.clone(); if (hasRv || grav == null) return; }
         long n = System.currentTimeMillis();
         if (n - lastHead < 50) return;
+        if (t == Sensor.TYPE_ROTATION_VECTOR) SensorManager.getRotationMatrixFromVector(rot, e.values);
+        else if (!SensorManager.getRotationMatrix(rot, null, grav, mag)) return;
         lastHead = n;
-        SensorManager.getRotationMatrixFromVector(rot, e.values);
-        SensorManager.getOrientation(rot, ori);
-        double az = (Math.toDegrees(ori[0]) + 360) % 360;
-        js("window.onHeading&&onHeading(" + Math.round(az) + ")");
+        // لو الشاشة مقلوبة بالعرض نعدّل الاتجاه
+        int r = Surface.ROTATION_0;
+        try { r = getWindowManager().getDefaultDisplay().getRotation(); } catch (Exception ignored) {}
+        float[] m = rot;
+        if (r == Surface.ROTATION_90) { SensorManager.remapCoordinateSystem(rot, SensorManager.AXIS_Y, SensorManager.AXIS_MINUS_X, rot2); m = rot2; }
+        else if (r == Surface.ROTATION_180) { SensorManager.remapCoordinateSystem(rot, SensorManager.AXIS_MINUS_X, SensorManager.AXIS_MINUS_Y, rot2); m = rot2; }
+        else if (r == Surface.ROTATION_270) { SensorManager.remapCoordinateSystem(rot, SensorManager.AXIS_MINUS_Y, SensorManager.AXIS_X, rot2); m = rot2; }
+        SensorManager.getOrientation(m, ori);
+        double az = Math.toDegrees(ori[0]) + decl;   // الشمال الحقيقي
+        // تنعيم عشان السهم ما يرجف
+        double x = Math.cos(Math.toRadians(az)), y = Math.sin(Math.toRadians(az));
+        if (!smInit) { smX = x; smY = y; smInit = true; } else { smX += (x - smX) * 0.25; smY += (y - smY) * 0.25; }
+        double h = (Math.toDegrees(Math.atan2(smY, smX)) + 360) % 360;
+        js("window.onHeading&&onHeading(" + Math.round(h) + ")");
     }
-    @Override public void onAccuracyChanged(Sensor s, int a) {}
+    @Override public void onAccuracyChanged(Sensor s, int a) {
+        if (s.getType() == Sensor.TYPE_MAGNETIC_FIELD) js("window.onCompassAcc&&onCompassAcc(" + a + ")");
+    }
+
+    // ===== موقع القبلة التلقائي (ما يغيّر مدينة الصلاة) =====
+    boolean qWant = false;
+    void qiblaLocate() {
+        if (checkSelfPermission(Manifest.permission.ACCESS_COARSE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
+            qWant = true;
+            requestPermissions(new String[]{Manifest.permission.ACCESS_COARSE_LOCATION, Manifest.permission.ACCESS_FINE_LOCATION}, 10);
+            return;
+        }
+        try {
+            LocationManager lm = (LocationManager) getSystemService(LOCATION_SERVICE);
+            Location best = null;
+            for (String p : lm.getProviders(true)) {
+                Location l = lm.getLastKnownLocation(p);
+                if (l != null && (best == null || l.getTime() > best.getTime())) best = l;
+            }
+            if (best != null) gotQibla(best);   // نعرض الأقرب على طول
+            if (best != null && System.currentTimeMillis() - best.getTime() < 10 * 60000L) return;
+            String prov = lm.isProviderEnabled(LocationManager.GPS_PROVIDER) ? LocationManager.GPS_PROVIDER
+                    : lm.isProviderEnabled(LocationManager.NETWORK_PROVIDER) ? LocationManager.NETWORK_PROVIDER : null;
+            if (prov == null) { if (best == null) js("window.onQiblaLoc&&onQiblaLoc(null)"); return; }
+            final boolean[] done = {false};
+            final Location fb = best;
+            LocationListener ll = new LocationListener() {
+                @Override public void onLocationChanged(Location l) { if (!done[0]) { done[0] = true; gotQibla(l); } }
+                @Override public void onStatusChanged(String p, int s, Bundle b) {}
+                @Override public void onProviderEnabled(String p) {}
+                @Override public void onProviderDisabled(String p) {}
+            };
+            lm.requestSingleUpdate(prov, ll, Looper.getMainLooper());
+            ui.postDelayed(() -> { if (!done[0]) { done[0] = true; lm.removeUpdates(ll); if (fb == null) js("window.onQiblaLoc&&onQiblaLoc(null)"); } }, 20000);
+        } catch (Exception e) { js("window.onQiblaLoc&&onQiblaLoc(null)"); }
+    }
+    void gotQibla(Location l) {
+        setDecl(l.getLatitude(), l.getLongitude());
+        js("window.onQiblaLoc&&onQiblaLoc(" + l.getLatitude() + "," + l.getLongitude() + ")");
+    }
 
     // ===== الموقع =====
     void locate() {
@@ -146,6 +226,10 @@ public class MainActivity extends Activity implements SensorEventListener {
 
     @Override
     public void onRequestPermissionsResult(int rc, String[] p, int[] r) {
+        if (rc == 10) {
+            if (r.length > 0 && r[0] == PackageManager.PERMISSION_GRANTED) qiblaLocate();
+            else js("window.onQiblaLoc&&onQiblaLoc(null)");
+        }
         if (rc == 9) {
             if (r.length > 0 && r[0] == PackageManager.PERMISSION_GRANTED) locate();
             else js("window.onLocated&&onLocated(null)");
@@ -182,7 +266,9 @@ public class MainActivity extends Activity implements SensorEventListener {
                 AlarmManager am = (AlarmManager) getSystemService(ALARM_SERVICE);
                 o.put("exact", Build.VERSION.SDK_INT < 31 || am.canScheduleExactAlarms());
                 o.put("battery", ((PowerManager) getSystemService(POWER_SERVICE)).isIgnoringBatteryOptimizations(getPackageName()));
-                o.put("compass", ((SensorManager) getSystemService(SENSOR_SERVICE)).getDefaultSensor(Sensor.TYPE_ROTATION_VECTOR) != null);
+                SensorManager sm0 = (SensorManager) getSystemService(SENSOR_SERVICE);
+                o.put("compass", sm0.getDefaultSensor(Sensor.TYPE_ROTATION_VECTOR) != null || sm0.getDefaultSensor(Sensor.TYPE_MAGNETIC_FIELD) != null);
+                o.put("qAuto", s.getBoolean("qAuto", true));
                 return o.toString();
             } catch (Exception e) { return "{}"; }
         }
@@ -220,11 +306,12 @@ public class MainActivity extends Activity implements SensorEventListener {
         @JavascriptInterface
         public void compass(boolean on) {
             ui.post(() -> {
-                if (sm == null) sm = (SensorManager) getSystemService(SENSOR_SERVICE);
-                sm.unregisterListener(MainActivity.this);
-                if (on) { Sensor s = sm.getDefaultSensor(Sensor.TYPE_ROTATION_VECTOR); if (s != null) sm.registerListener(MainActivity.this, s, SensorManager.SENSOR_DELAY_UI); }
+                compassOn = on;
+                if (on) startCompass(); else if (sm != null) sm.unregisterListener(MainActivity.this);
             });
         }
+
+        @JavascriptInterface public void qiblaLocate() { ui.post(MainActivity.this::qiblaLocate); }
 
         @JavascriptInterface
         public void pickSound(String key) {
