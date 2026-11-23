@@ -286,6 +286,16 @@ body,body .cd,body .dk,body .pn{transition:background .8s,color .8s}
 .yvs button i img{width:100%;height:100%}
 .yvs button b{display:block;font-size:16px}.yvs button small{color:var(--soft);font-size:12px}
 .yvs button.on{border-color:var(--ac);box-shadow:0 0 0 2px color-mix(in srgb,var(--ac) 40%,transparent)}
+/* ===== حجم بطاقة الوسائط + موجة الصوت ===== */
+.cd[data-k=media]{transition:flex-basis .35s cubic-bezier(.2,.8,.2,1),transform .35s,opacity .35s,box-shadow .35s}
+.cd[data-k=media].sz-m{flex-basis:min(64vw,660px)}
+.cd[data-k=media].sz-l{flex-basis:min(86vw,920px)}
+.msz{position:absolute;top:14px;left:16px;z-index:2;display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:rgba(255,255,255,.08);color:var(--txt);font-family:inherit;font-size:14px;font-weight:700;border-radius:999px;padding:7px 13px;cursor:pointer}
+.msz svg{font-size:17px;color:var(--ac)}
+body.day .msz{background:rgba(20,45,90,.06)}
+.npviz{display:block;width:100%;height:clamp(26px,6.5vh,46px);flex:none}
+.npviz[hidden]{display:none}
+.cd.sz-l .npviz{height:clamp(32px,8vh,58px)}
 .gbg{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
 .gbg .st{position:absolute;top:0;left:0;width:2px;height:2px;border-radius:50%;animation:twk 5s ease-in-out infinite}
 @keyframes twk{50%{opacity:.45}}
@@ -406,10 +416,11 @@ body:not([data-gl=day]):not([data-gl=night]) .globe,body:not([data-gl=day]):not(
     </section>
 
     <section class="cd" data-k="media">
-      <h2 data-ic="music">الوسائط</h2>
+      <h2 data-ic="music">الوسائط</h2><button class="msz" id="mSz"></button>
       <div class="npv" id="npV" hidden>
         <div class="npi" id="npImg"><span>▶️</span></div>
         <div class="npt"><b id="npT"></b><span id="npA"></span></div>
+        <canvas class="npviz" id="npViz"></canvas>
         <div class="npbar"><i id="npP"></i></div><div class="nptm"><span id="npC">0:00</span><span id="npD">0:00</span></div>
         <div class="npc"><button data-n="prev">⏮</button><button data-n="play" class="pl" id="npPl">⏸</button><button data-n="next">⏭</button><button data-n="open">⤢</button></div>
       </div>
@@ -490,6 +501,8 @@ body:not([data-gl=day]):not([data-gl=night]) .globe,body:not([data-gl=day]):not(
   <div class="grp" data-t="amb"><h4>حركة الإضاءة</h4><p>ثابتة، أو تتدرّج بين الألوان، أو ترقص مع الموسيقى</p><div class="row" id="ambM"></div>
     <h4 style="margin-top:14px">قوة الإضاءة</h4><div class="row" id="ambB"></div></div>
   <div class="grp" data-t="amb"><h4>🖼️ صورة الخلفية</h4><p>اضغط على الصورة اللي تعجبك، وتتغيّر الخلفية على طول. كلها تتحرك بهدوء</p><div class="bgts" id="glR"></div></div>
+  <div class="grp" data-t="amb"><h4>🎵 بطاقة الوسائط</h4><p>اختر حجم البطاقة: صغيرة، وسط، أو كبيرة. وتقدر تغيّره بعد من الزر اللي فوق في البطاقة نفسها</p><div class="row" id="mszR"></div>
+    <h4 style="margin-top:14px">〰️ موجة الصوت تحت الأغنية</h4><p>أعمدة تتحرك مع الصوت وأنت تسمع. تقدر تشغّلها أو تطفيها</p><div class="row" id="vzR"></div></div>
   <div class="grp" data-t="amb"><h4>🏁 وضع العرض</h4><p>كلاسيكي فخم، أو رياضي أحمر وحاد، أو هادئ وخفيف على العين</p><div class="row" id="styR"></div></div>
   <div class="grp" data-t="me"><h4>شعارك</h4><p>يطلع في بطاقة القيادة وفي شاشة البداية. اضغط «＋ أضف شعارك» واختر أي صورة أو شعار من جوالك</p><div class="ems" id="emRow"></div>
     <div class="row" id="myAct" style="margin-top:10px" hidden><button class="pill" id="wbB">🪄 شيل الخلفية البيضاء</button><button class="pill" id="bbB">🪄 شيل الخلفية السودا</button></div><input type="file" id="lgFile" accept="image/*" hidden>
@@ -990,7 +1003,7 @@ function cpStop(){CPRUN=null;clearTimeout(cpT);$('cp').classList.remove('show');
 $('cpX').onclick=cpStop;
 
 /* ---------- الملفات الشخصية ---------- */
-const PK=['name','car','lg','my','hue','ambm','ambb','sty','fav','home','spl','startApp','vrep'];
+const PK=['name','car','lg','my','hue','ambm','ambb','sty','fav','home','spl','startApp','vrep','msz','viz'];
 let PR;try{PR=JSON.parse(store.get('profs','null'))}catch(e){}if(!Array.isArray(PR)||!PR.length)PR=[{d:{}}];let PC=Math.min(+store.get('pc','0')||0,PR.length-1);
 function pSnap(){const d={};PK.forEach(k=>{const v=localStorage.getItem('f_'+k);if(v!==null)d[k]=v});PR[PC].d=d;store.set('profs',JSON.stringify(PR))}
 function pLoad(i){pSnap();PK.forEach(k=>localStorage.removeItem('f_'+k));Object.entries(PR[i].d||{}).forEach(([k,v])=>localStorage.setItem('f_'+k,v));store.set('pc',String(i));store.set('card','drive');location.reload()}
@@ -1091,6 +1104,46 @@ function npTick(){let I=null;try{if(HX&&X.ytInfo){const s=X.ytInfo();if(s)I=JSON
 setInterval(npTick,1500);npTick();
 document.querySelectorAll('#npV [data-n]').forEach(b=>b.onclick=e=>{e.stopPropagation();const n=b.dataset.n;if(n==='open'){mvOpen();return}ytc(n);setTimeout(npTick,400)});
 $('npImg').onclick=e=>{e.stopPropagation();mvOpen()};
+
+/* ---------- حجم بطاقة الوسائط (صغيرة / وسط / كبيرة) ---------- */
+const MSZS=[['s','صغيرة'],['m','وسط'],['l','كبيرة']];let MSZ=store.get('msz','s');
+const mCard=cards.find(c=>c.dataset.k==='media');
+function mszApply(){mCard.classList.remove('sz-m','sz-l');if(MSZ!=='s')mCard.classList.add('sz-'+MSZ);
+  $('mSz').innerHTML='<svg class="i" viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>'+MSZS.find(x=>x[0]===MSZ)[1];
+  [...$('mszR').children].forEach((b,i)=>b.classList.toggle('on',MSZS[i][0]===MSZ));
+  setTimeout(()=>{if(cards[CUR]===mCard)goCard('media')},380)}
+function mszSet(v){MSZ=v;store.set('msz',v);mszApply()}
+optRow('mszR',MSZS,MSZ,v=>{mszSet(v);toast('بطاقة الوسائط: '+MSZS.find(x=>x[0]===v)[1])});
+$('mSz').onclick=e=>{if(!mCard.classList.contains('cur'))return;e.stopPropagation();const i=MSZS.findIndex(x=>x[0]===MSZ);const v=MSZS[(i+1)%3][0];mszSet(v);toast('بطاقة الوسائط: '+MSZS.find(x=>x[0]===v)[1])};
+mszApply();
+
+/* ---------- موجة الصوت: أعمدة تتحرك مع الصوت ---------- */
+let VZ=store.get('viz','1');
+function vzWant(){if(HX&&X.waveStart&&(VZ==='1'||AM==='music'))X.waveStart();else if(HX&&X.waveStop&&AM!=='music')X.waveStop()}
+window.onMicPerm=ok=>{if(ok)vzWant();else if(VZ==='1')toast('الموجة تحتاج إذن الصوت عشان تتحرك مع الأغنية بالضبط')};
+optRow('vzR',[['1','✅ تشتغل'],['0','مطفية']],VZ,v=>{VZ=v;store.set('viz',v);$('npViz').hidden=v!=='1';vzWant();toast(v==='1'?'موجة الصوت اشتغلت':'موجة الصوت انطفت')});
+$('npViz').hidden=VZ!=='1';
+(function(){const cv=$('npViz'),cx=cv.getContext('2d'),N=24,V=new Array(N).fill(0);let last=0,acT=0,c1='#4fc3ff',c2='#7b5cff';
+  function frame(ts){requestAnimationFrame(frame);
+    if(VZ!=='1'||document.hidden||$('npV').hidden||!mCard.classList.contains('cur')||ts-last<45)return;last=ts;
+    const W=cv.clientWidth,H=cv.clientHeight;if(!W||!H)return;const dpr=Math.min(2,window.devicePixelRatio||1);
+    if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}
+    if(ts-acT>600){acT=ts;const s=getComputedStyle(B);c1=s.getPropertyValue('--ac').trim()||c1;c2=s.getPropertyValue('--ac2').trim()||c2}
+    let a=null;if(HX&&X.wave){try{const w=X.wave();if(w)a=w.split(',').map(Number)}catch(e){}}
+    const on=!!(NPI&&NPI.p);
+    if(!a||!on&&a.every(v=>v<4)||on&&a.every(v=>v<3))a=null;
+    for(let i=0;i<N;i++){let t;
+      if(a)t=(a[i]||0)/100;
+      else t=on?(.25+.55*Math.random())*(1-i/N*.55)*(.65+.35*Math.sin(ts/260+i*.7)):.04;
+      V[i]+=(t-V[i])*(t>V[i]?.55:.22)}
+    cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,W,H);
+    const g=cx.createLinearGradient(0,0,W,0);g.addColorStop(0,c2);g.addColorStop(.5,c1);g.addColorStop(1,c2);cx.fillStyle=g;
+    cx.shadowColor=c1;cx.shadowBlur=8;
+    const n=N*2,gap=W/n,bw=Math.max(2,gap*.55),mid=H/2;
+    for(let k=0;k<n;k++){const i=k<N?N-1-k:k-N,h=Math.max(3,V[i]*H*.95),x=k*gap+(gap-bw)/2,y=mid-h/2,r=Math.min(bw/2,h/2);
+      cx.beginPath();if(cx.roundRect)cx.roundRect(x,y,bw,h,r);else cx.rect(x,y,bw,h);cx.fill()}}
+  requestAnimationFrame(frame)})();
+setTimeout(vzWant,2000);
 
 styApply();
 
