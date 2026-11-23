@@ -146,6 +146,12 @@ public class MainActivity extends Activity implements LocationListener {
                 String u = request.getUrl().toString();
                 return !(u.startsWith("http://") || u.startsWith("https://"));
             }
+            @Override
+            public android.webkit.WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r) { return AdBlock.block(r.getUrl().toString()); }
+            @Override
+            public void onPageStarted(WebView v, String url, android.graphics.Bitmap f) { AdBlock.clean(v, url); }
+            @Override
+            public void onPageFinished(WebView v, String url) { AdBlock.clean(v, url); }
         });
         w.setWebChromeClient(new WebChromeClient() {
             @Override
