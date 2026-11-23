@@ -296,6 +296,14 @@ body.day .msz{background:rgba(20,45,90,.06)}
 .npviz{display:block;width:100%;height:clamp(26px,6.5vh,46px);flex:none}
 .npviz[hidden]{display:none}
 .cd.sz-l .npviz{height:clamp(32px,8vh,58px)}
+/* ===== حجم الأيقونات ===== */
+:root{--is:1}
+.dk button svg{font-size:calc(26px * var(--is))}
+.dk button{font-size:calc(12px * (1 + (var(--is) - 1) * .5))}
+.sts{font-size:calc(22px * var(--is))}
+.sts .mic{width:calc(38px * var(--is))!important;height:calc(38px * var(--is))!important}
+.ag i{width:calc(clamp(46px,9vh,60px) * var(--is));height:calc(clamp(46px,9vh,60px) * var(--is));font-size:calc(24px * var(--is))}
+.mapp{width:calc(64px * var(--is))}.mapp i{width:calc(52px * var(--is));height:calc(52px * var(--is));font-size:calc(24px * var(--is))}
 .gbg{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
 .gbg .st{position:absolute;top:0;left:0;width:2px;height:2px;border-radius:50%;animation:twk 5s ease-in-out infinite}
 @keyframes twk{50%{opacity:.45}}
@@ -502,7 +510,9 @@ body:not([data-gl=day]):not([data-gl=night]) .globe,body:not([data-gl=day]):not(
     <h4 style="margin-top:14px">قوة الإضاءة</h4><div class="row" id="ambB"></div></div>
   <div class="grp" data-t="amb"><h4>🖼️ صورة الخلفية</h4><p>اضغط على الصورة اللي تعجبك، وتتغيّر الخلفية على طول. كلها تتحرك بهدوء</p><div class="bgts" id="glR"></div></div>
   <div class="grp" data-t="amb"><h4>🎵 بطاقة الوسائط</h4><p>اختر حجم البطاقة: صغيرة، وسط، أو كبيرة. وتقدر تغيّره بعد من الزر اللي فوق في البطاقة نفسها</p><div class="row" id="mszR"></div>
-    <h4 style="margin-top:14px">〰️ موجة الصوت تحت الأغنية</h4><p>أعمدة تتحرك مع الصوت وأنت تسمع. تقدر تشغّلها أو تطفيها</p><div class="row" id="vzR"></div></div>
+    <h4 style="margin-top:14px">〰️ موجة الصوت تحت الأغنية</h4><p>أعمدة تتحرك مع الصوت وأنت تسمع. تقدر تشغّلها أو تطفيها</p><div class="row" id="vzR"></div>
+    <h4 style="margin-top:14px">شكل الموجة</h4><div class="row" id="vzS"></div></div>
+  <div class="grp" data-t="amb"><h4>🔍 حجم الأيقونات في الواجهة</h4><p>أيقونات الشريط اللي تحت، والأيقونات اللي فوق، وأيقونات التطبيقات والوسائط</p><div class="row" id="icsR"></div></div>
   <div class="grp" data-t="amb"><h4>🏁 وضع العرض</h4><p>كلاسيكي فخم، أو رياضي أحمر وحاد، أو هادئ وخفيف على العين</p><div class="row" id="styR"></div></div>
   <div class="grp" data-t="me"><h4>شعارك</h4><p>يطلع في بطاقة القيادة وفي شاشة البداية. اضغط «＋ أضف شعارك» واختر أي صورة أو شعار من جوالك</p><div class="ems" id="emRow"></div>
     <div class="row" id="myAct" style="margin-top:10px" hidden><button class="pill" id="wbB">🪄 شيل الخلفية البيضاء</button><button class="pill" id="bbB">🪄 شيل الخلفية السودا</button></div><input type="file" id="lgFile" accept="image/*" hidden>
@@ -1003,7 +1013,7 @@ function cpStop(){CPRUN=null;clearTimeout(cpT);$('cp').classList.remove('show');
 $('cpX').onclick=cpStop;
 
 /* ---------- الملفات الشخصية ---------- */
-const PK=['name','car','lg','my','hue','ambm','ambb','sty','fav','home','spl','startApp','vrep','msz','viz'];
+const PK=['name','car','lg','my','hue','ambm','ambb','sty','fav','home','spl','startApp','vrep','msz','viz','vzs','ics'];
 let PR;try{PR=JSON.parse(store.get('profs','null'))}catch(e){}if(!Array.isArray(PR)||!PR.length)PR=[{d:{}}];let PC=Math.min(+store.get('pc','0')||0,PR.length-1);
 function pSnap(){const d={};PK.forEach(k=>{const v=localStorage.getItem('f_'+k);if(v!==null)d[k]=v});PR[PC].d=d;store.set('profs',JSON.stringify(PR))}
 function pLoad(i){pSnap();PK.forEach(k=>localStorage.removeItem('f_'+k));Object.entries(PR[i].d||{}).forEach(([k,v])=>localStorage.setItem('f_'+k,v));store.set('pc',String(i));store.set('card','drive');location.reload()}
@@ -1121,8 +1131,11 @@ mszApply();
 let VZ=store.get('viz','1');
 function vzWant(){if(HX&&X.waveStart&&(VZ==='1'||AM==='music'))X.waveStart();else if(HX&&X.waveStop&&AM!=='music')X.waveStop()}
 window.onMicPerm=ok=>{if(ok)vzWant();else if(VZ==='1')toast('الموجة تحتاج إذن الصوت عشان تتحرك مع الأغنية بالضبط')};
-optRow('vzR',[['1','✅ تشتغل'],['0','مطفية']],VZ,v=>{VZ=v;store.set('viz',v);$('npViz').hidden=v!=='1';vzWant();toast(v==='1'?'موجة الصوت اشتغلت':'موجة الصوت انطفت')});
+function vzRow(){optRow('vzR',[['1','✅ تشتغل'],['0','مطفية']],VZ,v=>{VZ=v;store.set('viz',v);$('npViz').hidden=v!=='1';vzWant();toast(v==='1'?'موجة الصوت اشتغلت':'موجة الصوت انطفت')})}vzRow();
 $('npViz').hidden=VZ!=='1';
+const VZSS=[['mid','〰️ من الوسط'],['bars','📊 أعمدة'],['peak','🎚️ أعمدة بقمم'],['wave','🌊 موجة'],['dots','⚫ نقاط'],['glow','✨ مضيئة']];
+let VZS=store.get('vzs','mid');const PK2=[];
+optRow('vzS',VZSS,VZS,v=>{VZS=v;store.set('vzs',v);if(VZ!=='1'){VZ='1';store.set('viz','1');$('npViz').hidden=false;vzRow();vzWant()}toast('شكل الموجة: '+VZSS.find(x=>x[0]===v)[1])});
 (function(){const cv=$('npViz'),cx=cv.getContext('2d'),N=24,V=new Array(N).fill(0);let last=0,acT=0,c1='#4fc3ff',c2='#7b5cff';
   function frame(ts){requestAnimationFrame(frame);
     if(VZ!=='1'||document.hidden||$('npV').hidden||!mCard.classList.contains('cur')||ts-last<45)return;last=ts;
@@ -1139,10 +1152,24 @@ $('npViz').hidden=VZ!=='1';
     cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,W,H);
     const g=cx.createLinearGradient(0,0,W,0);g.addColorStop(0,c2);g.addColorStop(.5,c1);g.addColorStop(1,c2);cx.fillStyle=g;
     cx.shadowColor=c1;cx.shadowBlur=8;
-    const n=N*2,gap=W/n,bw=Math.max(2,gap*.55),mid=H/2;
-    for(let k=0;k<n;k++){const i=k<N?N-1-k:k-N,h=Math.max(3,V[i]*H*.95),x=k*gap+(gap-bw)/2,y=mid-h/2,r=Math.min(bw/2,h/2);
-      cx.beginPath();if(cx.roundRect)cx.roundRect(x,y,bw,h,r);else cx.rect(x,y,bw,h);cx.fill()}}
+    const n=N*2,gap=W/n,bw=Math.max(2,gap*.55),mid=H/2,vv=k=>V[k<N?N-1-k:k-N];
+    const rr=(x,y,w,h)=>{const r=Math.min(w/2,h/2);cx.beginPath();if(cx.roundRect)cx.roundRect(x,y,w,h,r);else cx.rect(x,y,w,h);cx.fill()};
+    if(VZS==='bars'){for(let k=0;k<n;k++){const h=Math.max(3,vv(k)*H*.95);rr(k*gap+(gap-bw)/2,H-h,bw,h)}}
+    else if(VZS==='peak'){for(let k=0;k<n;k++){const v=vv(k),h=Math.max(3,v*H*.85);PK2[k]=Math.max(v,(PK2[k]||0)-.025);rr(k*gap+(gap-bw)/2,H-h,bw,h);
+        cx.fillRect(k*gap+(gap-bw)/2,H-Math.max(4,PK2[k]*H*.85)-5,bw,3)}}
+    else if(VZS==='wave'){cx.shadowBlur=12;cx.strokeStyle=g;cx.lineWidth=3;cx.lineCap='round';
+      for(const [sgn,al] of [[1,1],[-1,.45]]){cx.globalAlpha=al;cx.beginPath();cx.moveTo(0,mid);
+        for(let k=0;k<n;k++){const x=k*gap+gap/2,y=mid-sgn*vv(k)*H*.46*Math.sin(k*.9+ts/180);cx.lineTo(x,y)}
+        cx.lineTo(W,mid);cx.stroke()}cx.globalAlpha=1}
+    else if(VZS==='dots'){const dh=Math.max(3,bw*.8),rows=Math.max(3,Math.floor(H/(dh+2)));
+      for(let k=0;k<n;k++){const m=Math.round(vv(k)*rows);for(let j=0;j<Math.max(1,m);j++){cx.globalAlpha=1-j/rows*.6;rr(k*gap+(gap-dh)/2,H-(j+1)*(dh+2),dh,dh)}}cx.globalAlpha=1}
+    else if(VZS==='glow'){cx.shadowBlur=18;const w2=gap*.9;for(let k=0;k<n;k++){const h=Math.max(3,vv(k)*H*.95);cx.globalAlpha=.35+.65*vv(k);rr(k*gap+(gap-w2)/2,mid-h/2,w2,h)}cx.globalAlpha=1}
+    else{for(let k=0;k<n;k++){const h=Math.max(3,vv(k)*H*.95);rr(k*gap+(gap-bw)/2,mid-h/2,bw,h)}}}
   requestAnimationFrame(frame)})();
+/* ---------- حجم الأيقونات في الواجهة ---------- */
+const ICSS=[['.8','صغيرة'],['1','عادية'],['1.2','كبيرة'],['1.4','كبيرة جداً']];let ICS=store.get('ics','1');
+function icsApply(){B.style.setProperty('--is',ICS);setTimeout(()=>goCard(cards[CUR].dataset.k,false),120)}
+optRow('icsR',ICSS,ICS,v=>{ICS=v;store.set('ics',v);icsApply();toast('حجم الأيقونات: '+ICSS.find(x=>x[0]===v)[1])});icsApply();
 setTimeout(vzWant,2000);
 
 styApply();
