@@ -625,6 +625,17 @@ body.port .fonts{grid-template-columns:repeat(3,1fr)}
 .spdw small{display:block;font-size:calc(16px * var(--fs,1));font-weight:700;margin-top:-6px}
 .spdw.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
 </style>
+<style id="liteCss">html.lite *,html.lite *:before,html.lite *:after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}</style>
+<script>
+/* ⚡ الوضع الخفيف: يشيل الضبابية ويوقف الحركات الزخرفية اللي تشتغل بدون توقف — برمجة أبو نواف */
+(function(){var on=true;try{on=localStorage.getItem('lite')!=='0'}catch(e){}
+  if(!on)return;document.documentElement.classList.add('lite');
+  function calm(){try{if(!document.getAnimations)return;document.getAnimations().forEach(function(a){
+    var t=a.effect&&a.effect.getTiming?a.effect.getTiming():null;
+    if(t&&t.iterations===Infinity&&+t.duration>=1500&&a.playState==='running')a.pause()})}catch(e){}}
+  window.addEventListener('load',function(){setTimeout(calm,1200)});setInterval(calm,4000);
+})();
+</script>
 </head>
 <body data-layout="classic" data-bg="earth">
 <div id="bgx">

@@ -343,6 +343,17 @@ body:not([data-gl=day]):not([data-gl=night]) .globe,body:not([data-gl=day]):not(
 @keyframes slk{to{transform:rotate(360deg)}}
 .bg-paused *,.bg-paused *::before,.bg-paused *::after{animation-play-state:paused!important}
 </style>
+<style id="liteCss">html.lite *,html.lite *:before,html.lite *:after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}</style>
+<script>
+/* ⚡ الوضع الخفيف: يشيل الضبابية ويوقف الحركات الزخرفية اللي تشتغل بدون توقف — برمجة أبو نواف */
+(function(){var on=true;try{on=localStorage.getItem('lite')!=='0'}catch(e){}
+  if(!on)return;document.documentElement.classList.add('lite');
+  function calm(){try{if(!document.getAnimations)return;document.getAnimations().forEach(function(a){
+    var t=a.effect&&a.effect.getTiming?a.effect.getTiming():null;
+    if(t&&t.iterations===Infinity&&+t.duration>=1500&&a.playState==='running')a.pause()})}catch(e){}}
+  window.addEventListener('load',function(){setTimeout(calm,1200)});setInterval(calm,4000);
+})();
+</script>
 </head>
 <body>
 <div class="gbg" id="gbg"><i class="st" id="gst"></i><div class="globe"><div class="tex"></div><div class="tex lt"></div></div><div class="bgx" id="bgx"></div></div>
@@ -492,6 +503,7 @@ body:not([data-gl=day]):not([data-gl=night]) .globe,body:not([data-gl=day]):not(
   <div class="grp" data-t="smart"><h4>🎵 يكمّل آخر أغنية أو فيديو</h4><p>إذا طفّيت السيارة وشغّلتها، يرجع لنفس المقطع ومن نفس المكان</p><div class="row" id="rsR"></div></div>
   <div class="grp" data-t="smart"><h4>🚀 يفتح تطبيق أول ما تشغّل</h4><p>مثلاً الخرائط أو سبوتيفاي، يفتح لحاله بعد شاشة البداية</p><div class="row"><button class="pill" id="saB">اختر التطبيق</button><button class="pill" id="saX">بدون</button></div><p id="saT" style="margin:8px 0 0"></p></div>
   <div class="grp" data-t="smart"><h4>🌓 الوضع النهاري والليلي</h4><p>«تلقائي»: من الشروق للمغرب الشاشة فاتحة وواضحة في الشمس، وبعد المغرب تصير غامقة وهادية على العيون. وإذا خلفيتك الأرض، تتبدّل معها لأرض النهار وأرض الليل</p><div class="row" id="ntR"></div></div>
+  <div class="grp" data-t="smart"><h4>⚡ الوضع الخفيف</h4><p>يخلّي الشاشة أسرع وأخف على الجهاز: يشيل الضبابية ويوقف الحركات اللي تشتغل طول الوقت (مثل دوران الأرض)</p><div class="row" id="ltR"></div></div>
   <div class="grp" data-t="smart"><h4>⚠️ تنبيه السرعة</h4><p>ينبّهك بصوت إذا زادت سرعتك عن</p><div class="row" id="spL"></div></div>
   <div class="grp" data-t="smart"><h4>🎙️ المساعد يرد بصوت</h4><div class="row" id="vR"></div></div>
   <div class="grp" data-t="smart"><h4>🏠 خلّه الشاشة الرئيسية للسيارة</h4><p>إذا ضغطت زر البيت في شاشتك يرجع لفخامة</p><div class="row"><button class="pill p" id="setHome">اختر فخامة كشاشة رئيسية</button></div></div>
@@ -1002,6 +1014,7 @@ let SAPICK=false;$('saB').onclick=()=>{SAPICK=true;closeO();openAll();toast('ا�
 const _oa=openApp;openApp=function(a){if(SAPICK&&a){SAPICK=false;store.set('startApp',a.pkg);saT();toast('✅ '+a.n+' يفتح أول ما تشغّل');openSet('smart');return}_oa(a)};
 setTimeout(()=>{const p=store.get('startApp','');if(p&&NATIVE){const a=apps().find(x=>x.pkg===p);if(a)_oa(a)}},4200);
 optRow('ntR',[['1','🌓 تلقائي'],['day','☀️ نهاري دايم'],['night','🌙 ليلي دايم'],['0','بدون']],store.get('night','1'),v=>{store.set('night',v);ntApply()});
+optRow('ltR',[['1','⚡ خفيف وسريع'],['0','✨ كل الحركات']],(()=>{try{return localStorage.getItem('lite')==='0'?'0':'1'}catch(e){return '1'}})(),v=>{try{localStorage.setItem('lite',v)}catch(e){}toast('لحظة…');setTimeout(()=>location.reload(),400)});
 let SPL=+store.get('spdl','0');optRow('spL',[[0,'بدون'],[80,'80'],[100,'100'],[120,'120'],[140,'140']],SPL,v=>{SPL=+v;store.set('spdl',v)});
 let spBeep=0;const spdEl=$('spd');new MutationObserver(()=>{const v=+spdEl.textContent;if(SPL>0&&v>SPL&&Date.now()-spBeep>30000){spBeep=Date.now();say('⚠️ سرعتك '+v+'، خفّف شوي')}}).observe(spdEl,{childList:true,characterData:true,subtree:true});
 

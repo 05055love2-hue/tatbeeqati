@@ -136,6 +136,17 @@ body.editing .tile .pen{display:flex}
 .app .pin{position:absolute;top:6px;left:18px;color:var(--am);font-size:18px}
 .toast{position:fixed;bottom:120px;left:50%;transform:translateX(-50%);background:#fff;color:#111;font-weight:700;border-radius:20px;padding:10px 22px;font-size:18px;display:none;z-index:9}
 </style>
+<style id="liteCss">html.lite *,html.lite *:before,html.lite *:after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}</style>
+<script>
+/* ⚡ الوضع الخفيف: يشيل الضبابية ويوقف الحركات الزخرفية اللي تشتغل بدون توقف — برمجة أبو نواف */
+(function(){var on=true;try{on=localStorage.getItem('lite')!=='0'}catch(e){}
+  if(!on)return;document.documentElement.classList.add('lite');
+  function calm(){try{if(!document.getAnimations)return;document.getAnimations().forEach(function(a){
+    var t=a.effect&&a.effect.getTiming?a.effect.getTiming():null;
+    if(t&&t.iterations===Infinity&&+t.duration>=1500&&a.playState==='running')a.pause()})}catch(e){}}
+  window.addEventListener('load',function(){setTimeout(calm,1200)});setInterval(calm,4000);
+})();
+</script>
 </head>
 <body>
 <div class="bg"><i></i><i></i><i></i></div>
