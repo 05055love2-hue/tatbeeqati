@@ -268,8 +268,10 @@ body,body .cd,body .dk,body .pn{transition:background .8s,color .8s}
 #npIdle{display:flex;flex-direction:column;gap:10px;flex:1}
 .npv{flex:1;display:flex;flex-direction:column;gap:8px;min-height:0}
 .npv[hidden]{display:none}
-.npi{width:100%;flex:1;min-height:0;border-radius:22px;background:#111 center/cover no-repeat;box-shadow:0 18px 40px rgba(0,0,0,.5),0 0 0 1px var(--line);display:grid;place-items:center;font-size:44px;cursor:pointer;position:relative;overflow:hidden}
-.npi:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.55))}
+.npi{width:100%;flex:1;min-height:0;border-radius:22px;background:#000;box-shadow:0 18px 40px rgba(0,0,0,.5),0 0 0 1px var(--line);display:grid;place-items:center;font-size:44px;cursor:pointer;position:relative;overflow:hidden}
+.npi:before{content:'';position:absolute;inset:-24px;background:var(--npimg,none) center/cover no-repeat;filter:blur(22px) brightness(.45);transform:scale(1.1)}
+.npi i.npf{position:absolute;inset:0;background:var(--npimg,none) center/contain no-repeat;z-index:1}
+.npi span{position:relative;z-index:2}
 .npi.has span{display:none}
 .npt b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:clamp(17px,3.4vh,22px);font-weight:800;line-height:1.3}
 .npt span{display:block;color:var(--soft);font-size:14px;font-weight:700;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -426,7 +428,7 @@ body:not([data-gl=day]):not([data-gl=night]) .globe,body:not([data-gl=day]):not(
     <section class="cd" data-k="media">
       <h2 data-ic="music">الوسائط</h2><button class="msz" id="mSz"></button>
       <div class="npv" id="npV" hidden>
-        <div class="npi" id="npImg"><span>▶️</span></div>
+        <div class="npi" id="npImg"><i class="npf"></i><span>▶️</span></div>
         <div class="npt"><b id="npT"></b><span id="npA"></span></div>
         <canvas class="npviz" id="npViz"></canvas>
         <div class="npbar"><i id="npP"></i></div><div class="nptm"><span id="npC">0:00</span><span id="npD">0:00</span></div>
@@ -1100,14 +1102,21 @@ setTimeout(()=>{oDevs();if(OBD.addr&&store.get('obdOff','0')!=='1')oGo()},5000);
 /* ---------- اسم الأغنية اللي تشتغل ---------- */
 const fmtT=x=>{x=Math.max(0,x|0);const h=Math.floor(x/3600),m=Math.floor(x%3600/60),s=x%60;return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(s).padStart(2,'0')};
 let NPI={},npImgLast='';
+/* صورة الفيديو كاملة بدون قص: نجيب الصورة العريضة (بدون الحواف السودا) ونعرضها كاملة، ووراها نفس الصورة مغبّشة تعبّي الفراغ */
+function npSetImg(img){const el=$('npImg'),put=u=>{if(npImgLast!==img)return;el.style.setProperty('--npimg',u?'url("'+u+'")':'none');el.classList.toggle('has',!!u)};
+  if(!img){put('');return}
+  if(img.indexOf('yt:')!==0){put(img);return}
+  const id=img.slice(3),tries=['maxresdefault','hq720','mqdefault'];let k=0;
+  const nx=()=>{if(k>=tries.length){put('https://i.ytimg.com/vi/'+id+'/mqdefault.jpg');return}const u='https://i.ytimg.com/vi/'+id+'/'+tries[k++]+'.jpg',im=new Image();
+    im.onload=()=>{if(im.naturalWidth>200)put(u);else nx()};im.onerror=nx;im.src=u};nx()}
 function ytId(u){const m=String(u||'').match(/[?&]v=([\w-]{11})|\/shorts\/([\w-]{11})|youtu\.be\/([\w-]{11})/);return m?(m[1]||m[2]||m[3]):''}
 function npTick(){let I=null;try{if(HX&&X.ytInfo){const s=X.ytInfo();if(s)I=JSON.parse(s)}}catch(e){}
   if(!HX&&window.__npDemo)I=window.__npDemo;
   const on=!!(I&&I.t&&(ytId(I.u)||I.p));$('npV').hidden=!on;$('npIdle').style.display=on?'none':'';
   if(!on){$('npb').querySelector('span:last-child').textContent='يشتغل الحين';return}
   NPI=I;$('npT').textContent=I.t;$('npA').textContent=I.a||(MV==='music'?'يوتيوب ميوزك':'يوتيوب');
-  const id=ytId(I.u),img=I.i||(id?'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg':'');
-  if(img!==npImgLast){npImgLast=img;$('npImg').style.backgroundImage=img?'url("'+img+'")':'';$('npImg').classList.toggle('has',!!img)}
+  const id=ytId(I.u),img=I.i||(id?'yt:'+id:'');
+  if(img!==npImgLast){npImgLast=img;npSetImg(img)}
   $('npP').style.width=(I.d>0?Math.min(100,I.c/I.d*100):0)+'%';$('npC').textContent=fmtT(I.c);$('npD').textContent=fmtT(I.d);
   $('npPl').textContent=I.p?'⏸':'▶';
   $('npb').querySelector('span:last-child').textContent=I.t;$('npI').textContent=I.p?'🎵':'⏸'}
