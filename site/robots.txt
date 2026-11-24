@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tatbeeqati-sa.pages.dev/sitemap.xml
