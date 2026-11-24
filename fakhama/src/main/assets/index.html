@@ -268,17 +268,19 @@ body,body .cd,body .dk,body .pn{transition:background .8s,color .8s}
 #npIdle{display:flex;flex-direction:column;gap:10px;flex:1}
 .npv{flex:1;display:flex;flex-direction:column;gap:8px;min-height:0}
 .npv[hidden]{display:none}
-.npi{width:100%;flex:1;min-height:0;border-radius:22px;background:#000;box-shadow:0 18px 40px rgba(0,0,0,.5),0 0 0 1px var(--line);display:grid;place-items:center;font-size:44px;cursor:pointer;position:relative;overflow:hidden}
+.npi{flex:1 1 0;min-height:0;width:auto;max-width:100%;aspect-ratio:16/9;align-self:center;border-radius:22px;background:#000;box-shadow:0 18px 40px rgba(0,0,0,.5),0 0 0 1px var(--line);display:grid;place-items:center;font-size:44px;cursor:pointer;position:relative;overflow:hidden}
 .npi:before{content:'';position:absolute;inset:-24px;background:var(--npimg,none) center/cover no-repeat;filter:blur(22px) brightness(.45);transform:scale(1.1)}
 .npi i.npf{position:absolute;inset:0;background:var(--npimg,none) center/contain no-repeat;z-index:1}
 .npi span{position:relative;z-index:2}
+.npi:after{content:'';position:absolute;left:0;right:0;bottom:0;height:38%;background:linear-gradient(180deg,transparent,rgba(0,0,0,.6));z-index:1;pointer-events:none}
 .npi.has span{display:none}
-.npt b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:clamp(17px,3.4vh,22px);font-weight:800;line-height:1.3}
+.npt b{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;font-size:clamp(17px,3.4vh,22px);font-weight:800;line-height:1.3}
 .npt span{display:block;color:var(--soft);font-size:14px;font-weight:700;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .npbar{height:4px;border-radius:4px;background:rgba(255,255,255,.1);overflow:hidden;direction:ltr}
 .npbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ac2),var(--ac));box-shadow:0 0 8px var(--ac);transition:width 1s linear}
 .nptm{display:flex;justify-content:space-between;direction:ltr;font-size:12px;color:var(--soft);font-weight:700;margin-top:-4px}
-.npc{display:flex;gap:10px;justify-content:center;direction:ltr}
+.npc{display:flex;gap:10px;justify-content:center;align-items:center;direction:ltr}
+.npc .tm{flex:1;font-size:13px;color:var(--soft);font-weight:700}.npc .tm:last-child{text-align:right}
 .npc button{width:54px;height:48px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--txt);font-size:20px;cursor:pointer}
 .npc .pl{width:70px;background:linear-gradient(135deg,var(--ac),var(--ac2));color:#04121f;border:0}
 .npb span:last-child{max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -292,12 +294,15 @@ body,body .cd,body .dk,body .pn{transition:background .8s,color .8s}
 .cd[data-k=media]{transition:flex-basis .35s cubic-bezier(.2,.8,.2,1),transform .35s,opacity .35s,box-shadow .35s}
 .cd[data-k=media].sz-m{flex-basis:min(64vw,660px)}
 .cd[data-k=media].sz-l{flex-basis:min(86vw,920px)}
+.cd.sz-l .npv{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:1fr auto auto auto 1fr;column-gap:22px;row-gap:14px}
+.cd.sz-l .npi{grid-column:1;grid-row:1/6;height:100%;max-height:100%;max-width:54vw}
+.cd.sz-l .npt{grid-column:2;grid-row:2}.cd.sz-l .npbar{grid-column:2;grid-row:3}.cd.sz-l .npc{grid-column:2;grid-row:4;flex-wrap:wrap;gap:8px;row-gap:4px}.cd.sz-l .npc .tm{flex:0 0 calc(50% - 4px);order:-1}.cd.sz-l .npc button{width:48px}.cd.sz-l .npc .pl{width:62px}
+.cd.sz-l .npt b{-webkit-line-clamp:3}
 .msz{position:absolute;top:14px;left:16px;z-index:2;display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:rgba(255,255,255,.08);color:var(--txt);font-family:inherit;font-size:14px;font-weight:700;border-radius:999px;padding:7px 13px;cursor:pointer}
 .msz svg{font-size:17px;color:var(--ac)}
 body.day .msz{background:rgba(20,45,90,.06)}
-.npviz{display:block;width:100%;height:clamp(26px,6.5vh,46px);flex:none}
+.npviz{display:block;position:absolute;left:3%;right:3%;bottom:4px;width:94%;height:22%;z-index:2;pointer-events:none}
 .npviz[hidden]{display:none}
-.cd.sz-l .npviz{height:clamp(32px,8vh,58px)}
 /* ===== حجم الأيقونات ===== */
 :root{--is:1}
 .dk button svg{font-size:calc(26px * var(--is))}
@@ -428,11 +433,10 @@ body:not([data-gl=day]):not([data-gl=night]) .globe,body:not([data-gl=day]):not(
     <section class="cd" data-k="media">
       <h2 data-ic="music">الوسائط</h2><button class="msz" id="mSz"></button>
       <div class="npv" id="npV" hidden>
-        <div class="npi" id="npImg"><i class="npf"></i><span>▶️</span></div>
+        <div class="npi" id="npImg"><i class="npf"></i><span>▶️</span><canvas class="npviz" id="npViz"></canvas></div>
         <div class="npt"><b id="npT"></b><span id="npA"></span></div>
-        <canvas class="npviz" id="npViz"></canvas>
-        <div class="npbar"><i id="npP"></i></div><div class="nptm"><span id="npC">0:00</span><span id="npD">0:00</span></div>
-        <div class="npc"><button data-n="prev">⏮</button><button data-n="play" class="pl" id="npPl">⏸</button><button data-n="next">⏭</button><button data-n="open">⤢</button></div>
+        <div class="npbar"><i id="npP"></i></div>
+        <div class="npc"><span class="tm" id="npC">0:00</span><button data-n="prev">⏮</button><button data-n="play" class="pl" id="npPl">⏸</button><button data-n="next">⏭</button><button data-n="open">⤢</button><span class="tm" id="npD">0:00</span></div>
       </div>
       <div id="npIdle">
       <div class="art"><svg class="i"><use href="#i-music"/></svg></div>
