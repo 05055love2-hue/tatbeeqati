@@ -407,6 +407,21 @@ header.abar{box-shadow:0 1px 0 rgba(0,0,0,.04)}
 .contact .send{background:var(--grad);color:#fff;border:0;border-radius:999px;font:inherit;font-weight:800;font-size:16px;padding:12px 24px;cursor:pointer;box-shadow:0 8px 20px rgba(80,70,240,.25)}
 .contact .send:disabled{opacity:.5}
 .contact .msg{display:block;margin-top:8px;font-size:14px;color:var(--soft)}
+.order{margin-top:56px;border-radius:26px;padding:24px;scroll-margin-top:70px;background:linear-gradient(135deg,#0b1020,#1b1440);color:#fff;box-shadow:var(--sh1)}
+.order h2{margin:0 0 4px;font-size:28px}.order>p{color:#c9c6e8;margin:0 0 14px;font-size:15px}
+.order .price{display:inline-flex;align-items:baseline;gap:6px;background:rgba(255,255,255,.1);border-radius:16px;padding:8px 16px;margin-bottom:14px}
+.order .price b{font-size:30px}.order .price span{color:#c9c6e8;font-size:14px}
+.order ul{margin:0 0 16px;padding:0 20px;color:#e4e2f7;line-height:2;font-size:15px}
+.order input,.order select,.order textarea{width:100%;box-sizing:border-box;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:14px;color:#fff;font:inherit;font-size:15px;padding:11px 13px;margin-bottom:8px}
+.order select option{color:#000}.order input::placeholder,.order textarea::placeholder{color:#a9a6c8}
+.order textarea{min-height:90px;resize:vertical}
+.order .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}@media(max-width:520px){.order .two{grid-template-columns:1fr}}
+.order .send{background:var(--grad);color:#fff;border:0;border-radius:999px;font:inherit;font-weight:800;font-size:16px;padding:12px 24px;cursor:pointer}
+.order .send:disabled{opacity:.5}.order .msg{display:block;margin-top:8px;font-size:14px;color:#c9c6e8}
+.order .done{display:none;margin-top:14px;background:rgba(255,255,255,.08);border-radius:18px;padding:16px;line-height:1.9}
+.order .done.show{display:block}.order .done .num{font-size:22px;font-weight:800;letter-spacing:1px}
+.order .done a{display:inline-block;margin-top:8px;background:#34c759;color:#fff;text-decoration:none;font-weight:800;border-radius:999px;padding:11px 22px}
+.order small.sn{display:block;margin-top:12px;color:#a9a6c8;font-size:12.5px;line-height:1.8}
 .contact .or{margin-top:18px;padding-top:16px;border-top:1px solid rgba(0,0,0,.06);color:var(--soft);font-size:14px}
 .inbox{position:fixed;inset:0;z-index:11;background:#fff;overflow-y:auto;padding:20px 18px 60px;display:none}
 .inbox.show{display:block}
@@ -459,7 +474,7 @@ header.abar{box-shadow:0 1px 0 rgba(0,0,0,.04)}
 <div class="sheetbar" id="sheetbar"><button id="sheetBack">→ رجوع</button><b id="sheetTitle"></b></div>
 <div class="wrap">
   <header class="abar"><svg class="mark" width="34" height="34" viewBox="0 0 200 200" aria-label="شعار أبو نواف"><defs><linearGradient id="mkH" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a84ff"/><stop offset="1" stop-color="#8e44ff"/></linearGradient></defs><rect x="44" y="44" width="112" height="112" rx="26" transform="rotate(45 100 100)" fill="url(#mkH)"/><path d="M66 100 A34 34 0 0 0 134 100" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round"/><circle cx="100" cy="74" r="10" fill="#fff"/></svg><b>تطبيقاتي</b>
-    <nav><a href="#apps">التطبيقات</a><a href="#support">ادعم</a><a href="#contact">تواصل</a><a href="#about">عني</a><a href="https://www.tiktok.com/@azoozz1407" target="_blank" rel="noopener">تيك توك</a></nav></header>
+    <nav><a href="#apps">التطبيقات</a><a href="#order">اطلب</a><a href="#support">ادعم</a><a href="#contact">تواصل</a><a href="#about">عني</a><a href="https://www.tiktok.com/@azoozz1407" target="_blank" rel="noopener">تيك توك</a></nav></header>
 
   <div class="mainapp">
     <div class="mtag">التطبيق الأساسي</div>
@@ -1063,6 +1078,25 @@ header.abar{box-shadow:0 1px 0 rgba(0,0,0,.04)}
     </div>
   </section>
 
+  <!-- ===== اطلب تصميم واجهة سيارتك (نسخة 2.6) ===== -->
+  <section class="order" id="order">
+    <h2>🚗 اطلب واجهة سيارتك</h2>
+    <p>تطبيق واجهة لشاشة سيارتك، مصمم لك أنت: باسمك وشعار سيارتك وألوانك.</p>
+    <div class="price"><b>٥٠</b><span>ريال • تطبيق كامل جاهز للتثبيت</span></div>
+    <ul><li>تختار شكل من واجهاتي</li><li>أحط عليه اسمك وشعار سيارتك وألوانك</li><li>يوصلك التطبيق جاهز تركّبه على الشاشة</li></ul>
+    <div class="two"><input id="oName" maxlength="40" placeholder="اسمك"><input id="oReach" maxlength="80" placeholder="جوالك أو إيميلك (عشان أرسل لك)"></div>
+    <div class="two"><input id="oCar" maxlength="60" placeholder="نوع سيارتك وموديلها (مثل: كامري 2022)"><select id="oStyle"><option value="">الشكل اللي يعجبك</option><option>مشغّلي</option><option>سيارتي</option><option>دربي</option><option>لانشري</option><option>فخامة</option><option>ثيم هادي</option><option>ما أدري، اختر لي</option></select></div>
+    <div class="two"><input id="oTitle" maxlength="40" placeholder="الاسم اللي ينكتب على الشاشة"><input id="oColor" maxlength="40" placeholder="الألوان اللي تحبها (اختياري)"></div>
+    <textarea id="oNote" maxlength="500" placeholder="أي شي ثاني تبيه؟ مقاس الشاشة، فكرة معينة… (اختياري)"></textarea>
+    <button class="send" id="oSend" type="button">أرسل الطلب</button>
+    <span class="msg" id="oMsg"></span>
+    <div class="done" id="oDone">✅ وصلني طلبك! رقم طلبك:<div class="num" id="oNum"></div>
+      الخطوة الأخيرة: ادفع ٥٠ ريال واكتب رقم طلبك في الملاحظة، وأبدأ في تصميمك على طول.<br>
+      <a id="oPay" href="#order" target="_blank" rel="noopener">ادفع ٥٠ ريال ↗</a>
+      <div style="font-size:13px;color:#c9c6e8;margin-top:6px">يدعم مدى وApple Pay والفيزا • أو <a href="https://paypal.me/AbuNawafApps/50SAR" target="_blank" rel="noopener" style="background:none;padding:0;margin:0;color:#7fb8ff;font-weight:700">PayPal</a></div></div>
+    <small class="sn">أتواصل معك خلال يوم أو يومين عشان أرسل لك صورة التصميم قبل التسليم. لو عندك شعار أو صورة تبيها، أرسلها لي لما أتواصل معك.</small>
+  </section>
+
   <!-- ===== تواصل معي ===== -->
   <section class="contact" id="contact">
     <h2>💬 تواصل معي</h2>
@@ -1120,7 +1154,7 @@ header.abar{box-shadow:0 1px 0 rgba(0,0,0,.04)}
   <footer><svg class="mark fmark" width="40" height="40" viewBox="0 0 200 200" aria-label="شعار أبو نواف"><defs><linearGradient id="mkF" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a84ff"/><stop offset="1" stop-color="#8e44ff"/></linearGradient></defs><rect x="44" y="44" width="112" height="112" rx="26" transform="rotate(45 100 100)" fill="url(#mkF)"/><path d="M66 100 A34 34 0 0 0 134 100" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round"/><circle cx="100" cy="74" r="10" fill="#fff"/></svg>تطبيقاتي • ثيم هادي وشاشتي ومشغّلي وفصول السنة ومواعيد الصرف وحمّل • مجانية 💚
     <p style="margin:10px auto 0;max-width:640px;line-height:1.8">كل التطبيقات هنا من تطوير المبرمج أبو نواف، وهي مستقلة وغير تابعة لأي جهة حكومية أو شركة. ما تطلب كلمات مرور ولا بيانات بنكية، وما ترسل بياناتك لأي مكان. أسماء الخدمات المذكورة ملك لأصحابها.</p>
     <a class="ttfoot" href="https://www.tiktok.com/@azoozz1407" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#25F4EE" d="M33.5 6h-6v24.3a5.4 5.4 0 1 1-5.4-5.4c.6 0 1.1.1 1.6.2v-6.2a11.5 11.5 0 1 0 9.8 11.4V18.1a14 14 0 0 0 8.2 2.6v-6A8.3 8.3 0 0 1 33.5 6z" transform="translate(-1.2 -1.2)"/><path fill="#FE2C55" d="M33.5 6h-6v24.3a5.4 5.4 0 1 1-5.4-5.4c.6 0 1.1.1 1.6.2v-6.2a11.5 11.5 0 1 0 9.8 11.4V18.1a14 14 0 0 0 8.2 2.6v-6A8.3 8.3 0 0 1 33.5 6z" transform="translate(1.2 1.2)"/><path fill="#fff" d="M33.5 6h-6v24.3a5.4 5.4 0 1 1-5.4-5.4c.6 0 1.1.1 1.6.2v-6.2a11.5 11.5 0 1 0 9.8 11.4V18.1a14 14 0 0 0 8.2 2.6v-6A8.3 8.3 0 0 1 33.5 6z"/></svg>@azoozz1407</a>
-    <p style="margin:12px 0 0;font-weight:800;color:var(--text)">© 2026 جميع الحقوق محفوظة — المبرمج أبو نواف • نسخة الموقع 2.5</p>
+    <p style="margin:12px 0 0;font-weight:800;color:var(--text)">© 2026 جميع الحقوق محفوظة — المبرمج أبو نواف • نسخة الموقع 2.6</p>
     <a href="#inbox" style="display:inline-block;margin-top:10px;font-size:12.5px;color:var(--soft);text-decoration:none">📥 صندوق الرسائل</a></footer>
 </div>
 <div class="inbox" id="inbox"><div class="in">
@@ -1961,10 +1995,31 @@ els.forEach(function(el){el.classList.add('rise');io.observe(el)});
       .catch(function(){cm.textContent='تأكد من الإنترنت وجرّب مرة ثانية'}).then(function(){cs.disabled=false});
   };
 
+  /* --- طلب تصميم واجهة سيارة (نسخة 2.6) --- */
+  (function(){
+    var v=function(i){return document.getElementById(i).value.trim()},os=document.getElementById('oSend'),om=document.getElementById('oMsg');
+    document.getElementById('oPay').href='https://creators.sa/abdulaziz1407';
+    os.onclick=function(){
+      if(!v('oName')||!v('oReach')||!v('oCar')){om.textContent='اكتب اسمك وطريقة التواصل ونوع سيارتك ✍️';return}
+      var num='AN-'+Date.now().toString(36).slice(-5).toUpperCase();
+      var text='طلب رقم: '+num+'\nالسيارة: '+v('oCar')+'\nالشكل: '+(v('oStyle')||'—')+'\nالاسم على الشاشة: '+(v('oTitle')||'—')+'\nالألوان: '+(v('oColor')||'—')+'\nملاحظات: '+(v('oNote')||'—');
+      os.disabled=true;om.textContent='جاري الإرسال…';
+      fetch(BASE+'/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({kind:'order',name:v('oName'),reach:v('oReach'),text:text})})
+        .then(function(r){return r.json()}).then(function(d){
+          if(!d.ok){om.textContent=({slow:'أرسلت طلبات كثيرة، جرّب بعد ساعة','no-db':'الخدمة تتجهز، جرّب بعد شوي'})[d.error]||'صار خطأ، جرّب مرة ثانية';return}
+          // نسخة من الطلب على إيميل أبو نواف
+          fetch('https://formsubmit.co/ajax/05055love80@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+            body:JSON.stringify({_subject:'🛒 طلب تصميم جديد '+num,_template:'table',_captcha:'false','رقم الطلب':num,'الاسم':v('oName'),'التواصل':v('oReach'),'السيارة':v('oCar'),'الشكل':v('oStyle')||'—','الاسم على الشاشة':v('oTitle')||'—','الألوان':v('oColor')||'—','ملاحظات':v('oNote')||'—'})}).catch(function(){});
+          om.textContent='';document.getElementById('oNum').textContent=num;document.getElementById('oDone').classList.add('show');
+          ['oCar','oTitle','oColor','oNote'].forEach(function(i){document.getElementById(i).value=''});
+        }).catch(function(){om.textContent='تأكد من الإنترنت وجرّب مرة ثانية'}).then(function(){os.disabled=false});
+    };
+  })();
+
   /* --- صندوق الرسائل لأبو نواف: tatbeeqati-sa.pages.dev/#inbox --- */
   var ib=document.getElementById('inbox'),code='';
   try{code=localStorage.getItem('inCode')||''}catch(e){}
-  var KN={idea:'💡 اقتراح',bug:'🐞 مشكلة',other:'💬 رسالة'};
+  var KN={idea:'💡 اقتراح',bug:'🐞 مشكلة',other:'💬 رسالة',order:'🛒 طلب تصميم ٥٠ ريال'};
   function appName(id){var a=grid.querySelector('a[href="#'+id+'"] b');return a?a.textContent:''}
   function loadIn(){
     var note=document.getElementById('inNote'),L=document.getElementById('inList');note.textContent='جاري الفتح…';

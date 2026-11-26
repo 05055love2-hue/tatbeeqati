@@ -1,7 +1,7 @@
 // رسائل «تواصل معي» في موقع تطبيقاتي — برمجة أبو نواف
 // الزائر يرسل اقتراح أو مشكلة، وأبو نواف يقرأها من صفحة #inbox بالرمز السري
 const CODE_HASH = 'b5db82f43b9b4a2495780f003f2c4f5b523fffb3d22abc17e73e96b9e829ae46';
-const KINDS = ['idea', 'bug', 'other'];
+const KINDS = ['idea', 'bug', 'other', 'order'];
 // تنبيه على جوال أبو نواف (تطبيق ntfy) — بدون محتوى الرسالة، بس إنه وصل شي جديد
 const NTFY_TOPIC = 'abunawaf-vdytru2gzu';
 function notify(ctx, title, message) {
@@ -54,7 +54,7 @@ export async function onRequestPost(ctx) {
   const cc = String((request.cf && request.cf.country) || '').slice(0, 2);
   await env.DB.prepare('INSERT INTO messages (kind, app, name, reach, body, cc, ip, t) VALUES (?,?,?,?,?,?,?,?)')
     .bind(kind, clean(b.app, 30), clean(b.name, 40) || 'زائر', clean(b.reach, 80), body, cc, ip, now).run();
-  notify(ctx, 'وصلتك رسالة جديدة 📩', ({ idea: 'اقتراح جديد', bug: 'بلاغ عن مشكلة', other: 'رسالة جديدة' })[kind] + ' في موقع تطبيقاتي — اضغط عشان تقرأها');
+  notify(ctx, 'وصلتك رسالة جديدة 📩', ({ idea: 'اقتراح جديد', bug: 'بلاغ عن مشكلة', other: 'رسالة جديدة', order: '🛒 طلب تصميم جديد بـ٥٠ ريال' })[kind] + ' في موقع تطبيقاتي — اضغط عشان تقرأها');
   return json({ ok: true });
 }
 
