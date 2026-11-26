@@ -6,7 +6,7 @@ const CARB=__BRANDS__;
 const K='carLogo',get=()=>{try{return localStorage.getItem(K)||''}catch(e){return ''}},put=v=>{try{localStorage.setItem(K,v)}catch(e){}};
 let all=false;
 function draw(){const v=get(),b=CARB.find(x=>x[0]===v);
-  document.querySelectorAll('[data-clg]').forEach(e=>{e.innerHTML=b?'<img src="logos/'+b[0]+'" alt="">':'';e.classList.toggle('on',!!b);e.title=b?b[1]:''});
+  document.querySelectorAll('[data-clg]').forEach(e=>{e.innerHTML=b?'<img src="logos/'+b[0]+'"'+(b[3]?' data-lf="'+b[3]+'"':'')+' alt="">':'';e.classList.toggle('on',!!b);e.title=b?b[1]:''});
   document.body.classList.toggle('has-clg',!!b);}
 function grid(){const box=document.getElementById('clgBox');if(!box)return;
   if(!box.dataset.ok){box.dataset.ok=1;box.innerHTML='<input class="clg-q" placeholder="🔍 دوّر على الماركة… مثل: تويوتا أو Toyota" autocomplete="off"><div class="clg-grid"></div><button class="clg-more" type="button">اعرض كل الماركات (184)</button>';
@@ -18,7 +18,7 @@ function grid(){const box=document.getElementById('clgBox');if(!box)return;
   const add=(k,html,name)=>{const x=document.createElement('button');x.type='button';x.className='clg-it'+(k===cur?' on':'');x.innerHTML=html+'<small></small>';x.lastChild.textContent=name;
     x.onclick=()=>{put(k);draw();grid();};G.appendChild(x)};
   if(!q)add('','<i class="clg-badge clg-none">✕</i>','بدون');
-  L.forEach(b=>add(b[0],'<i class="clg-badge on"><img loading="lazy" src="logos/'+b[0]+'" alt=""></i>',b[1]));
+  L.forEach(b=>add(b[0],'<i class="clg-badge on"><img loading="lazy" src="logos/'+b[0]+'"'+(b[3]?' data-lf="'+b[3]+'"':'')+' alt=""></i>',b[1]));
   if(!G.children.length)G.innerHTML='<p class="clg-empty">ما لقيت هالماركة، جرّب تكتب اسمها بالإنجليزي</p>';}
 window.carLogoDraw=draw;window.carLogoGrid=grid;
 const go=()=>{draw();grid();

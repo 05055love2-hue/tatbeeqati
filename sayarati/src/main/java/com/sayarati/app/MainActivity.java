@@ -99,7 +99,7 @@ public class MainActivity extends Activity {
                 String path = request.getUrl().getPath();
                 if (path == null || path.equals("/") || path.isEmpty()) path = "/index.html";
                 path = path.substring(1);
-                String mime = path.endsWith(".html") ? "text/html" : "application/octet-stream";
+                String mime = path.endsWith(".svg") ? "image/svg+xml" : path.endsWith(".png") ? "image/png" : path.endsWith(".html") ? "text/html" : "application/octet-stream";
                 try {
                     return new WebResourceResponse(mime, "UTF-8", getAssets().open(path));
                 } catch (Exception e) {

@@ -129,7 +129,7 @@ public class MainActivity extends Activity {
                         return new WebResourceResponse("text/plain", "UTF-8", 404, "Not Found", null, null);
                     }
                 }
-                String mime = path.endsWith(".html") ? "text/html"
+                String mime = path.endsWith(".svg") ? "image/svg+xml" : path.endsWith(".png") ? "image/png" : path.endsWith(".html") ? "text/html"
                         : path.endsWith(".jpg") ? "image/jpeg"
                         : path.endsWith(".png") ? "image/png" : "application/octet-stream";
                 try {

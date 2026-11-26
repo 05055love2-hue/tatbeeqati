@@ -95,7 +95,7 @@ public class MainActivity extends Activity implements LocationListener {
                 String path = request.getUrl().getPath();
                 if (path == null || path.equals("/") || path.isEmpty()) path = "/index.html";
                 path = path.substring(1);
-                String mime = path.endsWith(".html") ? "text/html" : path.endsWith(".ttf") ? "font/ttf" : "application/octet-stream";
+                String mime = path.endsWith(".svg") ? "image/svg+xml" : path.endsWith(".png") ? "image/png" : path.endsWith(".html") ? "text/html" : path.endsWith(".ttf") ? "font/ttf" : "application/octet-stream";
                 try {
                     WebResourceResponse r = new WebResourceResponse(mime, mime.startsWith("text") ? "UTF-8" : null, getAssets().open(path));
                     r.setResponseHeaders(java.util.Collections.singletonMap("Access-Control-Allow-Origin", "*"));
