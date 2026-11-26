@@ -1,6 +1,6 @@
 # يجيب شعارات ماركات السيارات من ويكيميديا كومنز (وقت التشغيل على GitHub) — برمجة أبو نواف
 # يحفظ كل شعار PNG بخلفية شفافة + صورة معاينة + قائمة بمصدر كل ملف
-import json, os, sys, urllib.request, urllib.parse
+import json, os, sys, time, re, urllib.request, urllib.parse
 from PIL import Image, ImageDraw
 BRANDS = {
  'toyota':'Toyota','lexus':'Lexus','nissan':'Nissan','infiniti':'Infiniti','hyundai':'Hyundai','kia':'Kia',
@@ -13,21 +13,32 @@ BRANDS = {
 }
 UA = {'User-Agent': 'tatbeeqati-logos/1.0 (github.com/05055love2-hue/tatbeeqati)'}
 API = 'https://commons.wikimedia.org/w/api.php?'
+def get(url):
+    for i in range(6):
+        try: return urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=40).read()
+        except urllib.error.HTTPError as e:
+            if e.code != 429: raise
+            time.sleep(5*(i+1))
+    raise Exception('429 بعد كذا محاولة')
 def api(**q):
-    q.update(format='json')
-    return json.load(urllib.request.urlopen(urllib.request.Request(API + urllib.parse.urlencode(q), headers=UA), timeout=30))
+    q.update(format='json'); time.sleep(1)
+    return json.loads(get(API + urllib.parse.urlencode(q)))
+BAD = re.compile(r'prius|dealer|racing|team|f1|wordmark|text|old|19\d\d|200\d|emblem.*(black|white)|sticker|badge', re.I)
+def score(t, name):
+    b = name.split()[0].lower(); tl = t.lower()
+    return (b not in tl, bool(BAD.search(tl)), len(t))
 out = sys.argv[1] if len(sys.argv) > 1 else 'logos'
 os.makedirs(out, exist_ok=True)
 src = {}
 for key, name in BRANDS.items():
     try:
         r = api(action='query', list='search', srnamespace=6, srlimit=10, srsearch=f'intitle:"{name.split()[0]}" intitle:logo filetype:drawing')
-        titles = [h['title'] for h in r['query']['search'] if h['title'].lower().endswith('.svg')]
+        titles = sorted([h['title'] for h in r['query']['search'] if h['title'].lower().endswith('.svg')], key=lambda t: score(t, name))
         if not titles: print('none', key); continue
         t = titles[0]
-        ii = api(action='query', titles=t, prop='imageinfo', iiprop='url|extmetadata', iiurlwidth=512)
+        ii = api(action='query', titles=t, prop='imageinfo', iiprop='url|extmetadata', iiurlwidth=500)
         info = list(ii['query']['pages'].values())[0]['imageinfo'][0]
-        data = urllib.request.urlopen(urllib.request.Request(info['thumburl'], headers=UA), timeout=30).read()
+        time.sleep(2); data = get(info['thumburl'])
         open(f'{out}/{key}.png', 'wb').write(data)
         lic = info.get('extmetadata', {}).get('LicenseShortName', {}).get('value', '')
         src[key] = {'name': name, 'file': t, 'license': lic, 'others': titles[1:5]}
