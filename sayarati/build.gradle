@@ -10,8 +10,8 @@ android {
         applicationId "com.sayarati.app"
         minSdk 21
         targetSdk 34
-        versionCode 28
-        versionName "3.26"
+        versionCode 29
+        versionName "3.27"
     }
 
     signingConfigs {

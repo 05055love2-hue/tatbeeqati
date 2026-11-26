@@ -21,6 +21,8 @@ jobs:
           curl -fsSL -o app/src/main/assets/lights.png $T/earth_lights_2048.png
           cp app/src/main/assets/earth.jpg app/src/main/assets/lights.png sayarati/src/main/assets/
           cp app/src/main/assets/earth.jpg app/src/main/assets/lights.png fakhama/src/main/assets/
+          # شعارات ماركات السيارات: نسخة وحدة في فخامة، تنسخ لباقي لانشرات السيارة
+          for m in app ytcar sayarati darbi lanshari; do cp -r fakhama/src/main/assets/logos $m/src/main/assets/; done
           ls -la app/src/main/assets
 
       - name: Arabic fonts for watsy cards

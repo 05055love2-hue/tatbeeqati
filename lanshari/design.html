@@ -65,6 +65,7 @@ body{font-family:'Segoe UI',Tahoma,sans-serif;background:#0a0e1a;color:#e8eaf0;o
 .theme-card.active{border-color:#4f8cff;box-shadow:0 0 20px rgba(79,140,255,.25)}
 .theme-card .theme-badge{position:absolute;top:8px;left:8px;padding:2px 10px;border-radius:6px;font-size:11px;font-weight:700;background:rgba(79,140,255,.8);color:#fff;display:none}
 .theme-card.active .theme-badge{display:block}
+.lnclg{width:58px;padding:8px;margin:0 auto 10px}
 </style>
 </head>
 <body>
@@ -193,7 +194,7 @@ function ytWidget(full){
 function clockWidget(large){
   const fs=large?'96px':'72px';
   return `<div class="glass flex-1 flex flex-col items-center justify-center p-4" style="border-radius:18px;">
-  <div id="clock-time" style="font-size:${fs};font-weight:900;letter-spacing:-2px;line-height:1;background:linear-gradient(135deg,#fff,#94a3b8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-variant-numeric:tabular-nums;">12:00</div>
+  <i class="clg-badge lnclg" data-clg></i><div id="clock-time" style="font-size:${fs};font-weight:900;letter-spacing:-2px;line-height:1;background:linear-gradient(135deg,#fff,#94a3b8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-variant-numeric:tabular-nums;">12:00</div>
   <div id="clock-seconds" style="font-size:28px;font-weight:600;color:#4f8cff;font-variant-numeric:tabular-nums;">00</div>
   <span id="clock-ampm" style="font-size:18px;font-weight:700;color:#4f8cff;margin-top:6px;">م</span>
   <div class="mu" style="margin-top:10px;font-size:16px;font-weight:600;" id="date-display"></div>
@@ -247,7 +248,7 @@ function buildSport(){
     <!-- Right: Time + Mini Player -->
     <div class="flex flex-col gap-3" style="width:220px;">
       <div class="glass flex flex-col items-center justify-center p-3" style="border-radius:18px;flex:1;">
-        <div id="clock-time" style="font-size:52px;font-weight:900;letter-spacing:-2px;line-height:1;background:linear-gradient(135deg,#fff,#94a3b8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-variant-numeric:tabular-nums;">12:00</div>
+        <i class="clg-badge lnclg" data-clg></i><div id="clock-time" style="font-size:52px;font-weight:900;letter-spacing:-2px;line-height:1;background:linear-gradient(135deg,#fff,#94a3b8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-variant-numeric:tabular-nums;">12:00</div>
         <div class="flex items-center gap-2 mt-1"><span id="clock-seconds" style="font-size:22px;font-weight:600;color:#ef4444;">00</span><span id="clock-ampm" style="font-size:16px;font-weight:700;color:#ef4444;">م</span></div>
         <div class="mu" style="font-size:13px;font-weight:600;margin-top:6px;" id="date-display"></div>
       </div>
@@ -269,7 +270,7 @@ function buildSport(){
 function buildMinimal(){
   return topBar()+`<div class="flex-1 flex items-center justify-center">
     <div style="text-align:center;">
-      <div id="clock-time" style="font-size:120px;font-weight:900;letter-spacing:-4px;line-height:1;background:linear-gradient(135deg,#fff,#64748b);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-variant-numeric:tabular-nums;">12:00</div>
+      <i class="clg-badge lnclg" data-clg></i><div id="clock-time" style="font-size:120px;font-weight:900;letter-spacing:-4px;line-height:1;background:linear-gradient(135deg,#fff,#64748b);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-variant-numeric:tabular-nums;">12:00</div>
       <div class="flex items-center justify-center gap-4 mt-2">
         <span id="clock-seconds" style="font-size:32px;font-weight:600;color:#4f8cff;">00</span>
         <span id="clock-ampm" style="font-size:24px;font-weight:700;color:#4f8cff;">م</span>
@@ -296,7 +297,7 @@ function buildModern(){
       <div class="flex gap-3" style="flex:1;">
         <!-- Clock Card -->
         <div class="glass flex-1 flex flex-col items-center justify-center p-4" style="border-radius:18px;">
-          <div id="clock-time" style="font-size:56px;font-weight:900;letter-spacing:-2px;line-height:1;background:linear-gradient(135deg,#fff,#94a3b8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-variant-numeric:tabular-nums;">12:00</div>
+          <i class="clg-badge lnclg" data-clg></i><div id="clock-time" style="font-size:56px;font-weight:900;letter-spacing:-2px;line-height:1;background:linear-gradient(135deg,#fff,#94a3b8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-variant-numeric:tabular-nums;">12:00</div>
           <div class="flex items-center gap-2 mt-1"><span id="clock-seconds" style="font-size:20px;font-weight:600;color:#4f8cff;">00</span><span id="clock-ampm" style="font-size:16px;font-weight:700;color:#4f8cff;">م</span></div>
           <div class="mu" style="font-size:13px;font-weight:600;margin-top:8px;" id="date-display"></div>
         </div>
@@ -359,7 +360,7 @@ function buildLuxury(){
     <!-- Right: Clock gold-styled -->
     <div class="flex flex-col gap-3" style="width:280px;">
       <div class="flex-1 flex flex-col items-center justify-center p-4" style="border-radius:18px;background:${gc2}.03);border:1px solid ${gc2}.1);backdrop-filter:blur(20px);">
-        <div id="clock-time" style="font-size:72px;font-weight:900;letter-spacing:-2px;line-height:1;background:linear-gradient(135deg,${gc},#f5e6b8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-variant-numeric:tabular-nums;">12:00</div>
+        <i class="clg-badge lnclg" data-clg></i><div id="clock-time" style="font-size:72px;font-weight:900;letter-spacing:-2px;line-height:1;background:linear-gradient(135deg,${gc},#f5e6b8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-variant-numeric:tabular-nums;">12:00</div>
         <div id="clock-seconds" style="font-size:28px;font-weight:600;color:${gc};">00</div>
         <span id="clock-ampm" style="font-size:18px;font-weight:700;color:${gc};margin-top:6px;">م</span>
         <div style="margin-top:10px;font-size:16px;font-weight:600;color:${gc2}.5);" id="date-display"></div>
@@ -458,7 +459,8 @@ function stTab(el,t){document.querySelectorAll('#st-tabs .tb').forEach(b=>b.clas
 function pDisp(){
   const wps=[{bg:'linear-gradient(135deg,#0a0e1a,#111827)',l:'داكن كلاسيكي'},{bg:'linear-gradient(135deg,#0f172a,#1e293b)',l:'أزرق داكن'},{bg:'linear-gradient(135deg,#1a0a2e,#2d1b69)',l:'بنفسجي'},{bg:'linear-gradient(135deg,#0a1a0e,#1b4332)',l:'أخضر'},{bg:'linear-gradient(135deg,#1a0a0a,#4a1010)',l:'أحمر'},{bg:'linear-gradient(135deg,#0a1520,#1e3a5f)',l:'محيطي'}];
   const cls=['#4f8cff','#a855f7','#22c55e','#ef4444','#f59e0b','#ec4899','#06b6d4','#f97316'];
-  return `<div class="glass-sm mb-4 overflow-hidden"><div class="px-4 py-3" style="border-bottom:1px solid rgba(255,255,255,.06);font-weight:700;font-size:14px;">💡 السطوع</div>
+  return `<div class="glass-sm mb-4 overflow-hidden"><div class="px-4 py-3" style="border-bottom:1px solid rgba(255,255,255,.06);font-weight:700;font-size:14px;">🚘 ماركة سيارتك <span class="mu" style="font-weight:400;font-size:12px">— اختر شعار سيارتك من 184 ماركة، ويطلع فوق الساعة</span></div><div style="padding:14px 16px"><div id="clgBox"></div></div></div>
+  <div class="glass-sm mb-4 overflow-hidden"><div class="px-4 py-3" style="border-bottom:1px solid rgba(255,255,255,.06);font-weight:700;font-size:14px;">💡 السطوع</div>
   <div class="sr"><div><div style="font-weight:600;">مستوى السطوع</div><div class="mu" style="font-size:12px;">تحكم بسطوع الشاشة</div></div>
     <div class="flex items-center gap-3" style="min-width:160px;"><input type="range" class="si-inp" min="10" max="100" value="${SS.brightness}" oninput="SS.brightness=this.value;document.getElementById('brv').textContent=this.value+'%'"/><span id="brv" style="font-size:13px;font-weight:600;min-width:36px;text-align:center;">${SS.brightness}%</span></div></div>
   <div class="sr"><div><div style="font-weight:600;">سطوع تلقائي</div></div><div class="tg ${SS.autoBrightness?'on':''}" onclick="this.classList.toggle('on')"></div></div>

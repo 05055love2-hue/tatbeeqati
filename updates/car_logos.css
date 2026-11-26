@@ -1,0 +1,14 @@
+.clg-badge{display:none;place-items:center;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#d9dde6);padding:.6em;box-sizing:border-box;box-shadow:0 0 0 2px rgba(255,255,255,.35),0 6px 18px rgba(0,0,0,.4);font-style:normal;flex:none}
+.clg-badge.on{display:grid}
+.clg-badge img{width:100%;height:100%;object-fit:contain;display:block}
+.clg-q{width:100%;box-sizing:border-box;min-height:46px;padding:0 14px;margin:0 0 10px;border-radius:14px;border:1px solid rgba(128,128,128,.35);background:rgba(128,128,128,.10);color:inherit;font:inherit;font-size:15px}
+.clg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px}
+.clg-it{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 6px;border-radius:16px;border:2px solid rgba(128,128,128,.28);background:rgba(128,128,128,.07);color:inherit;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.clg-it .clg-badge{display:grid;width:54px;height:54px;padding:9px;font-size:0}
+.clg-it .clg-none{background:rgba(128,128,128,.18);box-shadow:none;font-size:22px;color:inherit}
+.clg-it small{font-size:12px;font-weight:700;line-height:1.2;text-align:center}
+.clg-it.on{border-color:var(--ac,var(--accent,#3b82f6));box-shadow:0 0 0 2px color-mix(in srgb,var(--ac,var(--accent,#3b82f6)) 40%,transparent)}
+.clg-it.on::after{content:'✓';position:absolute;top:5px;left:7px;width:20px;height:20px;border-radius:50%;background:var(--ac,var(--accent,#3b82f6));color:#fff;font-size:12px;font-weight:900;display:grid;place-items:center}
+.clg-more{width:100%;margin-top:10px;min-height:46px;border-radius:14px;border:1px dashed rgba(128,128,128,.5);background:transparent;color:inherit;font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.clg-more[hidden]{display:none}
+.clg-empty{grid-column:1/-1;opacity:.8;margin:6px 0}

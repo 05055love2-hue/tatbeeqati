@@ -70,7 +70,9 @@ body.T-day .card{box-shadow:0 6px 24px rgba(15,23,42,.08)}
 .cb:active{transform:scale(.93)}
 /* ===== الجهة الثانية ===== */
 .side{grid-row:1;grid-column:1;display:flex;flex-direction:column;gap:14px;min-height:0}
-.clock{padding:clamp(8px,2vh,16px) 16px;text-align:center}
+.clock{padding:clamp(8px,2vh,16px) 16px;text-align:center;position:relative}
+.ytclg{position:absolute;bottom:clamp(8px,2vh,16px);left:14px;width:min(9vh,50px);padding:7px}
+.has-clg .clock .wx{padding-left:min(9vh,50px)}
 .time{font-size:min(7vw,15vh);font-weight:900;line-height:1;letter-spacing:1px;direction:ltr;font-variant-numeric:tabular-nums}
 .time .ap{font-size:.3em;color:var(--ac);margin-left:6px;vertical-align:top}
 .time .col{color:var(--ac);animation:bl 1s steps(2) infinite}
@@ -316,7 +318,21 @@ body.noSt .spd{top:6px;height:auto;background:rgba(0,0,0,.45);padding:4px 12px;b
 .ab-upd{display:block;width:100%;max-width:380px;margin:14px auto 0;height:52px;border:none;border-radius:16px;background:#3b82f6;color:#fff;font:inherit;font-size:17px;font-weight:700;cursor:pointer}
 /* لما تطلع لتطبيق ثاني: نوقف الحركة عشان ما تثقّل الشاشة */
 .bg-paused *,.bg-paused *::before,.bg-paused *::after{animation-play-state:paused!important}
-</style>
+/*CLG*/.clg-badge{display:none;place-items:center;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#d9dde6);padding:.6em;box-sizing:border-box;box-shadow:0 0 0 2px rgba(255,255,255,.35),0 6px 18px rgba(0,0,0,.4);font-style:normal;flex:none}
+.clg-badge.on{display:grid}
+.clg-badge img{width:100%;height:100%;object-fit:contain;display:block}
+.clg-q{width:100%;box-sizing:border-box;min-height:46px;padding:0 14px;margin:0 0 10px;border-radius:14px;border:1px solid rgba(128,128,128,.35);background:rgba(128,128,128,.10);color:inherit;font:inherit;font-size:15px}
+.clg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px}
+.clg-it{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 6px;border-radius:16px;border:2px solid rgba(128,128,128,.28);background:rgba(128,128,128,.07);color:inherit;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.clg-it .clg-badge{display:grid;width:54px;height:54px;padding:9px;font-size:0}
+.clg-it .clg-none{background:rgba(128,128,128,.18);box-shadow:none;font-size:22px;color:inherit}
+.clg-it small{font-size:12px;font-weight:700;line-height:1.2;text-align:center}
+.clg-it.on{border-color:var(--ac,var(--accent,#3b82f6));box-shadow:0 0 0 2px color-mix(in srgb,var(--ac,var(--accent,#3b82f6)) 40%,transparent)}
+.clg-it.on::after{content:'✓';position:absolute;top:5px;left:7px;width:20px;height:20px;border-radius:50%;background:var(--ac,var(--accent,#3b82f6));color:#fff;font-size:12px;font-weight:900;display:grid;place-items:center}
+.clg-more{width:100%;margin-top:10px;min-height:46px;border-radius:14px;border:1px dashed rgba(128,128,128,.5);background:transparent;color:inherit;font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.clg-more[hidden]{display:none}
+.clg-empty{grid-column:1/-1;opacity:.8;margin:6px 0}
+/*/CLG*/</style>
 <style id="liteCss">html.lite *,html.lite *:before,html.lite *:after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}</style>
 <script>
 /* ⚡ الوضع الخفيف: يشيل الضبابية ويوقف الحركات الزخرفية اللي تشتغل بدون توقف — برمجة أبو نواف */
@@ -384,6 +400,7 @@ body.noSt .spd{top:6px;height:auto;background:rgba(0,0,0,.45);padding:4px 12px;b
 
   <aside class="side">
     <div class="clock card">
+      <i class="clg-badge ytclg" data-clg></i>
       <div class="time" id="time"></div>
       <div class="date" id="date"></div>
       <div class="hij" id="hij"></div>
@@ -465,6 +482,7 @@ body.noSt .spd{top:6px;height:auto;background:rgba(0,0,0,.45);padding:4px 12px;b
   </section>
   <section data-sp="car">
     <h2>السيارة</h2>
+    <div class="grp"><h4>🚘 ماركة سيارتك</h4><p class="hint2">اختر شعار سيارتك من 184 ماركة، ويطلع جنب الساعة</p><div id="clgBox"></div></div>
     <div class="grp"><h4>صيانتي</h4><p class="hint2" id="mtSum">—</p><div class="row"><button class="opt mt-btn" onclick="closeOvs();mtOpen()">🔧 افتح صيانتي</button></div></div>
     <div class="grp"><h4>عداد السرعة</h4><p class="hint2">يطلع فوق في نص الشاشة، ويقرأ السرعة من الـ GPS</p><div class="row" id="spRow"></div>
       <h4 style="margin-top:14px">تنبيه إذا زادت السرعة عن</h4><div class="row" id="spLim"></div></div>
@@ -1662,5 +1680,35 @@ $('toolOv').onclick=e=>{if(e.target.id==='toolOv')$('toolOv').classList.remove('
 })();
 </script>
 <!--NEW-END-->
+
+<script id="clgJs">/* شعار ماركة السيارة — نفس الكود ينحط في كل لانشرات السيارة
+   يحتاج: عنصر <i class="clg-badge" data-clg></i> في الشاشة، و <div id="clgBox"></div> في الإعدادات
+   والصور في مجلد logos/ (تنسخ وقت البناء) */
+(function(){
+const CARB=[["toyota-logo.svg","تويوتا","Toyota"],["lexus-logo.png","لكزس","Lexus"],["nissan-logo.svg","نيسان","Nissan"],["hyundai-logo.svg","هيونداي","Hyundai"],["kia-logo.svg","كيا","Kia"],["gmc-logo.png","جمس","GMC"],["chevrolet-logo.png","شفروليه","Chevrolet"],["ford-logo.png","فورد","Ford"],["mercedes-benz-logo.svg","مرسيدس","Mercedes-Benz"],["bmw-logo.svg","بي إم دبليو","BMW"],["honda-logo.png","هوندا","Honda"],["mazda-logo.svg","مازدا","Mazda"],["mitsubishi-logo.svg","ميتسوبيشي","Mitsubishi"],["isuzu-logo.svg","إيسوزو","Isuzu"],["land-rover-logo.svg","لاند روفر","Land Rover"],["jeep-logo.svg","جيب","Jeep"],["dodge-logo.png","دودج","Dodge"],["cadillac-logo.png","كاديلاك","Cadillac"],["genesis-logo.svg","جينيسيس","Genesis"],["changan-logo.png","شانجان","ChangAn"],["geely-logo.svg","جيلي","Geely"],["mg-logo.png","إم جي","MG"],["chery-logo.png","شيري","Chery"],["haval-logo.png","هافال","Haval"],["jetour-logo.svg","جيتور","Jetour"],["audi-logo.svg","أودي","Audi"],["porsche-logo.svg","بورش","Porsche"],["volkswagen-logo.svg","فولكس واجن","Volkswagen"],["infiniti-logo.svg","إنفينيتي","Infiniti"],["lincoln-logo.svg","لينكون","Lincoln"],["chrysler-logo.svg","كرايسلر","Chrysler"],["ram-logo.svg","رام","RAM"],["tesla-logo.svg","تسلا","Tesla"],["byd-logo.svg","بي واي دي","BYD"],["suzuki-logo.svg","سوزوكي","Suzuki"],["subaru-logo.png","سوبارو","Subaru"],["volvo-logo.svg","فولفو","Volvo"],["peugeot-logo.svg","بيجو","Peugeot"],["renault-logo.svg","رينو","Renault"],["bentley-logo.svg","بنتلي","Bentley"],["rolls-royce-logo.svg","رولز رويس","Rolls-Royce"],["ferrari-logo.svg","فيراري","Ferrari"],["lamborghini-logo.png","لامبورغيني","Lamborghini"],["maserati-logo.png","مازيراتي","Maserati"],["jaguar-logo.svg","جاكوار","Jaguar"],["hongqi-logo.png","هونشي","Hongqi"],["omoda-logo.png","أومودا","Omoda"],["mini-logo.svg","ميني","Mini"],["lucid-logo.png","لوسيد","Lucid"],["aito-logo.svg","AITO","AITO"],["abarth-logo.svg","Abarth","Abarth"],["acura-logo.svg","Acura","Acura"],["aion-logo.svg","Aion","Aion"],["aiways-logo.svg","Aiways","Aiways"],["aixam-logo.svg","Aixam","Aixam"],["alfa-romeo-logo.svg","Alfa Romeo","Alfa Romeo"],["alpina-logo.svg","Alpina","Alpina"],["alpine-logo.svg","Alpine","Alpine"],["ariel-logo.svg","Ariel","Ariel"],["aro-logo.svg","Aro","Aro"],["aston-martin-logo.svg","Aston Martin","Aston Martin"],["austin-logo.svg","Austin","Austin"],["autobianchi-logo.svg","Autobianchi","Autobianchi"],["avatr-logo.svg","Avatr","Avatr"],["bac-logo.svg","BAC","BAC"],["baic-logo.svg","BAIC","BAIC"],["baw-logo.svg","BAW","BAW"],["bertone-logo.svg","Bertone","Bertone"],["bollinger-logo.svg","Bollinger","Bollinger"],["brabham-logo.svg","Brabham","Brabham"],["brilliance-logo.png","Brilliance","Brilliance"],["bugatti-logo.svg","Bugatti","Bugatti"],["buick-logo.png","Buick","Buick"],["callaway-logo.svg","Callaway","Callaway"],["caterham-logo.svg","Caterham","Caterham"],["citroen-logo.svg","Citroen","Citroen"],["cupra-logo.svg","Cupra","Cupra"],["dfsk-logo.svg","DFSK","DFSK"],["ds-logo.svg","DS","DS"],["dacia-logo.svg","Dacia","Dacia"],["dadi-logo.svg","Dadi","Dadi"],["daewoo-logo.png","Daewoo","Daewoo"],["daihatsu-logo.svg","Daihatsu","Daihatsu"],["daimler-logo.svg","Daimler","Daimler"],["datsun-logo.png","Datsun","Datsun"],["de-lorean-logo.svg","De Lorean","De Lorean"],["de-tomaso-logo.png","De Tomaso","De Tomaso"],["desoto-logo.png","DeSoto","DeSoto"],["deepal-logo.svg","Deepal","Deepal"],["denza-logo.svg","Denza","Denza"],["dongfeng-logo.png","DongFeng","DongFeng"],["emc-logo.svg","EMC","EMC"],["evo-logo.svg","EVO","EVO"],["faw-logo.svg","FAW","FAW"],["fiat-logo.svg","Fiat","Fiat"],["fisker-logo.png","Fisker","Fisker"],["gaz-logo.png","GAZ","GAZ"],["geo-logo.svg","Geo","Geo"],["geometry-logo.svg","Geometry","Geometry"],["ginetta-logo.svg","Ginetta","Ginetta"],["great-wall-logo.png","Great Wall","Great Wall"],["hennessey-logo.svg","Hennessey","Hennessey"],["hispano-suiza-logo.png","Hispano Suiza","Hispano Suiza"],["holden-logo.svg","Holden","Holden"],["hummer-logo.svg","Hummer","Hummer"],["ich-x-logo.svg","ICH-X","ICH-X"],["imsa-logo.svg","IMSA","IMSA"],["ineos-logo.svg","INEOS","INEOS"],["invicta-logo.svg","Invicta","Invicta"],["isdera-logo.svg","Isdera","Isdera"],["jac-logo.png","JAC","JAC"],["jaecoo-logo.svg","Jaecoo","Jaecoo"],["kgm-logo.svg","KGM","KGM"],["karma-logo.png","Karma","Karma"],["koenigsegg-logo.svg","Koenigsegg","Koenigsegg"],["lada-logo.svg","Lada","Lada"],["lancia-logo.png","Lancia","Lancia"],["leapmotor-logo.png","Leapmotor","Leapmotor"],["ligier-logo.png","Ligier","Ligier"],["lister-logo.png","Lister","Lister"],["lotus-logo.svg","Lotus","Lotus"],["mahindra-logo.png","Mahindra","Mahindra"],["maruti-logo.svg","Maruti","Maruti"],["maxus-logo.png","Maxus","Maxus"],["maybach-logo.png","Maybach","Maybach"],["mclaren-logo.svg","McLaren","McLaren"],["mercury-logo.png","Mercury","Mercury"],["mitsuoka-logo.png","Mitsuoka","Mitsuoka"],["morgan-logo.png","Morgan","Morgan"],["morris-logo.png","Morris","Morris"],["nio-logo.png","NIO","NIO"],["noble-logo.png","Noble","Noble"],["ora-logo.png","ORA","ORA"],["oldsmobile-logo.png","Oldsmobile","Oldsmobile"],["opel-logo.svg","Opel","Opel"],["puch-logo.svg","PUCH","PUCH"],["pagani-logo.png","Pagani","Pagani"],["perodua-logo.png","Perodua","Perodua"],["pininfarina-logo.png","Pininfarina","Pininfarina"],["plymouth-logo.png","Plymouth","Plymouth"],["polaris-logo.png","Polaris","Polaris"],["polestar-logo.png","Polestar","Polestar"],["pontiac-logo.png","Pontiac","Pontiac"],["praga-logo.png","Praga","Praga"],["proton-logo.png","Proton","Proton"],["puma-logo.png","Puma","Puma"],["ruf-logo.png","RUF","RUF"],["reliant-logo.png","Reliant","Reliant"],["rimac-logo.png","Rimac","Rimac"],["rivian-logo.svg","Rivian","Rivian"],["rover-logo.png","Rover","Rover"],["scg-logo.png","SCG","SCG"],["swm-logo.png","SWM","SWM"],["saab-logo.png","Saab","Saab"],["saleen-logo.png","Saleen","Saleen"],["saturn-logo.png","Saturn","Saturn"],["scion-logo.png","Scion","Scion"],["seat-logo.svg","Seat","Seat"],["seres-logo.png","Seres","Seres"],["skoda-logo.svg","Skoda","Skoda"],["smart-logo.png","Smart","Smart"],["ssangyong-logo.png","SsangYong","SsangYong"],["tvr-logo.png","TVR","TVR"],["talbot-logo.png","Talbot","Talbot"],["tata-logo.png","Tata","Tata"],["tatra-logo.png","Tatra","Tatra"],["togg-logo.svg","Togg","Togg"],["trabant-logo.svg","Trabant","Trabant"],["uaz-logo.png","UAZ","UAZ"],["vauxhall-logo.png","Vauxhall","Vauxhall"],["venturi-logo.png","Venturi","Venturi"],["vinfast-logo.png","VinFast","VinFast"],["w-motors-logo.png","W Motors","W Motors"],["wartburg-logo.png","Wartburg","Wartburg"],["westfield-logo.png","Westfield","Westfield"],["xpeng-logo.png","XPENG","XPENG"],["xiaomi-logo.svg","Xiaomi","Xiaomi"],["yangwang-logo.svg","Yangwang","Yangwang"],["zaz-logo.png","ZAZ","ZAZ"],["zeekr-logo.png","Zeekr","Zeekr"],["zenvo-logo.png","Zenvo","Zenvo"],["zotye-logo.png","Zotye","Zotye"],["ego-logo.svg","e.GO","e.GO"],["icar-logo.svg","iCAR","iCAR"]];
+const K='carLogo',get=()=>{try{return localStorage.getItem(K)||''}catch(e){return ''}},put=v=>{try{localStorage.setItem(K,v)}catch(e){}};
+let all=false;
+function draw(){const v=get(),b=CARB.find(x=>x[0]===v);
+  document.querySelectorAll('[data-clg]').forEach(e=>{e.innerHTML=b?'<img src="logos/'+b[0]+'" alt="">':'';e.classList.toggle('on',!!b);e.title=b?b[1]:''});
+  document.body.classList.toggle('has-clg',!!b);}
+function grid(){const box=document.getElementById('clgBox');if(!box)return;
+  if(!box.dataset.ok){box.dataset.ok=1;box.innerHTML='<input class="clg-q" placeholder="🔍 دوّر على الماركة… مثل: تويوتا أو Toyota" autocomplete="off"><div class="clg-grid"></div><button class="clg-more" type="button">اعرض كل الماركات (184)</button>';
+    box.querySelector('.clg-q').oninput=grid;box.querySelector('.clg-more').onclick=()=>{all=true;grid()};}
+  const q=box.querySelector('.clg-q').value.trim().toLowerCase(),G=box.querySelector('.clg-grid'),cur=get();
+  let L=CARB.filter(b=>!q||b[1].toLowerCase().includes(q)||b[2].toLowerCase().includes(q));
+  const many=!q&&!all&&L.length>24;if(many)L=L.slice(0,24);box.querySelector('.clg-more').hidden=!many;
+  G.innerHTML='';
+  const add=(k,html,name)=>{const x=document.createElement('button');x.type='button';x.className='clg-it'+(k===cur?' on':'');x.innerHTML=html+'<small></small>';x.lastChild.textContent=name;
+    x.onclick=()=>{put(k);draw();grid();};G.appendChild(x)};
+  if(!q)add('','<i class="clg-badge clg-none">✕</i>','بدون');
+  L.forEach(b=>add(b[0],'<i class="clg-badge on"><img loading="lazy" src="logos/'+b[0]+'" alt=""></i>',b[1]));
+  if(!G.children.length)G.innerHTML='<p class="clg-empty">ما لقيت هالماركة، جرّب تكتب اسمها بالإنجليزي</p>';}
+window.carLogoDraw=draw;window.carLogoGrid=grid;
+const go=()=>{draw();grid();
+  /* بعض الواجهات ترسم الساعة من جديد، فنرجّع الشعار لها */
+  let t=0;try{new MutationObserver(()=>{if(t)return;t=setTimeout(()=>{t=0;if(document.querySelector('[data-clg]:empty')&&get())draw();const b=document.getElementById('clgBox');if(b&&!b.dataset.ok)grid()},60)}).observe(document.body,{childList:true,subtree:true})}catch(e){}};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
+})();
+</script>
 </body>
 </html>
