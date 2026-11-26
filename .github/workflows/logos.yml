@@ -1,0 +1,16 @@
+name: جلب شعارات السيارات
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["updates/fetch_logos.py", ".github/workflows/logos.yml"]
+jobs:
+  logos:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install pillow && python updates/fetch_logos.py logos
+      - uses: actions/upload-artifact@v4
+        with: { name: logos, path: logos }
