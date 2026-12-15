@@ -87,6 +87,8 @@
     var v = c.speed != null && !isNaN(c.speed) ? c.speed * 3.6 : null;
     if (v == null && last) { var dt = (now - last.t) / 1000; if (dt > 0 && dt < 30) v = dist(last.p, pt) / dt * 3.6; }
     speed = Math.max(0, Math.round(v || 0));
+    // إذا انقطعت إشارة الموقع (نفق، موقف) لا نخلي آخر سرعة معلّقة
+    clearTimeout(onPos._still); onPos._still = setTimeout(function () { speed = 0; tick(); }, 8000);
     // عدّاد الكيلوات (لتذكير الزيت): نحسب بس لما الإشارة زينة والسيارة ماشية
     if (last && (c.accuracy || 99) < 60 && speed > 3) {
       var d = dist(last.p, pt);

@@ -1439,7 +1439,7 @@ function setSpeed(v){
   const f=Math.min((v||0)/200,1);$$('.x-garc').forEach(a=>a.setAttribute('stroke-dasharray',(405*f).toFixed(1)+' 541'));
 }
 if(navigator.geolocation&&navigator.geolocation.watchPosition){
-  navigator.geolocation.watchPosition(p=>{const v=p.coords.speed;setSpeed(v==null||isNaN(v)?null:Math.round(v*3.6))},()=>{},{enableHighAccuracy:true,maximumAge:2000});
+  navigator.geolocation.watchPosition(p=>{const v=p.coords.speed;clearTimeout(window.__spStill);window.__spStill=setTimeout(()=>setSpeed(0),8000);setSpeed(v==null||isNaN(v)?null:Math.round(v*3.6))},()=>{},{enableHighAccuracy:true,maximumAge:2000});
 }
 
 /* ══════ حالة الجهاز: بلوتوث، واي فاي، بطارية ══════ */

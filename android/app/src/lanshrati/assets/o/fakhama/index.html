@@ -783,7 +783,7 @@ wx();setInterval(wx,20*60000);
 window.wxUpdate=wx;
 
 /* ===== السرعة ===== */
-if(navigator.geolocation)navigator.geolocation.watchPosition(p=>{const v=p.coords.speed==null||p.coords.speed<0?0:Math.round(p.coords.speed*3.6);
+if(navigator.geolocation)navigator.geolocation.watchPosition(p=>{clearTimeout(window.__spStill);window.__spStill=setTimeout(()=>{$('spd').textContent=0;$('gArc').setAttribute('stroke-dasharray','0 300')},8000);const v=p.coords.speed==null||p.coords.speed<0?0:Math.round(p.coords.speed*3.6);
   $('spd').textContent=v;$('gArc').setAttribute('stroke-dasharray',Math.min(207,v/220*207)+' 300');$('drvSub').textContent=v>0?'انتبه للطريق، الله يحفظك':'رحلة سعيدة'},()=>{},{enableHighAccuracy:true,maximumAge:1000,timeout:15000});
 
 /* ===== الشريط اللي فوق ===== */

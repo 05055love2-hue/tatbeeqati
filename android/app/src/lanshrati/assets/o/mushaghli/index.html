@@ -807,6 +807,7 @@ document.querySelectorAll('.snav [data-st]').forEach(b=>b.onclick=()=>{
 let SP=store.get('sp','1'),SPL=+store.get('spl','0'),spW=null,spBeep=0;
 function spApply(){document.body.classList.toggle('spOn',SP==='1');
   if(SP==='1'&&spW===null&&navigator.geolocation){spW=navigator.geolocation.watchPosition(p=>{
+      clearTimeout(window.__spStill);window.__spStill=setTimeout(()=>{$('spV').textContent=0;$('spd').classList.remove('fast')},8000);
       const v=p.coords.speed==null||p.coords.speed<0?0:Math.round(p.coords.speed*3.6);
       $('spV').textContent=v;const fast=SPL>0&&v>SPL;$('spd').classList.toggle('fast',fast);
       if(fast&&Date.now()-spBeep>30000){spBeep=Date.now();toast('⚠️ سرعتك '+v+' — الحد اللي حطيته '+SPL)}
