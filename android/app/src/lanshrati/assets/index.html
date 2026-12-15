@@ -279,6 +279,9 @@ html.lite .lpBlob{will-change:auto}
     <input class="code" id="refIn" placeholder="رمز صاحبك اللي دعاك (اختياري)" maxlength="14" style="font-size:15px;margin-bottom:6px">
     <input class="code" id="codeIn" placeholder="XXXX-XXXX-XXXX" maxlength="16">
     <button class="act" id="actBtn">فعّل</button><div class="m" id="subM"></div>
+    <button id="rsBtn" style="margin-top:8px;background:transparent;color:#ffc23d;border:1px solid #ffc23d;border-radius:10px;padding:8px 12px;font-size:15px;width:100%">🔁 أنا مشترك سابق (استعادة اشتراكي)</button>
+    <div id="rsBox" style="display:none"><input class="code" id="rsMail" type="email" placeholder="إيميل الدفع (باي بال)" style="font-size:16px;letter-spacing:0;text-transform:none">
+      <button class="act" id="rsGo">استعد اشتراكي</button></div>
     <button id="subInv" style="margin-top:8px;background:#f5b83d;color:#3a2600;border:0;border-radius:10px;padding:8px 12px;font-size:15px">🎁 ادعُ صاحبك وخذ شهر مجاني</button>
     <div class="esc" id="subEsc"><button id="escApps">▦ كل التطبيقات</button><button id="escHome">🏠 شاشة رئيسية ثانية</button></div></div>
 </div></div>
@@ -1519,6 +1522,14 @@ $('actBtn').onclick=async()=>{const code=$('codeIn').value.trim();if(code.replac
     else $('subM').textContent=j.msg||'الكود ما اشتغل'}
   catch(e){$('subM').textContent='تأكد إن النت شغّال وجرّب مرة ثانية'}
   $('actBtn').disabled=false;$('actBtn').textContent='فعّل'};
+/* استعادة الاشتراك بعد إعادة التثبيت: إيميل الدفع يرجّع الاشتراك على رقم الشاشة الجديد */
+$('rsBtn').onclick=()=>{$('rsBox').style.display=$('rsBox').style.display==='none'?'':'none'};
+$('rsGo').onclick=async()=>{const email=$('rsMail').value.trim();if(!/^\S+@\S+\.\S+$/.test(email)){$('subM').className='m';$('subM').textContent='اكتب إيميل الدفع صح';return}
+  $('rsGo').disabled=true;$('rsGo').textContent='لحظة…';
+  try{const r=await fetch('https://tatbeeqati-app.pages.dev/api/restore',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({dev:DEVID,email})});const j=await r.json();
+    if(j.ok){$('codeIn').value=j.code;$('actBtn').click()}else{$('subM').className='m';$('subM').textContent=j.msg||'ما زبط، جرّب مرة ثانية'}}
+  catch(e){$('subM').className='m';$('subM').textContent='تأكد إن النت شغّال وجرّب مرة ثانية'}
+  $('rsGo').disabled=false;$('rsGo').textContent='استعد اشتراكي'};
 /* لو الواجهة الحالية مدفوعة وهو مو مشترك، ننقله لواجهة مجانية */
 function licGuard(){if(licSync().state==='locked'&&!FREE.includes(S.theme)){S.theme='darbi';st.set('theme','darbi');history.replaceState(null,'','index.html');render();if(!$('themeOv').classList.contains('show'))openSub(true)}}
 setInterval(licGuard,60000);
