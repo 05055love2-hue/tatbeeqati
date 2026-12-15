@@ -1,6 +1,7 @@
 plugins { id 'com.android.application' }
 
-def runNo = (System.getenv("GITHUB_RUN_NUMBER") ?: "1").toInteger()
+// نزيد 1000 عشان رقم النسخة يكون أكبر من أي نسخة مثبتة سابقًا (رقم البناء رجع يبدأ من 1)
+def runNo = (System.getenv("GITHUB_RUN_NUMBER") ?: "1").toInteger() + 1000
 
 // كل تطبيق: [المعرف, الاسم, اسم ملف الـ APK]
 def APPS = [
@@ -54,7 +55,7 @@ try { prevRun = (prev.version ?: "1.0.0").toString().tokenize('.')[2].toInteger(
 def SINCE = [:]
 APPS.each { k, v ->
     def p0 = prev[v[2]]
-    SINCE[k] = (p0 && p0.hash == HASHES[k]) ? (p0.since ?: prevRun) : runNo
+    SINCE[k] = (p0 && p0.hash == HASHES[k] && prevRun >= 1000) ? (p0.since ?: prevRun) : runNo
 }
 def vj = new File(buildDir, 'versions.json')
 vj.parentFile.mkdirs()
