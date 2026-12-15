@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="ar" dir="ltr">
+<head>
+<script>/* مهلة للطقس: ما ينتظر النت للأبد — برمجة أبو نواف */(function(){var f=window.fetch;if(!f)return;window.fetch=function(u,o){try{if(typeof u==='string'&&/open-meteo|bigdatacloud/.test(u)&&!(o&&o.signal)){var c=new AbortController(),t=setTimeout(function(){c.abort()},8000);return f.call(this,u,Object.assign({},o,{signal:c.signal})).finally(function(){clearTimeout(t)})}}catch(e){}return f.apply(this,arguments)}})()</script>
+<script>/* الوضع الخفيف لشاشات السيارات الضعيفة (من الإعدادات: تلقائي / شغّال / مطفي) */(function(){try{var v=localStorage.getItem('lite'),a=localStorage.getItem('L_liteAuto');if(v==='1'||(v===null&&a==='1'))document.documentElement.classList.add('lite')}catch(e){}})()</script>
+<style>html.lite *,html.lite *:before,html.lite *:after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}</style>
+<meta charset="utf-8">
+<script src="gps.js"></script>
+<script src="i18n.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>لانشر البحيرة</title>
+<!-- لانشر البحيرة: جبال تنعكس على بحيرة وقت الغروب، بطاقات زجاج (ساعة، مشغّل، سرعة)، 6 ألوان، وصفحة تطبيقات تقلب مثل الصفحة • برمجة أبو نواف -->
+<style>
+@font-face{font-family:Taj;src:url(o/sayarati/fonts/tajawal-400.ttf);font-weight:400}
+@font-face{font-family:Taj;src:url(o/sayarati/fonts/tajawal-700.ttf);font-weight:700}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#0b0820}
+body{font-family:Taj,system-ui,sans-serif}
+button,input{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
+:root{--a1:#a882ff;--a2:#f08fd5;--ag:rgba(168,130,255,.45);--lite:rgba(26,18,52,.72);--t2:rgba(235,228,255,.62)}
+.ui{position:fixed;left:0;top:0;width:1024px;height:600px;transform-origin:0 0;overflow:hidden;color:#fff;perspective:1600px}
+.bg{position:absolute;inset:0;background-size:cover;background-position:center 58%;transition:opacity .8s}
+.bg.b2{opacity:0}
+.shade{position:absolute;inset:0;background:radial-gradient(130% 90% at 50% 40%,transparent 45%,rgba(4,2,14,.45)),linear-gradient(180deg,rgba(4,2,14,.18),transparent 30%,rgba(4,2,14,.28))}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.num{font-family:system-ui,Roboto,sans-serif;direction:ltr;unicode-bidi:isolate}
+.t2{color:var(--t2)}
+.pg{position:absolute;inset:0;transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1);transform-origin:50% 50%;backface-visibility:hidden}
+.pg.off{opacity:0;pointer-events:none}
+#pHome.off{transform:rotateY(28deg) translateX(-60px) scale(.92)}
+#pApps.off{transform:rotateY(-28deg) translateX(60px) scale(.92)}
+html.lite .pg{transition:opacity .25s}
+html.lite #pHome.off,html.lite #pApps.off{transform:none}
+/* الزجاج */
+.gl{position:relative;border-radius:26px;background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.05) 55%,rgba(255,255,255,.08));
+  border:1px solid rgba(255,255,255,.2);box-shadow:0 18px 40px rgba(4,2,18,.38),inset 0 1px 0 rgba(255,255,255,.22);
+  -webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);overflow:hidden}
+.gl:before{content:'';position:absolute;inset:0;border-radius:inherit;background:linear-gradient(115deg,rgba(255,255,255,.14),transparent 38%);pointer-events:none}
+html.lite .gl{background:var(--lite)}
+svg.ic{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tap{display:flex;align-items:center;justify-content:center;min-width:44px;min-height:44px}
+.tap:active{transform:scale(.94)}
+/* الترتيب */
+#pHome{display:grid;grid-template-columns:58px minmax(0,1fr) minmax(0,1.12fr) minmax(0,.98fr);grid-template-rows:minmax(0,1fr) 108px;gap:14px;padding:22px 20px 34px 16px}
+.rail{grid-row:1/3;border-radius:29px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:12px 0}
+.rail button{width:42px;height:42px;border-radius:15px;color:rgba(255,255,255,.82)}
+.rail button.on{background:linear-gradient(160deg,var(--a1),var(--a2));color:#fff;box-shadow:0 6px 16px var(--ag)}
+.card{padding:14px 16px;display:flex;flex-direction:column;min-height:0}
+.ct{display:flex;align-items:center;gap:6px;direction:rtl;font-size:13px;color:var(--t2)}
+.ct svg{width:15px;height:15px}
+/* الساعة */
+#clkSvg{flex:1;min-height:0;width:100%;margin-top:4px}
+.dt{direction:rtl;text-align:center;line-height:1.35}
+.dt b{display:block;font-size:19px}
+.dt span{font-size:12.5px}
+/* المشغّل */
+.tabs{display:flex;gap:4px;direction:rtl;background:rgba(255,255,255,.08);border-radius:14px;padding:3px;margin:-2px auto 0 0}
+.tabs button{font-size:12px;padding:5px 11px;border-radius:11px;color:var(--t2)}
+.tabs button[aria-pressed=true]{background:rgba(255,255,255,.18);color:#fff;font-weight:700}
+.art{position:relative;flex:1;min-height:70px;width:100%;margin:10px 0 8px;border-radius:20px;overflow:hidden;background:linear-gradient(180deg,#2a1a5e,#8a3d9a 55%,#f39aa8);background-size:cover;background-position:center;box-shadow:0 14px 30px rgba(0,0,0,.35)}
+.art .sun{position:absolute;left:50%;top:30%;width:96px;height:96px;margin-left:-48px;border-radius:50%;background:linear-gradient(180deg,#ffe6a8,#ff9ab0);box-shadow:0 0 40px rgba(255,170,190,.6)}
+.art .mt{position:absolute;left:0;right:0;bottom:0;height:46%;background:#1b1238;clip-path:polygon(0 40%,12% 22%,22% 34%,34% 10%,46% 30%,56% 18%,68% 34%,80% 14%,92% 30%,100% 22%,100% 100%,0 100%)}
+.art.has .sun,.art.has .mt{display:none}
+.art iframe{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0;transition:opacity .6s}
+.art .ico{position:absolute;inset:0;display:none;align-items:center;justify-content:center}
+.mt1{direction:rtl;text-align:center;font-size:17px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mt2{direction:rtl;text-align:center;font-size:12px;color:var(--t2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.prog{height:4px;border-radius:2px;background:rgba(255,255,255,.18);margin:10px 6px 6px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;border-radius:2px;background:linear-gradient(90deg,var(--a1),var(--a2));transition:width 1.4s linear}
+.ctl{display:flex;align-items:center;justify-content:center;gap:22px}
+.ctl .pp{width:58px;height:58px;border-radius:29px;background:linear-gradient(150deg,var(--a1),var(--a2));box-shadow:0 8px 22px var(--ag),inset 0 1px 0 rgba(255,255,255,.4)}
+.ctl .go{padding:0 22px;height:50px;border-radius:25px;background:linear-gradient(150deg,var(--a1),var(--a2));font-weight:700;font-size:15px;gap:8px;display:none}
+/* السرعة */
+#gSvg{flex:1;min-height:0;width:100%}
+.hd{display:flex;justify-content:center;align-items:center;gap:8px;direction:rtl;font-size:13px;margin-top:-6px}
+.hd .cmp{width:20px;height:20px;transition:transform .8s}
+.stats{display:flex;direction:rtl;margin-top:8px}
+.stats div{flex:1;text-align:center;border-inline-start:1px solid rgba(255,255,255,.12)}
+.stats div:first-child{border:0}
+.stats span{display:block;font-size:11px;color:var(--t2)}
+.stats b{font-size:17px;font-weight:700}
+.stats small{font-size:11px;color:var(--t2);margin-inline-start:3px}
+/* الشريط اللي تحت */
+.dock{grid-column:2/5;display:flex;gap:12px;direction:rtl}
+.dock>button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;font-size:13px;border-radius:24px;padding:8px 4px;
+  background:linear-gradient(160deg,rgba(255,255,255,.15),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.18);box-shadow:0 14px 30px rgba(4,2,18,.32),inset 0 1px 0 rgba(255,255,255,.2);-webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%)}
+html.lite .dock>button{background:var(--lite)}
+.dock>button:active{transform:scale(.96)}
+.sq{width:50px;height:50px;border-radius:15px;display:flex;align-items:center;justify-content:center;background:var(--g);box-shadow:0 6px 16px var(--gs),inset 0 1px 0 rgba(255,255,255,.45),inset 0 -6px 12px rgba(0,0,0,.12)}
+.sq svg{width:26px;height:26px}
+.dock>button>span:last-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.pgd{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);display:flex;gap:6px;z-index:5}
+.pgd i{width:7px;height:7px;border-radius:4px;background:rgba(255,255,255,.4);transition:.3s}
+.pgd i.on{width:22px;background:#fff}
+/* كل التطبيقات */
+#pApps{padding:20px 34px 30px}
+.ah{display:flex;align-items:center;gap:14px;direction:rtl;height:52px}
+.ah h2{margin:0;font-size:24px}
+.ah .q{margin-inline-start:auto;width:300px;height:44px;border-radius:22px;padding:0 18px;direction:rtl;font-size:14px;color:#fff;outline:0}
+.ah .q::placeholder{color:var(--t2)}
+.agrid{position:absolute;left:34px;right:34px;top:84px;bottom:34px;overflow-y:auto;display:grid;grid-template-columns:repeat(7,1fr);grid-auto-rows:118px;gap:6px 10px;direction:rtl;align-content:start;scrollbar-width:none}
+.agrid::-webkit-scrollbar{display:none}
+.ap{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-size:13px;min-width:0}
+.ap .ib{width:70px;height:70px;border-radius:21px;display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,rgba(255,255,255,.24),rgba(255,255,255,.07));border:1px solid rgba(255,255,255,.24);box-shadow:0 10px 22px rgba(4,2,18,.35),inset 0 1px 0 rgba(255,255,255,.3)}
+.ap img{width:52px;height:52px;border-radius:14px;object-fit:contain}
+.ap .ph{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;background:linear-gradient(160deg,var(--a1),var(--a2))}
+.ap>span:last-child{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ap:active .ib{transform:scale(.93)}
+/* الأوراق */
+.sheet{position:absolute;inset:0;z-index:80;background:rgba(4,2,14,.55);display:flex;align-items:center;justify-content:center}
+.sheet[hidden]{display:none}
+.box{max-width:92%;max-height:92%;overflow:auto;border-radius:26px;padding:18px 20px;direction:rtl;display:flex;flex-direction:column;gap:10px;background:rgba(28,20,56,.92);border:1px solid rgba(255,255,255,.16);box-shadow:0 30px 60px rgba(0,0,0,.5)}
+.box h3{margin:0;font-size:19px}
+.box .x{width:44px;height:44px;border-radius:22px;background:rgba(255,255,255,.1)}
+.sec{font-size:13px;color:var(--t2);margin-top:4px}
+.row{display:grid;gap:8px}
+.chip{display:flex;align-items:center;gap:9px;min-height:48px;padding:6px 12px;border-radius:15px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);font-size:14px;text-align:start}
+.chip[aria-pressed=true]{border-color:var(--a1);background:rgba(255,255,255,.16);box-shadow:0 0 0 2px var(--ag)}
+.chip .sw{flex:none;width:30px;height:30px;border-radius:10px}
+.toast{position:absolute;left:50%;bottom:120px;transform:translateX(-50%) translateY(20px);background:rgba(20,14,40,.92);color:#fff;padding:10px 18px;border-radius:14px;font-size:14px;opacity:0;transition:.3s;pointer-events:none;z-index:90;direction:rtl}
+.toast.on{opacity:1;transform:translateX(-50%)}
+</style>
+</head>
+<body>
+<div class="ui" id="ui">
+<div class="bg" id="bg1"></div><div class="bg b2" id="bg2"></div><div class="shade"></div>
+
+<!-- ═══ الرئيسية ═══ -->
+<section class="pg" id="pHome">
+  <nav class="rail gl" id="rail">
+    <button class="tap on" id="rHome" aria-label="الرئيسية"><svg class="ic" width="22" height="22" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v8a2 2 0 0 1-2 2h-4v-6H9v6H5a2 2 0 0 1-2-2z"/></svg></button>
+    <button class="tap" data-go="apps" aria-label="كل التطبيقات"><svg class="ic" width="22" height="22" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></svg></button>
+    <button class="tap" data-go="nav" aria-label="الملاحة"><svg class="ic" width="22" height="22" viewBox="0 0 24 24"><path d="M3 11l18-8-8 18-2-8z"/></svg></button>
+    <button class="tap" data-go="music" aria-label="الموسيقى"><svg class="ic" width="22" height="22" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></button>
+    <button class="tap" data-go="colors" aria-label="الألوان"><svg class="ic" width="22" height="22" viewBox="0 0 24 24"><path d="M12 22a10 10 0 1 1 10-10c0 2.5-2 3.5-4 3.5h-2a2 2 0 0 0-1.5 3.3A2 2 0 0 1 12 22z"/><circle cx="7.5" cy="10.5" r="1.2"/><circle cx="12" cy="7" r="1.2"/><circle cx="16.5" cy="10.5" r="1.2"/></svg></button>
+    <button class="tap" data-go="set" aria-label="شكل الواجهة"><svg class="ic" width="22" height="22" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 0 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 0 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 0 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 0 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+  </nav>
+
+  <div class="gl card" id="cClock">
+    <div class="ct"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>الوقت</div>
+    <svg id="clkSvg" viewBox="0 0 240 240" preserveAspectRatio="xMidYMid meet">
+      <defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--a2)"/><stop offset="1" style="stop-color:var(--a1)"/></linearGradient></defs>
+      <circle cx="120" cy="120" r="108" fill="rgba(10,6,30,.28)" stroke="rgba(255,255,255,.14)" stroke-width="1.5"/>
+      <circle id="secR" cx="120" cy="120" r="113" fill="none" stroke="url(#sg)" stroke-width="4" stroke-linecap="round" stroke-dasharray="0 710" transform="rotate(-90 120 120)" style="filter:drop-shadow(0 0 4px var(--a2))"/>
+      <g id="ticks"></g>
+      <g class="num" font-size="17" fill="rgba(255,255,255,.85)" text-anchor="middle" font-family="system-ui,Roboto,sans-serif"><text x="120" y="50">12</text><text x="196" y="126">3</text><text x="120" y="202">6</text><text x="44" y="126">9</text></g>
+      <line id="hH" x1="120" y1="120" x2="120" y2="72" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+      <line id="hM" x1="120" y1="120" x2="120" y2="44" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+      <line id="hS" x1="120" y1="138" x2="120" y2="36" style="stroke:var(--a2)" stroke-width="1.8" stroke-linecap="round"/>
+      <circle cx="120" cy="120" r="6" style="fill:var(--a2)" stroke="#fff" stroke-width="2"/>
+    </svg>
+    <div class="dt"><b id="dateN">--</b><span class="t2" id="hij"></span></div>
+    <div class="dt" style="margin-top:4px;font-size:12.5px"><span id="wxL" class="t2">--°</span></div>
+  </div>
+
+  <div class="gl card" id="cMedia">
+    <div style="display:flex;align-items:center;direction:rtl">
+      <div class="ct"><svg class="ic" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg><span id="mHd">يُشغَّل الآن</span></div>
+      <div class="tabs" id="tabs"><button data-t="0">يوتيوب</button><button data-t="1">بلوتوث</button><button data-t="2">خرائط</button></div>
+    </div>
+    <button class="art" id="art" aria-label="افتح"><i class="sun"></i><i class="mt"></i><iframe id="mapF" title="الخريطة" loading="lazy"></iframe><span class="ico" id="artIco"></span></button>
+    <div class="mt1" id="mT">يوتيوب</div>
+    <div class="mt2" id="mS">اضغط الصورة وشغّل أي مقطع</div>
+    <div class="prog"><i id="mPr"></i></div>
+    <div class="ctl">
+      <button class="tap" data-c="next" aria-label="التالي"><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
+      <button class="tap pp" data-c="pp" id="ppB" aria-label="تشغيل أو إيقاف"><svg width="24" height="24" viewBox="0 0 24 24" fill="#fff"><path id="ppI" d="M7 4v16l13-8z"/></svg></button>
+      <button class="tap go" id="navGo" aria-label="ابدأ الملاحة"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M3 11l18-8-8 18-2-8z"/></svg>ابدأ الملاحة</button>
+      <button class="tap" data-c="prev" aria-label="السابق"><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+    </div>
+  </div>
+
+  <div class="gl card" id="cSpeed">
+    <div class="ct"><svg class="ic" viewBox="0 0 24 24"><path d="M4 16a8 8 0 1 1 16 0M12 16l4-5"/></svg>السرعة</div>
+    <svg id="gSvg" viewBox="0 0 240 210" preserveAspectRatio="xMidYMid meet">
+      <defs><linearGradient id="gg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#6fe3ff"/><stop offset="1" style="stop-color:var(--a1)"/></linearGradient></defs>
+      <path id="gTrack" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="9" stroke-linecap="round"/>
+      <path id="gArc" fill="none" stroke="url(#gg)" stroke-width="9" stroke-linecap="round" style="filter:drop-shadow(0 0 5px rgba(111,227,255,.6))"/>
+      <g id="gTicks"></g>
+      <text id="spd" class="num" x="120" y="122" text-anchor="middle" font-size="58" font-weight="300" fill="#fff" font-family="system-ui,Roboto,sans-serif">0</text>
+      <text x="120" y="148" text-anchor="middle" font-size="14" fill="rgba(235,228,255,.62)">كم/س</text>
+    </svg>
+    <div class="hd"><svg class="cmp" id="cmp" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="1.5"/><path d="M12 4l3 8h-6z" fill="#ff6b8a"/><path d="M12 20l3-8H9z" fill="#fff"/></svg><b class="num" id="hdg">0°</b><span class="t2" id="hdgN">شمال</span></div>
+    <div class="stats">
+      <div><span>المسافة</span><b class="num" id="dist">0.0</b><small>كم</small></div>
+      <div><span>مدة الرحلة</span><b class="num" id="trip">0:00</b></div>
+      <div><span>الحرارة</span><b class="num" id="tmp">--°</b></div>
+    </div>
+  </div>
+
+  <div class="dock" id="dock">
+    <button data-go="nav" aria-label="خرائط"><span class="sq" style="--g:linear-gradient(160deg,#6fb4ff,#3366e8);--gs:rgba(51,102,232,.4)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l18-8-8 18-2-8z"/></svg></span><span>خرائط</span></button>
+    <button data-go="phone" aria-label="الهاتف"><span class="sq" style="--g:linear-gradient(160deg,#6fe39a,#1fa35c);--gs:rgba(31,163,92,.4)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><span>الهاتف</span></button>
+    <button data-go="music" aria-label="الموسيقى"><span class="sq" style="--g:linear-gradient(160deg,#f3a4ff,#a24fe0);--gs:rgba(162,79,224,.4)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span><span>الموسيقى</span></button>
+    <button data-go="yt" aria-label="يوتيوب"><span class="sq" style="--g:linear-gradient(160deg,#ff6a7a,#e0213f);--gs:rgba(224,33,63,.4)"><svg viewBox="0 0 24 24" fill="#fff"><path d="M8 6.5v11l9-5.5z"/></svg></span><span>يوتيوب</span></button>
+    <button data-go="bt" aria-label="بلوتوث"><span class="sq" style="--g:linear-gradient(160deg,#7f95ff,#3b4fd8);--gs:rgba(59,79,216,.4)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7l10 10-5 5V2l5 5L7 17"/></svg></span><span>بلوتوث</span></button>
+    <button data-go="apps" aria-label="كل التطبيقات"><span class="sq" style="--g:linear-gradient(160deg,rgba(255,255,255,.4),rgba(255,255,255,.14));--gs:rgba(0,0,0,.2)"><svg viewBox="0 0 24 24" fill="#fff"><rect x="4" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8"/></svg></span><span>كل التطبيقات</span></button>
+  </div>
+</section>
+
+<!-- ═══ كل التطبيقات ═══ -->
+<section class="pg off" id="pApps">
+  <div class="ah">
+    <h2>كل التطبيقات</h2><span class="t2 num" id="aCnt"></span>
+    <input class="q gl" id="aq" placeholder="ابحث عن تطبيق" aria-label="ابحث عن تطبيق">
+    <button class="tap gl" id="aBack" aria-label="رجوع" style="width:44px;height:44px;border-radius:22px"><svg class="ic" width="20" height="20" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+  <div class="agrid" id="agrid"></div>
+</section>
+<div class="pgd" id="pgd"><i class="on"></i><i></i></div>
+
+<!-- شكل الواجهة -->
+<div class="sheet" id="setS" hidden>
+  <div class="box" style="width:620px">
+    <div style="display:flex;justify-content:space-between;align-items:center"><h3>شكل الواجهة</h3><button class="x" id="setX" aria-label="إغلاق">✕</button></div>
+    <div class="sec">الشكل</div><div class="row" id="oLook" style="grid-template-columns:1fr 1fr"></div><div class="sec">لون البحيرة</div><div class="row" id="oCol" style="grid-template-columns:repeat(3,1fr)"></div>
+    <div class="sec">تغيير اللون</div><div class="row" id="oAuto" style="grid-template-columns:1fr 1fr"></div>
+    <div class="sec">يوتيوب</div><div class="row" style="grid-template-columns:1fr 1fr"><button class="chip" id="ytPickB">اختر نسخة اليوتيوب</button><button class="chip" id="edB">✏️ عدّل أماكن الأشياء</button></div>
+    <div class="t2" id="about" style="font-size:11px;text-align:center"></div>
+  </div>
+</div>
+<!-- نسخة اليوتيوب -->
+<div class="sheet" id="ytS" hidden>
+  <div class="box" style="width:520px">
+    <div style="display:flex;justify-content:space-between;align-items:center"><h3>زر يوتيوب يفتح…</h3><button class="x" id="ytX" aria-label="إغلاق">✕</button></div>
+    <div class="row" id="ytL" style="grid-template-columns:1fr 1fr;max-height:320px;overflow:auto"></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+</div>
+
+<script src="ymod.js"></script>
+<script>
+const APP=typeof Android!=='undefined';
+const $=id=>document.getElementById(id);
+const sto={get(k,d){try{const v=localStorage.getItem('BH_'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('BH_'+k,JSON.stringify(v))}catch(e){}}};
+let tt;const say=m=>{const t=$('toast');t.textContent=window.T?T(m):m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2400)};
+window.toast=say;
+function openUrl(u){if(APP){try{if(Android.openIntent(u))return true}catch(e){}return false}window.open(u,'_blank');return true}
+function openPkg(p){if(!APP||!p)return false;try{return !!Android.openApp(p)}catch(e){return false}}
+let DEV=null;function apps(){if(DEV)return DEV;try{DEV=JSON.parse(Android.listApps())}catch(e){DEV=[]}return DEV}
+function findApp(re){return apps().find(a=>re.test(a.n+' '+a.pkg))}
+function openFind(re,name){const a=findApp(re);if(a&&openPkg(a.pkg))return true;say(APP?'ما لقيت '+name+' في الشاشة':name+' يفتح في شاشة السيارة');return false}
+
+/* المقاس: الواجهة مصممة على 1024×600 وتتمدد على أي شاشة بدون مط */
+let UZ=1,AUTO=true;
+function fit(){const sw=innerWidth,sh=innerHeight;if(!sw||!sh)return;const ui=$('ui'),dh=Math.max(600,Math.round(1024*sh/sw)),dw=Math.round(dh*sw/sh);ui.style.width=dw+'px';ui.style.height=dh+'px';ui.style.transform='scale('+(sw/dw)+')'}
+window.__lsOwnZoom=(z,a)=>{UZ=z||1;AUTO=!!a;fit()};addEventListener('resize',fit);fit();
+
+/* ─── الألوان: كل لون له خلفية بحيرة خاصة فيه ─── */
+const COL=[
+ ['violet','بنفسجي','#a882ff','#f08fd5','rgba(168,130,255,.45)','rgba(26,18,52,.72)'],
+ ['azure','أزرق','#4f9dff','#7fe3ff','rgba(79,157,255,.45)','rgba(10,22,52,.72)'],
+ ['rose','وردي','#ff6fa8','#ffb08a','rgba(255,111,168,.45)','rgba(48,12,38,.72)'],
+ ['emerald','زمردي','#2fd6a6','#a6f5d2','rgba(47,214,166,.42)','rgba(6,34,32,.74)'],
+ ['gold','ذهبي','#f2a93b','#ffe08a','rgba(242,169,59,.42)','rgba(40,24,8,.74)'],
+ ['silver','فضي','#aab6cf','#ffffff','rgba(200,210,230,.35)','rgba(22,26,34,.74)']
+];
+let S={col:sto.get('col',0),auto:sto.get('auto',false),tab:sto.get('tab',0),yt:sto.get('ytv','')};
+let front=1,shown=-1;
+function effCol(){if(!S.auto)return S.col;const d=new Date();return Math.floor((d-new Date(d.getFullYear(),0,1))/864e5)%COL.length}
+function paint(){
+  const i=effCol(),c=COL[i],r=document.documentElement.style;
+  r.setProperty('--a1',c[2]);r.setProperty('--a2',c[3]);r.setProperty('--ag',c[4]);r.setProperty('--lite',c[5]);
+  if(i!==shown){const url='url("bh/'+c[0]+'.jpg")';
+    if(shown<0){$('bg1').style.backgroundImage=url}
+    else{const nb=$(front===1?'bg2':'bg1'),ob=$(front===1?'bg1':'bg2');nb.style.backgroundImage=url;nb.style.opacity=1;ob.style.opacity=0;front=front===1?2:1}
+    shown=i}
+  opts()}
+function chip(on,label,sw){return `<button class="chip" aria-pressed="${on}"><span class="sw" style="background:${sw}"></span>${window.T?T(label):label}</button>`}
+const LOOK='buhaira';
+function lookPaint(){const L=[['zujaj','الزجاج','zujaj.html','linear-gradient(150deg,#3b8bff,#7fd0ff)'],['buhaira','البحيرة (القديم)','buhaira.html','linear-gradient(150deg,#a882ff,#f08fd5)']];
+  $('oLook').innerHTML=L.map(l=>chip(l[0]===LOOK,l[1],l[3])).join('');
+  $('oLook').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;const l=L[[...b.parentNode.children].indexOf(b)];if(l[0]===LOOK)return;try{localStorage.setItem('L_theme',JSON.stringify(l[0]))}catch(x){}location.replace(l[2])}}
+function opts(){lookPaint();
+  $('oCol').innerHTML=COL.map((c,i)=>chip(!S.auto&&S.col===i,c[1],`url(bh/${c[0]}.jpg) center 58%/cover`)).join('');
+  $('oAuto').innerHTML=chip(!S.auto,'ثابت على اللون اللي أختاره',`linear-gradient(150deg,${COL[S.col][2]},${COL[S.col][3]})`)+chip(S.auto,'يتغير كل يوم لحاله','conic-gradient('+COL.map(c=>c[2]).join(',')+','+COL[0][2]+')')}
+$('oCol').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;S.col=[...b.parentNode.children].indexOf(b);S.auto=false;sto.set('col',S.col);sto.set('auto',false);paint();say(EN?'Colour: '+T(COL[S.col][1]):'صار اللون '+COL[S.col][1])});
+$('oAuto').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;S.auto=[...b.parentNode.children].indexOf(b)===1;sto.set('auto',S.auto);paint();say(S.auto?'اللون يتغير كل يوم لحاله':'اللون ثابت')});
+setInterval(()=>{if(S.auto)paint()},10*60e3);
+$('setX').onclick=()=>$('setS').hidden=true;
+$('setS').addEventListener('click',e=>{if(e.target.id==='setS')$('setS').hidden=true});
+$('edB').onclick=()=>{$('setS').hidden=true;if(window.LSED&&LSED.start)LSED.start();else location.hash='lsedit'};
+/* ضغطة طويلة على الخلفية = اللون اللي بعده */
+function nextCol(){S.auto=false;sto.set('auto',false);S.col=(effCol()+1)%COL.length;sto.set('col',S.col);paint();say(EN?'Colour: '+T(COL[S.col][1]):'صار اللون '+COL[S.col][1])}
+
+/* ─── الساعة ─── */
+(function(){let h='';for(let i=0;i<60;i++){const a=i*6*Math.PI/180,big=i%5===0,r1=big?92:97,r2=102;
+  h+=`<line x1="${120+r1*Math.sin(a)}" y1="${120-r1*Math.cos(a)}" x2="${120+r2*Math.sin(a)}" y2="${120-r2*Math.cos(a)}" stroke="rgba(255,255,255,${big?.85:.32})" stroke-width="${big?2.6:1.2}" stroke-linecap="round"/>`}
+  $('ticks').innerHTML=h})();
+const MN=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'],DN=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+const EN=window.LANG==='en';
+function clock(){const n=new Date(),s=n.getSeconds(),m=n.getMinutes(),h=n.getHours()%12;
+  $('hS').setAttribute('transform','rotate('+(s*6)+' 120 120)');$('hM').setAttribute('transform','rotate('+(m*6+s*.1)+' 120 120)');$('hH').setAttribute('transform','rotate('+(h*30+m*.5)+' 120 120)');
+  $('secR').setAttribute('stroke-dasharray',(710*(s+1)/60).toFixed(1)+' 710');
+  if(s===0||!clock.d){clock.d=1;
+    $('dateN').textContent=EN?n.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'}):DN[n.getDay()]+' '+n.getDate()+' '+MN[n.getMonth()];
+    try{$('hij').textContent=n.toLocaleDateString((EN?'en':'ar-SA')+'-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric'})}catch(e){}
+    const mm=Math.floor((Date.now()-T0)/60000);$('trip').textContent=Math.floor(mm/60)+':'+String(mm%60).padStart(2,'0')}}
+const T0=Date.now();
+setInterval(clock,document.documentElement.classList.contains('lite')?2000:1000);clock();
+
+/* ─── الجو ─── */
+let LAT=24.71,LNG=46.68;try{const l=JSON.parse(localStorage.getItem('L_loc')||'null');if(l){LAT=+l[0];LNG=+l[1]}}catch(e){}
+const WC=c=>c===0?'صافي':c<=2?'غائم جزئياً':c===3?'غائم':c<=48?'ضباب':c<=67?'مطر':c<=77?'ثلج':c<=82?'زخات مطر':'عواصف رعدية';
+function wxPaint(w){if(!w)return;$('tmp').textContent=w.t+'°';const d=window.T?T(WC(w.c)):WC(w.c);$('wxL').textContent=w.t+'° · '+d+(w.hi!=null?' · '+(EN?'H ':'العظمى ')+w.hi+' · '+(EN?'L ':'الصغرى ')+w.lo:'')}
+function wx(){fetch('https://api.open-meteo.com/v1/forecast?latitude='+LAT+'&longitude='+LNG+'&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min&forecast_days=1&timezone=auto').then(r=>r.json()).then(j=>{
+  const w={t:Math.round(j.current.temperature_2m),c:j.current.weather_code,hi:Math.round(j.daily.temperature_2m_max[0]),lo:Math.round(j.daily.temperature_2m_min[0])};sto.set('wx',w);wxPaint(w)}).catch(()=>{})}
+wxPaint(sto.get('wx',null));wx();setInterval(wx,20*60e3);
+
+/* ─── عداد السرعة ─── */
+const GC=[120,118],GR=88,A0=135,SW=270,VMAX=220;
+const pt=(deg,r)=>{const a=deg*Math.PI/180;return[GC[0]+r*Math.cos(a),GC[1]+r*Math.sin(a)]};
+const arcP=(d0,d1,r)=>{const p0=pt(d0,r),p1=pt(d1,r);return`M${p0[0].toFixed(1)} ${p0[1].toFixed(1)}A${r} ${r} 0 ${d1-d0>180?1:0} 1 ${p1[0].toFixed(1)} ${p1[1].toFixed(1)}`};
+$('gTrack').setAttribute('d',arcP(A0,A0+SW,GR));
+(function(){let h='';for(let v=0;v<=VMAX;v+=10){const d=A0+SW*v/VMAX,big=v%40===0,a=pt(d,GR-10),b=pt(d,GR-(big?20:15));
+  h+=`<line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${b[0].toFixed(1)}" y2="${b[1].toFixed(1)}" stroke="rgba(255,255,255,${big?.75:.3})" stroke-width="${big?2:1.2}" stroke-linecap="round"/>`;
+  if(big){const t=pt(d,GR-33);h+=`<text x="${t[0].toFixed(1)}" y="${(t[1]+4).toFixed(1)}" text-anchor="middle" font-size="11" fill="rgba(235,228,255,.62)" font-family="system-ui,Roboto,sans-serif">${v}</text>`}}
+  $('gTicks').innerHTML=h})();
+let last=null,km=0,still;
+const HD=['شمال','شمال شرق','شرق','جنوب شرق','جنوب','جنوب غرب','غرب','شمال غرب'];
+function speed(v){v=Math.max(0,Math.round(v));$('spd').textContent=v;const f=Math.min(v,VMAX)/VMAX;$('gArc').setAttribute('d',arcP(A0,A0+Math.max(.6,SW*f),GR))}
+speed(0);
+try{navigator.geolocation.watchPosition(p=>{const c=p.coords;
+  if(c.speed!=null)speed(c.speed*3.6);clearTimeout(still);still=setTimeout(()=>speed(0),8000);
+  if(c.heading!=null&&!isNaN(c.heading)){const h=Math.round(c.heading);$('hdg').textContent=h+'°';const nm=HD[Math.round(h/45)%8];$('hdgN').textContent=window.T?T(nm):nm;$('cmp').style.transform='rotate('+h+'deg)'}
+  if(last){const R=6371,dLa=(c.latitude-last[0])*Math.PI/180,dLo=(c.longitude-last[1])*Math.PI/180,a=Math.sin(dLa/2)**2+Math.cos(last[0]*Math.PI/180)*Math.cos(c.latitude*Math.PI/180)*Math.sin(dLo/2)**2,d=2*R*Math.asin(Math.sqrt(a));if(d>0.005&&d<1)km+=d}
+  last=[c.latitude,c.longitude];$('dist').textContent=km.toFixed(1);
+  if(Math.abs(c.latitude-LAT)+Math.abs(c.longitude-LNG)>.3){LAT=c.latitude;LNG=c.longitude;wx()}
+},()=>{},{enableHighAccuracy:true,maximumAge:1000,timeout:20000})}catch(e){}
+
+/* ─── المشغّل: يوتيوب | بلوتوث | خرائط ─── */
+const VERS=[['يوتيوب داخل الشاشة','inline'],['يوتيوب بدون إعلانات','noads'],['يوتيوب الأصلي','com.google.android.youtube'],['ريفانسد','app.revanced.android.youtube'],['فانسد','com.vanced.android.youtube'],['نيو بايب','org.schabi.newpipe']];
+const ymOn=()=>!!(window.YMOD&&YMOD.on&&YMOD.on());
+/* يوتيوب داخل المربع: يشتغل في الشاشة نفسها بدون ما يطلعك من لانشراتي */
+const YIN=()=>!!(window.YTN&&YTN.show)&&(!S.yt||S.yt==='inline'||S.yt==='noads');
+const YJS={pp:"(function(){var v=document.querySelector('video');if(v){v.paused?v.play():v.pause()}})()",
+  next:"(function(){var b=document.querySelector('.ytp-next-button,.player-control-next-button,button[aria-label*=\"Next\"],button[aria-label*=\"التالي\"]');if(b){b.click();return}var v=document.querySelector('video');if(v&&v.duration)v.currentTime=v.duration-0.3})()",
+  prev:"(function(){var v=document.querySelector('video');if(v&&v.currentTime>5){v.currentTime=0;return}history.back()})()"};
+let yv={},ytLast='';
+function ytPoll(){try{yv=JSON.parse(window.X&&X.ytInfo?X.ytInfo()||'{}':'{}')||{}}catch(e){yv={}}}
+function ytHide(){if(ytLast!=='off'){ytLast='off';try{YTN.hide()}catch(e){}}}
+function ytSync(){
+  if(!YIN()){if(window.YTN&&ytLast&&ytLast!=='off')ytHide();return}
+  const lov=document.querySelector('.ov-lnyt');if(lov&&lov.style.display==='flex'){ytLast='';return}
+  const art=$('art');let ok=S.tab===0&&!$('pHome').classList.contains('off')&&!document.hidden&&!document.documentElement.classList.contains('lsedOn')&&!window.lnMoving,r=null;
+  if(ok){r=art.getBoundingClientRect();if(r.width<40||r.height<30)ok=false}
+  if(ok)for(const q of [[.5,.5],[.12,.15],[.88,.15],[.12,.85],[.88,.85]]){const el=document.elementFromPoint(r.left+r.width*q[0],r.top+r.height*q[1]);if(!el||!art.contains(el)){ok=false;break}}
+  if(!ok){ytHide();return}
+  const v=window.visualViewport,d=(window.devicePixelRatio||1)*((v&&v.scale)||1),ox=v?v.offsetLeft:0,oy=v?v.offsetTop:0;
+  const k=[r.left-ox,r.top-oy,r.width,r.height].map(n=>Math.round(n*d)).join(',');
+  if(k===ytLast)return;ytLast=k;const a=k.split(',').map(Number);YTN.show(a[0],a[1],a[2],a[3])}
+setInterval(ytSync,500);document.addEventListener('visibilitychange',ytSync);
+function openYt(){if(YIN()){show('pHome');if(S.tab!==0){S.tab=0;sto.set('tab',0)}paintNow();ytSync();if(window.lnMoving)say('السيارة ماشية: الصوت شغّال، والصورة ترجع لما توقف');return}if(S.yt==='noads'&&window.LNYT){LNYT.open();return}if(ymOn()&&YMOD.open())return;if(S.yt&&openPkg(S.yt))return;
+  const m=findApp(/revanced|vanced|rvx|morphe|newpipe|tube|يوتيوب/i);if(m&&openPkg(m.pkg))return;if(!openUrl('https://m.youtube.com'))say('ما انفتح يوتيوب')}
+function ytList(){const L=VERS.map(v=>({n:v[0],pkg:v[1]}));apps().filter(a=>/tube|يوتيوب|vanced|pipe/i.test(a.n+' '+a.pkg)&&!L.some(x=>x.pkg===a.pkg)).forEach(a=>L.push({n:a.n,pkg:a.pkg}));
+  $('ytL').innerHTML=L.map(v=>`<button class="chip" data-p="${v.pkg}" aria-pressed="${S.yt===v.pkg||(!S.yt&&v.pkg==='inline')}">${v.n}</button>`).join('');$('ytS').hidden=false}
+$('ytPickB').onclick=()=>{$('setS').hidden=true;ytList()};
+$('ytX').onclick=()=>$('ytS').hidden=true;
+$('ytL').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;S.yt=b.dataset.p;sto.set('ytv',S.yt);try{if(window.YMOD&&YMOD.set&&S.yt!=='inline')YMOD.set(S.yt==='noads'?'':S.yt)}catch(x){}if(S.yt==='noads'&&window.LNYT)LNYT.on();$('ytS').hidden=true;say('زر يوتيوب صار يفتح '+b.textContent)});
+function btInfo(){let i={};try{if(window.BTM&&BTM.info)i=JSON.parse(BTM.info())}catch(e){}return i}
+function ctl(c){if(S.tab===1){if(window.BTM&&BTM.ctl){try{BTM.ctl(c);setTimeout(paintNow,600);return}catch(e){}}act('music');return}
+  if(YIN()){YTN.run(YJS[c]||YJS.pp);setTimeout(()=>{ytPoll();paintNow()},700);return}
+  if(ymOn()){if(!YMOD.ctl(c))say('شغّل مقطع في «'+YMOD.name()+'» أول');setTimeout(paintNow,500);return}openYt()}
+document.querySelectorAll('[data-c]').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();ctl(b.dataset.c)}));
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.tab=+b.dataset.t;sto.set('tab',S.tab);paintNow();ytSync();if(S.tab===2)mapLoad()});
+$('art').onclick=()=>{if(S.tab===0&&YIN()){if(window.lnMoving)say('السيارة ماشية: الصوت شغّال، والصورة ترجع لما توقف');ytSync();return}act(S.tab===0?'yt':S.tab===1?'music':'nav')};
+$('navGo').onclick=()=>act('nav');
+let mapAt=0;function mapLoad(){if(!navigator.onLine||Date.now()-mapAt<5*60e3)return;mapAt=Date.now();const f=$('mapF');f.onload=()=>{f.style.opacity=1};f.src='https://maps.google.com/maps?q='+LAT+','+LNG+'&z=15&output=embed'}
+const BTI='<svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7l10 10-5 5V2l5 5L7 17"/></svg>';
+function paintNow(){
+  const tab=S.tab,tx=s=>window.T?T(s):s;
+  document.querySelectorAll('#tabs button').forEach((b,i)=>b.setAttribute('aria-pressed',i===tab));
+  const art=$('art'),f=$('mapF'),ico=$('artIco');
+  f.style.display=tab===2?'':'none';
+  $('ppB').style.display=tab===2?'none':'';$('navGo').style.display=tab===2?'flex':'none';
+  document.querySelectorAll('.ctl [data-c="prev"],.ctl [data-c="next"]').forEach(b=>b.style.display=tab===2?'none':'');
+  let t,s,pr=0,playing=false,img='';
+  if(tab===0&&YIN()){ytPoll();const i=yv;
+    if(i.t){t=i.t;s=(i.a||'')+(i.p===false?' · '+tx('موقّف'):'');playing=!!i.p;if(i.d>0&&i.c>=0)pr=Math.min(100,i.c/i.d*100)}
+    else{t='يوتيوب';s='اختر أي مقطع من المربع'}
+    if(window.lnMoving)s='السيارة ماشية: الصوت شغّال، والصورة ترجع لما توقف'}
+  else if(tab===0){const i=window.YMOD&&YMOD.info||{};if(ymOn()&&i.has&&i.t){t=i.t;s=(i.a||'')+(i.p===false?' · '+tx('موقّف'):'');playing=i.p!==false;img=YMOD.art||'';if(i.dur>0&&i.pos>=0)pr=Math.min(100,i.pos/i.dur*100)}
+    else{t=ymOn()?YMOD.name():'يوتيوب';s='اضغط الصورة وشغّل أي مقطع'}}
+  else if(tab===1){const i=btInfo();t=i.t||(i.con?'الجوال شابك ✓':'موسيقى البلوتوث');s=i.t?(i.a||'')+(i.p===false?' · '+tx('موقّف'):''):(i.con?'شغّل أغنية من جوالك':'شبّك جوالك بلوتوث وشغّل أغنية');playing=!!i.t&&i.p!==false}
+  else{t='الخرائط';s='اضغط الخريطة وافتح الملاحة'}
+  $('mT').textContent=tx(t);$('mS').textContent=tx(s);
+  if(art.dataset.i!==img+tab){art.dataset.i=img+tab;art.style.backgroundImage=img?'url("'+img+'")':(tab===1?'linear-gradient(160deg,#3b4fd8,#1aa3c9)':'');art.classList.toggle('has',!!img||tab!==0)}
+  ico.style.display=tab===1&&!img?'flex':'none';if(tab===1&&!ico.innerHTML)ico.innerHTML=BTI;
+  $('mPr').style.width=pr+'%';$('ppI').setAttribute('d',playing?'M6 5h4v14H6zM14 5h4v14h-4z':'M7 4v16l13-8z')}
+setInterval(paintNow,1500);
+
+/* ─── الأزرار ─── */
+function act(k){
+  if(k==='apps'){show('pApps');return}
+  if(k==='colors'){opts();$('about').textContent='';$('setS').hidden=false;return}
+  if(k==='set'){$('about').textContent='لانشر البحيرة · لانشراتي · برمجة أبو نواف · الإصدار '+(APP?Android.version():'1.0')+' · جميع الحقوق محفوظة';opts();$('setS').hidden=false;return}
+  if(k==='yt'){openYt();return}
+  if(k==='nav'){if(openPkg('com.google.android.apps.maps')||openPkg('com.waze'))return;openFind(/map|خرائط|waze|navi/i,'الخرائط');return}
+  if(k==='music'||k==='phone'){if(openPkg('com.hzbhd.bluetooth'))return;openFind(k==='phone'?/phone|dialer|هاتف|bluetooth|بلوتوث/i:/music|موسيق|bluetooth|بلوتوث|media/i,k==='phone'?'الهاتف':'الموسيقى');return}
+  if(k==='bt'){if(APP){try{if(Android.openSettings('android.settings.BLUETOOTH_SETTINGS'))return}catch(e){}}openPkg('com.hzbhd.bluetooth')||say('البلوتوث ينفتح في شاشة السيارة');return}
+}
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>act(b.dataset.go)));
+
+/* ─── الصفحات: تقلب مثل الصفحة ─── */
+function show(id){['pHome','pApps'].forEach(p=>$(p).classList.toggle('off',p!==id));ytSync();setTimeout(ytSync,750);
+  document.querySelectorAll('#pgd i').forEach((x,i)=>x.classList.toggle('on',(i===1)===(id==='pApps')));
+  $('rHome').classList.toggle('on',id==='pHome');if(id==='pApps')agrid()}
+$('rHome').onclick=()=>show('pHome');$('aBack').onclick=()=>show('pHome');
+$('pgd').addEventListener('click',e=>{const i=[...$('pgd').children].indexOf(e.target);if(i>=0)show(i?'pApps':'pHome')});
+let px=null,py=0,lp;
+$('ui').addEventListener('touchstart',e=>{const t=e.target;px=t.closest('.sheet,input,#lsedUI')?null:e.touches[0].clientX;py=e.touches[0].clientY;
+  clearTimeout(lp);if(t===$('pHome')||t.classList.contains('shade'))lp=setTimeout(()=>{px=null;nextCol()},700)},{passive:true});
+$('ui').addEventListener('touchmove',()=>clearTimeout(lp),{passive:true});
+$('ui').addEventListener('touchend',e=>{clearTimeout(lp);if(px===null)return;const dx=e.changedTouches[0].clientX-px,dy=e.changedTouches[0].clientY-py;px=null;if(Math.abs(dx)<90||Math.abs(dy)>Math.abs(dx))return;
+  const home=!$('pHome').classList.contains('off');if(home&&dx<0)show('pApps');else if(!home&&dx>0)show('pHome')});
+function agrid(){const L=apps(),q=$('aq').value.trim().toLowerCase();
+  $('aCnt').textContent=L.length?L.length+' '+(window.T?T('تطبيق'):'تطبيق'):'';
+  if(!L.length){$('agrid').innerHTML='<div class="t2" style="grid-column:1/-1;text-align:center;padding-top:80px">'+(window.T?T('تطبيقات شاشتك تطلع هنا في السيارة'):'تطبيقات شاشتك تطلع هنا في السيارة')+'</div>';return}
+  const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  $('agrid').innerHTML=L.filter(a=>!q||(a.n+' '+a.pkg).toLowerCase().includes(q)).map(a=>`<button class="ap" data-p="${esc(a.pkg)}"><span class="ib">${a.img?`<img alt="" src="${esc(a.img)}">`:`<span class="ph">${esc((a.n||'?').trim()[0])}</span>`}</span><span>${esc(a.n)}</span></button>`).join('')}
+$('aq').oninput=agrid;
+$('agrid').addEventListener('click',e=>{const b=e.target.closest('.ap');if(b&&!openPkg(b.dataset.p))say('ما انفتح')});
+
+paint();paintNow();if(S.tab===2)setTimeout(mapLoad,1500);
+</script>
+<script src="ln-dock.js"></script>
+<script src="ls.js"></script>
+<script src="ytin.js"></script>
+<script src="notes.js"></script>
+<script src="mz.js"></script>
+<script src="ed.js"></script>
+</body>
+</html>

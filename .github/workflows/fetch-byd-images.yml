@@ -1,0 +1,26 @@
+name: تنزيل صور لانشر BYD
+
+on:
+  push:
+    branches: [main]
+    paths: ['tools/fetch_byd_images.py', '.github/workflows/fetch-byd-images.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: pip install pillow
+      - run: python3 tools/fetch_byd_images.py android/app/src/lanshrati/assets/byd
+      - name: حفظ الصور في المشروع
+        run: |
+          git config user.name "abu-nawaf-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add android/app/src/lanshrati/assets/byd
+          git diff --cached --quiet && exit 0
+          git commit -m "لانشر BYD: صور حقيقية للأرض والسيارات"
+          for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done

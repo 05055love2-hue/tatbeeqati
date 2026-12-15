@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/tcRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:padding="10dp"
+    android:background="@drawable/tq_bg_sal">
+    <TextView android:id="@+id/tcT" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:textColor="#FFFFFFFF" android:textSize="14sp" android:textStyle="bold" android:maxLines="1" android:ellipsize="end" />
+    <TextView android:id="@+id/tcN" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:textColor="#FFFFFFFF" android:textSize="40sp" android:textStyle="bold" android:maxLines="1" />
+    <TextView android:id="@+id/tcU" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:textColor="#DDFFFFFF" android:textSize="13sp" android:textStyle="bold" />
+    <TextView android:id="@+id/tcS" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:textColor="#BBFFFFFF" android:textSize="12sp" android:maxLines="1" android:ellipsize="end" />
+    <TextView android:id="@+id/tcS2" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:textColor="#BBFFFFFF" android:textSize="12sp" android:maxLines="1" android:ellipsize="end" android:visibility="gone" />
+</LinearLayout>

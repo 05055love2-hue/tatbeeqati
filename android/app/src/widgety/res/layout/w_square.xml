@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:id="@+id/root"
+    android:background="@drawable/bg_glass"
+    android:padding="12dp"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+  <LinearLayout
+      android:gravity="bottom"
+      android:orientation="horizontal"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content">
+    <TextClock
+        android:textSize="38sp"
+        android:textColor="#ffecfdf5"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:includeFontPadding="false"
+        android:format12Hour="h:mm"
+        android:format24Hour="h:mm" />
+    <TextClock
+        android:textSize="13sp"
+        android:textColor="#ffa7f3d0"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="3dp"
+        android:format12Hour="a"
+        android:format24Hour="a" />
+    <LinearLayout
+        android:gravity="right"
+        android:orientation="vertical"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1">
+      <TextClock
+          android:textSize="12sp"
+          android:textColor="#ffa7f3d0"
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
+          android:format12Hour="EEEE"
+          android:format24Hour="EEEE" />
+      <TextClock
+          android:textSize="15sp"
+          android:textStyle="bold"
+          android:textColor="#ffecfdf5"
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
+          android:format12Hour="d MMMM"
+          android:format24Hour="d MMMM" />
+    </LinearLayout>
+  </LinearLayout>
+  <LinearLayout
+      android:gravity="right|center_vertical"
+      android:orientation="horizontal"
+      android:background="@drawable/pn_sq"
+      android:paddingLeft="10dp"
+      android:paddingRight="10dp"
+      android:layout_width="match_parent"
+      android:layout_height="0dp"
+      android:layout_marginTop="8dp"
+      android:layout_marginBottom="8dp"
+      android:layout_weight="1">
+    <TextView
+        android:textSize="12sp"
+        android:textColor="#ffd1fae5"
+        android:ellipsize="end"
+        android:gravity="left"
+        android:id="@+id/cond"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text=""
+        android:maxLines="2"
+        android:layout_weight="1" />
+    <TextView
+        android:textSize="28sp"
+        android:textColor="#ffecfdf5"
+        android:id="@+id/temp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="--" />
+    <ImageView
+        android:id="@+id/icon"
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        android:layout_marginLeft="6dp"
+        android:src="@drawable/wx_sun" />
+  </LinearLayout>
+  <LinearLayout
+      android:gravity="center_vertical"
+      android:orientation="horizontal"
+      android:id="@+id/musicRow"
+      android:background="@drawable/sq_card"
+      android:paddingLeft="2dp"
+      android:paddingRight="8dp"
+      android:layout_width="match_parent"
+      android:layout_height="56dp">
+    <ImageView
+        android:id="@+id/prev"
+        android:padding="7dp"
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        android:src="@drawable/ic_prev_d" />
+    <ImageView
+        android:id="@+id/play"
+        android:background="@drawable/circle_green"
+        android:padding="9dp"
+        android:layout_width="38dp"
+        android:layout_height="38dp"
+        android:src="@drawable/ic_play_w" />
+    <ImageView
+        android:id="@+id/next"
+        android:padding="7dp"
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        android:src="@drawable/ic_next_d" />
+    <LinearLayout
+        android:gravity="right"
+        android:orientation="vertical"
+        android:id="@+id/meta"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="4dp"
+        android:layout_marginRight="6dp"
+        android:layout_weight="1">
+      <TextView
+          android:textSize="13sp"
+          android:textStyle="bold"
+          android:textColor="#ff052e22"
+          android:ellipsize="end"
+          android:id="@+id/title"
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
+          android:text="اسم الأغنية"
+          android:maxLines="1" />
+      <TextView
+          android:textSize="11sp"
+          android:textColor="#ff31574a"
+          android:ellipsize="end"
+          android:id="@+id/artist"
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
+          android:text="اسم الفنان"
+          android:maxLines="1" />
+    </LinearLayout>
+    <ImageView
+        android:background="@drawable/note_bg_sq"
+        android:padding="8dp"
+        android:layout_width="36dp"
+        android:layout_height="36dp"
+        android:src="@drawable/ic_note" />
+  </LinearLayout>
+</LinearLayout>

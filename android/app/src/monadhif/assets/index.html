@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>منظّف</title>
+<style>
+  :root{--bg:#07161a;--card:#0f2328;--line:rgba(255,255,255,.08);--text:#eafaf6;--soft:#8db3ab;--acc:#20d3a6}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;font-family:system-ui,'Noto Sans Arabic',sans-serif;background:radial-gradient(600px 400px at 50% -10%,rgba(32,211,166,.22),transparent 60%),var(--bg);color:var(--text);min-height:100vh;padding:22px 16px 60px;text-align:center}
+  h1{margin:0;font-size:28px}
+  .ring{position:relative;width:220px;height:220px;margin:22px auto 10px}
+  .ring svg{transform:rotate(-90deg)}
+  .ring .c{position:absolute;inset:0;display:grid;place-items:center;align-content:center}
+  .ring b{font-size:40px}
+  .ring span{color:var(--soft);font-size:14px}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+  .stats div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px}
+  .stats b{display:block;font-size:20px}
+  .stats span{color:var(--soft);font-size:13px}
+  .big{width:100%;font:inherit;font-weight:800;font-size:19px;border:0;border-radius:18px;padding:16px;background:var(--acc);color:#03241c;margin:6px 0 18px}
+  .list{display:grid;gap:10px;text-align:right}
+  .list button{display:flex;align-items:center;gap:12px;width:100%;font:inherit;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;text-align:right}
+  .list i{font-style:normal;font-size:26px}
+  .list b{display:block;font-size:16px}
+  .list small{color:var(--soft);font-size:12.5px}
+  #toast{position:fixed;left:50%;bottom:40px;transform:translateX(-50%);background:#1d3a40;color:#fff;padding:10px 16px;border-radius:14px;font-size:14px;opacity:0;transition:.25s;pointer-events:none}
+  #toast.show{opacity:1}
+</style>
+</head>
+<body>
+<h1>منظّف 🧹</h1>
+<div class="ring">
+  <svg width="220" height="220" viewBox="0 0 220 220"><circle cx="110" cy="110" r="94" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="18"/><circle id="arc" cx="110" cy="110" r="94" fill="none" stroke="#20d3a6" stroke-width="18" stroke-linecap="round" stroke-dasharray="590.6" stroke-dashoffset="590.6" style="transition:stroke-dashoffset 1s"/></svg>
+  <div class="c"><b id="pct">--%</b><span>المساحة المستخدمة</span></div>
+</div>
+<div class="stats">
+  <div><b id="used">--</b><span>مستخدم</span></div>
+  <div><b id="free">--</b><span>فاضي</span></div>
+</div>
+<button class="big" id="clean">نظّف الحين</button>
+
+<div class="list">
+  <button data-a="android.settings.INTERNAL_STORAGE_SETTINGS"><i>📊</i><div><b>وش ماخذ المساحة</b><small>صور، فيديو، تطبيقات، ملفات النظام</small></div></button>
+  <button data-a="android.settings.MANAGE_APPLICATIONS_SETTINGS"><i>📱</i><div><b>مدير التطبيقات</b><small>امسح كاش أي تطبيق أو احذف اللي ما تستخدمه</small></div></button>
+  <button data-a="android.os.storage.action.MANAGE_STORAGE"><i>🗑️</i><div><b>أداة التفريغ في الجوال</b><small>الملفات الكبيرة والمكررة والمؤقتة</small></div></button>
+  <button data-a="android.settings.MEMORY_CARD_SETTINGS"><i>💾</i><div><b>الذاكرة والكرت</b><small>معلومات التخزين الخارجي</small></div></button>
+</div>
+<div id="toast"></div>
+
+<script>
+const APP=typeof window.Android!=='undefined';
+const $=id=>document.getElementById(id);
+let tt;function toast(m){$('toast').textContent=m;$('toast').classList.add('show');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('show'),3000)}
+function gb(b){if(b<1e6)return Math.round(b/1e3)+' ك.ب';if(b<1e9)return (b/1e6).toFixed(1)+' ميقا';return (b/1e9).toFixed(1)+' قيقا'}
+function load(){
+  if(!APP){$('pct').textContent='—';return}
+  const s=JSON.parse(Android.storageInfo());
+  const used=s.total-s.free, p=Math.round(used/s.total*100);
+  $('pct').textContent=p+'%';$('used').textContent=gb(used);$('free').textContent=gb(s.free);
+  $('arc').style.strokeDashoffset=590.6*(1-p/100);
+  $('arc').setAttribute('stroke',p>85?'#ff6b5b':p>70?'#ffb020':'#20d3a6');
+}
+$('clean').onclick=()=>{
+  if(!APP){toast('يشتغل في التطبيق');return}
+  const n=Android.clearMyCache();
+  toast('تم التنظيف ✅'+(n>0?' فضّينا '+gb(n):''));
+  setTimeout(()=>{Android.openSettings('android.os.storage.action.MANAGE_STORAGE')||Android.openSettings('android.settings.INTERNAL_STORAGE_SETTINGS');},900);
+  setTimeout(load,600);
+};
+document.querySelectorAll('.list button').forEach(b=>b.onclick=()=>{
+  if(!APP){toast('يشتغل في التطبيق');return}
+  if(!Android.openSettings(b.dataset.a)) Android.openSettings('android.settings.INTERNAL_STORAGE_SETTINGS')||toast('جهازك ما فيه هالصفحة');
+});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
+load();
+</script>
+</body>
+</html>

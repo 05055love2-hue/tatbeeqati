@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sh_acc_label">شريطي — الشريط اللي من فوق</string>
+    <string name="sh_acc_desc">شريطي يستخدم هذي الخدمة عشان يعرف لما تسحب من فوق الشاشة ويطلع لك الشريط الجديد بدل القديم، ويقفل الشاشة ويصوّرها لما تضغط أزرارها. ما يقرأ ولا يحفظ أي شي تكتبه. برمجة أبو نواف.</string>
+    <string name="sh_notif_label">شريطي — عرض الإشعارات</string>
+</resources>

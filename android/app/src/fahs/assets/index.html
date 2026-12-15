@@ -1,0 +1,236 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset=utf8><title>فحص سيارتي</title><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
+<style>
+/* Layout: iPhone-style single column app, bottom tab bar, cards grouped like Settings */
+:root{--bg:#FFFFFF;--card:#F4F4F7;--fg:#1C1C1E;--mut:#8A8A90;--line:#E6E6EB;--acc:#0A7AFF;--ok:#2FA84F;--warn:#D98A00;--bad:#E0362C;--soft:#EEF4FF;
+--f:"IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}
+:root[data-theme="dark"]{--bg:#0E0F12;--card:#1B1C21;--fg:#F2F2F5;--mut:#9A9AA2;--line:#2A2B31;--acc:#3D96FF;--ok:#45C467;--warn:#F2A726;--bad:#FF5A4F;--soft:#16233A;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--f);font-size:15px;margin:0}
+.app{max-width:560px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:14px 96px}
+h1{font-size:28px;font-weight:600;margin:0}
+h2{font-size:13px;font-weight:500;color:var(--mut);margin:20px 4px 8px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.sub{color:var(--mut);font-size:13px}
+.pill{font-size:12px;padding:5px 10px;border-radius:99px;background:var(--soft);color:var(--acc);border:0;font-family:var(--f);cursor:pointer}
+.card{background:var(--card);border-radius:18px;padding:14px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tile{background:var(--card);border-radius:16px;padding:12px}
+.tile .k{font-size:12px;color:var(--mut)}.tile .v{font-size:22px;font-weight:600;font-variant-numeric:tabular-nums}
+.tile .v small{font-size:12px;color:var(--mut);font-weight:400}
+.list{background:var(--card);border-radius:16px;overflow:hidden}
+.row{display:flex;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid var(--line);width:100%;background:none;border-left:0;border-right:0;border-top:0;color:var(--fg);font-family:var(--f);font-size:15px;text-align:right;cursor:pointer}
+.row:last-child{border-bottom:0}
+.ic{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;color:#fff;flex-shrink:0;font-size:15px}
+.row .t{flex:1;min-width:0}.row .d{font-size:12px;color:var(--mut)}
+.chev{color:var(--mut)}
+.btn{background:var(--acc);color:#fff;border:0;border-radius:14px;padding:13px;font-family:var(--f);font-size:15px;font-weight:500;width:100%;cursor:pointer}
+.btn.ghost{background:var(--card);color:var(--acc)}
+.btn.red{background:var(--bad)}
+.tabs{position:fixed;bottom:0;left:0;right:0;background:var(--bg);border-top:1px solid var(--line);display:flex;justify-content:center;padding:6px max(8px,env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px));z-index:5}
+.tabs button{flex:1;max-width:110px;background:none;border:0;color:var(--mut);font-family:var(--f);font-size:11px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px;cursor:pointer}
+.tabs button svg{width:22px;height:22px}
+.tabs button.on{color:var(--acc)}
+.sev{font-size:11px;padding:3px 8px;border-radius:99px;font-weight:500}
+.s1{background:color-mix(in srgb,var(--ok) 15%,transparent);color:var(--ok)}
+.s2{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn)}
+.s3{background:color-mix(in srgb,var(--bad) 15%,transparent);color:var(--bad)}
+.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;border-radius:9px}
+.note{font-size:12px;color:var(--mut);text-align:center;margin-top:16px}
+.demo{background:color-mix(in srgb,var(--warn) 14%,transparent);color:var(--fg);border-radius:12px;padding:8px 12px;font-size:12px;margin-top:10px}
+.back{background:none;border:0;color:var(--acc);font-family:var(--f);font-size:15px;padding:0;margin-bottom:6px;cursor:pointer}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--card);border:1px solid var(--line);color:var(--fg);border-radius:99px;padding:8px 12px;font-family:var(--f);font-size:13px;cursor:pointer}
+.chip.on{border-color:var(--acc);color:var(--acc)}
+.hud{background:#000;color:#3DFF7A;border-radius:18px;height:260px;display:grid;place-items:center;transform:scaleX(-1);font-variant-numeric:tabular-nums}
+.big{font-size:96px;font-weight:600;line-height:1}
+.ans{background:var(--soft);border-radius:14px;padding:12px;margin-top:10px;line-height:1.7}
+canvas{width:100%;height:120px;display:block}
+.confirm{background:var(--card);border:1px solid var(--bad);border-radius:16px;padding:14px;margin-top:10px}
+.conn{display:flex;align-items:center;gap:10px;margin-top:10px;border-radius:12px;padding:8px 12px;font-size:12px}.conn.ok{background:color-mix(in srgb,var(--ok) 14%,transparent)}.conn .dot{width:8px;height:8px;border-radius:9px;background:var(--ok);flex-shrink:0}
+.demo{display:flex;align-items:center;gap:10px}.demo span{flex:1}.demo .pill{flex-shrink:0}
+button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="app" id="app"></div>
+<nav class="tabs" id="tabs"></nav>
+
+<script>
+const VER=(window.Android&&Android.version&&Android.version())||"1.0";
+const $=s=>document.querySelector(s);
+const HAS_OBD=!!window.Obd;
+const S={obd:{found:[],scanning:false,log:[],state:"off",msg:"",codes:null,devs:[],live:false,distClear:null,runSec:null,vin:"",clearMsg:""},tab:"home",sub:null,car:0,gauge:"رقمي",theme:"light",confirm:false,cleared:false,ans:"",race:null,lightAns:"",
+ live:{rpm:820,speed:0,temp:88,volt:14.1,load:22,maf:3.4,fuel:61,iat:34,trans:72,o2:0.45,throttle:14},hist:{rpm:[],temp:[],speed:[]},
+ trip:{km:0,l:0},score:86,engineH:1342};
+const CARS=[{n:"تويوتا كامري",y:2020,vin:"4T1B11HK5LU******"},{n:"هيونداي سوناتا",y:2018,vin:"5NPE34AF4JH******"}];
+const CODES=[
+ {c:"P0171",t:"خليط الوقود فقير (هوا زايد)",sev:2,cause:"تهريب هوا من ليّ، أو حساس الهوا (MAF) وسخ، أو ضعف طرمبة البنزين.",fix:"نظّف حساس الهوا وافحص الليات.",cost:"50 – 400 ريال",drive:"تقدر تمشي، بس صلّحه قريب عشان الاستهلاك."},
+ {c:"P0420",t:"كفاءة الدبة (الكتلايزر) ضعيفة",sev:2,cause:"الدبة قديمة أو حساس الأكسجين الخلفي خربان.",fix:"افحص حساس الأكسجين أول قبل تغيير الدبة.",cost:"300 – 3000 ريال",drive:"تقدر تمشي، لكن ممكن ما تعدّي الفحص الدوري."},
+ {c:"P0301",t:"تقطيع في البستم الأول",sev:3,cause:"بوجي أو كويل خربان، أو بخاخ مسدود.",fix:"غيّر البوجي والكويل للبستم الأول.",cost:"80 – 600 ريال",drive:"لا تطوّل فيه، يضر المحرك والدبة."}];
+const DTC={P0100:"حساس الهوا (MAF) فيه خلل",P0101:"قراءة حساس الهوا (MAF) غير منطقية",P0102:"إشارة حساس الهوا (MAF) ضعيفة",P0106:"حساس ضغط الهوا (MAP) فيه خلل",P0110:"حساس حرارة الهوا الداخل فيه خلل",P0113:"حساس حرارة الهوا الداخل إشارته عالية",P0115:"حساس حرارة المحرك فيه خلل",P0117:"حساس حرارة المحرك إشارته منخفضة",P0118:"حساس حرارة المحرك إشارته عالية",P0120:"حساس دعسة البنزين (الثروتل) فيه خلل",P0121:"قراءة حساس الثروتل غير منطقية",P0125:"المحرك ياخذ وقت طويل لين يسخن",P0128:"الثرموستات يفتح بدري (المحرك ما يوصل حرارته)",P0130:"حساس الأكسجين الأمامي فيه خلل",P0133:"حساس الأكسجين الأمامي بطيء",P0135:"سخّان حساس الأكسجين الأمامي خربان",P0136:"حساس الأكسجين الخلفي فيه خلل",P0141:"سخّان حساس الأكسجين الخلفي خربان",P0171:"خليط الوقود فقير (هوا زايد)",P0172:"خليط الوقود غني (بنزين زايد)",P0174:"خليط الوقود فقير في الجهة الثانية",P0175:"خليط الوقود غني في الجهة الثانية",P0300:"تقطيع في أكثر من بستم",P0301:"تقطيع في البستم الأول",P0302:"تقطيع في البستم الثاني",P0303:"تقطيع في البستم الثالث",P0304:"تقطيع في البستم الرابع",P0305:"تقطيع في البستم الخامس",P0306:"تقطيع في البستم السادس",P0325:"حساس الطقطقة فيه خلل",P0335:"حساس الكرنك فيه خلل",P0340:"حساس الكامة فيه خلل",P0400:"نظام تدوير العادم (EGR) فيه خلل",P0401:"تدفق EGR قليل",P0420:"كفاءة الدبة (الكتلايزر) ضعيفة",P0430:"كفاءة الدبة الثانية ضعيفة",P0440:"نظام أبخرة البنزين (EVAP) فيه خلل",P0441:"تدفق أبخرة البنزين غلط",P0442:"تهريب بسيط في نظام أبخرة البنزين",P0446:"صمام تهوية أبخرة البنزين فيه خلل",P0455:"تهريب كبير في نظام أبخرة البنزين (غالبًا غطا البنزين)",P0456:"تهريب صغير جدًا في أبخرة البنزين",P0500:"حساس السرعة فيه خلل",P0505:"نظام تحكم دوران السلانسيه فيه خلل",P0506:"دوران السلانسيه أقل من الطبيعي",P0507:"دوران السلانسيه أعلى من الطبيعي",P0562:"فولت البطارية منخفض",P0563:"فولت البطارية عالي",P0600:"خلل في اتصال كمبيوتر المحرك",P0700:"القير مسجّل عطل (يحتاج فحص القير)",P0715:"حساس سرعة دخول القير فيه خلل",P0720:"حساس سرعة خروج القير فيه خلل",P0740:"كلتش محوّل العزم فيه خلل",P0750:"سلونويد القير A فيه خلل",P0755:"سلونويد القير B فيه خلل"};
+const DTC_SEV={P0300:3,P0301:3,P0302:3,P0303:3,P0304:3,P0305:3,P0306:3,P0115:3,P0117:3,P0118:3,P0335:3,P0562:2,P0700:3};
+const GROUP=c=>{const k=c[0],n=c.slice(1,3);if(k=="B")return"عطل في نظام الهيكل (مكيف، أبواب، وسادات هوائية…)";if(k=="C")return"عطل في نظام الشاصيه (فرامل ABS، دركسون، تعليق…)";if(k=="U")return"عطل اتصال بين كمبيوترات السيارة";return({"00":"عطل في نظام الهوا والوقود","01":"عطل في نظام الهوا والوقود","02":"عطل في البخاخات أو نظام الوقود","03":"عطل في الإشعال أو تقطيع","04":"عطل في نظام الانبعاثات","05":"عطل في السرعة أو السلانسيه","06":"عطل في كمبيوتر المحرك","07":"عطل في القير","08":"عطل في القير","09":"عطل في القير","0A":"عطل في النظام الهجين"})[n]||"عطل مسجّل في المحرك"};
+const realCode=c=>{const demo=CODES.find(x=>x.c==c);if(demo)return demo;const sev=DTC_SEV[c]||(c[1]=="0"&&c[2]=="3"?3:2);return{c,t:DTC[c]||GROUP(c),sev,cause:DTC[c]?"لازم فني يتأكد من السبب بالضبط.":"شرحه التفصيلي يختلف حسب السيارة، الكهربائي أو الوكالة يحددون السبب.",fix:"اعرضه على كهربائي سيارات وقل له رقم العطل "+c+".",cost:"حسب السبب",drive:sev==3?"لا تطوّل فيه، صلّحه بأسرع وقت.":"تقدر تمشي، بس لا تهمله."}};
+const LIGHTS=[{n:"لمبة المحرك",d:"فيه عطل مسجّل. سوّ فحص شامل من التطبيق عشان تعرف وش هو."},{n:"لمبة الزيت",d:"ضغط الزيت ناقص. وقف بمكان آمن وطفّ المحرك وشيك على الزيت."},{n:"لمبة البطارية",d:"الدينمو ما يشحن صح. افحص السير والدينمو بأسرع وقت."},{n:"لمبة الحرارة",d:"المحرك حار مرّة. وقف وطفّه وخلّه يبرد ولا تفتح غطا الرديتر وهو حار."},{n:"لمبة الفرامل",d:"زيت الفرامل ناقص أو الهاندبريك مرفوع."},{n:"لمبة الكفرات",d:"ضغط أحد الكفرات ناقص. نفّخها حسب المكتوب على باب السائق."}];
+const MAINT=[{n:"تغيير الزيت",done:4200,every:5000},{n:"فلتر الهوا",done:9000,every:15000},{n:"فلتر المكيف",done:13500,every:15000},{n:"تبديل الكفرات",done:21000,every:40000},{n:"البوجيهات",done:30000,every:60000}];
+const SHOPS=[{n:"ورشة الأمانة",p:"0550000000"},{n:"كهربائي السيارات",p:"0560000000"}];
+
+let ic=(p,c)=>`<span class="ic" style="background:${c}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg></span>`;
+const P={scan:'<path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2M7 12h10"/>',pulse:'<path d="M3 12h4l3 8 4-16 3 8h4"/>',warn:'<path d="M12 9v4M12 17h.01M10.3 3.9 2 18a2 2 0 0 0 1.7 3h16.6A2 2 0 0 0 22 18L13.7 3.9a2 2 0 0 0-3.4 0z"/>',tool:'<path d="M14.7 6.3a4 4 0 0 0 5 5L22 14l-8 8-2.3-2.3a4 4 0 0 0-5-5L2 10l8-8z"/>',more:'<circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/>',home:'<path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',flag:'<path d="M4 21V4h13l-2 4 2 4H4"/>',route:'<circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h8a3 3 0 0 0 0-6H8a3 3 0 0 1 0-6h8"/>',star:'<path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/>',mirror:'<path d="M12 3v18M5 7l4 5-4 5zM19 7l-4 5 4 5z"/>',file:'<path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>',search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',car:'<path d="M5 17h14v-5l-2-5H7l-2 5z"/><circle cx="8" cy="17" r="2"/><circle cx="16" cy="17" r="2"/>',mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/>',phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',leaf:'<path d="M5 21c0-9 6-15 15-16-1 9-7 15-15 16zM5 21l7-7"/>',gauge:'<path d="M12 14l4-4M3.3 17a10 10 0 1 1 17.4 0"/>'};
+
+const health=()=>{let a=codes();return Math.max(40,100-a.reduce((s,c)=>s+(c.sev==3?12:4),0))};
+const codes=()=>S.obd.codes?S.obd.codes.map(realCode):(S.cleared?[]:CODES);
+const ON=()=>S.obd.state=="on";
+const chev='<span class="chev">‹</span>';
+const row=(id,p,c,t,d)=>`<button class="row" data-go="${id}">${ic(p,c)}<span class="t">${t}${d?`<div class="d">${d}</div>`:""}</span>${chev}</button>`;
+
+function gauge(){const h=health(),col=h>=85?"var(--ok)":h>=65?"var(--warn)":"var(--bad)",a=Math.PI*(1-h/100),x=80+65*Math.cos(a),y=90-65*Math.sin(a);
+ return `<svg viewBox="0 0 160 104" width="190" role="img" aria-label="صحة السيارة ${h} من 100"><path d="M15 90A65 65 0 0 1 145 90" fill="none" stroke="var(--line)" stroke-width="12" stroke-linecap="round"/><path d="M15 90A65 65 0 0 1 ${x.toFixed(1)} ${y.toFixed(1)}" fill="none" stroke="${col}" stroke-width="12" stroke-linecap="round"/><text x="80" y="80" text-anchor="middle" fill="var(--fg)" font-size="32" font-weight="600" font-family="var(--f)">${h}</text><text x="80" y="99" text-anchor="middle" fill="var(--mut)" font-size="11" font-family="var(--f)">صحة السيارة من 100</text></svg>`}
+
+function home(){const L=S.live,c=codes(),car=CARS[S.car];
+ return `<div class="top"><div><div class="sub">${new Date().toLocaleDateString("ar-SA-u-ca-gregory",{weekday:"long",day:"numeric",month:"long"})}</div><h1>${car.n}</h1></div><button class="pill" data-go="cars">تبديل السيارة</button></div>
+ ${ON()?`<div class="conn ok"><span class="dot"></span><span style="flex:1">متصل بالقطعة · القراءات من سيارتك مباشرة</span></div>`:`<div class="demo"><span>${S.obd.state=="connecting"||S.obd.state=="init"?S.obd.msg:"وضع تجريبي: الأرقام هنا تجريبية. وصّل قطعة الفحص وتصير قراءات سيارتك."}</span><button class="pill" data-go="obd">وصّل القطعة</button></div>`}
+ <div class="card" style="text-align:center;margin-top:12px">${gauge()}<div style="font-weight:500">${c.length?`${c.length} أعطال تحتاج انتباه`:"ما فيه أي عطل، سيارتك سليمة"}</div><div class="sub">${ON()?(S.obd.codes?"الأعطال مقروءة من السيارة":"أقرا الأعطال…"):"آخر فحص قبل دقيقة"}</div></div>
+ <div class="grid" style="margin-top:10px">${tile("البطارية",L.volt.toFixed(1),"فولت",L.volt>=13.5?1:2)}${tile("حرارة المحرك",Math.round(L.temp),"°م",L.temp<100?1:3)}${tile("الدورات",Math.round(L.rpm),"دورة")}${tile("السرعة",Math.round(L.speed),"كم/س")}</div>
+ <h2>اختصارات</h2><div class="list">${row("scan",P.scan,"#0A7AFF","فحص شامل","يفحص كل أنظمة السيارة")}${row("trip",P.flag,"#2FA84F","جاهزة للسفر؟","فحص قبل الرحلة")}${row("ask",P.mic,"#8E5CF7","اسأل عن سيارتك","مساعد يجاوبك")}${row("lights",P.bulb,"#D98A00","لمبة ولعت في الطبلون","اعرف معناها")}</div>`}
+const tile=(k,v,u,s)=>`<div class="tile"><div class="k">${k}${s?` <span class="sev s${s}">${s==1?"سليم":s==2?"انتبه":"خطر"}</span>`:""}</div><div class="v">${v} <small>${u}</small></div></div>`;
+
+function live(){const L=S.live;const st=(v,a,b)=>v<a?1:v<b?2:3;
+ const items=[["دورات المحرك",Math.round(L.rpm),"دورة",st(L.rpm,4500,6000)],["السرعة",Math.round(L.speed),"كم/س",1],["حرارة المحرك",Math.round(L.temp),"°م",st(L.temp,100,108)],["البطارية",L.volt.toFixed(1),"فولت",L.volt>=13.2?1:2],["حِمل المحرك",Math.round(L.load),"%",st(L.load,70,90)],["حساس الهوا MAF",L.maf.toFixed(1),"غ/ث",1],["حرارة الهوا الداخل",Math.round(L.iat),"°م",st(L.iat,50,65)],["حرارة القير",Math.round(L.trans),"°م",st(L.trans,100,115)],["دعسة البنزين",Math.round(L.throttle),"%",1],["حساس الأكسجين",L.o2.toFixed(2),"فولت",1],["البنزين بالخزان",Math.round(L.fuel),"%",L.fuel>20?1:2],["ساعات تشغيل المحرك",S.engineH,"ساعة"]];
+ return `<h1>قراءات مباشرة</h1><div class="sub">تتحدث كل ثانية · أخضر سليم، أصفر انتبه، أحمر خطر</div>
+ <h2>شكل العداد</h2><div class="chips">${["رقمي","رياضي","كلاسيك"].map(g=>`<button class="chip ${S.gauge==g?"on":""}" data-gauge="${g}">${g}</button>`).join("")}</div>
+ <div class="card" style="margin-top:10px;text-align:center">${bigGauge()}</div>
+ <h2>رسم الدورات والحرارة آخر دقيقة</h2><div class="card"><canvas id="cv" width="520" height="120"></canvas><div class="sub" style="display:flex;gap:14px;justify-content:center"><span style="color:var(--acc)">● الدورات</span><span style="color:var(--bad)">● الحرارة</span></div></div>
+ <h2>كل الحساسات</h2><div class="grid">${items.map(i=>tile(i[0],i[1],i[2],i[3])).join("")}</div>`}
+function bigGauge(){const L=S.live;
+ if(S.gauge=="رقمي")return `<div class="big" style="font-variant-numeric:tabular-nums">${Math.round(L.speed)}</div><div class="sub">كم/س · ${Math.round(L.rpm)} دورة</div>`;
+ const r=S.gauge=="رياضي",max=r?8000:220,val=r?L.rpm:L.speed,a=Math.PI*(1-val/max),x=100+80*Math.cos(a),y=100-80*Math.sin(a);
+ let ticks="";for(let i=0;i<=10;i++){const t=Math.PI*(1-i/10);ticks+=`<line x1="${100+70*Math.cos(t)}" y1="${100-70*Math.sin(t)}" x2="${100+80*Math.cos(t)}" y2="${100-80*Math.sin(t)}" stroke="var(--mut)" stroke-width="2"/>`}
+ return `<svg viewBox="0 0 200 120" width="240" role="img" aria-label="عداد"><path d="M20 100A80 80 0 0 1 180 100" fill="none" stroke="${r?"var(--bad)":"var(--line)"}" stroke-width="${r?6:3}"/>${ticks}<line x1="100" y1="100" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="${r?"var(--bad)":"var(--acc)"}" stroke-width="4" stroke-linecap="round"/><circle cx="100" cy="100" r="6" fill="var(--fg)"/><text x="100" y="118" text-anchor="middle" fill="var(--fg)" font-size="14" font-family="var(--f)">${Math.round(val)} ${r?"دورة":"كم/س"}</text></svg>`}
+
+function faults(){const c=codes();
+ return `<h1>الأعطال</h1><div class="sub">كل عطل مع شرحه بالعربي${ON()?" · من سيارتك":HAS_OBD?" · أمثلة تجريبية لين توصّل القطعة":""}</div>${S.obd.clearMsg?`<div class="ans">${S.obd.clearMsg}</div>`:""}
+ ${c.length?c.map(x=>`<div class="card" style="margin-top:10px"><div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:17px">${x.c}</b><span class="sev s${x.sev}">${x.sev==3?"خطر":"متوسط"}</span></div><div style="font-weight:500;margin:6px 0">${x.t}</div><div class="sub" style="line-height:1.8"><b>السبب:</b> ${x.cause}<br><b>الحل:</b> ${x.fix}<br><b>التكلفة تقريبًا:</b> ${x.cost}<br><b>أقدر أمشي فيها؟</b> ${x.drive}</div></div>`).join(""):`<div class="card" style="margin-top:10px;text-align:center">ما فيه أعطال مسجّلة 👍</div>`}
+ <div style="display:grid;gap:8px;margin-top:14px"><button class="btn" data-act="rescan">افحص من جديد</button>${c.length?`<button class="btn ghost" data-act="askclear" style="color:var(--bad)">مسح الأعطال</button>`:""}</div>
+ ${S.confirm?`<div class="confirm"><b>متأكد تبي تمسح الأعطال؟</b><div class="sub" style="margin:6px 0 10px">لمبة المحرك بتطفي، بس إذا العطل ما تصلّح بترجع تولّع.</div><div class="grid"><button class="btn red" data-act="clear">امسح</button><button class="btn ghost" data-act="noclear">إلغاء</button></div></div>`:""}`}
+
+function maint(){const km=128450;
+ return `<h1>الصيانة</h1><div class="sub">عدّاد السيارة: ${km.toLocaleString("ar-SA")} كم</div><h2>التذكيرات</h2><div class="list">${MAINT.map(m=>{const p=Math.min(1,m.done/m.every),left=m.every-m.done,col=p>.9?"var(--bad)":p>.7?"var(--warn)":"var(--ok)";return `<div class="row" style="cursor:default;display:block"><div style="display:flex;justify-content:space-between"><span>${m.n}</span><span class="sub">باقي ${left.toLocaleString("ar-SA")} كم</span></div><div class="bar" style="margin-top:8px"><i style="width:${p*100}%;background:${col}"></i></div></div>`}).join("")}</div>
+ <h2>فحص البطارية</h2><div class="card"><div style="display:flex;justify-content:space-between"><span>صحة البطارية</span><b style="color:var(--ok)">82%</b></div><div class="sub" style="margin-top:6px">الشحن والمحرك شغال ${S.live.volt.toFixed(1)} فولت، طبيعي. البطارية عمرها تقريبًا سنتين.</div></div>
+ <h2>ورشي</h2><div class="list">${SHOPS.map(s=>`<div class="row" style="cursor:default">${ic(P.phone,"#2FA84F")}<span class="t">${s.n}<div class="d" style="user-select:all">${s.p}</div></span></div>`).join("")}</div>`}
+
+function more(){return `<h1>المزيد</h1>
+ <h2>القيادة والرحلات</h2><div class="list">${row("trips",P.route,"#2FA84F","مشاويري واستهلاك البنزين","باللتر وبالريال")}${row("score",P.star,"#D98A00","تقييم أسلوب قيادتي",`نتيجتك ${S.score} من 100`)}${row("race",P.gauge,"#E0362C","شاشة السباق","0 إلى 100 وربع ميل")}${row("hud",P.mirror,"#1C1C1E","عرض على الزجاج HUD","السرعة تنعكس على الزجاج")}</div>
+ <h2>الفحص</h2><div class="list">${row("buy",P.search,"#0A7AFF","فحص قبل الشراء","هل أحد مسح الأعطال؟")}${row("emis",P.leaf,"#2FA84F","فحص الانبعاثات","تعدّي الفحص الدوري؟")}${row("compare",P.car,"#8E5CF7","مقارنة بنفس الموديل","هل قراءاتك طبيعية؟")}${row("report",P.file,"#5E5CE6","تقرير الفحص","انسخه وأرسله واتساب")}</div>
+ <h2>التطبيق</h2><div class="list">${row("cars",P.car,"#8A8A90","سياراتي",`${CARS.length} سيارات`)}${row("settings",P.gear,"#8A8A90","الإعدادات","الوضع الليلي والتنبيهات")}</div>`}
+
+function sub(){if(S.sub=="obd")return obdPage();const k=S.sub,b=`<button class="back" data-back>‹ رجوع</button>`;const L=S.live;
+ if(k=="scan")return b+`<h1>فحص شامل</h1><div class="list" style="margin-top:12px">${[["المحرك",codes().some(c=>c.c[1]=="0")?2:1],["القير",1],["الفرامل ABS",1],["الوسادات الهوائية",1],["المكيف",1],["الانبعاثات",S.cleared?1:2],["البطارية والشحن",1],["الكفرات",1]].map(s=>`<div class="row" style="cursor:default"><span class="t">${s[0]}</span><span class="sev s${s[1]}">${s[1]==1?"سليم":"فيه ملاحظة"}</span></div>`).join("")}</div><button class="btn" style="margin-top:12px" data-tab="faults">شوف الأعطال وشرحها</button>`;
+ if(k=="trip"){const ok=!codes().some(c=>c.sev==3);return b+`<h1>جاهزة للسفر؟</h1><div class="card" style="margin-top:12px;text-align:center"><div style="font-size:44px">${ok?"✅":"⚠️"}</div><b>${ok?"سيارتك جاهزة، الله يحفظك":"لا تسافر قبل تصلّح التقطيع في البستم الأول"}</b></div><div class="list" style="margin-top:10px">${[["حرارة المحرك",1],["البطارية",1],["الزيت (حسب التذكير)",MAINT[0].done/MAINT[0].every>.8?2:1],["الأعطال",ok?1:3]].map(s=>`<div class="row" style="cursor:default"><span class="t">${s[0]}</span><span class="sev s${s[1]}">${["","تمام","انتبه","خطر"][s[1]]}</span></div>`).join("")}</div>`}
+ if(k=="ask"){const Q={"وش فيها سيارتي؟":codes().length?`فيها ${codes().length} أعطال، أخطرها ${codes().find(c=>c.sev==3)?.t||codes()[0].t}. الباقي بسيط.`:"سيارتك سليمة وما فيها أعطال.","هل المحرك سخن وجاهز؟":L.temp>=80?`إيه، الحرارة ${Math.round(L.temp)} درجة، تقدر تمشي براحتك.`:"لسا بارد، خلّه دقيقتين.","كم باقي على تغيير الزيت؟":`باقي ${(MAINT[0].every-MAINT[0].done).toLocaleString("ar-SA")} كم.`,"كيف البطارية؟":`البطارية ${L.volt.toFixed(1)} فولت، وضعها زين.`};
+  return b+`<h1>اسأل عن سيارتك</h1><div class="sub">اضغط على سؤال</div><div class="chips" style="margin-top:12px">${Object.keys(Q).map(q=>`<button class="chip" data-ask="${q}">${q}</button>`).join("")}</div>${S.ans?`<div class="ans">${Q[S.ans]}</div>`:""}`}
+ if(k=="lights")return b+`<h1>لمبة ولعت؟</h1><div class="sub">اختر اللمبة اللي تشوفها</div><div class="chips" style="margin-top:12px">${LIGHTS.map((l,i)=>`<button class="chip ${S.lightAns===i?"on":""}" data-light="${i}">${l.n}</button>`).join("")}</div>${S.lightAns!==""?`<div class="ans">${LIGHTS[S.lightAns].d}</div>`:""}`;
+ if(k=="trips"){const price=2.33,l=S.trip.l;return b+`<h1>مشاويري</h1><div class="grid" style="margin-top:12px">${tile("مشوار اليوم",S.trip.km.toFixed(1),"كم")}${tile("صرف بنزين",l.toFixed(2),"لتر")}${tile("التكلفة",(l*price).toFixed(2),"ريال")}${tile("المعدل",S.trip.km>0?(l/S.trip.km*100).toFixed(1):"—","لتر/100كم")}</div><h2>هالشهر</h2><div class="grid">${tile("المسافة","1,284","كم")}${tile("البنزين","104","لتر")}${tile("التكلفة","242","ريال")}${tile("أطول مشوار","186","كم")}</div><div class="note">سعر لتر 91: ${price} ريال (تقدر تغيّره من الإعدادات)</div>`}
+ if(k=="score")return b+`<h1>أسلوب قيادتك</h1><div class="card" style="text-align:center;margin-top:12px"><div class="big" style="font-size:64px;color:var(--ok)">${S.score}</div><div class="sub">من 100</div></div><div class="list" style="margin-top:10px">${[["الفرامل القوية","3 مرات","2"],["التسارع العنيف","مرة","1"],["السرعة الزايدة","ولا مرة","1"],["الوقوف والمحرك شغال","12 دقيقة","2"]].map(r=>`<div class="row" style="cursor:default"><span class="t">${r[0]}</span><span class="sev s${r[2]}">${r[1]}</span></div>`).join("")}</div>`;
+ if(k=="race"){const R=S.race;return b+`<h1>شاشة السباق</h1><div class="card" style="text-align:center;margin-top:12px"><div class="big" style="font-variant-numeric:tabular-nums">${R?R.t.toFixed(2):"0.00"}</div><div class="sub">ثانية · ${R?Math.round(R.v):0} كم/س</div></div><div class="grid" style="margin-top:10px">${tile("أفضل 0–100","8.42","ثانية")}${tile("أفضل ربع ميل","16.1","ثانية")}${tile("أعلى سرعة","187","كم/س")}${tile("قوة تقريبية","198","حصان")}</div><button class="btn" style="margin-top:12px" data-act="race">${R&&!R.done?"جاري القياس…":"ابدأ قياس 0 إلى 100"}</button><div class="note">القياس الحقيقي يبدأ لحاله أول ما تتحرك من وقوف.</div>`}
+ if(k=="hud")return b+`<h1>عرض الزجاج</h1><div class="sub">حط الجوال تحت الزجاج الأمامي والشاشة تنعكس صح</div><div class="hud" style="margin-top:12px"><div style="text-align:center"><div class="big">${Math.round(L.speed)}</div><div>كم/س</div></div></div>`;
+ if(k=="buy")return b+`<h1>فحص قبل الشراء</h1><div class="list" style="margin-top:12px">${[["رقم الهيكل VIN",S.obd.vin||CARS[S.car].vin,1],["هل الأعطال انمسحت قريب؟","لا، ما انمسحت",1],["مسافة من آخر مسح",S.obd.distClear!=null?S.obd.distClear.toLocaleString("ar-SA")+" كم"+(S.obd.distClear<200?" ⚠️":""):S.cleared?"0 كم ⚠️":"4,120 كم",S.obd.distClear!=null?(S.obd.distClear<200?3:1):S.cleared?3:1],["جاهزية حساسات الانبعاثات","7 من 8",2],["ساعات تشغيل المحرك",S.engineH+" ساعة",1]].map(r=>`<div class="row" style="cursor:default"><span class="t">${r[0]}<div class="d">${r[1]}</div></span><span class="sev s${r[2]}">${["","تمام","انتبه","خطر"][r[2]]}</span></div>`).join("")}</div><div class="note">إذا البايع مسح الأعطال قبل لا تجي، يبين هنا.</div>`;
+ if(k=="emis"){const ok=S.cleared||!codes().some(c=>c.c=="P0420");return b+`<h1>فحص الانبعاثات</h1><div class="card" style="text-align:center;margin-top:12px"><div style="font-size:44px">${ok?"✅":"⚠️"}</div><b>${ok?"تعدّي الفحص الدوري إن شاء الله":"ممكن ما تعدّي بسبب عطل الدبة P0420"}</b></div>`}
+ if(k=="compare")return b+`<h1>مقارنة بنفس الموديل</h1><div class="sub">${CARS[S.car].n} ${CARS[S.car].y}</div><div class="list" style="margin-top:12px">${[["حرارة المحرك",Math.round(L.temp)+"°","88–95°",1],["الدورات وهي واقفة",Math.round(L.idle||820),"650–800",2],["البطارية",L.volt.toFixed(1),"13.8–14.6",1],["استهلاك البنزين","8.1 لتر","7.5–8.5 لتر",1]].map(r=>`<div class="row" style="cursor:default"><span class="t">${r[0]}<div class="d">سيارتك ${r[1]} · الطبيعي ${r[2]}</div></span><span class="sev s${r[3]}">${r[3]==1?"طبيعي":"أعلى شوي"}</span></div>`).join("")}</div>`;
+ if(k=="report"){const t=reportText();return b+`<h1>تقرير الفحص</h1><div class="card" style="margin-top:12px;white-space:pre-wrap;line-height:1.8;user-select:all" id="rep">${t}</div><button class="btn" style="margin-top:12px" data-act="copy">${window.Android&&Android.share?"أرسل التقرير (واتساب وغيره)":"انسخ التقرير"}</button><div class="sub" id="cp" style="text-align:center;margin-top:8px"></div>`}
+ if(k=="cars")return b+`<h1>سياراتي</h1><div class="list" style="margin-top:12px">${CARS.map((c,i)=>`<button class="row" data-car="${i}">${ic(P.car,i==S.car?"#0A7AFF":"#8A8A90")}<span class="t">${c.n} ${c.y}<div class="d">${c.vin}</div></span>${i==S.car?"✓":""}</button>`).join("")}</div>`;
+ if(k=="settings")return b+`<h1>الإعدادات</h1><h2>المظهر</h2><div class="chips">${[["light","أبيض"],["dark","ليلي"]].map(t=>`<button class="chip ${S.theme==t[0]?"on":""}" data-theme="${t[0]}">${t[1]}</button>`).join("")}</div>
+ <h2>التنبيهات وأنت تسوق</h2><div class="list">${["تنبيه صوتي إذا الحرارة ارتفعت","تنبيه إذا البطارية ضعفت","تذكير بالصيانة","تنبيه نسيان الأنوار"].map(t=>`<div class="row" style="cursor:default"><span class="t">${t}</span><span class="sev s1">شغّال</span></div>`).join("")}</div>
+ <h2>القطعة</h2><div class="list">${row("obd",P.scan,ON()?"#2FA84F":"#8A8A90","قطعة الفحص (كونوي MAXOBD)",ON()?"متصلة":"غير متصلة · اضغط للتوصيل")}</div>
+ <h2>أخرى</h2><div class="list"><div class="row" style="cursor:default"><span class="t">قفل التقارير بالبصمة</span><span class="sev s1">شغّال</span></div><div class="row" style="cursor:default"><span class="t">ويدجت حالة السيارة</span><span class="sev s1">متوفر</span></div><div class="row" style="cursor:default"><span class="t">التحديث التلقائي</span><span class="sev s1">شغّال</span></div></div>`;
+ return b}
+
+function obdPage(){const b=`<button class="back" data-back>‹ رجوع</button>`,o=S.obd;
+ if(!HAS_OBD)return b+`<h1>توصيل القطعة</h1><div class="card" style="margin-top:12px">التوصيل يشتغل من داخل التطبيق على الجوال.</div>`;
+ const st=(o.state=="connecting"||o.state=="init")&&o.msg?o.msg:({on:"متصلة ✓",connecting:"أتصل…",init:"أجهّز القطعة…",off:"غير متصلة"}[o.state]||o.state);
+ let body="";
+ if(!Obd.hasPermission())body=`<div class="card" style="margin-top:10px">التطبيق يحتاج إذن «الأجهزة القريبة» (أو «الموقع» في الجوالات القديمة) عشان يلقى القطعة ويتصل فيها.</div><button class="btn" style="margin-top:10px" data-act="perm">اسمح</button>`;
+ else if(!Obd.btOn())body=`<div class="card" style="margin-top:10px">البلوتوث طافي. شغّله وارجع.</div><button class="btn" style="margin-top:10px" data-act="btset">افتح البلوتوث</button>`;
+ else if(o.state=="on")body=`<div style="display:grid;gap:8px;margin-top:12px"><button class="btn" data-act="rescan">اقرا الأعطال من جديد</button><button class="btn ghost" data-act="disc" style="color:var(--bad)">افصل القطعة</button></div>`;
+ else{const bonded=JSON.parse(Obd.devices()||"[]"),last=Obd.lastDevice(),busy=o.state=="connecting"||o.state=="init";
+  const isObd=n=>/obd|elm|vlink|v-link|konnwei|kw\d|max|icar|vgate|car|scan|link|ios-?vlink|android-?vlink/i.test(n);
+  const K={ble:"بلوتوث حديث",classic:"بلوتوث عادي",dual:"بلوتوث عادي وحديث"};
+  const devRow=d=>`<button class="row" data-dev="${d.a}" ${busy?"disabled":""}>${ic(P.scan,isObd(d.n)?"#0A7AFF":"#8A8A90")}<span class="t">${d.n}<div class="d">${K[d.k]||""}${d.rssi?" · قريبة":""}${d.a==last?" · آخر قطعة":""}</div></span>${chev}</button>`;
+  const near=o.found.filter(f=>!bonded.some(b=>b.a==f.a)).sort((x,y)=>isObd(y.n)-isObd(x.n));
+  body=`<button class="btn" style="margin-top:12px" data-act="scan" ${o.scanning||busy?"disabled":""}>${o.scanning?"أدوّر على القطع… ⏳":"🔍 دوّر على القطعة"}</button>
+  <h2>قطع قريبة ${near.length?"":"(اضغط «دوّر على القطعة» والقطعة مركّبة والسيارة شغّالة)"}</h2>${near.length?`<div class="list">${near.map(devRow).join("")}</div>`:""}
+  <h2>أجهزة مقترنة بالجوال</h2>${bonded.length?`<div class="list">${bonded.sort((x,y)=>isObd(y.n)-isObd(x.n)).map(devRow).join("")}</div>`:`<div class="card">ما فيه أجهزة مقترنة.</div>`}
+  <div class="card" style="margin-top:10px;line-height:1.9;font-size:13px"><b>إذا ما قبلت القطعة:</b><br>١. <b>سكّر تطبيق MAXOBD نهائيًا</b> (من التطبيقات المفتوحة) — القطعة تقبل جهاز واحد بس في نفس الوقت.<br>٢. القطع الجديدة (بلوتوث حديث) <b>ما تحتاج اقتران</b>: لا تقرنها من الإعدادات، بس اضغط «دوّر على القطعة» واختارها من «قطع قريبة».<br>٣. إذا كانت مقترنة ولا نفعت، احذف الاقتران من إعدادات البلوتوث وجرّب البحث.<br>٤. خل السويتش شغّال.</div>
+  <button class="btn ghost" style="margin-top:10px" data-act="btset">افتح إعدادات البلوتوث</button>`}
+ const lg=o.log.length?`<h2>سجل الاتصال</h2><div class="card" style="font-size:12px;line-height:1.8;direction:rtl;white-space:pre-wrap;user-select:all">${o.log.slice(-14).join("\n")}</div>${window.Android&&Android.share?`<button class="btn ghost" style="margin-top:8px" data-act="sharelog">أرسل السجل</button>`:""}`:"";
+ body+=lg;
+ return b+`<h1>توصيل القطعة</h1><div class="sub">قطعة كونوي (MAXOBD) أو أي قطعة فحص بلوتوث</div><div class="card" style="margin-top:12px;display:flex;justify-content:space-between;align-items:center"><span>الحالة</span><b style="color:${o.state=="on"?"var(--ok)":"var(--mut)"}">${st}</b></div>${o.msg&&o.state=="off"?`<div class="ans">${o.msg}</div>`:""}${(o.state=="connecting"||o.state=="init")?`<div class="card" style="margin-top:10px;font-size:13px;line-height:1.9">${o.log.slice(-5).map(l=>l.replace(/^\S+\s+/,"")).join("<br>")||"…"}</div><button class="btn ghost" style="margin-top:8px;color:var(--bad)" data-act="disc">إلغاء</button>`:""}${body}`}
+function reportText(){const c=codes(),car=CARS[S.car];return `تقرير فحص — ${car.n} ${car.y}
+التاريخ: ${new Date().toLocaleDateString("ar-SA-u-ca-gregory")}
+صحة السيارة: ${health()} من 100
+البطارية: ${S.live.volt.toFixed(1)} فولت
+حرارة المحرك: ${Math.round(S.live.temp)}°
+الأعطال: ${c.length?c.map(x=>x.c+" "+x.t).join("، "):"لا يوجد"}
+— من تطبيق فحص سيارتي · برمجة أبو نواف`}
+
+const TABS=[["home","الرئيسية",P.home],["live","مباشر",P.pulse],["faults","الأعطال",P.warn],["maint","الصيانة",P.tool],["more","المزيد",P.more]];
+function render(){const v=S.sub?sub():{home,live,faults,maint,more}[S.tab]();
+ $("#app").innerHTML=v+`<div class="note">فحص سيارتي · برمجة أبو نواف · الإصدار ${VER}</div>`;
+ $("#tabs").innerHTML=TABS.map(t=>`<button class="${S.tab==t[0]&&!S.sub?"on":""}" data-tab="${t[0]}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${t[2]}</svg>${t[1]}${t[0]=="faults"&&codes().length?` (${codes().length})`:""}</button>`).join("");
+ draw()}
+function draw(){const c=$("#cv");if(!c)return;const x=c.getContext("2d"),W=c.width,H=c.height,cs=getComputedStyle(document.documentElement);x.clearRect(0,0,W,H);
+ x.strokeStyle=cs.getPropertyValue("--line");x.lineWidth=1;for(let i=1;i<4;i++){x.beginPath();x.moveTo(0,H*i/4);x.lineTo(W,H*i/4);x.stroke()}
+ [[S.hist.rpm,0,3500,"--acc"],[S.hist.temp,60,110,"--bad"]].forEach(([a,lo,hi,col])=>{if(a.length<2)return;x.strokeStyle=cs.getPropertyValue(col);x.lineWidth=2.5;x.beginPath();a.forEach((v,i)=>{const px=W-(a.length-1-i)*(W/59),py=H-6-(Math.min(hi,Math.max(lo,v))-lo)/(hi-lo)*(H-12);i?x.lineTo(px,py):x.moveTo(px,py)});x.stroke()})}
+
+document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;const d=t.dataset;
+ if(d.tab){S.tab=d.tab;S.sub=null;S.confirm=false}
+ else if(d.go){S.sub=d.go;S.ans="";S.lightAns=""}
+ else if("back" in d){S.sub=null}
+ else if(d.gauge)S.gauge=d.gauge;
+ else if(d.ask)S.ans=d.ask;
+ else if(d.light!==undefined)S.lightAns=+d.light;
+ else if(d.car){S.car=+d.car;S.sub=null;S.tab="home"}
+ else if(d.theme){S.theme=d.theme;try{localStorage.setItem("theme",d.theme)}catch(_){}if(d.theme=="system")document.documentElement.removeAttribute("data-theme");else document.documentElement.setAttribute("data-theme",d.theme)}
+ else if(d.act=="askclear")S.confirm=true;
+ else if(d.act=="noclear")S.confirm=false;
+ else if(d.act=="clear"){S.confirm=false;if(ON()){S.obd.clearMsg="أمسح الأعطال…";Obd.clearCodes()}else S.cleared=true}
+ else if(d.act=="rescan"){S.obd.clearMsg="";if(ON()){S.obd.codes=null;Obd.readCodes()}else S.cleared=false}
+ else if(d.dev){S.obd.msg="";S.obd.log=[];Obd.connect(d.dev)}
+ else if(d.act=="scan"){S.obd.found=[];Obd.scan()}
+ else if(d.act=="sharelog"){Android.share("سجل اتصال فحص سيارتي:\n"+S.obd.log.join("\n"));return}
+ else if(d.act=="perm"){Obd.askPermission();setTimeout(render,1500);setTimeout(render,4000)}
+ else if(d.act=="btset"){Obd.openBtSettings()}
+ else if(d.act=="disc"){Obd.disconnect();S.obd.codes=null}
+ else if(d.act=="race"){if(!S.race||S.race.done){S.race={t:0,v:0,done:false}}}
+ else if(d.act=="copy"){const txt=reportText(),m=$("#cp");if(window.Android&&Android.share){Android.share(txt);return}try{navigator.clipboard.writeText(txt).then(()=>m.textContent="انتسخ، الصقه في الواتساب",()=>m.textContent="حدّد النص فوق وانسخه")}catch(_){m.textContent="حدّد النص فوق وانسخه"};return}
+ render()});
+
+let tk=0;setInterval(()=>{const L=S.live;tk++;
+ if(!ON()){const target=(Math.sin(tk/9)+1)*45;L.speed+= (target-L.speed)*.25;
+ L.rpm=Math.max(760,700+L.speed*24+Math.random()*120);L.temp=Math.min(96,L.temp+(Math.random()-.4)*.4);L.volt=13.9+Math.random()*.4;
+ L.load=15+L.speed*.5+Math.random()*5;L.maf=2.5+L.speed*.12;L.throttle=8+L.speed*.4;L.o2=.1+Math.random()*.8;L.iat=33+Math.random()*2;L.trans=70+L.speed*.06;}
+ S.trip.km+=L.speed/3600;S.trip.l+=(0.6+L.speed*.012)/3600;
+ [["rpm",L.rpm],["temp",L.temp],["speed",L.speed]].forEach(([k,v])=>{S.hist[k].push(v);if(S.hist[k].length>60)S.hist[k].shift()});
+ if(S.race&&!S.race.done){S.race.t+=1;S.race.v=Math.min(100,S.race.v+12.5);if(S.race.v>=100){S.race.done=true;S.race.t=8.42}}
+ if(["live","home"].includes(S.tab)&&!S.sub || ["hud","race","trips"].includes(S.sub))render();
+ if(S.sub=="obd"&&!ON()&&tk%5==0&&!S.obd.scanning)render();
+},1000);
+try{const t=localStorage.getItem("theme");if(t)S.theme=t}catch(_){}
+document.documentElement.setAttribute("data-theme",S.theme);
+window.obdEvent=e=>{const o=S.obd,L=S.live;
+ if(e.type=="state"){o.state=e.state;o.msg=e.msg;if(e.state=="on"){o.live=true;try{Obd.readVin()}catch(_){}}if(e.state=="off"){o.live=false}}
+ else if(e.type=="live"){["rpm","speed","temp","volt","load","maf","iat","throttle","fuel","o2"].forEach(k=>{if(e[k]!=null)L[k]=e[k]});if(e.distClear!=null)o.distClear=e.distClear;if(e.runSec!=null)o.runSec=e.runSec;return}
+ else if(e.type=="codes"){o.codes=e.codes;if(o.clearMsg=="أمسح الأعطال…")o.clearMsg=""}
+ else if(e.type=="cleared"){o.clearMsg=e.ok?"انمسحت الأعطال ✓ إذا العطل ما تصلّح بترجع تولّع":"القطعة ما قدرت تمسح الأعطال. شغّل السويتش والمحرك طافي وجرّب"}
+ else if(e.type=="vin"){o.vin=e.vin}
+ else if(e.type=="log"){o.log.push(new Date().toLocaleTimeString("en-GB")+"  "+e.msg);if(o.log.length>60)o.log.shift()}
+ else if(e.type=="found"){if(!o.found.some(f=>f.a==e.a))o.found.push(e)}
+ else if(e.type=="scan"){o.scanning=e.on}
+ else if(e.type=="error"){o.clearMsg=e.msg}
+ render()};
+if(HAS_OBD){try{const last=Obd.lastDevice();S.obd.state=Obd.state();if(last&&Obd.hasPermission()&&Obd.btOn()&&S.obd.state=="off")Obd.connect(last)}catch(_){}}
+render();
+</script>
+
+</body></html>

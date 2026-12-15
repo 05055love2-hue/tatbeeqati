@@ -1,0 +1,20 @@
+{
+ "earth": {
+  "file": "File:Solarsystemscope texture 2k earth daymap.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Solarsystemscope_texture_2k_earth_daymap.jpg",
+  "author": "Solar System Scope",
+  "license": "CC BY 4.0"
+ },
+ "clouds": {
+  "file": "File:Solarsystemscope texture 2k earth clouds.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Solarsystemscope_texture_2k_earth_clouds.jpg",
+  "author": "Solar System Scope",
+  "license": "CC BY 4.0"
+ },
+ "night": {
+  "file": "File:Solarsystemscope texture 2k earth nightmap.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Solarsystemscope_texture_2k_earth_nightmap.jpg",
+  "author": "Solar System Scope",
+  "license": "CC BY 4.0"
+ }
+}

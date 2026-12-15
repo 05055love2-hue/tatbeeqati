@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>شريطي</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:"Noto Sans Arabic","Roboto",sans-serif;background:#1B1740;color:#fff;min-height:100vh;padding:18px 18px 60px}
+.wrap{max-width:980px;margin:0 auto}
+header{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.logo{width:56px;height:56px;border-radius:16px;background:#534AB7;display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:11px}
+.logo i{border-radius:5px;background:#378ADD}.logo i:nth-child(3){background:#639922}.logo i:nth-child(4){background:#EEEDFE}
+h1{font-size:26px;font-weight:700}
+header p{font-size:13px;color:#AFA9EC;margin-top:2px}
+.cols{display:grid;grid-template-columns:1fr;gap:16px}
+@media (min-width:720px){.cols{grid-template-columns:1fr 1fr}}
+.card{background:#2A2462;border-radius:22px;padding:16px}
+h2{font-size:17px;font-weight:600;margin-bottom:12px}
+.step{display:flex;align-items:center;gap:12px;background:#3C3489;border-radius:16px;padding:12px;margin-bottom:10px}
+.num{width:34px;height:34px;border-radius:50%;background:#534AB7;display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0}
+.step.ok .num{background:#1D9E75}
+.step .tx{flex:1;font-size:14px}.step small{display:block;color:#CECBF6;font-size:12px;margin-top:2px}
+.btn{border:0;border-radius:12px;padding:9px 14px;font:inherit;font-size:13px;background:#EEEDFE;color:#26215C;font-weight:600;flex-shrink:0}
+.step.ok .btn{background:transparent;color:#9FE1CB}
+.big{display:block;width:100%;border:0;border-radius:16px;padding:15px;font:inherit;font-size:16px;font-weight:700;background:#378ADD;color:#fff;margin-top:6px}
+.msg{font-size:13px;color:#F5C4B3;text-align:center;margin-top:8px;min-height:18px}
+.themes{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.th{border-radius:16px;padding:10px 6px;text-align:center;font-size:12px;border:2px solid transparent}
+.th.on{border-color:#fff}
+.th .pv{height:46px;border-radius:10px;margin-bottom:6px;display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:6px}
+.th .pv i{border-radius:4px}
+.opt{display:flex;align-items:center;gap:12px;padding:12px 2px;border-bottom:1px solid rgba(255,255,255,.08)}
+.opt:last-child{border-bottom:0}
+.opt .tx{flex:1;font-size:14px}.opt small{display:block;color:#AFA9EC;font-size:12px;margin-top:2px}
+.sw{width:50px;height:29px;border-radius:15px;background:rgba(255,255,255,.2);position:relative;flex-shrink:0;transition:.2s}
+.sw::after{content:"";position:absolute;top:3px;right:3px;width:23px;height:23px;border-radius:50%;background:#fff;transition:.2s}
+.sw.on{background:#1D9E75}.sw.on::after{right:24px}
+.seg{display:flex;gap:6px}.seg span{background:rgba(255,255,255,.12);border-radius:10px;padding:6px 10px;font-size:12px}.seg span.on{background:#EEEDFE;color:#26215C;font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="logo"><i></i><i></i><i></i><i></i></div>
+  <div><h1>شريطي</h1><p>شريط جديد يطلع لما تسحب من فوق الشاشة</p></div>
+</header>
+<div class="cols">
+  <div class="card">
+    <h2>التشغيل (مرة وحدة بس)</h2>
+    <div class="step" id="s1"><div class="num">1</div><div class="tx">السحب من فوق<small>من «إمكانية الوصول» شغّل «شريطي»</small></div><button class="btn" onclick="SH.openAcc()">افتح</button></div>
+    <div class="step" id="s2"><div class="num">2</div><div class="tx">عرض الإشعارات<small>اسمح لـ«شريطي» يقرأ الإشعارات</small></div><button class="btn" onclick="SH.openNotif()">افتح</button></div>
+    <div class="step" id="s3"><div class="num">3</div><div class="tx">شريط الإضاءة<small>اسمح لـ«شريطي» يعدّل إعدادات النظام</small></div><button class="btn" onclick="SH.openBright()">افتح</button></div>
+    <button class="big" id="test">جرّب الشريط الحين</button>
+    <div class="msg" id="msg"></div>
+  </div>
+  <div class="card">
+    <h2>لون الشريط</h2>
+    <div class="themes" id="themes"></div>
+    <div style="height:10px"></div>
+    <h2>الإعدادات</h2>
+    <div class="opt"><div class="tx">يطلع لما أسحب من فوق<small>منطقة رفيعة فوق الشاشة تحس بالسحب</small></div><div class="sw" data-k="edge"></div></div>
+    <div class="opt"><div class="tx">يسكّر الشريط القديم<small>إذا طلع الشريط القديم، يسكّره ويطلع شريطي بداله</small></div><div class="sw" data-k="hideOld"></div></div>
+    <div class="opt"><div class="tx">أشوف منطقة السحب<small>يلوّن المنطقة عشان تعرف مكانها</small></div><div class="sw" data-k="showEdge"></div></div>
+    <div class="opt"><div class="tx">سماكة منطقة السحب</div><div class="seg" id="edgeH"><span data-v="10">رفيعة</span><span data-v="14">وسط</span><span data-v="22">عريضة</span></div></div>
+  </div>
+</div>
+</div>
+<script>
+var DEF={theme:'purple',edge:true,hideOld:true,showEdge:false,edgeH:14};
+var TH=[['purple','بنفسجي','#3C3489','#534AB7','#378ADD','#EEEDFE'],['black','أسود','#111114','#26262c','#0A84FF','#f1f1f3'],['blue','أزرق','#0C447C','#185FA5','#1D9E75','#E6F1FB'],['green','أخضر','#085041','#0F6E56','#378ADD','#E1F5EE']];
+var c={};try{c=JSON.parse(SH.getCfg())}catch(e){}
+for(var k in DEF)if(c[k]===undefined)c[k]=DEF[k];
+function save(){try{SH.setCfg(JSON.stringify(c))}catch(e){}}
+function draw(){
+  document.getElementById('themes').innerHTML=TH.map(function(t){return '<div class="th'+(c.theme==t[0]?' on':'')+'" data-t="'+t[0]+'" style="background:'+t[2]+'"><div class="pv" style="background:'+t[3]+'"><i style="background:'+t[4]+'"></i><i style="background:'+t[4]+'"></i><i style="background:'+t[5]+'"></i><i style="background:'+t[5]+'"></i></div>'+t[1]+'</div>'}).join('');
+  document.querySelectorAll('.th').forEach(function(e){e.onclick=function(){c.theme=e.dataset.t;save();draw()}});
+  document.querySelectorAll('.sw').forEach(function(e){e.classList.toggle('on',!!c[e.dataset.k]);e.onclick=function(){c[e.dataset.k]=!c[e.dataset.k];save();draw()}});
+  document.querySelectorAll('#edgeH span').forEach(function(e){e.classList.toggle('on',+e.dataset.v==c.edgeH);e.onclick=function(){c.edgeH=+e.dataset.v;save();draw()}});
+}
+function status(){
+  var a=false,n=false,b=false;try{a=SH.accOn();n=SH.notifOn();b=SH.brightOn()}catch(e){}
+  [['s1',a],['s2',n],['s3',b]].forEach(function(x){var el=document.getElementById(x[0]);el.classList.toggle('ok',x[1]);el.querySelector('.btn').textContent=x[1]?'تم ✓':'افتح'});
+}
+document.getElementById('test').onclick=function(){
+  var m=document.getElementById('msg');
+  if(!SH.test()){m.textContent='شغّل الخطوة 1 أول عشان يطلع الشريط';return}
+  m.textContent='';
+};
+save();draw();status();
+document.addEventListener('visibilitychange',function(){if(!document.hidden)status()});
+setInterval(status,2500);
+</script>
+</body>
+</html>

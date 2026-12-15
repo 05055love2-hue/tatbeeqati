@@ -1,0 +1,152 @@
+name: بناء التطبيقات
+
+on:
+  push:
+    branches: [main]
+    paths: ['android/**', '.github/workflows/build-apps.yml', 'recovered/salati/**', 'recovered/monadhif/**', 'tools/oldapp.py', 'old-apps-updxxxxxxxxxxxxxxxxxxxxxxxx/**']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.11.1'
+
+      - name: استرجاع مفتاح التوقيع
+        id: key
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/.abunawaf-key
+          key: abunawaf-signing-key-v1
+
+      - name: تجهيز مفتاح التوقيع
+        env:
+          BK: ${{ secrets.KEY_BACKUP_PASS }}
+        run: |
+          mkdir -p ~/.abunawaf-key
+          # لو المفتاح انمسح من الذاكرة المؤقتة نرجّعه من النسخة الاحتياطية المشفّرة (لو موجودة) بدل ما نسوي مفتاح جديد
+          if [ ! -f ~/.abunawaf-key/release.jks ] && [ ${#BK} -ge 16 ]; then
+            W=$(mktemp -d)
+            if git -C "$W" init -q && git -C "$W" fetch -q --depth 1 "https://github.com/${{ github.repository }}.git" key-backup 2>/dev/null; then
+              git -C "$W" checkout -q FETCH_HEAD
+              openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -in "$W/key.enc" -out /tmp/k.tgz -pass env:BK && tar -C ~ -xzf /tmp/k.tgz && rm -f /tmp/k.tgz && echo "::notice::رجّعنا مفتاح التوقيع من النسخة الاحتياطية"
+            fi
+          fi
+          if [ ! -f ~/.abunawaf-key/release.jks ]; then
+            echo "::warning::ما لقينا مفتاح التوقيع، بنسوي مفتاح جديد (التحديثات ما بتركب فوق النسخ القديمة)"
+            openssl rand -hex 24 > ~/.abunawaf-key/pass
+            P="$(cat ~/.abunawaf-key/pass)"
+            keytool -genkeypair -keystore ~/.abunawaf-key/release.jks -alias abunawaf -keyalg RSA -keysize 2048 -validity 10000 \
+              -storepass "$P" -keypass "$P" -dname "CN=Abu Nawaf, O=Abu Nawaf Apps, C=SA"
+          fi
+          P="$(cat ~/.abunawaf-key/pass)"
+          echo "::add-mask::$P"
+          echo "KEYSTORE_FILE=$HOME/.abunawaf-key/release.jks" >> $GITHUB_ENV
+          echo "KEYSTORE_PASS=$P" >> $GITHUB_ENV
+
+      - name: حفظ مفتاح التوقيع
+        if: steps.key.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: ~/.abunawaf-key
+          key: abunawaf-signing-key-v1
+
+      - name: بصمات الإصدار السابق (عشان نعرف مين تغيّر فعلًا)
+        run: |
+          curl -sfL "https://github.com/${{ github.repository }}/releases/latest/download/versions.json" -o "$HOME/prev-versions.json" || echo '{}' > "$HOME/prev-versions.json"
+          echo "PREV_VERSIONS=$HOME/prev-versions.json" >> $GITHUB_ENV
+          cat "$HOME/prev-versions.json"
+
+      - name: محرك Stockfish لمساعد الشطرنج
+        run: |
+          set +e
+          D="$GITHUB_WORKSPACE/android/app/src/shatranj/assets/sf"; mkdir -p "$D"
+          cd "$RUNNER_TEMP"
+          for v in 17.1.0 17.0.0 latest; do npm pack "stockfish@$v" >/dev/null 2>&1 && break; done
+          tar xzf stockfish-*.tgz
+          find package \( -name '*.js' -o -name '*.wasm' \) | head -40
+          JS=$(find package -name '*lite-single*.js' | grep -vi asm | head -1)
+          echo "اخترنا: $JS"
+          if [ -n "$JS" ] && [ -f "${JS%.js}.wasm" ]; then
+            cp "$JS" "$D/stockfish.js"; cp "${JS%.js}.wasm" "$D/stockfish.wasm"
+          fi
+          ls -la "$D"
+
+      - name: ملفات قراءة الكلام من الصور (ملفاتي PDF)
+        run: |
+          D=android/app/src/pdf/assets/tessdata; mkdir -p "$D"
+          for l in ara eng; do curl -sfL "https://github.com/tesseract-ocr/tessdata_fast/raw/4.1.0/$l.traineddata" -o "$D/$l.traineddata"; test -s "$D/$l.traineddata"; done
+
+      - name: بناء كل التطبيقات
+        working-directory: android
+        run: |
+          echo "sdk.dir=$ANDROID_HOME" > local.properties
+          set -o pipefail
+          gradle assembleRelease --no-daemon --stacktrace 2>&1 | tee ../build.log
+
+      - name: تجهيز الملفات
+        run: |
+          mkdir -p out
+          for f in $(find android/app/build/outputs/apk -name '*-release.apk'); do
+            flavor=$(basename "$(dirname "$(dirname "$f")")")
+            case $flavor in
+              cartheme) n=car-theme;; tvlauncher) n=tv-launcher;; *) n=$flavor;;
+            esac
+            cp "$f" "out/$n.apk"
+          done
+          # النسخ الأصلية من التطبيقات القديمة (مثل ما كانت بالضبط)
+          cp original-apks/*.apk out/
+          # صلاتي ومنظّف: نفس التطبيقات الأصلية بكل مميزاتها، بصفحة فيها عدّاد التثبيت، وتحديثها صار من حساب أبو نواف الجديد
+          # (رقم إصدار كل واحد في old-apps-upd.../versions.json: ارفعه كل ما تغيّرت صفحته عشان يجيهم التحديث)
+          BT="$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)"
+          VJ=old-apps-updxxxxxxxxxxxxxxxxxxxxxxxx/versions.json
+          for a in salati monadhif; do
+            rm -rf /tmp/re && mkdir -p /tmp/re/assets && cp original-apks/$a.apk /tmp/re/in.apk
+            cp recovered/$a/index.html /tmp/re/assets/index.html
+            code=$(python3 -c "import json;print(json.load(open('$VJ'))['$a']['code'])")
+            (cd /tmp/re && unzip -o -q in.apk 'classes*.dex' AndroidManifest.xml \
+              && for x in classes*.dex; do python3 $GITHUB_WORKSPACE/tools/oldapp.py dex $x; done \
+              && python3 $GITHUB_WORKSPACE/tools/oldapp.py code AndroidManifest.xml $code)
+            (cd /tmp/re && zip -d in.apk 'META-INF/*.SF' 'META-INF/*.RSA' 'META-INF/*.MF' >/dev/null 2>&1 || true; zip -q in.apk assets/index.html classes*.dex AndroidManifest.xml)
+            "$BT/zipalign" -p -f 4 /tmp/re/in.apk /tmp/re/al.apk
+            "$BT/apksigner" sign --ks "$KEYSTORE_FILE" --ks-pass env:KEYSTORE_PASS --ks-key-alias abunawaf --key-pass env:KEYSTORE_PASS --out out/$a.apk /tmp/re/al.apk
+            "$BT/apksigner" verify out/$a.apk
+            rm -f out/$a.apk.idsig
+          done
+          # بصمات التطبيقات: التطبيق يقارن فيها عشان يعرف إذا فيه تحديث
+          cp android/app/build/versions.json out/
+          ls -la out
+
+      - name: نشر الإصدار
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.${{ github.run_number }}
+          name: تطبيقات أبو نواف v1.0.${{ github.run_number }}
+          body: كل تطبيقات أبو نواف — برمجة أبو نواف
+          make_latest: true
+          files: |
+            out/*.apk
+            out/versions.json
+
+      - name: حفظ سجل البناء لو فشل
+        if: failure()
+        run: |
+          git config user.name "build-bot"; git config user.email "bot@users.noreply.github.com"
+          tail -c 200000 build.log > /tmp/build.log 2>/dev/null || echo "no build log (failed before gradle)" > /tmp/build.log
+          git checkout --orphan build-log
+          git rm -rf -q . >/dev/null
+          cp /tmp/build.log build.log
+          git add build.log && git commit -qm "build log ${{ github.run_number }}"
+          git push -f origin build-log

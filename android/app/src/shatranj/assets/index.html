@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>مساعد الشطرنج</title>
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;background:#0f1115;color:#eef0f3;font-family:system-ui,"Segoe UI",Tahoma,sans-serif}
+  body{padding:14px 14px 40px;max-width:560px;margin:0 auto}
+  h1{margin:4px 0 2px;font-size:24px;display:flex;align-items:center;gap:8px}
+  .sub{color:#9aa3ad;font-size:14px;margin-bottom:14px}
+  .big{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;border:0;border-radius:16px;padding:16px;
+       font:700 18px system-ui,sans-serif;color:#fff;background:linear-gradient(135deg,#2f9e44,#1f7a34);box-shadow:0 6px 18px #2f9e4440}
+  .big:active{transform:scale(.98)}
+  .big.stop{background:#3a404c;box-shadow:none;font-size:15px;padding:12px;margin-top:8px}
+  .big.play{background:linear-gradient(135deg,#1f6feb,#1a4fb0);box-shadow:0 6px 18px #1f6feb40;margin-top:12px}
+  .steps{background:#1a1d23;border-radius:16px;padding:12px 14px;margin:14px 0;font-size:14px;line-height:1.7}
+  .steps b{color:#7ee787}
+  .steps ol{margin:4px 0 0;padding-inline-start:20px}
+  h2{font-size:16px;margin:18px 0 8px;color:#c9d1d9}
+  .stat{background:#1a1d23;border-radius:16px;padding:10px 14px;margin-top:10px;font-size:14px;line-height:1.8}
+  .stat .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .stat button{border:0;border-radius:10px;background:#2f7d3a;color:#fff;font:700 13px system-ui,sans-serif;padding:6px 12px}
+  .stat .err{color:#ff7b72;font-size:12px;direction:ltr;text-align:left;word-break:break-all}
+  .stat .tiny{color:#9aa3ad;font-size:12px}
+  iframe{width:100%;height:min(560px, calc(100vw + 120px));border:0;border-radius:16px;background:#16181d;display:block}
+</style>
+</head>
+<body>
+  <h1>♞ مساعد الشطرنج</h1>
+  <div class="sub">يطلع فوق تطبيق الشطرنج ويقولك أفضل نقلة ضد الكمبيوتر</div>
+
+  <button class="big" id="start">🟢 شغّل المساعد فوق التطبيقات</button>
+  <button class="big stop" id="stop">إيقاف الفقاعة</button>
+  <button class="big play" id="play" onclick="location.href='play.html'">♟ العب ضد الكمبيوتر</button>
+
+  <div class="stat" id="stat"></div>
+
+  <div class="steps">
+    <b>طريقة الاستخدام:</b>
+    <ol>
+      <li>اضغط الزر الأخضر (أول مرة يطلب منك السماح بالظهور فوق التطبيقات).</li>
+      <li>افتح تطبيق الشطرنج، بتشوف فقاعة ♞ تقدر تسحبها لأي مكان.</li>
+      <li>اضغط الفقاعة ثم <b>🔗 ربط</b>. أول مرة يفتح لك «إمكانية الوصول»: فعّل <b>مساعد الشطرنج</b>. (إذا كان رمادي: معلومات التطبيق ← ⋮ ← السماح بالإعدادات المقيّدة)</li>
+      <li>خلاص! المساعد يقرأ اللوحة لحاله، ويحط <b>إطار أخضر</b> على أفضل نقلة في اللعبة نفسها، ويتابع نقلاتك ونقلات الكمبيوتر تلقائي.</li>
+    </ol>
+  </div>
+
+  <h2>جرّب هنا</h2>
+  <iframe id="game" src="panel.html"></iframe>
+
+<script>
+  function has(){ try { return !!window.Chess; } catch(e){ return false; } }
+  document.getElementById('start').onclick = function(){
+    if (has()) Chess.startBubble(); else alert('هذا الزر يشتغل داخل التطبيق');
+  };
+  document.getElementById('stop').onclick = function(){ if (has()) Chess.stopBubble(); setTimeout(onChessStatus, 300); };
+  window.onChessStatus = function(){
+    var el = document.getElementById('stat');
+    if (!has()) { el.style.display = 'none'; return; }
+    var s = {}; try { s = JSON.parse(Chess.status()); } catch(e){}
+    var h = '<div class="row"><span>' + (s.perm ? '✅ الظهور فوق التطبيقات: مسموح' : '❌ الظهور فوق التطبيقات: مو مسموح') + '</span>'
+          + (s.perm ? '' : '<button onclick="Chess.openPermission()">اسمح</button>') + '</div>'
+          + '<div>' + (s.on ? '🟢 الفقاعة ظاهرة الحين' : '⚪ الفقاعة مطفية') + '</div>';
+    if (s.xiaomi) h += '<div class="row"><span>📱 جوالك شاومي: فعّل «عرض النوافذ المنبثقة أثناء العمل في الخلفية»</span><button onclick="Chess.openXiaomi()">افتح</button></div>';
+    if (s.err) h += '<div class="err">' + s.err.replace(/</g,'&lt;') + '</div>';
+    h += '<div class="tiny">' + (s.phone || '') + '</div>';
+    el.innerHTML = h;
+  };
+  onChessStatus(); setInterval(onChessStatus, 2000);
+  // لما ترجع للتطبيق: حمّل آخر حالة للعبة (لو تغيّرت من الفقاعة)
+  document.addEventListener('visibilitychange', function(){
+    if (document.hidden) return;
+    try { document.getElementById('game').contentWindow.reloadGame(); } catch(e){}
+    if (has()) Chess.resumePending();
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/tqRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:padding="14dp"
+    android:background="@drawable/tq_bg">
+    <TextView android:id="@+id/tqWd" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:textColor="#FFF5C25B" android:textSize="15sp" android:textStyle="bold" android:text="تقويمي" />
+    <TextView android:id="@+id/tqH" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:textColor="#FFFFFFFF" android:textSize="24sp" android:textStyle="bold" android:maxLines="1" android:text="" />
+    <TextView android:id="@+id/tqG" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:textColor="#FFB9CCE6" android:textSize="15sp" android:maxLines="1" android:text="" />
+</LinearLayout>

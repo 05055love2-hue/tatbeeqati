@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>صوتي</title>
+<style>
+
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Amiri:wght@700&display=swap');
+body{font-family:Tajawal,-apple-system,Tahoma,sans-serif;background:#120a24;color:#fff;min-height:100vh;overflow-x:hidden;padding-bottom:96px}
+.bg{position:fixed;inset:0;z-index:-1;background:linear-gradient(160deg,#2a1257 0%,#120a24 45%,#062a36 100%)}
+.bg::before,.bg::after{content:"";position:absolute;border-radius:50%;filter:blur(60px);opacity:.55}
+.bg::before{width:300px;height:300px;background:#7b3fe4;top:-80px;right:-80px;animation:fl 9s ease-in-out infinite alternate}
+.bg::after{width:280px;height:280px;background:#0fb5a6;bottom:40px;left:-90px;animation:fl 11s ease-in-out infinite alternate-reverse}
+@keyframes fl{to{transform:translate(40px,60px)}}
+header{padding:22px 18px 6px;display:flex;align-items:center;gap:12px}
+.logo{width:52px;height:52px;border-radius:16px;background:linear-gradient(135deg,#9d6bff,#16c7b3);display:flex;align-items:center;justify-content:center;font-size:26px;box-shadow:0 8px 24px rgba(125,80,255,.45)}
+header h1{font-size:26px;font-weight:800;line-height:1}
+header p{font-size:13px;opacity:.7;margin-top:4px}
+.hero{margin:14px 16px 4px;padding:16px;border-radius:24px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(18px);display:flex;align-items:center;gap:14px}
+.ring{width:84px;height:84px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ring div{width:66px;height:66px;border-radius:50%;background:#1a1030;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800}
+.hero .st{flex:1;font-size:13px;line-height:1.8}
+.hero .st b{font-size:16px;display:block}
+.chip{display:inline-block;background:rgba(255,255,255,.12);border-radius:20px;padding:2px 10px;font-size:12px;margin:2px 0 0 4px}
+.nav{position:fixed;bottom:12px;left:12px;right:12px;display:flex;gap:4px;padding:8px;border-radius:26px;background:rgba(30,18,58,.75);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.12);z-index:25}
+.nav button{flex:1;border:0;background:none;color:rgba(255,255,255,.55);font-family:inherit;font-size:12px;padding:6px 0;border-radius:18px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.nav button span{font-size:20px}
+.nav button.on{background:linear-gradient(135deg,#7b3fe4,#0fb5a6);color:#fff}
+.page{display:none;padding:10px 16px}
+.page.on{display:block;animation:in .3s}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+h2{font-size:18px;font-weight:700;margin:16px 4px 10px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.opt{background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.08);border-radius:18px;padding:12px 4px;text-align:center;font-size:13px;transition:.2s}
+.opt.on{border-color:#16c7b3;background:rgba(22,199,179,.16);transform:scale(1.03)}
+.opt .ico{font-size:26px;margin-bottom:4px}
+.big{display:block;width:100%;padding:15px;border:0;border-radius:18px;background:linear-gradient(135deg,#7b3fe4,#0fb5a6);color:#fff;font-size:16px;font-weight:700;font-family:inherit;margin-top:12px}
+.row2{display:flex;gap:10px}
+.row2 .big{flex:1}
+.big.alt{background:rgba(255,255,255,.12)}
+.search{width:100%;padding:13px 16px;border-radius:16px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.08);color:#fff;font-size:16px;font-family:inherit;margin-top:6px}
+.search::placeholder{color:rgba(255,255,255,.5)}
+.feat{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:12px;margin-bottom:8px}
+.feat .ti{font-size:22px;width:42px;height:42px;border-radius:13px;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.feat .tx{flex:1}
+.feat b{font-size:15px;font-weight:700;display:block}
+.feat small{font-size:12px;opacity:.65}
+.new{background:#E24B4A;color:#fff;font-size:10px;border-radius:8px;padding:1px 6px;margin-right:4px;vertical-align:middle}
+.sw{width:48px;height:28px;border-radius:14px;background:rgba(255,255,255,.2);position:relative;flex-shrink:0;transition:.2s}
+.sw::after{content:"";position:absolute;top:3px;right:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.2s}
+.sw.on{background:#16c7b3}.sw.on::after{right:23px}
+footer{text-align:center;font-size:12px;opacity:.6;padding:24px 0 20px}
+
+/* volume overlay */
+#vol{position:fixed;right:14px;top:50%;transform:translateY(-50%) translateX(140%);transition:transform .3s;z-index:20}
+#vol.show{transform:translateY(-50%) translateX(0)}
+.v-glass{width:58px;height:220px;border-radius:29px;background:rgba(255,255,255,.18);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.4);overflow:hidden;position:relative}
+.v-glass .f{position:absolute;bottom:0;width:100%;background:rgba(255,255,255,.9);transition:height .15s}
+.v-glass .i{position:absolute;bottom:12px;width:100%;text-align:center;color:#333;font-size:20px}
+.v-ios{width:52px;height:200px;border-radius:16px;background:#2c2c2a;overflow:hidden;position:relative}
+.v-ios .f{position:absolute;bottom:0;width:100%;background:#f1efe8;transition:height .15s}
+.v-ios .i{position:absolute;bottom:10px;width:100%;text-align:center;color:#2c2c2a}
+.v-ring{width:130px;height:130px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.v-ring .in{width:100px;height:100px;border-radius:50%;background:#10202f;display:flex;align-items:center;justify-content:center;font-size:30px}
+.v-bars{display:flex;align-items:flex-end;gap:5px;height:160px;padding:12px;background:rgba(0,0,0,.4);border-radius:16px}
+.v-bars div{width:10px;border-radius:3px;background:#4a4580}
+.v-bars div.on{background:#AFA9EC}
+.v-neon{width:18px;height:220px;border-radius:9px;background:#26215C;position:relative;box-shadow:0 0 12px #D4537E}
+.v-neon .f{position:absolute;bottom:0;width:100%;border-radius:9px;background:#D4537E;box-shadow:0 0 16px #ED93B1;transition:height .15s}
+.v-drop{width:110px;height:140px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:#B5D4F4;border:3px solid #378ADD;overflow:hidden;position:relative}
+.v-drop .f{position:absolute;bottom:0;width:100%;background:#378ADD;transition:height .15s}
+.v-drop .n{position:absolute;top:42%;width:100%;text-align:center;font-size:22px;color:#042C53;font-weight:700}
+.v-multi{display:flex;gap:10px;padding:12px;background:rgba(255,255,255,.15);backdrop-filter:blur(14px);border-radius:20px}
+.v-multi .c{width:40px;height:180px;border-radius:14px;background:rgba(255,255,255,.2);position:relative;overflow:hidden}
+.v-multi .c .f{position:absolute;bottom:0;width:100%;background:#fff}
+.v-multi .c .i{position:absolute;bottom:6px;width:100%;text-align:center;color:#333;font-size:15px}
+.v-cup{width:110px;height:130px;position:relative}
+.v-cup .b{position:absolute;bottom:0;width:90px;height:110px;border:4px solid #fff;border-top:0;border-radius:0 0 30px 30px;overflow:hidden}
+.v-cup .f{position:absolute;bottom:0;width:100%;background:#8a5a32;transition:height .15s}
+.v-cup .h{position:absolute;left:-26px;top:40px;width:30px;height:40px;border:4px solid #fff;border-right:0;border-radius:20px 0 0 20px}
+.lbl{color:#fff;text-align:center;font-size:13px;margin-top:6px;text-shadow:0 1px 3px #000}
+/* notification overlay */
+#nt{position:fixed;left:0;right:0;top:0;z-index:30;pointer-events:none;display:flex;justify-content:center}
+#nt>div{width:100%;display:flex;justify-content:center;transition:transform .35s,opacity .35s}
+.n-hide{transform:translateY(-140%);opacity:0}
+.n-island{margin-top:10px;background:#000;border-radius:30px;padding:8px 16px;display:flex;align-items:center;gap:10px;min-width:260px}
+.av{width:36px;height:36px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.n-glass{margin:10px;width:calc(100% - 20px);background:rgba(255,255,255,.22);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.4);border-radius:20px;padding:12px;display:flex;gap:10px;align-items:center}
+.n-bubble{margin:12px;width:calc(100% - 24px);display:flex;gap:8px;align-items:flex-end}
+.n-bubble .m{background:#E1F5EE;color:#085041;border-radius:18px 18px 4px 18px;padding:10px 14px}
+.n-neon{margin:10px;width:calc(100% - 20px);background:#26215C;border:2px solid #D4537E;box-shadow:0 0 14px #D4537E;border-radius:16px;padding:12px;display:flex;gap:10px;align-items:center;color:#F4C0D1}
+.n-edge{position:fixed;inset:4px;border:4px solid #25D366;border-radius:34px;box-shadow:0 0 20px #25D366, inset 0 0 20px #25D366;display:flex;align-items:flex-start;justify-content:center;padding-top:18px}
+.n-edge span{background:rgba(0,0,0,.6);border-radius:14px;padding:6px 12px;font-size:13px}
+.n-card{margin:10px;width:calc(100% - 20px);background:#fff;color:#222;border-radius:16px;overflow:hidden}
+.n-card .h{background:#378ADD;color:#fff;padding:8px 12px;font-size:13px}
+.n-card .b{padding:10px 12px}
+.n-head{position:fixed;left:10px;top:40%;width:62px;height:62px;border-radius:50%;background:#CECBF6;color:#3C3489;border:3px solid #fff;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700}
+.n-head i{position:absolute;top:-4px;right:-4px;width:22px;height:22px;border-radius:50%;background:#E24B4A;color:#fff;font-size:12px;font-style:normal;display:flex;align-items:center;justify-content:center}
+.n-ticker{width:100%;background:#A32D2D;display:flex;overflow:hidden;margin-top:0}
+.n-ticker b{background:#501313;padding:10px 12px;font-size:14px;flex-shrink:0}
+.n-ticker span{padding:10px;white-space:nowrap;font-size:14px;animation:tk 6s linear infinite}
+@keyframes tk{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+.n-orn{margin:10px;width:calc(100% - 20px);border:2px solid #BA7517;border-radius:6px;padding:3px;background:#FAEEDA}
+.n-orn div{border:1px solid #EF9F27;padding:10px;text-align:center;color:#633806;font-family:serif}
+.n-stack{margin:10px;width:calc(100% - 20px);position:relative;height:90px}
+.n-stack div{position:absolute;border-radius:14px}
+.n-pager{margin:10px;background:#97C459;border:7px solid #444441;border-radius:10px;padding:10px 14px;font-family:monospace;color:#173404;font-size:15px;width:calc(100% - 20px)}
+.n-dot{margin-top:12px;background:rgba(0,0,0,.65);border-radius:20px;padding:6px 14px;font-size:13px;display:flex;align-items:center;gap:8px}
+.n-dot i{width:10px;height:10px;border-radius:50%;background:#25D366}
+.t1{font-weight:700;font-size:14px}.t2{font-size:13px;opacity:.85}
+
+.setup{margin:12px 16px 0;padding:14px;border-radius:22px;background:rgba(226,75,74,.14);border:1px solid rgba(226,75,74,.45)}
+.setup.ok{background:rgba(22,199,179,.12);border-color:rgba(22,199,179,.45)}
+.setup h3{font-size:16px;margin-bottom:6px}
+.setup p{font-size:13px;opacity:.85;line-height:1.7}
+.stp{display:flex;align-items:center;gap:10px;margin-top:10px;background:rgba(0,0,0,.2);border-radius:14px;padding:10px 12px}
+.stp .tx{flex:1;font-size:14px}
+.stp small{display:block;font-size:12px;opacity:.7}
+.stp button{border:0;border-radius:12px;padding:9px 14px;font-family:inherit;font-size:14px;font-weight:700;background:#fff;color:#2a1257}
+.stp .done{color:#5DCAA5;font-size:14px;font-weight:700}
+.sl{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:12px 14px;margin-bottom:8px}
+.sl .t{display:flex;justify-content:space-between;font-size:14px;margin-bottom:8px}
+input[type=range]{width:100%;accent-color:#16c7b3;height:28px}
+.soon{background:rgba(255,255,255,.14);color:#fff;font-size:11px;border-radius:10px;padding:3px 9px;flex-shrink:0;opacity:.8}
+.sub{margin:-4px 0 10px;padding:12px;border-radius:0 0 16px 16px;background:rgba(0,0,0,.18);font-size:13px}
+.sub input[type=time]{background:rgba(255,255,255,.12);border:0;border-radius:10px;color:#fff;padding:8px;font-size:16px;font-family:inherit}
+.sub button,.mini{border:0;border-radius:12px;padding:8px 12px;font-family:inherit;font-size:13px;background:rgba(255,255,255,.14);color:#fff;margin-top:6px}
+.apps{max-height:320px;overflow:auto;margin-top:8px}
+.ap{display:flex;align-items:center;gap:10px;padding:8px 4px;border-bottom:1px solid rgba(255,255,255,.06)}
+.ap img{width:32px;height:32px;border-radius:8px}
+.ap span{flex:1;font-size:14px}
+.ap input{width:20px;height:20px;accent-color:#16c7b3}
+.hist{font-size:13px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+.hist b{font-size:14px}
+.hist small{opacity:.6}
+.seg{display:flex;gap:6px;margin-top:8px}
+.seg button{flex:1;border:0;border-radius:12px;padding:10px 6px;font-family:inherit;font-size:13px;background:rgba(255,255,255,.1);color:#fff}
+.seg button.on{background:#16c7b3}
+.note{font-size:12px;opacity:.65;text-align:center;margin-top:8px;line-height:1.7}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<header>
+<div class="logo">🔊</div>
+<div><h1>صوتي</h1><p>لوحة صوت وإشعارات بأشكالك الخاصة</p></div>
+</header>
+
+<div class="setup" id="setup">
+<h3 id="setupT">خطوتين بس وتشتغل 👇</h3>
+<p id="setupP">الجوال يطلب منك تسمح لصوتي مرة وحدة، عشان يقدر يطلع لوحة الصوت والإشعارات بأشكالها.</p>
+<div class="stp"><div class="tx">١. لوحة الصوت<small>ادخل «التطبيقات المثبتة» أو «الخدمات» ← صوتي ← شغّل</small></div><span id="accS"></span></div>
+<div class="stp"><div class="tx">٢. أشكال الإشعارات<small>اختر صوتي وشغّله</small></div><span id="notS"></span></div>
+<div class="stp"><div class="tx">٣. الصامت التلقائي (اختياري)<small>لوقت النوم وقلب الجوال</small></div><span id="dndS"></span></div>
+</div>
+
+<div class="hero">
+<div class="ring" id="hring"><div id="hnum">50</div></div>
+<div class="st"><b id="hst">كل شي شغال 👌</b>شكل الصوت: <span class="chip" id="hv">زجاجي</span><br>شكل الإشعار: <span class="chip" id="hn">جزيرة</span><br>المميزات الشغالة: <span class="chip" id="hf">0</span></div>
+</div>
+
+<div class="nav">
+<button class="on" data-p="p1"><span>🎚️</span>الصوت</button>
+<button data-p="p2"><span>🔔</span>الإشعارات</button>
+<button data-p="p3"><span>✨</span>المميزات</button>
+<button data-p="p4"><span>🔄</span>التحديث</button>
+</div>
+
+<div class="page on" id="p1">
+<h2>مستوى الصوت</h2>
+<div id="sliders"></div>
+<h2>اختر شكل لوحة الصوت</h2>
+<div class="grid" id="vgrid"></div>
+<button class="big" onclick="tryVol()">🔊 جرّب اللوحة</button>
+<h2>أزرار الصوت تتحكم في</h2>
+<div class="seg" id="keyseg"><button data-k="1">الوسائط دايمًا</button><button data-k="0">تلقائي (الرنين لما ما فيه شي يشتغل)</button></div>
+<div class="feat" style="margin-top:12px"><span class="ti">⏸️</span><div class="tx"><b>إيقاف لوحة صوتي مؤقتًا</b><small>ترجع لوحة الجوال العادية</small></div><div class="sw" id="offSw"></div></div>
+</div>
+
+<div class="page" id="p2">
+<div class="feat" style="margin-top:12px"><span class="ti">🔔</span><div class="tx"><b>أشكال الإشعارات</b><small>تطلع الإشعارات بالشكل اللي تختاره</small></div><div class="sw" id="nOnSw"></div></div>
+<h2>اختر شكل الإشعار</h2>
+<div class="grid" id="ngrid"></div>
+<button class="big" onclick="tryNotif()">💬 جرّب إشعار</button>
+<p class="note">إذا طلع لك إشعار الجوال العادي مع شكل صوتي، تقدر تخفي النافذة المنبثقة من إعدادات إشعارات الجوال.</p>
+</div>
+
+<div class="page" id="p3"><input class="search" id="q" placeholder="ابحث عن ميزة… مثل: نوم" oninput="fl()"><div id="flist"></div></div>
+
+<div class="page" id="p4">
+<h2>التحديثات</h2>
+<div class="feat"><span class="ti">📦</span><div class="tx"><b>الإصدار الحالي</b><small id="ver">—</small></div></div>
+<div class="feat"><span class="ti">🔄</span><div class="tx"><b>التحديث التلقائي</b><small>صوتي يتحقق لحاله ويتحدث أول ما ينزل إصدار جديد</small></div><span class="done" style="color:#5DCAA5">شغّال ✅</span></div>
+<button class="big" onclick="checkUp()">ابحث عن تحديث الحين</button>
+</div>
+
+<footer id="foot">برمجة أبو نواف</footer>
+
+<div id="vol"></div>
+<div id="nt"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+var HAS=!!window.SW, AND=!!window.Android;
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+var V=[["glass","🪟","زجاجي"],["ios","📱","آيفون"],["ring","⭕","دائري"],["bars","📶","أعمدة"],["neon","💡","نيون"],["drop","💧","قطرة ماء"],["multi","🎚️","ثلاث أشرطة"],["cup","☕","فنجان قهوة"],["battery","🔋","بطارية"],["speed","🏎️","عداد سيارة"],["thermo","🌡️","ميزان حرارة"],["pill","➖","شريط أفقي"],["wave","🌊","موجة"],["heart","❤️","قلب"],["moon","🌙","هلال وقمر"],["stars","⭐","نجوم"],["emoji","😃","وجه يتغير"],["arabic","🖋️","رقم عربي"],["dots","🔘","نقاط دائرية"],["candle","🕯️","شمعة"]];
+var N=[["island","⚫","جزيرة"],["glass","🪟","زجاجي"],["bubble","💬","فقاعة"],["neon","💡","نيون"],["edge","🟩","حواف الشاشة"],["card","🃏","بطاقة"],["head","🙂","رأس عائم"],["ticker","📰","شريط أخبار"],["orn","🕌","مزخرف"],["stack","🗂️","بطاقات"],["pager","📟","بيجر"],["dot","🔹","بسيط"]];
+/* [أيقونة، الاسم، الوصف، المفتاح (فاضي = قريبًا)، شغال من البداية] */
+var F=[
+["لوحة الصوت",[
+["🌈","ألوان تتغير مع الصوت","أخضر للواطي وأحمر للعالي","color",1],
+["✨","حركات لما يتغير الصوت","اللوحة تنط وتطلع منها نجوم","anim",1],
+["👆","شريط على طرف الشاشة","اسحب على حافة الشاشة اليمين لتغيير الصوت","edge",0],
+["🔔","صوت للأزرار","نقرة خفيفة كل ما غيرت الصوت","keySound",0],
+["🎵","اسم الأغنية في اللوحة","صورة وأزرار التشغيل","",0],
+["🖼️","لوحة بصورتك","حط صورتك خلفية للوحة","",0]]],
+["تلقائي",[
+["📲","صوت لكل تطبيق","يحفظ صوت كل تطبيق ويرجعه لحاله، ويرجع الصوت زي ما كان لما تطلع","perApp",0],
+["🌙","وقت النوم","يصير الجوال صامت بالوقت اللي تحدده ويرجع الصبح","sleep",0],
+["🎧","وضع السماعة","أول ما تشبك السماعة يرجع الصوت اللي تحبه لها","headset",0],
+["🕌","صامت وقت الصلاة","","",0],
+["📍","صوت حسب المكان","الدوام صامت، البيت عادي","",0],
+["🚗","وضع السيارة","يرفع الصوت أول ما يتصل بالسيارة","",0]]],
+["الصوت",[
+["👂","حماية الأذن","ينبهك إذا الصوت عالي في السماعة","ear",1],
+["🔈","مضخم الصوت","أعلى من حد الجوال","",0],
+["🎛️","معادل الصوت","أوضاع: قرآن، أغاني، أفلام","",0],
+["😴","تخفيت للنوم","ينزل الصوت بالتدريج ويطفي","",0]]],
+["أدوات",[
+["🤳","هز للصامت","اهز الجوال ٣ مرات ويصير صامت، وهزه ثاني يرجع","shake",0],
+["🙃","اقلب للصامت","اقلب الجوال على وجهه ويصير صامت","flip",0],
+["🔒","قفل الصوت","يثبت صوت الوسائط وما أحد يقدر يغيره (للأطفال)","lock",0],
+["🗣️","أوامر بالصوت","قل «ارفع الصوت»","",0],
+["⌚","التحكم من الساعة الذكية","","",0]]],
+["الإشعارات",[
+["🎨","لون لكل تطبيق","الواتساب أخضر والسناب أصفر وهكذا","nColor",1],
+["🗣️","قراءة الإشعارات بصوت","يقرأ لك اسم المرسل والرسالة (إذا الجوال مو صامت)","read",0],
+["🔦","وميض الكشاف","الكشاف يومض لما يجيك إشعار","flash",0],
+["🚫","إسكات تطبيقات مزعجة","تختار تطبيقات ويحذف إشعاراتها أول بأول","mute",0],
+["📜","سجل الإشعارات","يحفظ آخر ١٥٠ إشعار حتى لو انحذفت","history",0],
+["⭐","أشخاص مهمين","إشعاراتهم تطلع حتى لو صامت","",0],
+["⏳","تجميع الإشعارات","تجيك كلها مرة وحدة","",0]]],
+["أخرى",[
+["🎉","ثيمات المناسبات","رمضان والعيد واليوم الوطني","",0],
+["📊","إحصائيات","كم ساعة سمعت بالسماعة","",0],
+["💾","نسخة احتياطية","تحفظ إعداداتك","",0]]]];
+
+var cfg={vs:"glass",ns:"island",nOn:true,mediaKeys:true,off:false,f:{},sleepFrom:"23:00",sleepTo:"06:00",muteList:[]};
+try{var saved=HAS?SW.getCfg():localStorage.getItem("swcfg");if(saved){var o=JSON.parse(saved);for(var k in o)cfg[k]=o[k];}}catch(e){}
+F.forEach(function(g){g[1].forEach(function(f){if(f[3]&&cfg.f[f[3]]===undefined)cfg.f[f[3]]=!!f[4];});});
+function col(){if(!COLOR)return "#16c7b3";return lv<40?"#5DCAA5":lv<75?"#EF9F27":"#E24B4A"}
+function save(){var s=JSON.stringify(cfg);if(HAS)SW.setCfg(s);try{localStorage.setItem("swcfg",s)}catch(e){}hero();}
+save();
+
+var vs=cfg.vs,ns=cfg.ns,lv=HAS?SW.getVol("music"):50,R=60,A=40,COLOR=true,vt,ntm;
+function ar(n){return String(n).replace(/\d/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[d]})}var BOX='background:rgba(0,0,0,.45);backdrop-filter:blur(12px);border-radius:20px;padding:14px;';
+function render(){var h="",c=col();
+if(vs=="glass")h='<div class="v-glass"><div class="f" style="height:'+lv+'%"></div><div class="i">🔊</div></div>';
+if(vs=="ios")h='<div class="v-ios"><div class="f" style="height:'+lv+'%"></div><div class="i">🔊</div></div>';
+if(vs=="ring")h='<div class="v-ring" style="background:conic-gradient('+c+' 0 '+lv+'%,rgba(255,255,255,.2) '+lv+'% 100%)"><div class="in">'+lv+'</div></div>';
+if(vs=="bars"){h='<div class="v-bars">';for(var i=1;i<=10;i++)h+='<div class="'+(i*10<=lv?"on":"")+'" style="height:'+(i*13)+'px"></div>';h+='</div>';}
+if(vs=="neon")h='<div class="v-neon"><div class="f" style="height:'+lv+'%"></div></div>';
+if(vs=="drop")h='<div class="v-drop"><div class="f" style="height:'+lv+'%"></div><div class="n">'+lv+'</div></div>';
+if(vs=="multi")h='<div class="v-multi"><div class="c"><div class="f" style="height:'+lv+'%"></div><div class="i">🎵</div></div><div class="c"><div class="f" style="height:'+R+'%"></div><div class="i">📞</div></div><div class="c"><div class="f" style="height:'+A+'%"></div><div class="i">⏰</div></div></div>';
+if(vs=="cup")h='<div class="v-cup"><div class="h"></div><div class="b"><div class="f" style="height:'+lv+'%"></div></div></div>';
+if(vs=="battery")h='<div style="'+BOX+'display:flex;align-items:center"><div style="width:130px;height:60px;border:4px solid #fff;border-radius:12px;padding:4px"><div style="height:100%;width:'+lv+'%;background:'+c+';border-radius:6px;transition:width .15s"></div></div><div style="width:8px;height:24px;background:#fff;border-radius:0 4px 4px 0"></div></div>';
+if(vs=="speed")h='<div style="'+BOX+'"><svg width="150" height="95" viewBox="0 0 140 90"><path d="M10 75 A60 60 0 0 1 130 75" stroke="rgba(255,255,255,.2)" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M10 75 A60 60 0 0 1 130 75" pathLength="100" stroke-dasharray="'+lv+' 100" stroke="'+c+'" stroke-width="12" fill="none" stroke-linecap="round"/><line x1="70" y1="75" x2="70" y2="28" stroke="#fff" stroke-width="3" stroke-linecap="round" transform="rotate('+(-90+lv*1.8)+' 70 75)"/><circle cx="70" cy="75" r="6" fill="#fff"/><text x="70" y="62" fill="#fff" font-size="15" text-anchor="middle">'+lv+'</text></svg></div>';
+if(vs=="thermo")h='<div style="'+BOX+'display:flex;flex-direction:column;align-items:center"><div style="width:22px;height:170px;border:3px solid #fff;border-bottom:0;border-radius:11px 11px 0 0;position:relative;overflow:hidden"><div style="position:absolute;bottom:0;width:100%;height:'+lv+'%;background:#E24B4A;transition:height .15s"></div></div><div style="width:46px;height:46px;border-radius:50%;background:#E24B4A;border:3px solid #fff;margin-top:-6px"></div></div>';
+if(vs=="pill")h='<div style="'+BOX+'border-radius:30px;display:flex;align-items:center;gap:10px;width:250px"><span>🔊</span><div style="flex:1;height:12px;border-radius:6px;background:rgba(255,255,255,.2);overflow:hidden"><div style="height:100%;width:'+lv+'%;background:#fff;border-radius:6px;transition:width .15s"></div></div><span style="font-size:13px">'+lv+'</span></div>';
+if(vs=="wave"){var a=lv/100*34,p="M0 50";for(var x=0;x<=160;x+=4)p+=" L"+x+" "+(50+a*Math.sin(x/12)).toFixed(1);h='<div style="'+BOX+'"><svg width="160" height="100"><path d="'+p+'" stroke="#5DCAA5" stroke-width="4" fill="none"/><path d="'+p+'" stroke="#378ADD" stroke-width="3" fill="none" opacity=".6" transform="translate(6 0)"/></svg></div>';}
+if(vs=="heart")h='<div style="'+BOX+'"><svg width="120" height="110" viewBox="0 0 100 92"><defs><clipPath id="hc"><rect x="0" y="'+(92-lv*.92)+'" width="100" height="92"/></clipPath></defs><path id="hp" d="M50 88 C20 66 4 50 4 30 A22 22 0 0 1 50 18 A22 22 0 0 1 96 30 C96 50 80 66 50 88Z" fill="rgba(255,255,255,.2)" stroke="#fff" stroke-width="3"/><path d="M50 88 C20 66 4 50 4 30 A22 22 0 0 1 50 18 A22 22 0 0 1 96 30 C96 50 80 66 50 88Z" fill="#E24B4A" clip-path="url(#hc)"/></svg></div>';
+if(vs=="moon")h='<div style="'+BOX+'"><div style="width:110px;height:110px;border-radius:50%;background:#FAEEDA;position:relative;overflow:hidden;box-shadow:0 0 20px rgba(250,238,218,.6)"><div style="position:absolute;inset:0;border-radius:50%;background:#10202f;transform:translateX('+(-lv*1.15)+'px);transition:transform .15s"></div></div></div>';
+if(vs=="stars"){var s="";for(var i=1;i<=5;i++)s+='<span style="font-size:30px;color:'+(i*20<=lv+9?"#EF9F27":"rgba(255,255,255,.25)")+'">★</span>';h='<div style="'+BOX+'">'+s+'</div>';}
+if(vs=="emoji"){var e=lv==0?"🔇":lv<25?"😴":lv<50?"🙂":lv<75?"😃":lv<95?"🤩":"🤯";h='<div style="'+BOX+'text-align:center;font-size:70px;line-height:1">'+e+'</div>';}
+if(vs=="arabic")h='<div style="'+BOX+'text-align:center;min-width:130px"><div style="font-family:Amiri,Georgia,serif;font-size:62px;color:#FAC775;line-height:1.1">'+ar(lv)+'</div><div style="font-size:13px;color:#FAC775">مستوى الصوت</div></div>';
+if(vs=="dots"){var d="";for(var i=0;i<12;i++){var an=i/12*2*Math.PI-Math.PI/2;d+='<div style="position:absolute;width:14px;height:14px;border-radius:50%;left:'+(58+48*Math.cos(an)).toFixed(0)+'px;top:'+(58+48*Math.sin(an)).toFixed(0)+'px;background:'+(i<Math.round(lv/100*12)?c:"rgba(255,255,255,.2)")+'"></div>';}h='<div style="'+BOX+'"><div style="position:relative;width:130px;height:130px">'+d+'<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:26px">'+lv+'</div></div></div>';}
+if(vs=="candle")h='<div style="'+BOX+'display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:200px;width:90px"><div style="width:'+(8+lv*.2)+'px;height:'+(12+lv*.4)+'px;background:radial-gradient(#FAC775,#EF9F27 60%,#D85A30);border-radius:50% 50% 50% 50%/60% 60% 40% 40%;opacity:'+(lv?1:0)+';transition:.15s"></div><div style="width:2px;height:8px;background:#333"></div><div style="width:34px;height:110px;background:#F1EFE8;border-radius:4px"></div></div>';
+$("vol").innerHTML=h+'<div class="lbl">'+lv+'%</div>';
+$("vol").classList.add("show");}function renderN(nm,ms,app,pkg,nc){var h="",nm0=nm;nm=esc(nm);ms=esc(ms);app=esc(app);var AC=nc?(PC[pkg]||"#16c7b3"):"#25D366",IC=ICO[pkg]||"💬";
+var av='<div class="av" style="background:'+AC+'">'+IC+'</div>',tx='<div><div class="t1">'+nm+'</div><div class="t2">'+ms+'</div></div>';
+if(ns=="island")h='<div class="n-island">'+av+tx+'</div>';
+if(ns=="glass")h='<div class="n-glass">'+av+tx+'</div>';
+if(ns=="bubble")h='<div class="n-bubble"><div class="av" style="background:#CECBF6;color:#3C3489">'+esc(nm0.slice(0,2))+'</div><div class="m">'+ms+'</div></div>';
+if(ns=="neon")h='<div class="n-neon"><div class="av" style="background:#D4537E">'+IC+'</div>'+tx+'</div>';
+if(ns=="edge")h='<div class="n-edge" style="border-color:'+AC+';box-shadow:0 0 20px '+AC+', inset 0 0 20px '+AC+'"><span>'+IC+' '+nm+'</span></div>';
+if(ns=="card")h='<div class="n-card"><div class="h">'+IC+' '+app+' · الآن'+'</div><div class="b"><div class="t1">'+nm+'</div><div class="t2">'+ms+'</div></div></div>';
+if(ns=="head")h='<div class="n-head">'+esc(nm0.slice(0,2))+'<i>1</i></div>';
+if(ns=="ticker")h='<div class="n-ticker"><b>'+app+'</b><span>'+nm+': '+ms+'</span></div>';
+if(ns=="orn")h='<div class="n-orn"><div><div class="t1">رسالة من '+nm+'</div><div class="t2">'+ms+'</div></div></div>';
+if(ns=="stack")h='<div class="n-stack"><div style="top:0;left:18px;right:18px;height:60px;background:#888780"></div><div style="top:8px;left:9px;right:9px;height:60px;background:#B4B2A9"></div><div style="top:18px;left:0;right:0;background:#fff;color:#222;padding:10px 12px"><div class="t1">'+nm+'</div><div class="t2">'+ms+'</div></div></div>';
+if(ns=="pager")h='<div class="n-pager">&gt; '+nm+'<br>'+ms+'_</div>';
+if(ns=="dot")h='<div class="n-dot"><i></i>'+nm+' · '+app+' · الآن</div>';
+var nt=$("nt");nt.innerHTML='<div class="n-hide">'+h+'</div>';var el=nt.firstChild;
+requestAnimationFrame(function(){requestAnimationFrame(function(){el.classList.remove("n-hide")})});
+}
+
+var PC={"com.whatsapp":"#25D366"},ICO={"com.whatsapp":"💬"};
+function grid(id,arr,cur,fn){$(id).innerHTML=arr.map(function(a){return '<div class="opt'+(a[0]==cur?" on":"")+'" data-k="'+a[0]+'"><div class="ico">'+a[1]+'</div>'+a[2]+'</div>'}).join("");[].forEach.call($(id).children,function(d){d.onclick=function(){fn(d.dataset.k)}});}
+function setV(s){vs=cfg.vs=s;save();grid("vgrid",V,vs,setV);tryVol();}
+function setN(s){ns=cfg.ns=s;save();grid("ngrid",N,ns,setN);tryNotif();}
+function localVol(){COLOR=!!cfg.f.color;render();clearTimeout(vt);vt=setTimeout(function(){$("vol").classList.remove("show")},2000);}
+function tryVol(){if(HAS){lv=SW.getVol("music");if(SW.testVol())return;}localVol();}
+function tryNotif(){if(HAS&&SW.testNotif())return;renderN("أبو فهد","السلام عليكم، وينك؟","واتساب","com.whatsapp",cfg.f.nColor);clearTimeout(ntm);ntm=setTimeout(function(){var e=$("nt").firstChild;if(e)e.classList.add("n-hide")},3500);}
+
+/* الأشرطة الحقيقية */
+var SL=[["music","🎵","الوسائط"],["ring","📞","الرنين"],["notif","🔔","الإشعارات"],["alarm","⏰","المنبه"]];
+function sliders(){$("sliders").innerHTML=SL.map(function(s){var v=HAS?SW.getVol(s[0]):50;return '<div class="sl"><div class="t"><span>'+s[1]+' '+s[2]+'</span><b id="sv_'+s[0]+'">'+v+'%</b></div><input type="range" min="0" max="100" step="1" value="'+v+'" data-s="'+s[0]+'"></div>'}).join("");
+[].forEach.call($("sliders").querySelectorAll("input"),function(r){r.oninput=function(){$("sv_"+r.dataset.s).textContent=r.value+"%";if(HAS)SW.setVol(r.dataset.s,+r.value);if(r.dataset.s=="music"){lv=+r.value;hero();}};});}
+
+/* المميزات */
+function fl(){var q=($("q").value||"").trim(),h="";F.forEach(function(g,gi){var r="";g[1].forEach(function(f,i){if(q&&(f[1]+f[2]).indexOf(q)<0)return;
+ var on=f[3]&&cfg.f[f[3]];
+ r+='<div class="feat"><span class="ti">'+f[0]+'</span><div class="tx"><b>'+f[1]+'</b><small>'+(f[2]||"")+'</small></div>'+(f[3]?'<div class="sw'+(on?" on":"")+'" data-k="'+f[3]+'"></div>':'<span class="soon">قريبًا</span>')+'</div>';
+ if(f[3]&&on)r+=extra(f[3]);});
+ if(r)h+='<h2>'+g[0]+'</h2>'+r;});
+ $("flist").innerHTML=h||'<p class="note">ما لقيت ميزة بهذا الاسم</p>';
+ [].forEach.call($("flist").querySelectorAll(".sw"),function(e){e.onclick=function(){var k=e.dataset.k;cfg.f[k]=!cfg.f[k];save();toast(cfg.f[k]?"تم التشغيل ✅":"تم الإيقاف");needPerm(k);fl();};});
+ bindExtra();}
+function extra(k){
+ if(k=="sleep")return '<div class="sub">من <input type="time" id="sf" value="'+cfg.sleepFrom+'"> إلى <input type="time" id="st" value="'+cfg.sleepTo+'"></div>';
+ if(k=="perApp")return '<div class="sub">غيّر الصوت وأنت داخل أي تطبيق، وصوتي يحفظه له. <span id="paN"></span><br><button id="paClr">امسح الأصوات المحفوظة</button></div>';
+ if(k=="lock")return '<div class="sub">الصوت مقفل على المستوى الحالي. تقدر تغيره من شريط الوسائط فوق.</div>';
+ if(k=="mute")return '<div class="sub">اختر التطبيقات اللي ما تبي إشعاراتها: <span id="muN">'+cfg.muteList.length+'</span><br><button id="muPick">اختر التطبيقات</button><div class="apps" id="muList"></div></div>';
+ if(k=="history")return '<div class="sub"><button id="hiShow">افتح السجل</button> <button id="hiClr">امسح السجل</button><div id="hiList"></div></div>';
+ if(k=="read")return '<div class="sub">يحتاج محرك نطق عربي في الجوال (موجود في أغلب الجوالات).</div>';
+ return "";}
+function bindExtra(){
+ if($("sf")){$("sf").onchange=function(){cfg.sleepFrom=this.value;save()};$("st").onchange=function(){cfg.sleepTo=this.value;save()};}
+ if($("paClr")){try{$("paN").textContent="محفوظ "+Object.keys(JSON.parse(HAS?SW.perApp():"{}")).length+" تطبيق."}catch(e){}$("paClr").onclick=function(){if(HAS)SW.clearPerApp();toast("انمسحت");fl();};}
+ if($("muPick"))$("muPick").onclick=function(){var L=[];try{L=JSON.parse(AND?Android.listApps():"[]")}catch(e){}
+  L.sort(function(a,b){return a.n.localeCompare(b.n,"ar")});
+  $("muList").innerHTML=L.length?L.map(function(a){var p=a.pkg.split("/")[0];return '<label class="ap">'+(a.img?'<img src="'+a.img+'" alt="">':'')+'<span>'+esc(a.n)+'</span><input type="checkbox" data-p="'+esc(p)+'"'+(cfg.muteList.indexOf(p)>=0?" checked":"")+'></label>'}).join(""):'<p class="note">افتحه من داخل التطبيق على الجوال</p>';
+  [].forEach.call($("muList").querySelectorAll("input"),function(c){c.onchange=function(){var p=c.dataset.p,i=cfg.muteList.indexOf(p);if(c.checked&&i<0)cfg.muteList.push(p);if(!c.checked&&i>=0)cfg.muteList.splice(i,1);$("muN").textContent=cfg.muteList.length;save();};});};
+ if($("hiShow"))$("hiShow").onclick=function(){var a=[];try{a=JSON.parse(HAS?SW.history():"[]")}catch(e){}
+  $("hiList").innerHTML=a.length?a.map(function(o){var d=new Date(o.w);return '<div class="hist"><b>'+esc(o.t)+'</b> <small>· '+esc(o.a)+' · '+d.toLocaleString("ar-SA",{hour:"numeric",minute:"2-digit",day:"numeric",month:"short"})+'</small><br>'+esc(o.x)+'</div>'}).join(""):'<p class="note">السجل فاضي للحين</p>';};
+ if($("hiClr"))$("hiClr").onclick=function(){if(HAS)SW.clearHistory();$("hiList").innerHTML="";toast("انمسح السجل");};}
+function needPerm(k){if(!HAS)return;if(["sleep","flip","shake"].indexOf(k)>=0&&cfg.f[k]&&!SW.dndOn())toast("اسمح لصوتي بـ«الصامت التلقائي» من فوق عشان يقدر يسكّت الجوال");}
+
+/* الحالة */
+function status(){var a=HAS?SW.accOn():false,n=HAS?SW.notifOn():false,d=HAS?SW.dndOn():false;
+ $("accS").innerHTML=a?'<span class="done">شغّال ✅</span>':'<button onclick="SW.openAcc()">شغّل</button>';
+ $("notS").innerHTML=n?'<span class="done">شغّال ✅</span>':'<button onclick="SW.openNotif()">شغّل</button>';
+ $("dndS").innerHTML=d?'<span class="done">مسموح ✅</span>':'<button onclick="SW.openDnd()">اسمح</button>';
+ var ok=a&&n;$("setup").className="setup"+(ok?" ok":"");$("setupT").textContent=ok?"صوتي شغّال 👌":"خطوتين بس وتشتغل 👇";
+ $("setupP").textContent=ok?"اضغط أزرار الصوت في جوالك وشوف اللوحة الجديدة.":"الجوال يطلب منك تسمح لصوتي مرة وحدة، عشان يقدر يطلع لوحة الصوت والإشعارات بأشكالها.";
+ if(!HAS){$("setup").style.display="none";}
+ $("hst").textContent=!HAS?"معاينة":ok?"كل شي شغال 👌":"باقي خطوة من فوق ☝️";}
+function hero(){var n=0,t=0;F.forEach(function(g){g[1].forEach(function(f){if(!f[3])return;t++;if(cfg.f[f[3]])n++;});});
+ $("hf").textContent=n+" من "+t;$("hnum").textContent=lv;$("hring").style.background="conic-gradient("+col()+" 0 "+lv+"%,rgba(255,255,255,.15) "+lv+"% 100%)";
+ V.forEach(function(v){if(v[0]==cfg.vs)$("hv").textContent=v[2]});N.forEach(function(v){if(v[0]==cfg.ns)$("hn").textContent=v[2]});}
+function toast(t){var x=$("toast");x.textContent=t;x.classList.add("show");clearTimeout(x._t);x._t=setTimeout(function(){x.classList.remove("show")},1800);}
+function checkUp(){if(AND&&Android.checkUpdateNow)Android.checkUpdateNow();else toast("التحديث يشتغل داخل التطبيق");}
+window.checkUp=checkUp;window.tryVol=tryVol;window.tryNotif=tryNotif;window.fl=fl;
+
+/* أزرار */
+function seg(){[].forEach.call($("keyseg").children,function(b){b.classList.toggle("on",(b.dataset.k=="1")==!!cfg.mediaKeys);b.onclick=function(){cfg.mediaKeys=b.dataset.k=="1";save();seg();};});}
+function sw(id,key,inv){var e=$(id);e.classList.toggle("on",inv?!cfg[key]:!!cfg[key]);e.onclick=function(){cfg[key]=!cfg[key];save();sw(id,key,inv);toast((inv?!cfg[key]:cfg[key])?"تم التشغيل ✅":"تم الإيقاف");};}
+document.querySelectorAll(".nav button").forEach(function(b){b.onclick=function(){window.scrollTo(0,0);document.querySelectorAll(".nav button,.page").forEach(function(x){x.classList.remove("on")});b.classList.add("on");$(b.dataset.p).classList.add("on");};});
+var ver=AND&&Android.version?Android.version():"1.0";
+$("ver").textContent=ver;$("foot").textContent="برمجة أبو نواف · الإصدار "+ver;
+grid("vgrid",V,vs,setV);grid("ngrid",N,ns,setN);sliders();fl();seg();sw("offSw","off");sw("nOnSw","nOn");status();hero();
+document.addEventListener("visibilitychange",function(){if(!document.hidden){status();sliders();lv=HAS?SW.getVol("music"):lv;hero();}});
+setInterval(function(){if(!document.hidden)status()},4000);
+}
+</script>
+</body>
+</html>

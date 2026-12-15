@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>العب ضد الكمبيوتر</title>
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+  html,body{margin:0;background:#0f1115;color:#eef0f3;font-family:system-ui,"Segoe UI",Tahoma,sans-serif}
+  body{padding:10px 10px 40px;max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:8px}
+  #top{display:flex;align-items:center;gap:8px}
+  #top h1{flex:1;margin:0;font-size:20px}
+  #back{border:0;border-radius:10px;background:#2b3039;color:#eef0f3;font:600 14px system-ui,sans-serif;padding:8px 12px}
+  #tip{background:#22262e;border-radius:12px;padding:8px 10px;font-size:15px;line-height:1.45;min-height:46px;display:flex;align-items:center;gap:8px}
+  #tip b{color:#7ee787}
+  #tip.wait b{color:#ffd166}
+  #tip.over b{color:#ff7b72}
+  #tip .ic{font-size:20px}
+  #wrap{position:relative;width:100%;aspect-ratio:1/1}
+  #board{position:absolute;inset:0;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);border-radius:8px;overflow:hidden;direction:ltr}
+  .sq{position:relative;display:flex;align-items:center;justify-content:center}
+  .l{background:#eeeed2}.d{background:#769656}
+  .sq img{width:92%;height:92%;pointer-events:none}
+  .sq.sel{box-shadow:inset 0 0 0 100px rgba(255,214,0,.45)}
+  .sq.last{box-shadow:inset 0 0 0 100px rgba(255,235,59,.32)}
+  .sq.chk{background:radial-gradient(circle,#ff3b30 0,#ff3b3080 40%,transparent 75%)}
+  .sq .dot{position:absolute;width:30%;height:30%;border-radius:50%;background:rgba(0,0,0,.25)}
+  .sq .ring{position:absolute;inset:4%;border-radius:50%;border:4px solid rgba(0,0,0,.25)}
+  .co{position:absolute;font:700 9px sans-serif;opacity:.7}
+  .co.f{right:2px;bottom:1px}.co.r{left:2px;top:1px}
+  .l .co{color:#769656}.d .co{color:#eeeed2}
+  #arrows{position:absolute;inset:0;pointer-events:none}
+  #promo{position:absolute;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;gap:6px;border-radius:8px}
+  #promo img{width:22%;background:#eeeed2;border-radius:10px;padding:4px}
+  #bar{direction:ltr;height:6px;border-radius:3px;background:#333;overflow:hidden}
+  #bar i{display:block;height:100%;width:50%;background:#e8e8e8;transition:width .4s}
+  #lvls{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+  #lvls button{padding:7px 0;font-size:12px}
+  #lvls button.on{background:#1f6feb}
+  #lvls button:last-child{grid-column:span 2;background:#5a1f1f}
+  #lvls button:last-child.on{background:#d1242f}
+  #btns{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+  button{border:0;border-radius:10px;background:#2b3039;color:#eef0f3;font:600 12px system-ui,sans-serif;padding:8px 2px;display:flex;flex-direction:column;align-items:center;gap:2px}
+  button span{font-size:17px}
+  button:active{background:#3a404c}
+  button.go{background:#2f7d3a}
+  .lbl{font-size:13px;color:#9aa3ad}
+  #rev{position:fixed;inset:0;background:#000b;display:none;align-items:flex-end;justify-content:center;z-index:5}
+  #rev .box{background:#1a1d23;width:100%;max-width:560px;max-height:80vh;overflow:auto;border-radius:16px 16px 0 0;padding:14px;font-size:14px;line-height:1.7}
+  #rev h2{margin:0 0 6px;font-size:17px}
+  #rev .it{background:#22262e;border-radius:10px;padding:8px 10px;margin:6px 0}
+  #rev .bad{color:#ff7b72;font-weight:700}
+  #rev .meh{color:#ffd166;font-weight:700}
+  #rev .good{color:#7ee787}
+  #rev .close{width:100%;margin-top:10px;background:#2f7d3a;font-size:15px;padding:10px}
+  #toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);background:#000c;padding:6px 12px;border-radius:10px;font-size:13px;opacity:0;transition:opacity .3s;pointer-events:none;white-space:nowrap;z-index:6}
+</style>
+</head>
+<body>
+<div id="top"><h1>♟ العب ضد الكمبيوتر</h1><button id="back">رجوع ←</button></div>
+<div id="tip"><span class="ic">♟</span><div id="tipTxt" style="flex:1">...</div></div>
+<div id="wrap">
+  <div id="board"></div>
+  <svg id="arrows" viewBox="0 0 8 8"></svg>
+  <div id="promo"></div>
+</div>
+<div id="bar"><i></i></div>
+<div class="lbl">قوة الكمبيوتر: <span id="eng"></span></div>
+<div id="lvls"></div>
+<div id="btns">
+  <button id="bHint" class="go"><span>💡</span>تلميح</button>
+  <button id="bUndo"><span>↩</span>تراجع</button>
+  <button id="bColor"><span>♔</span>لوني</button>
+  <button id="bReview"><span>📋</span>مراجعة</button>
+  <button id="bNew"><span>⟳</span>جديد</button>
+</div>
+<div id="rev"><div class="box" id="revBox"></div></div>
+<div id="toast"></div>
+
+<script src="pieces.js"></script>
+<script src="engine.js"></script>
+<script>
+(function(){
+  var E = window.Engine;
+  var NAMES = {1:'البيدق',2:'الحصان',3:'الفيل',4:'الطابية',5:'الوزير',6:'الملك'};
+  // المستويات: قوة Stockfish (0-20) ووقت التفكير. لو Stockfish ما اشتغل نستعمل المحرك القديم بعمق محدود
+  var LV = [
+    { n:'مبتدئ', skill:0,  ms:150,  depth:1 },
+    { n:'سهل',   skill:3,  ms:250,  depth:2 },
+    { n:'متوسط', skill:8,  ms:500,  depth:3 },
+    { n:'قوي',   skill:13, ms:900,  depth:5 },
+    { n:'خبير',  skill:17, ms:1400, depth:7 },
+    { n:'محترف', skill:20, ms:3000, depth:64 },
+    { n:'🔥 أقصى قوة', skill:20, ms:7000, depth:64 }
+  ];
+  var TOP = LV.length - 1;
+  var KEY = 'chessPlay.v2';
+  var st = load();
+  var pos, sel = -1, targets = [], hint = null, token = 0, pendingPromo = null, thinking = false;
+  window.__engine = 'starting';
+
+  function load(){
+    try { var s = JSON.parse(localStorage.getItem(KEY)); if (s && s.moves && s.lv >= 0 && s.lv <= TOP) return s; } catch(e){}
+    return { moves: [], me: 'w', lv: TOP }; // يبدأ على أقوى مستوى
+  }
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(st)); } catch(e){} }
+  function rebuild(){
+    pos = new E.Pos().load(E.START);
+    var ok = [];
+    for (var i = 0; i < st.moves.length; i++) { var m = find(st.moves[i]); if (!m) break; pos.make(m); ok.push(st.moves[i]); }
+    st.moves = ok;
+  }
+  function find(u){ var lg = pos.legal(); for (var i = 0; i < lg.length; i++) if (E.uci(lg[i]) === u) return lg[i]; return 0; }
+  function myTurn(){ return (pos.side === 1 ? 'w' : 'b') === st.me; }
+
+  // ====== Stockfish (أقوى محرك شطرنج) مع رجوع تلقائي للمحرك القديم ======
+  function SF(name){
+    var o = { ok:false, dead:false }, job = null, q = [];
+    var w;
+    try { w = new Worker('sf/stockfish.js'); } catch(e){ o.dead = true; return o; }
+    w.onmessage = function(e){
+      var line = typeof e.data === 'string' ? e.data : '';
+      if (line === 'readyok' || line === 'uciok') { if (!o.ok) { o.ok = true; window.__engine = 'stockfish'; showEngine(); } }
+      if (!job) return;
+      if (line.indexOf('info ') === 0 && line.indexOf(' pv ') > 0 && !/bound/.test(line)) {
+        var cp = / score cp (-?\d+)/.exec(line), mt = / score mate (-?\d+)/.exec(line), dm = / depth (\d+)/.exec(line);
+        job.last = { score: cp ? +cp[1] : (mt ? (+mt[1] > 0 ? 10000 - Math.abs(+mt[1]) : -10000 + Math.abs(+mt[1])) : 0),
+                     mate: mt ? +mt[1] : 0, depth: dm ? +dm[1] : 0 };
+      } else if (line.indexOf('bestmove') === 0) {
+        var j = job; job = null; clearTimeout(j.wd);
+        var mv = line.split(/\s+/)[1]; if (!mv || mv === '(none)') mv = null;
+        j.cb({ move: mv, score: j.last ? j.last.score : 0, mate: j.last ? j.last.mate : 0, depth: j.last ? j.last.depth : 0 });
+        next();
+      }
+    };
+    w.onerror = function(e){ if (e && e.preventDefault) e.preventDefault(); die(); };
+    function die(){
+      o.dead = true; try { w.terminate(); } catch(e){}
+      var all = (job ? [job] : []).concat(q); job = null; q = [];
+      all.forEach(function(j){ clearTimeout(j.wd); j.fail(); });
+    }
+    function start(j){
+      job = j;
+      w.postMessage('setoption name Skill Level value ' + j.skill); // 20 = قوة كاملة بدون إضعاف
+      w.postMessage('position startpos' + (j.moves.length ? ' moves ' + j.moves.join(' ') : ''));
+      w.postMessage('go movetime ' + j.ms);
+      j.wd = setTimeout(function(){ if (job === j) die(); }, j.ms + 8000); // حارس: لو علّق
+    }
+    function next(){ if (!job && q.length) start(q.shift()); }
+    o.go = function(j){ if (o.dead) { j.fail(); return; } if (job) q.push(j); else start(j); };
+    w.postMessage('uci'); w.postMessage('setoption name Hash value ' + (name === 'opp' ? 64 : 16)); w.postMessage('isready');
+    return o;
+  }
+  var opp = SF('opp'), coachW = null; // المساعد للتلميح والمراجعة يشتغل بس وقت الحاجة
+  function coach(){ if (!coachW || coachW.dead) coachW = SF('coach'); return coachW; }
+
+  // المحرك القديم (احتياط)
+  var oldW = null, oldId = 0, oldCbs = {};
+  function oldGo(moves, ms, depth, cb){
+    try {
+      if (!oldW) { oldW = new Worker('engine.js'); oldW.onmessage = function(e){ var d = e.data; if (!d.done) return; var f = oldCbs[d.id]; delete oldCbs[d.id]; if (f) f(d); }; }
+      var id = ++oldId; oldCbs[id] = cb;
+      oldW.postMessage({ id:id, fen:E.START, moves:moves, ms:ms, depth:depth });
+    } catch(e){
+      setTimeout(function(){ var p = new E.Pos().load(E.START); moves.forEach(function(u){ var lg = p.legal(); for (var i = 0; i < lg.length; i++) if (E.uci(lg[i]) === u) { p.make(lg[i]); break; } });
+        var r = E.think(p, Math.min(ms, 1200), depth); cb({ move: r && E.uci(r.move), score: r ? r.score : 0, mate: r && r.mate }); }, 20);
+    }
+  }
+  // يسأل محرك: kind = 'opp' (نقلة الكمبيوتر بالمستوى المختار) أو 'coach' (أقوى نقلة للتلميح والمراجعة)
+  function ask(kind, moves, ms, cb){
+    var L = LV[st.lv], skill = kind === 'opp' ? L.skill : 20, depth = kind === 'opp' ? L.depth : 64;
+    var eng = kind === 'opp' ? opp : coach();
+    var fallback = function(){ if (window.__engine !== 'stockfish') { window.__engine = 'old'; showEngine(); } oldGo(moves, Math.max(ms, 300), depth, function(d){ cb({ move:d.move, score:d.score > 20000 ? 10000 : d.score < -20000 ? -10000 : d.score, mate:d.mate }); }); };
+    eng.go({ skill:skill, ms:ms, moves:moves.slice(), cb:cb, fail:fallback });
+  }
+
+  // ====== الرسم ======
+  var boardEl = document.getElementById('board');
+  function sqAt(r, c){ return st.me === 'w' ? (7 - r) * 16 + c : r * 16 + (7 - c); }
+  function screenOf(s){ var rank = s >> 4, file = s & 7; return st.me === 'w' ? { r: 7 - rank, c: file } : { r: rank, c: 7 - file }; }
+  function render(){
+    var last = st.moves.length ? st.moves[st.moves.length - 1] : null;
+    var lf = last ? E.sqOf(last.slice(0,2)) : -1, lt = last ? E.sqOf(last.slice(2,4)) : -1;
+    var chk = -1;
+    if (pos.inCheck()) for (var s0 = 0; s0 < 128; s0++) { if (s0 & 0x88) { s0 += 7; continue; } if (pos.b[s0] === 6 * pos.side) chk = s0; }
+    var h = '';
+    for (var r = 0; r < 8; r++) for (var c = 0; c < 8; c++) {
+      var s = sqAt(r, c), v = pos.b[s], light = ((s >> 4) + (s & 7)) % 2 === 1;
+      var cls = 'sq ' + (light ? 'l' : 'd');
+      if (s === sel) cls += ' sel'; else if (s === lf || s === lt) cls += ' last';
+      if (s === chk) cls += ' chk';
+      h += '<div class="' + cls + '" data-s="' + s + '">';
+      if (c === 7) h += '<span class="co r">' + ((s >> 4) + 1) + '</span>';
+      if (r === 7) h += '<span class="co f">' + 'abcdefgh'[s & 7] + '</span>';
+      if (v) h += '<img src="' + PIECES[(v > 0 ? 'w' : 'b') + ' PNBRQK'[Math.abs(v)]] + '">';
+      if (targets.indexOf(s) >= 0) h += v ? '<i class="ring"></i>' : '<i class="dot"></i>';
+      h += '</div>';
+    }
+    boardEl.innerHTML = h;
+    drawArrow();
+  }
+  function drawArrow(){
+    var svg = document.getElementById('arrows');
+    if (!hint || !myTurn()) { svg.innerHTML = ''; return; }
+    var a = screenOf(E.sqOf(hint.slice(0,2))), b = screenOf(E.sqOf(hint.slice(2,4)));
+    var x1 = a.c + .5, y1 = a.r + .5, x2 = b.c + .5, y2 = b.r + .5;
+    var dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L;
+    svg.innerHTML =
+      '<defs><marker id="ah" markerWidth="3" markerHeight="3" refX="1.4" refY="1.5" orient="auto"><path d="M0,0 L3,1.5 L0,3 z" fill="#1fb34a"/></marker></defs>' +
+      '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + (x2 - ux * .32) + '" y2="' + (y2 - uy * .32) + '" stroke="#1fb34a" stroke-opacity=".85" stroke-width=".2" stroke-linecap="round" marker-end="url(#ah)"/>';
+  }
+  function tip(html, cls, ic){
+    document.getElementById('tipTxt').innerHTML = html;
+    document.getElementById('tip').className = cls || '';
+    document.querySelector('#tip .ic').textContent = ic || '♟';
+  }
+  function evalBar(score){ // score من جهة الأبيض
+    var p = 50 + 50 * (2 / (1 + Math.exp(-score / 400)) - 1);
+    document.querySelector('#bar i').style.width = Math.max(3, Math.min(97, p)) + '%';
+  }
+  function paintBtns(){
+    document.querySelector('#bColor span').textContent = st.me === 'w' ? '♔' : '♚';
+    document.getElementById('lvls').innerHTML = LV.map(function(l, i){ return '<button data-i="' + i + '"' + (i === st.lv ? ' class="on"' : '') + '>' + l.n + '</button>'; }).join('');
+  }
+  function showEngine(){ var e = document.getElementById('eng'); if (!e) return;
+    e.innerHTML = window.__engine === 'stockfish' ? '<span style="color:#7ee787">أقوى محرك شطرنج (Stockfish) ✅</span>' : window.__engine === 'old' ? '<span style="color:#ffd166">المحرك الاحتياطي (أضعف)</span>' : ''; }
+  function toast(t){ var el = document.getElementById('toast'); el.textContent = t; el.style.opacity = 1;
+    clearTimeout(toast.t); toast.t = setTimeout(function(){ el.style.opacity = 0; }, 1800); }
+
+  // ====== اللعب ======
+  function gameOver(){
+    var lg = pos.legal();
+    if (!lg.length) {
+      if (pos.inCheck()) return myTurn() ? 'lost' : 'won';
+      return 'draw';
+    }
+    if (pos.repeated && pos.repeated()) return 'draw';
+    return null;
+  }
+  function update(){
+    hint = null; render();
+    var g = gameOver();
+    if (g) {
+      thinking = false;
+      tip(g === 'won' ? '<b>كش مات! 🏆</b> فزت على الكمبيوتر (' + LV[st.lv].n + ')' : g === 'lost' ? '<b>كش مات</b>، الكمبيوتر فاز. شوف <b>مراجعة</b> وتعلّم من أغلاطك' : '<b>تعادل</b> 🤝',
+          'over', g === 'won' ? '🏆' : g === 'lost' ? '🏁' : '🤝');
+      return;
+    }
+    if (myTurn()) { thinking = false; tip((st.moves.length ? 'دورك 👆' : 'دورك 👆 أنت <b>' + (st.me === 'w' ? 'الأبيض' : 'الأسود') + '</b>') + ' · الكمبيوتر: <b>' + LV[st.lv].n + '</b>', '', '♟'); return; }
+    thinking = true;
+    tip('الكمبيوتر يفكر… (' + LV[st.lv].n + ')', 'wait', '🤔');
+    var my = ++token, moves = st.moves.slice();
+    var t0 = Date.now();
+    ask('opp', moves, LV[st.lv].ms, function(r){
+      if (my !== token) return;
+      var delay = Math.max(0, 400 - (Date.now() - t0)); // مهلة بسيطة عشان تشوف النقلة
+      setTimeout(function(){
+        if (my !== token) return;
+        var m = r.move && find(r.move);
+        if (!m) { var lg = pos.legal(); m = lg[0]; }
+        if (!m) { update(); return; }
+        var sc = r.score || 0; evalBar(pos.side === 1 ? sc : -sc); window.__depth = r.depth || 0;
+        pos.make(m); st.moves.push(E.uci(m)); save(); update();
+      }, delay);
+    });
+  }
+
+  boardEl.addEventListener('click', function(e){
+    var el = e.target.closest('.sq'); if (!el || pendingPromo || thinking || gameOver()) return;
+    var s = +el.dataset.s, v = pos.b[s];
+    if (sel >= 0 && targets.indexOf(s) >= 0) { tryMove(sel, s); return; }
+    if (v && (v > 0 ? 1 : -1) === pos.side && myTurn()) {
+      sel = s; targets = pos.legal().filter(function(m){ return E.mF(m) === s; }).map(E.mT);
+    } else { sel = -1; targets = []; }
+    render();
+  });
+  function tryMove(f, t){
+    var cands = pos.legal().filter(function(m){ return E.mF(m) === f && E.mT(m) === t; });
+    sel = -1; targets = [];
+    if (!cands.length) { render(); return; }
+    if (cands.length > 1) { askPromo(cands); return; }
+    play(E.uci(cands[0]));
+  }
+  function askPromo(cands){
+    var box = document.getElementById('promo'), c = pos.side === 1 ? 'w' : 'b';
+    pendingPromo = cands;
+    box.innerHTML = [5,4,3,2].map(function(p){ return '<img data-p="' + p + '" src="' + PIECES[c + ' PNBRQK'[p]] + '">'; }).join('');
+    box.style.display = 'flex';
+    box.onclick = function(e){
+      var p = +(e.target.dataset.p || 0); if (!p) return;
+      var m = pendingPromo.filter(function(x){ return E.mP(x) === p; })[0];
+      box.style.display = 'none'; pendingPromo = null;
+      if (m) play(E.uci(m)); else render();
+    };
+  }
+  function play(u){ var m = find(u); if (!m) return; pos.make(m); st.moves.push(u); save(); update(); }
+  window.playMove = function(u){ if (myTurn() && !thinking) play(u); }; // للتجربة
+  window.__play = function(){ return { n: st.moves.length, my: myTurn(), thinking: thinking, over: gameOver(), lv: st.lv,
+    legal: pos.legal().map(E.uci), depth: window.__depth || 0, tip: document.getElementById('tipTxt').innerText }; };
+
+  // ====== الأزرار ======
+  document.getElementById('back').onclick = function(){ if (history.length > 1) history.back(); else location.href = 'index.html'; };
+  document.getElementById('lvls').onclick = function(e){
+    var b = e.target.closest('button'); if (!b) return;
+    st.lv = +b.dataset.i; save(); paintBtns(); toast('قوة الكمبيوتر: ' + LV[st.lv].n);
+  };
+  document.getElementById('bHint').onclick = function(){
+    if (gameOver()) return;
+    if (!myTurn() || thinking) { toast('انتظر، الكمبيوتر يفكر…'); return; }
+    var my = token;
+    tip('أدوّر لك أفضل نقلة…', 'wait', '💡');
+    ask('coach', st.moves, 900, function(r){
+      if (my !== token || !myTurn() || !r.move) return;
+      var m = find(r.move); if (!m) return;
+      hint = r.move; drawArrow();
+      var from = E.mF(m), to = E.mT(m), pc = Math.abs(pos.b[from]);
+      var txt = E.mFl(m) === 2 ? '<b>تبييت ' + (to > from ? 'قصير' : 'طويل') + '</b>' : '<b>' + NAMES[pc] + ' من ' + E.sqName(from) + ' إلى ' + E.sqName(to) + '</b>';
+      tip('💡 أفضل نقلة: ' + txt, '', '💡');
+    });
+  };
+  document.getElementById('bUndo').onclick = function(){
+    if (!st.moves.length) return;
+    token++; thinking = false;
+    st.moves.pop();
+    if (st.moves.length && ((st.moves.length % 2 === 0) !== (st.me === 'w'))) st.moves.pop(); // نرجع لين يصير دورك
+    save(); rebuild(); sel = -1; targets = []; update();
+  };
+  document.getElementById('bColor').onclick = function(){
+    if (st.moves.length && !confirm('تبي تبدأ لعبة جديدة باللون الثاني؟')) return;
+    token++; st.me = st.me === 'w' ? 'b' : 'w'; st.moves = []; save(); rebuild(); paintBtns(); sel = -1; targets = []; evalBar(0); update();
+    toast(st.me === 'w' ? 'أنت تلعب بالأبيض' : 'أنت تلعب بالأسود');
+  };
+  document.getElementById('bNew').onclick = function(){
+    token++; st.moves = []; save(); rebuild(); sel = -1; targets = []; evalBar(0); update(); toast('لعبة جديدة ♟');
+  };
+
+  // ====== المراجعة: وين غلطت وش كان الأفضل ======
+  var revBox = document.getElementById('revBox'), revEl = document.getElementById('rev');
+  revEl.onclick = function(e){ if (e.target === revEl || e.target.classList.contains('close')) { revEl.style.display = 'none'; revToken++; } };
+  var revToken = 0;
+  document.getElementById('bReview').onclick = function(){
+    var myIdx = [];
+    for (var i = 0; i < st.moves.length; i++) if ((i % 2 === 0) === (st.me === 'w')) myIdx.push(i);
+    revEl.style.display = 'flex';
+    if (!myIdx.length) { revBox.innerHTML = '<h2>📋 مراجعة</h2>العب كم نقلة أول، وبعدين أراجعها لك.<button class="close">تمام</button>'; return; }
+    var my = ++revToken, done = 0, res = [];
+    revBox.innerHTML = '<h2>📋 أراجع نقلاتك…</h2><div id="revP">0 من ' + myIdx.length + '</div>';
+    var MS = 250;
+    // لكل نقلة: تقييم أفضل نقلة قبلها، وتقييم الوضع بعد نقلتك
+    (function step(k){
+      if (my !== revToken) return;
+      if (k >= myIdx.length) { showReview(res, myIdx.length); return; }
+      var i = myIdx[k], before = st.moves.slice(0, i), after = st.moves.slice(0, i + 1);
+      ask('coach', before, MS, function(a){
+        if (my !== revToken) return;
+        ask('coach', after, MS, function(b){
+          if (my !== revToken) return;
+          var best = clamp(a.score || 0), got = -clamp(b.score || 0);
+          if (!b.move) got = best; // نقلتك أنهت اللعبة
+          res.push({ i:i, played: st.moves[i], best: a.move, loss: best - got, before: before });
+          var p = document.getElementById('revP'); if (p) p.textContent = (++done) + ' من ' + myIdx.length;
+          step(k + 1);
+        });
+      });
+    })(0);
+  };
+  function clamp(s){ return Math.max(-1500, Math.min(1500, s)); }
+  function sanAt(moves, u){
+    var p = new E.Pos().load(E.START);
+    moves.forEach(function(x){ var lg = p.legal(); for (var i = 0; i < lg.length; i++) if (E.uci(lg[i]) === x) { p.make(lg[i]); break; } });
+    var lg = p.legal(); for (var j = 0; j < lg.length; j++) if (E.uci(lg[j]) === u) return E.san(p, lg[j]);
+    return u;
+  }
+  function showReview(res, n){
+    var bad = res.filter(function(r){ return r.loss >= 100 && r.best && r.best !== r.played; })
+                 .sort(function(a, b){ return b.loss - a.loss; });
+    var big = bad.filter(function(r){ return r.loss >= 300; }).length, mid = bad.length - big;
+    var good = n - bad.length;
+    var h = '<h2>📋 مراجعة نقلاتك</h2>';
+    h += '<div>نقلاتك: ' + n + ' · <span class="good">زينة: ' + good + '</span> · <span class="meh">غلطات: ' + mid + '</span> · <span class="bad">غلطات كبيرة: ' + big + '</span></div>';
+    if (!bad.length) h += '<div class="it good">ما غلطت غلطات واضحة 👏 استمر!</div>';
+    bad.slice(0, 5).forEach(function(r){
+      var num = Math.floor(r.i / 2) + 1;
+      h += '<div class="it"><span class="' + (r.loss >= 300 ? 'bad' : 'meh') + '">' + (r.loss >= 300 ? '❌ غلطة كبيرة' : '⚠️ غلطة') + '</span> في النقلة ' + num +
+           ': لعبت <b dir="ltr">' + sanAt(r.before, r.played) + '</b>، والأفضل كان <b dir="ltr" class="good">' + sanAt(r.before, r.best) + '</b>' +
+           ' <span style="color:#9aa3ad">(خسرت ' + (r.loss / 100).toFixed(1) + ' بيدق)</span></div>';
+    });
+    h += '<button class="close">تمام</button>';
+    revBox.innerHTML = h;
+    window.__review = { n:n, bad:bad.length };
+  }
+
+  rebuild(); paintBtns(); update();
+})();
+</script>
+</body>
+</html>

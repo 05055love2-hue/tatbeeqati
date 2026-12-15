@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sw_acc_label">صوتي — لوحة الصوت</string>
+    <string name="sw_acc_desc">صوتي يستخدم هذي الخدمة عشان يعرف لما تضغط أزرار الصوت ويطلع لك لوحة الصوت بالشكل اللي اخترته، ويعرف التطبيق اللي مفتوح عشان يضبط صوت كل تطبيق. ما يقرأ ولا يحفظ أي شي تكتبه. برمجة أبو نواف.</string>
+    <string name="sw_notif_label">صوتي — أشكال الإشعارات</string>
+</resources>

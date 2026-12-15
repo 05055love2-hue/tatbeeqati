@@ -1,0 +1,76 @@
+name: حارس مفتاح التوقيع
+
+# مفتاح توقيع التطبيقات محفوظ في ذاكرة GitHub المؤقتة، واللي تنمسح لو ما أحد لمسها 7 أيام.
+# لو انمسح المفتاح، التحديثات ما تركب على جوالات الناس. هذا الحارس:
+#  1) يلمس المفتاح كل 3 أيام عشان ما ينمسح
+#  2) لو فيه كلمة سر KEY_BACKUP_PASS في أسرار المستودع: يحفظ نسخة مشفّرة في فرع key-backup
+#  3) لو المفتاح انمسح: يرجّعه من النسخة المشفّرة
+# • برمجة أبو نواف
+
+on:
+  schedule:
+    - cron: '23 2 */3 * *'
+  workflow_dispatch:
+  workflow_run:
+    workflows: ['بناء التطبيقات']
+    types: [completed]
+
+permissions:
+  contents: write
+
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    steps:
+      - name: استرجاع المفتاح
+        id: key
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/.abunawaf-key
+          key: abunawaf-signing-key-v1
+
+      - name: نسخة احتياطية مشفّرة أو استرجاع
+        id: bk
+        env:
+          BK: ${{ secrets.KEY_BACKUP_PASS }}
+          HIT: ${{ steps.key.outputs.cache-hit }}
+          REPO: ${{ github.repository }}
+          TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          if [ ${#BK} -lt 16 ]; then
+            echo "::warning::ما فيه نسخة احتياطية للمفتاح: أضف كلمة سر طويلة (16 حرف أو أكثر) باسم KEY_BACKUP_PASS في أسرار المستودع"
+            exit 0
+          fi
+          W=$(mktemp -d); cd "$W"
+          git init -q; git config user.name "build-bot"; git config user.email "bot@users.noreply.github.com"
+          URL="https://x-access-token:${TOKEN}@github.com/${REPO}.git"
+          HAVE=0; git fetch -q --depth 1 "$URL" key-backup 2>/dev/null && git checkout -q FETCH_HEAD && HAVE=1 || true
+          if [ "$HIT" = "true" ] && [ -f ~/.abunawaf-key/release.jks ]; then
+            SUM=$(cat ~/.abunawaf-key/release.jks ~/.abunawaf-key/pass | sha256sum | cut -c1-64)
+            if [ "$HAVE" = 1 ] && [ "$(cat key.sum 2>/dev/null)" = "$SUM" ]; then echo "النسخة الاحتياطية محدّثة"; exit 0; fi
+            tar -C ~ -czf /tmp/k.tgz .abunawaf-key
+            openssl enc -aes-256-cbc -pbkdf2 -iter 600000 -salt -in /tmp/k.tgz -out key.enc -pass env:BK
+            rm -f /tmp/k.tgz
+            echo "$SUM" > key.sum
+            printf 'نسخة مشفّرة من مفتاح توقيع التطبيقات. ما تنفك إلا بكلمة السر KEY_BACKUP_PASS.\n' > README.md
+            git checkout -q --orphan tmp; git add key.enc key.sum README.md
+            git commit -qm "نسخة احتياطية مشفّرة لمفتاح التوقيع"
+            git push -qf "$URL" HEAD:key-backup
+            echo "انحفظت نسخة احتياطية مشفّرة"
+          elif [ "$HAVE" = 1 ] && [ -f key.enc ]; then
+            mkdir -p ~/.abunawaf-key
+            openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -in key.enc -out /tmp/k.tgz -pass env:BK
+            tar -C ~ -xzf /tmp/k.tgz; rm -f /tmp/k.tgz
+            echo "restored=1" >> $GITHUB_OUTPUT
+            echo "::notice::المفتاح كان ممسوح ورجّعناه من النسخة الاحتياطية"
+          else
+            echo "::warning::المفتاح مو موجود ولا فيه نسخة احتياطية"
+          fi
+
+      - name: حفظ المفتاح المسترجع
+        if: steps.bk.outputs.restored == '1'
+        uses: actions/cache/save@v4
+        with:
+          path: ~/.abunawaf-key
+          key: abunawaf-signing-key-v1
