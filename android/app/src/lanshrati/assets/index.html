@@ -1474,7 +1474,7 @@ const DEVID=APP&&Android.deviceId?Android.deviceId():'TESTSCREEN';
 const fmtDev=d=>d.replace(/(.{4})(.{4})(.*)/,'$1-$2-$3');
 function trialStart(){if(APP&&Android.trialStart)return Android.trialStart();let t=st.get('trial',0);if(!t){t=Date.now();st.set('trial',t)}return t}
 /* شاشة صاحب التطبيق (أبو نواف): كل الواجهات مفتوحة دايمًا */
-const OWNER=['VETW5XPWJZ'];
+const OWNER=['VETW5XPWJZ','624VRCV7DR'];
 function lic(){const L=st.get('lic',null),now=Date.now();
   if(OWNER.includes(DEVID))return{state:'sub',owner:1,exp:'دايمًا',until:4102444800000};
   if(L&&L.dev===DEVID&&new Date(L.exp+'T23:59:59').getTime()>=now)return{state:'sub',exp:L.exp,until:new Date(L.exp+'T23:59:59').getTime()};

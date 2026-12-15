@@ -138,7 +138,7 @@
     if (typeof window.pingInstall === 'function') return; // الصفحة الرئيسية ترسل بنفسها
     function g(k, d) { try { var v = localStorage.getItem('L_' + k); return v === null ? d : JSON.parse(v) } catch (e) { return d } }
     function s(k, v) { try { localStorage.setItem('L_' + k, JSON.stringify(v)) } catch (e) {} }
-    var dev = A.deviceId(); if (dev === 'VETW5XPWJZ') return;
+    var dev = A.deviceId(); if (dev === 'VETW5XPWJZ' || dev === '624VRCV7DR') return;
     var d = new Date().toISOString().slice(0, 10), th = g('theme', ''), L = g('lic', null);
     var lc = L && L.code || ''; if (g('pingDay', '') === d && g('pingTh', '') === th && g('pingCode', '') === lc) return;
     var sub = L && L.dev === dev && new Date(L.exp + 'T23:59:59').getTime() >= Date.now() ? 1 : 0;

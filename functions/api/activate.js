@@ -16,7 +16,7 @@ export async function onRequestPost({ request, env }) {
   // نسجّل الشاشة مشتركة في العدّاد على طول (لو صار خطأ، التفعيل يمشي عادي)
   try {
     const d10 = String(b.dev || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 32);
-    if (env.DB && d10.length >= 8 && d10 !== 'VETW5XPWJZ') {
+    if (env.DB && d10.length >= 8 && d10 !== 'VETW5XPWJZ' && d10 !== '624VRCV7DR') {
       await env.DB.prepare('CREATE TABLE IF NOT EXISTS installs(dev TEXT PRIMARY KEY, app TEXT, first TEXT, last TEXT, ver TEXT, sub INTEGER DEFAULT 0, cc TEXT)').run();
       const t = today10();
       await env.DB.prepare('INSERT INTO installs(dev,app,first,last,ver,sub,cc) VALUES(?,?,?,?,?,1,?) ON CONFLICT(dev) DO UPDATE SET sub=1, last=excluded.last')

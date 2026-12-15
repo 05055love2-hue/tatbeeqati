@@ -5,7 +5,7 @@ import { isRevoked, checkSub } from '../../lib/codes.js';
 import { cleanCode } from '../../lib/lic.js';
 export const onRequestOptions = opts;
 const safe = f => async c => { try { return await f(c) } catch (e) { return out({ ok: false, error: 'db', msg: String(e && e.message || e).slice(0, 200) }, 500) } };
-const OWNER = ['VETW5XPWJZ']; // شاشة أبو نواف ما تنحسب
+const OWNER = ['VETW5XPWJZ', '624VRCV7DR']; // شاشة أبو نواف ما تنحسب
 const pw = v => { v = String(v || ''); try { v = decodeURIComponent(v) } catch (e) {} return v.trim() };
 async function ready(db) {
   await db.prepare('CREATE TABLE IF NOT EXISTS installs(dev TEXT PRIMARY KEY, app TEXT, first TEXT, last TEXT, ver TEXT, sub INTEGER DEFAULT 0, cc TEXT)').run();

@@ -23,7 +23,7 @@
   var today = function () { return new Date().toISOString().slice(0, 10) };
   // 1) قبل ما ينتهي الاشتراك بأسبوع، مرة باليوم
   function renew() {
-    var L = g('lic', null), d = dev(); if (!L || L.dev !== d || d === 'VETW5XPWJZ') return false;
+    var L = g('lic', null), d = dev(); if (!L || L.dev !== d || d === 'VETW5XPWJZ' || d === '624VRCV7DR') return false;
     var left = Math.ceil((new Date(L.exp + 'T23:59:59').getTime() - Date.now()) / 864e5) - 1;
     if (left < 0 || left > 7 || g('renewDay', '') === today()) return false;
     var en = window.LANG === 'en';
