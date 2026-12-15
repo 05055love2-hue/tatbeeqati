@@ -1,0 +1,31 @@
+name: نشر الموقع على Cloudflare
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "site/**"
+      - "functions/**"
+      - "wrangler.toml"
+      - ".github/workflows/cloudflare-site.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: cloudflare-site
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      deployments: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: نشر على tatbeeqati-app.pages.dev
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy site --project-name=tatbeeqati-app --branch=main
+          gitHubToken: ${{ secrets.GITHUB_TOKEN }}
