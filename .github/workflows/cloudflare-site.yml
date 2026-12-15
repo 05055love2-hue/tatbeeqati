@@ -1,10 +1,22 @@
 name: نشر الموقع على Cloudflare
 
+# ينشر الموقع الجديد (الملفات اللي في جذر المشروع) على tatbeeqati-app.pages.dev
 on:
   push:
     branches: [main]
     paths:
-      - "site/**"
+      - "index.html"
+      - "admin.html"
+      - "buy.html"
+      - "*.js"
+      - "*.json"
+      - "_headers"
+      - "_redirects"
+      - "img/**"
+      - "icons/**"
+      - "shots/**"
+      - "try/**"
+      - "lib/**"
       - "functions/**"
       - "wrangler.toml"
       - ".github/workflows/cloudflare-site.yml"
@@ -22,10 +34,17 @@ jobs:
       deployments: write
     steps:
       - uses: actions/checkout@v4
+      - name: تجهيز ملفات الموقع (بدون التطبيقات والفيديوهات الثقيلة)
+        run: |
+          mkdir dist
+          cp index.html admin.html buy.html assistant.js guide.js apps.json details.json changelog.json _headers _redirects robots.txt sitemap.xml googlebb*.html dist/
+          cp -r img icons shots try old-apps-updxxxxxxxxxxxxxxxxxxxxxxxx dist/
+          find dist -type f -size +24M -print -delete
+          du -sh dist
       - name: نشر على tatbeeqati-app.pages.dev
         uses: cloudflare/wrangler-action@v4
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy site --project-name=tatbeeqati-app --branch=main
+          command: pages deploy dist --project-name=tatbeeqati-app --branch=main
           gitHubToken: ${{ secrets.GITHUB_TOKEN }}

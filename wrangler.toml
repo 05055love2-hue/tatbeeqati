@@ -1,6 +1,6 @@
 # إعدادات موقع تطبيقاتي على Cloudflare — برمجة أبو نواف
 name = "tatbeeqati-app"
-pages_build_output_dir = "site"
+pages_build_output_dir = "dist"
 compatibility_date = "2026-11-01"
 
 # المخزن: يحفظ التعليقات والرسائل ودول الزوار
