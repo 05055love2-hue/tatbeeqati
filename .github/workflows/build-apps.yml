@@ -129,11 +129,15 @@ jobs:
           cp android/app/build/versions.json out/
           ls -la out
 
+      # رقم الإصدار نفسه اللي داخل التطبيق (1.0.رقم البناء+1000)، عشان زر «تحقق من التحديث» في لانشراتي يقارن صح
+      - name: رقم الإصدار
+        run: echo "APPVER=1.0.$((GITHUB_RUN_NUMBER + 1000))" >> $GITHUB_ENV
+
       - name: نشر الإصدار
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.${{ github.run_number }}
-          name: تطبيقات أبو نواف v1.0.${{ github.run_number }}
+          tag_name: v${{ env.APPVER }}
+          name: تطبيقات أبو نواف v${{ env.APPVER }}
           body: كل تطبيقات أبو نواف — برمجة أبو نواف
           make_latest: true
           files: |
