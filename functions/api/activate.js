@@ -7,7 +7,7 @@ export async function onRequestPost({ request, env }) {
   if (!S.cur) return json({ ok: false, msg: 'خدمة التفعيل للحين ما تجهّزت' }, 503);
   let b = {}; try { b = await request.json() } catch (e) {}
   const dev = cleanDev(b.dev), code = cleanCode(b.code);
-  if (dev.length < 8 || code.length !== 12) return json({ ok: false, msg: 'الكود غلط، تأكد منه' });
+  if (dev.length !== 10 || code.length !== 12) return json({ ok: false, msg: 'الكود غلط، تأكد منه' });
   const ck = await checkCode(env, dev, code, true), day = ck.day;
   if (!ck.ok) return json({ ok: false, msg: 'الكود غلط أو مو لهذي الشاشة' });
   if (await isRevoked(env, code)) return json({ ok: false, msg: 'هذا الكود موقوف، تواصل مع أبو نواف' });

@@ -78,7 +78,7 @@ function ask(){
   const box=document.createElement('div');box.id='askBox';
   box.innerHTML='<p class="sub" style="font-size:14px;margin:0 0 8px">افتح لانشراتي في السيارة وروح لصفحة «الاشتراك»، وتلقى فيها «رقم شاشتك». اكتبه هنا:</p><input id="devIn" dir="ltr" autocomplete="off" placeholder="XXXX-XXXX-XXXX" style="width:100%;font:inherit;font-size:20px;font-weight:800;letter-spacing:2px;text-align:center;color:#fff;background:rgba(0,0,0,.35);border:1px dashed rgba(255,255,255,.35);border-radius:14px;padding:10px;margin-bottom:10px"><button class="btn" id="devGo" style="margin:0 0 14px">كمّل للدفع</button>';
   $('dev').after(box);msg('');
-  $('devGo').onclick=()=>{const d=clean($('devIn').value);if(d.length<8){msg('اكتب رقم شاشتك كامل مثل ما يطلع في لانشراتي',1);return}
+  $('devGo').onclick=()=>{const d=clean($('devIn').value);if(d.length!==10){msg('رقم الشاشة 10 خانات، اكتبه كامل مثل ما يطلع في لانشراتي ← الاشتراك',1);return}
     DEV=d;setRmz();box.remove();$('dev').style.display='';$('pp').style.display='';$('dev').textContent=fmt(DEV);msg('جاري تجهيز الدفع…');start()};
 }
 // زر الدفع بمدى/أبل باي/فيزا: يفتح صفحة رمز ومعه رقم الشاشة
@@ -89,7 +89,7 @@ function rmzPending(){let o=null;try{const v=localStorage.getItem('lanshrati_rmz
   if(!o||!o.tx||Date.now()-o.t>2*864e5)return;
   post('/api/rmz-confirm',{tx:o.tx}).then(j=>{if(j.ok){try{localStorage.removeItem('lanshrati_rmz')}catch(e){}done(j)}}).catch(()=>{})}
 rmzPending();document.addEventListener('visibilitychange',()=>{if(!document.hidden)rmzPending()});
-if(DEV.length<8)ask();else start();
+if(DEV.length!==10)ask();else start();
 // لو باي بال مو جاهز نخفي خانته الفاضية ونخلي زر مدى هو الأساسي
 function noPP(){$('pp').style.display='none';$('msg').textContent='';$('msg').style.minHeight='0';$('orl').textContent='ادفع 30 ريال بـ';$('pnote').textContent='بمدى أو أبل باي أو فيزا'}
 function start(){fetch('/api/pp-config').then(r=>r.json()).then(c=>{

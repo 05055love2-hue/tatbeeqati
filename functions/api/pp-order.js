@@ -4,7 +4,7 @@ export const onRequestOptions = () => new Response(null, { headers: CORS });
 export async function onRequestPost({ request, env }) {
   if (!ppReady(env)) return json({ ok: false, msg: 'الدفع للحين ما تجهّز' }, 503);
   let b = {}; try { b = await request.json() } catch (e) {}
-  const dev = cleanDev(b.dev); if (dev.length < 8) return json({ ok: false, msg: 'رقم الشاشة ناقص' }, 400);
+  const dev = cleanDev(b.dev); if (dev.length !== 10) return json({ ok: false, msg: 'رقم الشاشة لازم 10 خانات مثل ما يطلع في لانشراتي ← الاشتراك' }, 400);
   // رمز اللي دعاه (ادعُ صاحبك): ينحفظ مع الطلب، وبعد الدفع ياخذ صاحب الرمز شهر مجاني
   const ref = cleanDev(b.ref); const cid = ref.length >= 8 && ref !== dev ? dev + '-' + ref : dev;
   let r;

@@ -10,7 +10,7 @@ export async function onRequestPost({ request, env }) {
   if (pc === 'locked') return json({ ok: false, msg: 'محاولات كثيرة غلط، جرّب بعد ربع ساعة' }, 429);
   if (pc !== 'ok') return json({ ok: false, msg: 'كلمة السر غلط' }, 403);
   const dev = cleanDev(b.dev);
-  if (dev.length < 8) return json({ ok: false, msg: 'رقم الشاشة ناقص' });
+  if (dev.length !== 10) return json({ ok: false, msg: 'رقم الشاشة لازم 10 خانات مثل ما يطلع في لانشراتي ← الاشتراك' });
   const days = Math.max(1, Math.min(3660, parseInt(b.days, 10) || 365));
   const day = today() + days;
   const code = enc(day, 3) + await sig((await licSecrets(env)).cur, dev, day);
