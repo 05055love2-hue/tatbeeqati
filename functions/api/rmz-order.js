@@ -26,7 +26,9 @@ export async function onRequestPost({ request, env }) {
   if (!d.checkout_url) return json({ ok: false, msg: 'رمز رفض بدء الدفع (رمز 3)', detail: JSON.stringify(r.j).slice(0, 300) }, 502);
   if (parseFloat(d.amount) < PRICE_SAR) return json({ ok: false, msg: 'سعر المنتج في رمز أقل من سعر الاشتراك (رمز 4)' }, 502);
   const ms = d.payment_methods || [];
-  const pm = (ms.find(m => m.id === 'mada') || ms.find(m => m.id === 'card') || ms[0] || {}).id;
+  // الزبون يختار: مدى أو أبل باي أو فيزا/ماستركارد (card)
+  const want = ['mada', 'applepay', 'card'].includes(b.method) ? b.method : 'mada';
+  const pm = (ms.find(m => m.id === want) || ms.find(m => m.id === 'mada') || ms.find(m => m.id === 'card') || ms[0] || {}).id;
   if (!pm) return json({ ok: false, msg: 'متجرك في رمز ما فيه طريقة دفع مفعّلة (رمز 5)' }, 502);
   let p;
   try { p = await rmz(env, '/guest/payment/initiate', 'POST', { checkout_url: d.checkout_url, payment_method: pm }, origin); }
