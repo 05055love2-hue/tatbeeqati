@@ -1,0 +1,29 @@
+name: اختبار مقاسات لانشراتي (تجربة فقط)
+on:
+  push:
+    branches: [test/lanshrati-layout]
+permissions:
+  contents: read
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: تصوير
+        env:
+          THEMES: ${{ vars.LT_THEMES || 'qamar' }}
+        run: |
+          sudo apt-get install -y -q fonts-noto-core fonts-noto-color-emoji >/dev/null 2>&1 || true
+          cd .github/layout-test && npm init -y >/dev/null && npm i puppeteer@23 >/dev/null 2>&1
+          (cd ../../android/app/src/lanshrati/assets && python3 -m http.server 8765 >/dev/null 2>&1 &)
+          sleep 2
+          cat ../../.github/layout-test/cfg.env 2>/dev/null || true
+          set -a; . ./cfg.env; set +a
+          node shot.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shots
+          path: .github/layout-test/shots
