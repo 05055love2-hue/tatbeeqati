@@ -1626,7 +1626,9 @@ setTimeout(()=>{const r=st.get('resume',null);if(!r||!FEAT('resume'))return;
   else if(r.k==='ytid'&&!NYT){playYt(r.id);toast('▶ كمّلت المقطع من وين وقفت')}
   else if(r.k==='radio'&&STATIONS.length){playStation(r.i);toast('📻 رجّعت آخر محطة كنت تسمعها')}},4000);
 function refreshAll(){tick();showWx();showDrive();showRadio();prayPaint();if(S.theme==='haval')hvPaint()}
-render();setInterval(tick,1000);loadWx();setInterval(loadWx,30*60000);if(!STATIONS.length)loadStations();
+/* قبل ما نرسم: لو خلصت التجربة والواجهة مقفلة نرجع لدربي، عشان الواجهات اللي في صفحة لحالها ما تنط بين الصفحتين */
+const LK0=licSync().state==='locked'&&!FREE.includes(S.theme);if(LK0){S.theme='darbi';st.set('theme','darbi')}
+render();if(LK0)setTimeout(()=>openSub(true),900);setInterval(tick,1000);loadWx();setInterval(loadWx,30*60000);if(!STATIONS.length)loadStations();
 if(location.hash==='#pick')openThemes();
 if(location.hash==='#set')setTimeout(()=>openSet(),300);
 if(location.hash==='#apps')setTimeout(openApps,300);
