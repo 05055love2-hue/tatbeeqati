@@ -117,7 +117,7 @@ $('go').onclick=()=>{
   const w=window.open('','_blank');
   $('go').disabled=true;msg('جاري فتح صفحة الدفع…');
   post('/api/rmz-order',{dev,ref:REF,mobile:mob,email:mail,method:pm()}).then(j=>{
-    if(!j.ok){if(w)w.close();$('go').disabled=false;msg(j.msg||'صار خطأ',1);return}
+    if(!j.ok){if(w)w.close();$('go').disabled=false;msg((j.msg||'صار خطأ')+(j.detail?' — '+j.detail:''),1);return}
     try{localStorage.setItem('lanshrati_rmz',j.tx)}catch(e){}
     if(w)w.location.href=j.url;else{location.href=j.url;return}
     $('form').style.display='none';confirmPay(j.tx,0);

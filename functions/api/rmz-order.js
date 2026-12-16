@@ -28,14 +28,15 @@ export async function onRequestPost({ request, env }) {
   const ms = d.payment_methods || [];
   // الزبون يختار: مدى أو أبل باي أو فيزا/ماستركارد (card)
   const want = ['mada', 'applepay', 'card'].includes(b.method) ? b.method : 'mada';
-  const pm = (ms.find(m => m.id === want) || ms.find(m => m.id === 'mada') || ms.find(m => m.id === 'card') || ms[0] || {}).id;
+  // لو رمز ما رجّع قائمة الطرق نجرّب اللي اختاره الزبون، ورمز نفسه يرفض لو الطريقة مو مفعّلة
+  const pm = ms.length ? (ms.find(m => m.id === want) || ms.find(m => m.id === 'mada') || ms.find(m => m.id === 'card') || ms[0] || {}).id : want;
   if (!pm) return json({ ok: false, msg: 'متجرك في رمز ما فيه طريقة دفع مفعّلة (رمز 5)' }, 502);
   let p;
   try { p = await rmz(env, '/guest/payment/initiate', 'POST', { checkout_url: d.checkout_url, payment_method: pm }, origin); }
   catch (e) { return json({ ok: false, msg: 'ما قدرت أكلم رمز (رمز 6)' }, 502); }
   const pd = (p.j && p.j.data) || p.j || {};
   const url = pd.redirect_url || d.payment_url;
-  if (!url) return json({ ok: false, msg: 'رمز ما عطاني صفحة الدفع (رمز 7)', detail: JSON.stringify(p.j).slice(0, 300) }, 502);
+  if (!url) return json({ ok: false, msg: 'رمز ما عطاني صفحة الدفع (رمز 7)', detail: (p.j && (p.j.message || p.j.error)) || JSON.stringify(p.j).slice(0, 200) }, 502);
   const tx = await makeTicket(secret, d.checkout_url, dev, ref, today());
   return json({ ok: true, url, tx });
 }
