@@ -36,7 +36,7 @@ for (const th of themes) for (const sz of sizes) for (const v of variants) {
   await new Promise(r => setTimeout(r, 7000));
   if (v.includes('tz120')) {
     // تقليد «حجم الخط: كبير» في شاشة السيارة (تكبير الكلام 120%)
-    await page.evaluate(() => { document.querySelectorAll('#screen *').forEach(e => { const fs = parseFloat(getComputedStyle(e).fontSize); e.dataset.fz = fs; }); document.querySelectorAll('#screen *').forEach(e => { e.style.fontSize = (+e.dataset.fz * 1.2) + 'px'; }); });
+    await page.evaluate(() => { document.querySelectorAll('body *').forEach(e => { const fs = parseFloat(getComputedStyle(e).fontSize); e.dataset.fz = fs; }); document.querySelectorAll('body *').forEach(e => { e.style.fontSize = (+e.dataset.fz * 1.2) + 'px'; }); });
     await new Promise(r => setTimeout(r, 500));
   }
   // كل عنصر يطلع برا الشاشة أو يركب على عنصر ثاني
