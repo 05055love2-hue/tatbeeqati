@@ -127,7 +127,7 @@ window.addEventListener('pageshow',check);
 fetch('/api/rmz-config').then(r=>r.json()).then(c=>{if(!c.ok){msg(c.msg||'الدفع بمدى للحين ما تجهّز',1);$('go').disabled=true}}).catch(()=>{});
 $('go').onclick=()=>{
   const dev=clean($('devIn').value),mob=$('mob').value.replace(/[^0-9]/g,''),mail=$('mail').value.trim();
-  if(dev.length<8){msg('اكتب رقم شاشتك كامل مثل ما يطلع في لانشراتي ← الاشتراك',1);return}
+  if(dev.length!==10){msg('رقم الشاشة 10 خانات، اكتبه كامل مثل ما يطلع في لانشراتي ← الاشتراك',1);return}
   if(!/^05\d{8}$/.test(mob)){msg('اكتب رقم جوالك صح، مثل 05xxxxxxxx',1);return}
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)){msg('اكتب إيميلك صح عشان توصلك الفاتورة',1);return}
   const w=window.open('','_blank');

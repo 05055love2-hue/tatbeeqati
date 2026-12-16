@@ -68,7 +68,7 @@ public class Lw extends BroadcastReceiver {
                         JSONObject x = cs.getJSONObject(k);
                         String src = x.optString("src"), code = x.optString("code");
                         long t = x.optLong("t", 0), act = x.isNull("act_t") ? 0 : x.optLong("act_t", 0);
-                        boolean newPay = "paypal".equals(src) && t > lastT;
+                        boolean newPay = ("paypal".equals(src) || "rmz".equals(src)) && t > lastT;
                         boolean newAct = act > lastAct;
                         maxT = Math.max(maxT, t); maxAct = Math.max(maxAct, act);
                         if (first || !(newPay || newAct)) continue;
@@ -76,8 +76,8 @@ public class Lw extends BroadcastReceiver {
                         String amt = x.optString("amount", "");
                         int id = 100 + Math.abs(code.hashCode() % 800);
                         if (newPay) {
-                            boolean pend = !"COMPLETED".equals(x.optString("pstatus"));
-                            notify(c, id, pend ? "🟡 مشترك جديد (الدفعة معلّقة)" : "💰 مشترك جديد في لانشراتي",
+                            boolean pend = "paypal".equals(src) && !"COMPLETED".equals(x.optString("pstatus"));
+                            notify(c, id, pend ? "🟡 مشترك جديد (الدفعة معلّقة)" : "rmz".equals(src) ? "💳 مشترك جديد بمدى" : "💰 مشترك جديد في لانشراتي",
                                     (who.isEmpty() ? "مشترك" : who) + (amt.isEmpty() ? "" : " · " + amt + " " + x.optString("cur", "")));
                         } else if ("unknown".equals(src)) {
                             notify(c, id, "🔴 انفعّل كود ما له دفعة مسجّلة", "الشاشة " + x.optString("dev") + " · افتح لوحتي وشيك");

@@ -6,7 +6,7 @@ export async function onRequestPost({ request, env }) {
   const secret = (await licSecrets(env)).cur;
   if (!rmzReady(env) || !secret) return json({ ok: false, msg: 'الدفع بمدى للحين ما تجهّز' }, 503);
   let b = {}; try { b = await request.json() } catch (e) {}
-  const dev = cleanDev(b.dev); if (dev.length < 8) return json({ ok: false, msg: 'رقم الشاشة ناقص' }, 400);
+  const dev = cleanDev(b.dev); if (dev.length !== 10) return json({ ok: false, msg: 'رقم الشاشة لازم 10 خانات مثل ما يطلع في لانشراتي ← الاشتراك' }, 400);
   let ref = cleanDev(b.ref); if (ref.length < 8 || ref === dev) ref = '';
   const mob = String(b.mobile || '').replace(/[^0-9]/g, '').slice(-10);
   if (!/^05\d{8}$/.test(mob)) return json({ ok: false, msg: 'اكتب رقم جوالك صح، مثل 05xxxxxxxx' }, 400);

@@ -148,6 +148,7 @@ function st(x){
   if(x.src==='moved')return['↪️','انتقل لشاشة ثانية','#97a3bd'];
   if(x.revoked)return['⛔','الكود موقوف','#ff6b6b'];
   if(x.src==='paypal'&&x.pstatus==='COMPLETED')return['🟢','مدفوع','#3ddc97'];
+  if(x.src==='rmz')return['🟢','مدفوع بمدى (رمز) '+e(x.amount||'30')+' ريال','#3ddc97'];
   if(x.src==='paypal')return['🟡','الفلوس معلّقة في باي بال ('+e(x.pstatus)+')','#ffd166'];
   if(x.src==='manual')return['🔵','كود طلّعته أنت بيدك','#5bc0be'];
   return['🔴','ما فيه دفعة مسجّلة لهذا الكود','#ff6b6b'];
@@ -169,7 +170,7 @@ function loadSubs(){
   });
 }
 function drawSubs(d){
-    const cs=CODES,paid=cs.filter(x=>x.src==='paypal'&&x.pstatus==='COMPLETED').length,pend=cs.filter(x=>x.src==='paypal'&&x.pstatus!=='COMPLETED').length,act=cs.filter(x=>x.act_t).length+d.old.length,nact=cs.filter(x=>!x.act_t&&!x.revoked).length,bad=cs.filter(x=>x.src==='unknown').length+d.old.length;
+    const cs=CODES,paid=cs.filter(x=>(x.src==='paypal'&&x.pstatus==='COMPLETED')||x.src==='rmz').length,pend=cs.filter(x=>x.src==='paypal'&&x.pstatus!=='COMPLETED').length,act=cs.filter(x=>x.act_t).length+d.old.length,nact=cs.filter(x=>!x.act_t&&!x.revoked).length,bad=cs.filter(x=>x.src==='unknown').length+d.old.length;
     let h='<div class="tiles">'+tile(act,'✅ انفعّل','#3ddc97')+tile(nact,'⏳ ما انفعّل','#ffd166')+tile(paid,'💰 مدفوع','#3ddc97')+tile(pend,'🟡 معلّق','#ffd166')+tile(bad,'🔴 بدون دفعة','#ff6b6b')+'</div>';
     h+='<div class="chips">'+[['all','الكل'],['y','✅ انفعّل'],['n','⏳ ما انفعّل']].map(c=>'<button data-f="'+c[0]+'" class="'+(FIL===c[0]?'on':'')+'">'+c[1]+'</button>').join('')+'</div>';
     const show=cs.filter(x=>FIL==='all'||(FIL==='y'?!!x.act_t:!x.act_t));
@@ -199,7 +200,7 @@ function drawSubs(d){
 function drawRecent(){
   if(GEN){const x=CODES.find(c=>fmt(c.code)===GEN)||{};$('gst').innerHTML='<div style="text-align:center">'+actPill(x)+'</div><div style="text-align:center;font-size:14px;margin-top:4px">'+(x.act_t?'<span style="color:#3ddc97">انفعّل '+D(x.act_t)+' '+F(x.act_cc)+'</span>':'<span class="muted">أول ما يفعّله صاحبه تتغير العلامة لـ ✅ ويجيك إشعار</span>')+'</div>'}
   const r=CODES.slice().sort((a,b)=>(b.t||0)-(a.t||0)).slice(0,8);
-  $('recent').innerHTML=r.length?r.map(x=>card(x.act_t?'#3ddc97':'#ffd166','<div class="row"><b dir="ltr" style="letter-spacing:1px">'+fmt(x.code)+'</b>'+actPill(x)+'</div>'+actLine(x)+'<div class="muted">📺 <span dir="ltr">'+e(x.dev)+'</span> · '+(x.src==='paypal'?'💰 باي بال':x.src==='manual'?'🔵 طلّعته بيدك':'🔴 بدون دفعة')+(x.payer?' · 👤 '+e(x.payer):'')+'</div>')).join(''):'<div class="card muted" style="text-align:center">ما فيه أكواد للحين</div>';
+  $('recent').innerHTML=r.length?r.map(x=>card(x.act_t?'#3ddc97':'#ffd166','<div class="row"><b dir="ltr" style="letter-spacing:1px">'+fmt(x.code)+'</b>'+actPill(x)+'</div>'+actLine(x)+'<div class="muted">📺 <span dir="ltr">'+e(x.dev)+'</span> · '+(x.src==='paypal'?'💰 باي بال':x.src==='rmz'?'💳 مدى':x.src==='manual'?'🔵 طلّعته بيدك':'🔴 بدون دفعة')+(x.payer?' · 👤 '+e(x.payer):'')+'</div>')).join(''):'<div class="card muted" style="text-align:center">ما فيه أكواد للحين</div>';
 }
 function loadStats(){
   return api('/api/installs',auth()).then(d=>{
@@ -248,7 +249,7 @@ function loadSum(){
       +'<div class="card"><div class="row"><span>كم واحد يشترك بعد التجربة</span><b style="color:#3ddc97">'+t.rate+'%</b></div><div class="bar"><i style="width:'+t.rate+'%;background:#3ddc97"></i></div></div>';
     h+='<div class="card"><b>📣 عرض للي خلصت تجربتهم وما اشتركوا</b><textarea id="ofT" rows="3" maxlength="300" placeholder="مثال: باقي كل الواجهات تنتظرك، 30 ريال للسنة كاملة" style="width:100%;margin-top:8px;font:inherit;border-radius:12px;padding:10px;background:rgba(0,0,0,.3);color:#fff;border:1px solid rgba(255,255,255,.12)"></textarea><div id="ofS" class="muted" style="margin:4px 0 8px"></div><div class="row" style="justify-content:flex-start"><button class="sm" id="ofGo" style="background:#16a34a">أرسل العرض</button><button class="sm" id="ofNo">أوقف العرض</button></div></div>';
     // 💤 دفعوا وما فعّلوا الكود
-    const na=CODES.filter(x=>x.src==='paypal'&&!x.act_t&&!x.revoked);
+    const na=CODES.filter(x=>(x.src==='paypal'||x.src==='rmz')&&!x.act_t&&!x.revoked);
     if(na.length)h+='<div class="h3">💤 دفعوا وما فعّلوا الكود</div>'+na.map(x=>card('#ffd166','<div class="row"><b dir="ltr" style="letter-spacing:1px">'+fmt(x.code)+'</b><span class="pill n">⏳ ما انفعّل</span></div><div>'+(x.payer?'👤 '+e(x.payer)+' · ':'')+'دفع '+ago(x.t)+'</div><div class="muted">📺 <span dir="ltr">'+e(x.dev)+'</span></div>'
       +(x.email?'<div style="margin-top:8px"><button class="sm" style="background:#0a84ff" data-ra="'+e(x.email)+'" data-c="'+e(fmt(x.code))+'">🔔 ذكّره يفعّل</button></div>':''))).join('');
     h+='<div class="h3">⏳ اشتراكات قربت تخلص</div>';

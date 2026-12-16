@@ -17,6 +17,9 @@ export const onRequestGet = safe(async ({ request, env }) => {
 
   // 💰 الفلوس (من دفعات باي بال اللي جت من زر الدفع)
   const pays = await all("SELECT amount, cur, pstatus, t FROM codes WHERE src='paypal' AND amount IS NOT NULL");
+  // دفعات مدى (رمز) بالريال: نحسبها بالدولار عشان المجموع يبقى بعملة وحدة، وهي مدفوعة
+  for (const r of await all("SELECT amount, t FROM codes WHERE src='rmz' AND amount IS NOT NULL"))
+    pays.push({ amount: String((parseFloat(r.amount) || 0) / 3.75), cur: 'USD', pstatus: 'COMPLETED', t: r.t });
   const now = new Date(), mStart = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1);
   const money = { total: 0, month: 0, count: pays.length, monthCount: 0, pending: 0, cur: 'USD' };
   for (const p of pays) {
