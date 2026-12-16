@@ -37,12 +37,12 @@
   <div id="pay">
     <h1>اشترك في لانشراتي</h1>
     <p class="sub">كل واجهات السيارة مفتوحة لك سنة كاملة</p>
-    <div class="price">30 ريال في السنة<small>تندفع 8 دولار بباي بال أو بطاقتك</small></div>
+    <div class="price">30 ريال في السنة<small id="pnote">تندفع 8 دولار بباي بال أو بطاقتك</small></div>
     <div class="lbl">رقم شاشتك</div>
     <div class="dev" id="dev">----</div>
     <div id="pp"></div>
     <div class="msg" id="msg">جاري تجهيز الدفع…</div>
-    <div class="or">أو ادفع 30 ريال بـ</div>
+    <div class="or" id="orl">أو ادفع 30 ريال بـ</div>
     <a class="rmzb" id="rmzGo" href="/buy-rmz.html"><svg viewBox="0 0 120 40"><rect x="0" y="6" width="44" height="12" fill="#3b8fd6"/><rect x="0" y="22" width="44" height="12" fill="#8db84a"/><text x="84" y="19" text-anchor="middle" font-family="Tahoma,Arial,sans-serif" font-size="17" font-weight="700" fill="#2b2b2b">مدى</text><text x="84" y="36" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#2b2b2b">mada</text></svg><svg viewBox="0 0 100 40"><rect x="1" y="1" width="98" height="38" rx="8" fill="#fff" stroke="#111" stroke-width="2"/><path transform="translate(14 7) scale(1.05)" fill="#111" d="M16.4 13.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9s-2-.9-3.4-.9C5.9 7.8 4.3 8.8 3.4 10.4c-1.9 3.2-.5 8 1.3 10.6.9 1.3 1.9 2.7 3.3 2.6 1.3-.1 1.8-.9 3.4-.9s2 .9 3.4.8c1.4 0 2.3-1.3 3.2-2.6 1-1.5 1.4-2.9 1.4-3-.1 0-2.9-1.1-3-4.3zM13.8 5.9c.7-.9 1.2-2.1 1.1-3.3-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.2 1.1.1 2.3-.6 3-1.5z"/><text x="62" y="28" text-anchor="middle" font-family="-apple-system,Helvetica,Arial,sans-serif" font-size="21" font-weight="600" fill="#111">Pay</text></svg><svg viewBox="0 0 130 40"><text x="2" y="31" font-family="Arial Black,Arial,sans-serif" font-style="italic" font-size="28" font-weight="900" fill="#1a1f71">VISA</text><circle cx="102" cy="20" r="12" fill="#eb001b"/><circle cx="116" cy="20" r="12" fill="#f79e1b" fill-opacity=".9"/></svg></a>
     <div class="rmzs">مدى أو أبل باي أو فيزا، عن طريق متجر رمز</div>
   </div>
@@ -85,8 +85,10 @@ function ask(){
 function setRmz(){$('rmzGo').href='/buy-rmz.html'+(DEV||REF?'?'+new URLSearchParams(Object.assign(DEV?{dev:DEV}:{},REF?{ref:REF}:{})).toString():'')}
 setRmz();
 if(DEV.length<8)ask();else start();
+// لو باي بال مو جاهز نخفي خانته الفاضية ونخلي زر مدى هو الأساسي
+function noPP(){$('pp').style.display='none';$('msg').textContent='';$('msg').style.minHeight='0';$('orl').textContent='ادفع 30 ريال بـ';$('pnote').textContent='بمدى أو أبل باي أو فيزا'}
 function start(){fetch('/api/pp-config').then(r=>r.json()).then(c=>{
-  if(!c.ok){msg(c.msg||'الدفع للحين ما تجهّز',1);return}
+  if(!c.ok){noPP();return}
   const s=document.createElement('script');
   s.src='https://www.paypal.com/sdk/js?client-id='+encodeURIComponent(c.clientId)+'&currency='+c.cur+'&intent=capture&components=buttons';
   s.onload=()=>{msg('');paypal.Buttons({
