@@ -22,6 +22,11 @@
   .done{display:none}
   .done .code{direction:ltr;white-space:nowrap;font-size:clamp(20px,7vw,28px);font-weight:900;letter-spacing:2px;color:#7ef0c0;background:rgba(60,220,150,.1);border:1px solid rgba(60,220,150,.4);border-radius:16px;padding:14px;margin:10px 0}
   .btn{display:block;width:100%;font:inherit;font-weight:800;font-size:17px;border:0;border-radius:15px;padding:14px;margin-top:10px;color:#05121f;background:#7cb7ff;text-decoration:none}
+  .mada{display:inline-flex;align-items:center;gap:5px;background:#fff;border-radius:8px;padding:3px 9px;vertical-align:middle;line-height:1;direction:ltr}
+  .mada b{font-family:Arial,Helvetica,sans-serif;font-weight:800;font-size:15px;color:#1b4a8c;letter-spacing:.3px}
+  .mada i{font-style:normal;font-weight:800;font-size:15px;color:#7ab648}
+  .btn .mada{margin-inline-start:8px}
+  .price .mada{margin-top:6px}
   .btn.g{background:rgba(255,255,255,.1);color:#fff}
   .in{width:100%;font:inherit;font-size:20px;font-weight:800;letter-spacing:2px;text-align:center;color:#fff;background:rgba(0,0,0,.35);border:1px dashed rgba(255,255,255,.35);border-radius:14px;padding:10px;margin-bottom:10px}
   .brands{font-size:13px;color:#b8c4d8;margin:2px 0 12px}
@@ -34,14 +39,14 @@
   <div id="pay">
     <h1>اشترك في لانشراتي</h1>
     <p class="sub">كل واجهات السيارة مفتوحة لك سنة كاملة</p>
-    <div class="price">30 ريال في السنة<small>ادفع ببطاقة مدى</small></div>
+    <div class="price">30 ريال في السنة<small>ادفع ببطاقة مدى</small><span class="mada"><b>mada</b><i>مدى</i></span></div>
     <div id="form">
       <div class="lbl">رقم شاشتك</div>
       <input class="in" id="devIn" dir="ltr" autocomplete="off" placeholder="XXXX-XXXX-XXXX">
       <div class="lbl">رقم جوالك (تطلبه صفحة الدفع)</div>
       <input class="in" id="mob" dir="ltr" inputmode="numeric" autocomplete="tel" placeholder="05xxxxxxxx">
       <input class="in" id="mail" dir="ltr" type="email" autocomplete="email" placeholder="إيميلك (توصلك عليه الفاتورة)">
-      <button class="btn" id="go">💳 ادفع 30 ريال</button>
+      <button class="btn" id="go">ادفع 30 ريال <span class="mada"><b>mada</b><i>مدى</i></span></button>
       <div class="brands">الدفع عن طريق متجر رمز</div>
     </div>
     <div class="msg" id="msg"></div>
