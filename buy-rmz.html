@@ -96,19 +96,35 @@ function done(j){
   try{localStorage.setItem('lanshrati_last',JSON.stringify(j));localStorage.removeItem('lanshrati_rmz')}catch(e){}
   if(/android/i.test(navigator.userAgent))setTimeout(()=>{location.href=link},1200);
 }
-// رجع من صفحة الدفع: نتأكد من رمز نفسه
-// لو فيه دفعة قديمة محفوظة: نسأل مرة وحدة بهدوء، لو اندفعت يطلع الكود، وإلا تكمّل الصفحة عادي
-let tx='';try{tx=localStorage.getItem('lanshrati_rmz')||''}catch(e){}
-if(tx)post('/api/rmz-confirm',{tx}).then(j=>{if(j.ok)done(j);else if(!j.wait)try{localStorage.removeItem('lanshrati_rmz')}catch(e){}}).catch(()=>{});
-fetch('/api/rmz-config').then(r=>r.json()).then(c=>{if(!c.ok){msg(c.msg||'الدفع بمدى للحين ما تجهّز',1);$('go').disabled=true}}).catch(()=>{});
-function confirmPay(t,n){
-  msg('جاري تأكيد الدفع…');
-  post('/api/rmz-confirm',{tx:t}).then(j=>{
-    if(j.ok)return done(j);
-    if(j.wait&&n<180){msg('أول ما تخلص الدفع في الصفحة الثانية يطلع كودك هنا…');return setTimeout(()=>confirmPay(t,n+1),5000)}
-    msg((j.msg||'صار خطأ')+'. لو انخصم المبلغ أرسل رقم شاشتك على تيك توك @azoozz1407 ونفعّلك',1);$('form').style.display='';
-  }).catch(()=>{if(n<180)setTimeout(()=>confirmPay(t,n+1),5000);else msg('انقطع الاتصال، أرسل رقم شاشتك على تيك توك @azoozz1407 ونفعّلك',1)});
+// متابعة الدفعة: نحفظها في الجوال، ونسأل رمز كل 5 ثواني، وأول ما ترجع الصفحة قدّام (أو تنفتح من جديد) نسأل فوراً
+// عشان الكود يطلع حتى لو الجوال وقّف الصفحة وهي ورا • برمجة أبو نواف
+const KEEP=2*864e5;              // نتابع الدفعة يومين
+let W=null,busy=false,timer=0,live=false;
+function saveTx(tx){try{localStorage.setItem('lanshrati_rmz',JSON.stringify({tx,t:Date.now()}))}catch(e){}}
+function loadTx(){try{const v=localStorage.getItem('lanshrati_rmz');if(!v)return null;
+  if(v[0]!=='{')return {tx:v,t:Date.now()};const o=JSON.parse(v);return o&&o.tx?o:null}catch(e){return null}}
+function dropTx(){try{localStorage.removeItem('lanshrati_rmz')}catch(e){}}
+function check(){
+  if(!W||busy)return;
+  if(Date.now()-W.t>KEEP){dropTx();W=null;return}
+  busy=true;clearTimeout(timer);
+  post('/api/rmz-confirm',{tx:W.tx}).then(j=>{
+    busy=false;
+    if(j.ok){W=null;return done(j)}
+    if(j.wait){if(live)msg('أول ما تخلص الدفع في الصفحة الثانية يطلع كودك هنا…');else if(Date.now()-W.t<36e5)msg('عندك دفعة ما اكتملت، لو دفعت يطلع كودك هنا…');timer=setTimeout(check,5000);return}
+    // الدفعة مرفوضة أو مو موجودة: نرجّع الفورم
+    dropTx();W=null;
+    if(live){msg((j.msg||'صار خطأ')+'. لو انخصم المبلغ أرسل رقم شاشتك على تيك توك @azoozz1407 ونفعّلك',1);$('form').style.display='';$('go').disabled=false}
+  }).catch(()=>{busy=false;timer=setTimeout(check,5000)});
 }
+function watch(tx,isNew){W={tx,t:Date.now()};if(isNew)saveTx(tx);live=true;$('form').style.display='none';msg('جاري تأكيد الدفع…');check()}
+// أول ما يرجع الزبون للصفحة نسأل على طول
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});
+window.addEventListener('focus',check);
+window.addEventListener('pageshow',check);
+// لو فيه دفعة محفوظة من قبل: نتابعها بهدوء والفورم يبقى ظاهر، ولو اندفعت يطلع الكود
+{const o=loadTx();if(o){W=o;check()}}
+fetch('/api/rmz-config').then(r=>r.json()).then(c=>{if(!c.ok){msg(c.msg||'الدفع بمدى للحين ما تجهّز',1);$('go').disabled=true}}).catch(()=>{});
 $('go').onclick=()=>{
   const dev=clean($('devIn').value),mob=$('mob').value.replace(/[^0-9]/g,''),mail=$('mail').value.trim();
   if(dev.length<8){msg('اكتب رقم شاشتك كامل مثل ما يطلع في لانشراتي ← الاشتراك',1);return}
@@ -118,9 +134,9 @@ $('go').onclick=()=>{
   $('go').disabled=true;msg('جاري فتح صفحة الدفع…');
   post('/api/rmz-order',{dev,ref:REF,mobile:mob,email:mail,method:pm()}).then(j=>{
     if(!j.ok){if(w)w.close();$('go').disabled=false;msg((j.msg||'صار خطأ')+(j.detail?' — '+j.detail:''),1);return}
-    try{localStorage.setItem('lanshrati_rmz',j.tx)}catch(e){}
+    saveTx(j.tx);
     if(w)w.location.href=j.url;else{location.href=j.url;return}
-    $('form').style.display='none';confirmPay(j.tx,0);
+    watch(j.tx,false);
   }).catch(()=>{if(w)w.close();$('go').disabled=false;msg('ما قدرت أوصل للخدمة، تأكد من الإنترنت',1)});
 };
 </script>

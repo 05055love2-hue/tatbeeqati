@@ -84,6 +84,11 @@ function ask(){
 // زر الدفع بمدى/أبل باي/فيزا: يفتح صفحة رمز ومعه رقم الشاشة
 function setRmz(){$('rmzGo').href='/buy-rmz.html'+(DEV||REF?'?'+new URLSearchParams(Object.assign(DEV?{dev:DEV}:{},REF?{ref:REF}:{})).toString():'')}
 setRmz();
+// لو الزبون دفع بمدى ورجع لهالصفحة بدل صفحة مدى: نطلّع كوده هنا
+function rmzPending(){let o=null;try{const v=localStorage.getItem('lanshrati_rmz');o=v?(v[0]==='{'?JSON.parse(v):{tx:v,t:Date.now()}):null}catch(e){}
+  if(!o||!o.tx||Date.now()-o.t>2*864e5)return;
+  post('/api/rmz-confirm',{tx:o.tx}).then(j=>{if(j.ok){try{localStorage.removeItem('lanshrati_rmz')}catch(e){}done(j)}}).catch(()=>{})}
+rmzPending();document.addEventListener('visibilitychange',()=>{if(!document.hidden)rmzPending()});
 if(DEV.length<8)ask();else start();
 // لو باي بال مو جاهز نخفي خانته الفاضية ونخلي زر مدى هو الأساسي
 function noPP(){$('pp').style.display='none';$('msg').textContent='';$('msg').style.minHeight='0';$('orl').textContent='ادفع 30 ريال بـ';$('pnote').textContent='بمدى أو أبل باي أو فيزا'}
