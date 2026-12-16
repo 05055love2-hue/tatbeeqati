@@ -1,0 +1,39 @@
+import { json, CORS, cleanDev, today, licSecrets } from '../../lib/lic.js';
+import { rmzReady, rmz, PRICE_SAR, makeTicket, rmzProduct } from '../../lib/rmz.js';
+export const onRequestOptions = () => new Response(null, { headers: CORS });
+// يفتح طلب في متجر رمز ويرجّع رابط صفحة الدفع بمدى
+export async function onRequestPost({ request, env }) {
+  const secret = (await licSecrets(env)).cur;
+  if (!rmzReady(env) || !secret) return json({ ok: false, msg: 'الدفع بمدى للحين ما تجهّز' }, 503);
+  let b = {}; try { b = await request.json() } catch (e) {}
+  const dev = cleanDev(b.dev); if (dev.length < 8) return json({ ok: false, msg: 'رقم الشاشة ناقص' }, 400);
+  let ref = cleanDev(b.ref); if (ref.length < 8 || ref === dev) ref = '';
+  const mob = String(b.mobile || '').replace(/[^0-9]/g, '').slice(-10);
+  if (!/^05\d{8}$/.test(mob)) return json({ ok: false, msg: 'اكتب رقم جوالك صح، مثل 05xxxxxxxx' }, 400);
+  const email = String(b.email || '').trim().slice(0, 120);
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return json({ ok: false, msg: 'اكتب إيميلك صح عشان توصلك الفاتورة' }, 400);
+  const origin = new URL(request.url).origin;
+  let r;
+  try {
+    r = await rmz(env, '/guest/checkout', 'POST', {
+      product_id: parseInt(rmzProduct(env), 10) || rmzProduct(env), quantity: 1,
+      customer_first_name: 'مشترك', customer_last_name: 'لانشراتي',
+      customer_email: email, customer_phone: mob.slice(1), customer_country_code: '966',
+      customer_note: 'رقم الشاشة ' + dev
+    }, origin);
+  } catch (e) { return json({ ok: false, msg: 'ما قدرت أكلم رمز (رمز 2)' }, 502); }
+  const d = (r.j && r.j.data) || r.j || {};
+  if (!d.checkout_url) return json({ ok: false, msg: 'رمز رفض بدء الدفع (رمز 3)', detail: JSON.stringify(r.j).slice(0, 300) }, 502);
+  if (parseFloat(d.amount) < PRICE_SAR) return json({ ok: false, msg: 'سعر المنتج في رمز أقل من سعر الاشتراك (رمز 4)' }, 502);
+  const ms = d.payment_methods || [];
+  const pm = (ms.find(m => m.id === 'mada') || ms.find(m => m.id === 'card') || ms[0] || {}).id;
+  if (!pm) return json({ ok: false, msg: 'متجرك في رمز ما فيه طريقة دفع مفعّلة (رمز 5)' }, 502);
+  let p;
+  try { p = await rmz(env, '/guest/payment/initiate', 'POST', { checkout_url: d.checkout_url, payment_method: pm }, origin); }
+  catch (e) { return json({ ok: false, msg: 'ما قدرت أكلم رمز (رمز 6)' }, 502); }
+  const pd = (p.j && p.j.data) || p.j || {};
+  const url = pd.redirect_url || d.payment_url;
+  if (!url) return json({ ok: false, msg: 'رمز ما عطاني صفحة الدفع (رمز 7)', detail: JSON.stringify(p.j).slice(0, 300) }, 502);
+  const tx = await makeTicket(secret, d.checkout_url, dev, ref, today());
+  return json({ ok: true, url, tx });
+}
