@@ -182,6 +182,16 @@
   .sub .btns button{background:#eef2f7;color:#0f172a}
   .sub .m{color:#dc2626}.sub .m.ok{color:#059669}
   .sub .esc button{border-color:#e2e8f0;color:#334155}
+  /* عدّاد الأيام الباقية في صفحة الاشتراك */
+  .sub .left{display:flex;align-items:center;gap:12px;margin:10px 0 2px;padding:10px 14px;border-radius:16px;background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;max-width:100%}
+  .sub .left.warn{background:#fff7e6;border-color:#f6cf75;color:#8a5a00}
+  .sub .left .n{direction:ltr;font-size:38px;font-weight:900;line-height:1;min-width:54px;text-align:center;font-variant-numeric:tabular-nums}
+  .sub .left .t{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;font-size:14px;line-height:1.35}
+  .sub .left .t b{font-size:16px;font-weight:800}
+  .sub .left .bar{height:6px;border-radius:6px;background:rgba(6,95,70,.14);overflow:hidden;margin-top:3px}
+  .sub .left.warn .bar{background:rgba(138,90,0,.15)}
+  .sub .left .bar i{display:block;height:100%;border-radius:6px;background:#10b981}
+  .sub .left.warn .bar i{background:#f5a524}
   .grid button{color:#0f172a}
   .ov input,.ov select,.ov textarea{background:#fff;border-color:#e2e8f0;color:#0f172a}
   .ov input::placeholder{color:#94a3b8}
@@ -272,6 +282,7 @@ html.lite .lpBlob{will-change:auto}
 <div class="ov sub" id="subOv"><div class="card">
   <button class="ib x" id="subX" aria-label="إغلاق">✕</button>
   <div><div style="font-size:40px">🔓</div><h2 id="subT">اشترك في لانشراتي</h2><div id="subS" style="color:#b8c4d8;font-size:15px">كل الواجهات مفتوحة لك سنة كاملة</div>
+    <div class="left" id="subLeft" style="display:none"><div class="n" id="subLeftN"></div><div class="t"><b><span id="subLeftU"></span> <span id="subLeftW"></span></b><span><span id="subLeftL"></span> <span id="subLeftD" translate="no"></span></span><div class="bar"><i id="subLeftBar"></i></div></div></div>
     <div class="pr">30 ريال في السنة (8 دولار)</div>
     <ol><li>اضغط «ادفع واشترك» وادفع بباي بال أو بطاقتك</li><li>بعد الدفع يرجع لك التطبيق ويتفعّل لحاله ✅</li><li>عندك كود؟ اكتبه تحت واضغط «فعّل»</li></ol></div>
   <div><div style="font-size:13px;color:#9fb0c8">رقم شاشتك</div><div class="dev" id="devId">----</div>
@@ -1503,7 +1514,25 @@ function licBadge(){const l=licSync(),b=$('licBadge');
 function openSub(lock){const l=lic();$('devId').textContent=fmtDev(DEVID);$('subM').textContent='';$('subM').className='m';
   $('subT').textContent=lock?'خلصت التجربة المجانية 🔒':l.state==='trial'?'أنت في التجربة المجانية 🎁':(l.state==='sub'?'أنت مشترك ✓':'اشترك في لانشراتي');
   $('subS').textContent=lock?'اشترك وتنفتح لك كل الواجهات سنة كاملة، ودربي ولانشري مجانية لك دايمًا':(l.state==='sub'?'اشتراكك شغّال لين '+l.exp+'، وتقدر تجدّده من هنا':'كل الواجهات مفتوحة لك سنة كاملة');
+  subLeft(l);
   $('subX').style.display='';$('subEsc').style.display='none';$('subOv').classList.add('show')}
+/* عدّاد الأيام الباقية: كم يوم باقي وإيش تاريخ النهاية (للمشترك وللتجربة المجانية) */
+function subLeft(l){const box=$('subLeft');if(!box)return;
+  if(l.state!=='sub'&&l.state!=='trial'){box.style.display='none';return}
+  const en=window.LANG==='en',now=new Date(),MO=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+  const day=d=>en?d.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}):d.getDate()+' '+MO[d.getMonth()]+' '+d.getFullYear();
+  const hm=d=>{let h=d.getHours(),m=String(d.getMinutes()).padStart(2,'0'),pm=h>=12;h=h%12||12;return h+':'+m+(en?(pm?' PM':' AM'):(pm?' م':' ص'))};
+  const unit=(n,last)=>last?'آخر يوم':n>=3&&n<=10?'أيام باقية':'يوم باقي';
+  let n,txt,pct,warn,lead,who,last=false;
+  if(l.owner){$('subLeftN').textContent='∞';$('subLeftU').textContent='اشتراك دايم';$('subLeftW').textContent='';$('subLeftL').textContent='كل الواجهات مفتوحة لك دايمًا';$('subLeftD').textContent='';
+    $('subLeftBar').style.width='100%';box.className='left';box.style.display='';return}
+  if(l.state==='sub'){const p=String(l.exp).split('-').map(Number),e=new Date(p[0],p[1]-1,p[2]),t0=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+    const d=Math.round((e-t0)/864e5);n=Math.max(0,d);who='على اشتراكك';lead='ينتهي اشتراكك';
+    txt=d<=0?(en?'today':'اليوم'):d===1?(en?'tomorrow':'بكرة'):(en?'on ':'يوم ')+day(e);pct=Math.min(1,n/365);warn=n<=7;if(n===0){n=1;last=true}}
+  else{const e=new Date(l.until);n=l.left;who='على التجربة المجانية';lead='تنتهي التجربة';
+    txt=(en?'on ':'يوم ')+day(e)+(en?' at ':' الساعة ')+hm(e);pct=Math.min(1,Math.max(0,(l.until-now)/(TRIAL_DAYS*864e5)));warn=n<=1;last=n===1}
+  $('subLeftN').textContent=n;$('subLeftU').textContent=unit(n,last);$('subLeftW').textContent=who;$('subLeftL').textContent=lead;$('subLeftD').textContent=txt;
+  $('subLeftBar').style.width=Math.max(4,Math.round(pct*100))+'%';box.className='left'+(warn?' warn':'');box.style.display=''}
 $('subX').onclick=()=>$('subOv').classList.remove('show');
 $('payBtn').onclick=()=>{const rf=($('refIn').value||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(rf)st.set('ref',rf);const r2=rf||st.get('ref','');const u=PAY+'?dev='+DEVID+(r2&&r2!==DEVID?'&ref='+r2:'');APP?Android.openIntent(u):open(u)};
 /* بعد الدفع يرجع العميل للتطبيق بالكود، ويتفعّل لحاله */
