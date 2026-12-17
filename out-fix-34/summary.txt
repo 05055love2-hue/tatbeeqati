@@ -1,0 +1,107 @@
+PID1=3371
+ 3371 177372 sa.abunawaf.shatranj
+ 3848 204416 com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+--- marks before kill:
+12-17 14:53:14.541 D/MARKS   ( 3371): 52,36 board=Rect(0, 320 - 320, 640)
+12-17 14:53:14.687 D/MARKS   ( 3371): 52,36 board=Rect(0, 320 - 320, 640)
+12-17 14:53:15.927 D/MARKS   ( 3371): 52,36 board=Rect(0, 320 - 320, 640)
+killed renderer 3848
+PID2=3371
+PID3=3371
+  Window #0 Window{f6e2c2d u0 ScreenDecorOverlayBottom}:
+  Window #1 Window{acc0375 u0 ScreenDecorOverlay}:
+  Window #2 Window{89e6f9b u0 NotificationShade}:
+  Window #3 Window{449c6e4 u0 StatusBar}:
+  Window #4 Window{ce95dbf u0 sa.abunawaf.shatranj}:
+  Window #5 Window{f25fc0e u0 sa.abunawaf.shatranj}:
+  Window #6 Window{34e6948 u0 ShellDropTarget}:
+  Window #7 Window{4b372cf u0 InputMethod}:
+  Window #8 Window{7e45755 u0 fake.chess/fake.chess.Main}:
+  Window #9 Window{e02fbf7 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}:
+  Window #10 Window{314afd2 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}:
+  Window #11 Window{4a21898 u0 com.android.systemui.wallpapers.ImageWallpaper}:
+--- MARKS after kill:
+12-17 14:53:11.536 D/PANEL   ( 3371): SF uciok
+12-17 14:53:11.536 D/PANEL   ( 3371): SF readyok
+12-17 14:53:11.536 D/PANEL   ( 3371): LINKED true a11y
+12-17 14:53:11.990 D/MARKS   ( 3371): 52,36 board=null
+12-17 14:53:12.155 D/PANEL   ( 3371): TREE items=65 pieces=18 on=true mode=a11y
+12-17 14:53:12.155 D/PANEL   ( 3371): POS sf=true lite=false moves=
+12-17 14:53:12.608 D/MARKS   ( 3371): 52,36 board=Rect(0, 320 - 320, 640)
+12-17 14:53:12.927 D/MARKS   ( 3371): 52,36 board=Rect(0, 320 - 320, 640)
+12-17 14:53:13.070 D/MARKS   ( 3371): 52,36 board=Rect(0, 320 - 320, 640)
+12-17 14:53:13.210 D/MARKS   ( 3371): 52,36 board=Rect(0, 320 - 320, 640)
+12-17 14:53:13.707 D/MARKS   ( 3371): 52,36 board=Rect(0, 320 - 320, 640)
+12-17 14:53:13.767 D/MARKS   ( 3371): 52,36 board=Rect(0, 320 - 320, 640)
+12-17 14:53:14.541 D/MARKS   ( 3371): 52,36 board=Rect(0, 320 - 320, 640)
+12-17 14:53:14.687 D/MARKS   ( 3371): 52,36 board=Rect(0, 320 - 320, 640)
+12-17 14:53:15.927 D/MARKS   ( 3371): 52,36 board=Rect(0, 320 - 320, 640)
+12-17 14:53:27.442 F/DEBUG   ( 3848):       #25 pc 00000000000ebe72  /system/lib64/libandroid_runtime.so (android::AndroidRuntime::javaThreadShell(void*)+146) (BuildId: 58f47cb2665b829aa74415f458f1922a)
+12-17 14:53:27.472 I/ActivityManager(  521): Process com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 (pid 3848) has died: vis FGS 
+12-17 14:53:27.741 D/PANEL   ( 3371): TREE items=65 pieces=18 on=true mode=a11y
+12-17 14:53:27.832 D/PANEL   ( 3371): POS sf=undefined lite=true moves=
+12-17 14:53:27.869 D/MARKS   ( 3371): 57,42 board=Rect(0, 320 - 320, 640)
+12-17 14:53:27.916 D/MARKS   ( 3371): 57,42 board=Rect(0, 320 - 320, 640)
+12-17 14:53:28.031 D/MARKS   ( 3371): 57,42 board=Rect(0, 320 - 320, 640)
+12-17 14:53:28.053 D/MARKS   ( 3371): 57,42 board=Rect(0, 320 - 320, 640)
+12-17 14:53:28.353 D/MARKS   ( 3371): 52,36 board=Rect(0, 320 - 320, 640)
+12-17 14:53:28.710 D/MARKS   ( 3371): 52,36 board=Rect(0, 320 - 320, 640)
+12-17 14:53:29.535 D/MARKS   ( 3371): 52,36 board=Rect(0, 320 - 320, 640)
+12-17 14:53:30.380 D/MARKS   ( 3371): 52,36 board=Rect(0, 320 - 320, 640)
+12-17 14:53:31.678 D/PANEL   ( 3371): NO-TEST-AUTOLINK (second start)
+12-17 14:53:32.526 D/MARKS   ( 3371): 52,36 board=Rect(0, 320 - 320, 640)
+12-17 14:53:32.533 D/MARKS   ( 3371): 52,36 board=Rect(0, 320 - 320, 640)
+12-17 14:53:47.051 I/ActivityManager(  521): Process com.google.android.gms (pid 1735) has died: fg  BFGS
+12-17 14:53:47.085 I/ActivityManager(  521): Process com.google.android.gms.persistent (pid 1426) has died: fg  BFGS
+12-17 14:53:47.683 I/ActivityManager(  521): Process com.google.android.gms.ui (pid 4368) has died: fg  SVC 
+12-17 14:53:47.935 D/FAKE    ( 3438): move e2e4
+12-17 14:53:48.462 D/PANEL   ( 3371): TREE items=65 pieces=17 on=true mode=a11y
+12-17 14:53:48.476 D/MARKS   ( 3371): 52,36 board=Rect(0, 320 - 320, 640)
+12-17 14:53:48.482 D/PANEL   ( 3371): POS sf=undefined lite=true moves=
+12-17 14:53:48.514 D/MARKS   ( 3371): 57,42 board=Rect(0, 320 - 320, 640)
+12-17 14:53:48.535 D/MARKS   ( 3371): 57,42 board=Rect(0, 320 - 320, 640)
+12-17 14:53:48.589 D/MARKS   ( 3371): 57,42 board=Rect(0, 320 - 320, 640)
+12-17 14:53:48.607 D/MARKS   ( 3371): 57,42 board=Rect(0, 320 - 320, 640)
+12-17 14:53:49.068 D/MARKS   ( 3371): 57,42 board=Rect(0, 320 - 320, 640)
+12-17 14:53:49.279 D/MARKS   ( 3371): 57,42 board=Rect(0, 320 - 320, 640)
+12-17 14:53:50.068 D/MARKS   ( 3371): 57,42 board=Rect(0, 320 - 320, 640)
+12-17 14:53:50.991 D/FAKE    ( 3438): move e7e5
+12-17 14:53:51.118 D/MARKS   ( 3371): 57,42 board=Rect(0, 320 - 320, 640)
+12-17 14:53:51.465 D/PANEL   ( 3371): TREE items=65 pieces=18 on=true mode=a11y
+12-17 14:53:51.471 D/MARKS   ( 3371): 57,42 board=Rect(0, 320 - 320, 640)
+12-17 14:53:51.472 D/PANEL   ( 3371): POS sf=undefined lite=true moves=
+12-17 14:53:51.598 D/MARKS   ( 3371): 62,45 board=Rect(0, 320 - 320, 640)
+12-17 14:53:51.667 D/MARKS   ( 3371): 62,45 board=Rect(0, 320 - 320, 640)
+12-17 14:53:51.763 D/MARKS   ( 3371): 57,42 board=Rect(0, 320 - 320, 640)
+12-17 14:53:51.840 D/MARKS   ( 3371): 57,42 board=Rect(0, 320 - 320, 640)
+12-17 14:53:51.947 D/MARKS   ( 3371): 57,42 board=Rect(0, 320 - 320, 640)
+12-17 14:53:52.311 D/MARKS   ( 3371): 57,42 board=Rect(0, 320 - 320, 640)
+12-17 14:53:53.372 D/MARKS   ( 3371): 62,52 board=Rect(0, 320 - 320, 640)
+12-17 14:53:54.693 D/MARKS   ( 3371): 62,52 board=Rect(0, 320 - 320, 640)
+12-17 14:53:57.518 D/MARKS   ( 3371): 57,42 board=Rect(0, 320 - 320, 640)
+12-17 14:53:57.531 D/MARKS   ( 3371): 57,42 board=Rect(0, 320 - 320, 640)
+12-17 14:54:11.225 D/FAKE    ( 3438): move g1f3
+12-17 14:54:11.737 D/PANEL   ( 3371): TREE items=65 pieces=18 on=true mode=a11y
+12-17 14:54:11.739 D/MARKS   ( 3371): 57,42 board=Rect(0, 320 - 320, 640)
+12-17 14:54:11.749 D/PANEL   ( 3371): POS sf=undefined lite=true moves=
+12-17 14:54:11.788 D/MARKS   ( 3371): 51,35 board=Rect(0, 320 - 320, 640)
+12-17 14:54:11.796 D/MARKS   ( 3371): 51,35 board=Rect(0, 320 - 320, 640)
+12-17 14:54:11.853 D/MARKS   ( 3371): 61,25 board=Rect(0, 320 - 320, 640)
+12-17 14:54:11.901 D/MARKS   ( 3371): 61,25 board=Rect(0, 320 - 320, 640)
+12-17 14:54:12.091 D/MARKS   ( 3371): 53,37 board=Rect(0, 320 - 320, 640)
+12-17 14:54:12.329 D/MARKS   ( 3371): 53,37 board=Rect(0, 320 - 320, 640)
+12-17 14:54:13.494 D/MARKS   ( 3371): 51,35 board=Rect(0, 320 - 320, 640)
+12-17 14:54:14.261 D/FAKE    ( 3438): move b8c6
+12-17 14:54:14.708 D/MARKS   ( 3371): 51,35 board=Rect(0, 320 - 320, 640)
+12-17 14:54:14.793 D/PANEL   ( 3371): TREE items=65 pieces=18 on=true mode=a11y
+12-17 14:54:14.807 D/MARKS   ( 3371): 51,35 board=Rect(0, 320 - 320, 640)
+12-17 14:54:14.814 D/PANEL   ( 3371): POS sf=undefined lite=true moves=
+12-17 14:54:14.976 D/MARKS   ( 3371): 57,42 board=Rect(0, 320 - 320, 640)
+12-17 14:54:15.009 D/MARKS   ( 3371): 57,42 board=Rect(0, 320 - 320, 640)
+12-17 14:54:15.267 D/MARKS   ( 3371): 57,42 board=Rect(0, 320 - 320, 640)
+12-17 14:54:15.360 D/MARKS   ( 3371): 61,25 board=Rect(0, 320 - 320, 640)
+12-17 14:54:15.756 D/MARKS   ( 3371): 61,25 board=Rect(0, 320 - 320, 640)
+12-17 14:54:16.290 D/MARKS   ( 3371): 61,25 board=Rect(0, 320 - 320, 640)
+12-17 14:54:17.828 D/MARKS   ( 3371): 57,42 board=Rect(0, 320 - 320, 640)
+12-17 14:54:19.607 D/MARKS   ( 3371): 57,42 board=Rect(0, 320 - 320, 640)
+12-17 14:54:19.614 D/MARKS   ( 3371): 57,42 board=Rect(0, 320 - 320, 640)
