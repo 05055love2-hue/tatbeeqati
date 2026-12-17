@@ -1,0 +1,22 @@
+name: صور تجربة لانشر الصفاء
+on:
+  push:
+    branches: [safa-theme]
+    paths: ['android/app/src/lanshrati/assets/**', 'tools/shot_safa.js', '.github/workflows/shot-safa.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: npm i playwright@1.47.2 && npx playwright install --with-deps chromium
+      - run: node tools/shot_safa.js
+      - uses: actions/upload-artifact@v4
+        with:
+          name: safa-shots
+          path: shots/
