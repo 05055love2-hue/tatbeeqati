@@ -22,7 +22,7 @@ const APPS=[['خرائط Google','#34d399','#0ea5e9','M'],['YouTube','#ff5f6d','
  await shot('home-pink',{act:()=>document.querySelectorAll('#oCol .chip')[3].click()});
  await shot('home-mazda',{logo:'n-mazda'});
  await shot('night-mazda',{mode:2,logo:'n-mazda'});
- {const ctx=await br.newContext({viewport:{width:1024,height:600}});await ctx.addInitScript(()=>{window.Android={listApps:()=>'[]',openApp:()=>true,openIntent:()=>true,openSettings:()=>true,version:()=>'1.0.999',toast:()=>{}}});
+ {const ctx=await br.newContext({viewport:{width:1024,height:600}});await ctx.addInitScript(()=>{const base={listApps:()=>'[]',openApp:()=>true,openIntent:()=>true,openSettings:()=>true,version:()=>'1.0.999',toast:()=>{},getTextZoom:()=>100};window.Android=new Proxy(base,{get:(o,k)=>k in o?o[k]:(()=>'')})});
   const pg=await ctx.newPage();const errs=[];pg.on('pageerror',e=>errs.push(e.message));await pg.goto('http://localhost:8765/safa.html');await pg.waitForTimeout(2500);
   await pg.click('[data-lnbtn]');await pg.waitForTimeout(2500);console.log('LNBTN url:',pg.url(),'errors:',JSON.stringify(errs));
   const open=await pg.evaluate(()=>{const v=[...document.querySelectorAll('*')].filter(e=>/الإعدادات|Settings/.test(e.textContent)&&e.children.length===0&&e.offsetParent);return v.map(e=>e.textContent.trim()).slice(0,5)});console.log('LNBTN settings text:',JSON.stringify(open));
