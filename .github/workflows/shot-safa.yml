@@ -5,7 +5,7 @@ on:
     paths: ['android/app/src/lanshrati/assets/**', 'tools/shot_safa.js', '.github/workflows/shot-safa.yml']
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 jobs:
   shots:
     runs-on: ubuntu-latest
@@ -20,3 +20,10 @@ jobs:
         with:
           name: safa-shots
           path: shots/
+      - name: حفظ الصور في فرع التجربة
+        run: |
+          cd shots
+          git init -q && git checkout -q -b safa-shots
+          git config user.name "github-actions" && git config user.email "actions@github.com"
+          git add . && git commit -qm "صور تجربة"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" safa-shots
