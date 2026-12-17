@@ -1,0 +1,133 @@
+PID1=3794
+  3794 135256 sa.abunawaf.shatranj
+  3893 122228 com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+        TOTAL    58549    52220      132     1279    58549    35204    15854     8269
+           TOTAL PSS:    58549            TOTAL RSS:   127844       TOTAL SWAP PSS:     1279
+--- marks before kill:
+12-17 14:59:22.826 D/MARKS   ( 3794): 52,36 board=Rect(0, 320 - 320, 640)
+12-17 14:59:24.246 D/MARKS   ( 3794): 52,36 board=Rect(0, 320 - 320, 640)
+12-17 14:59:24.262 D/MARKS   ( 3794): 52,36 board=Rect(0, 320 - 320, 640)
+--- PRE:
+12-17 14:59:45.175 D/SCAN    ( 3794): fake.chess n=74 same=true
+12-17 14:59:46.678 D/SCAN    ( 3794): fake.chess n=74 same=true
+12-17 14:59:47.421 D/FAKE    ( 3316): move e7e5
+12-17 14:59:47.925 D/SCAN    ( 3794): fake.chess n=74 same=true
+12-17 14:59:48.181 D/SCAN    ( 3794): fake.chess n=74 same=true
+12-17 14:59:49.685 D/SCAN    ( 3794): fake.chess n=74 same=true
+12-17 14:59:51.189 D/SCAN    ( 3794): fake.chess n=74 same=true
+12-17 14:59:52.694 D/SCAN    ( 3794): fake.chess n=74 same=true
+12-17 14:59:54.197 D/SCAN    ( 3794): fake.chess n=74 same=true
+12-17 14:59:55.701 D/SCAN    ( 3794): fake.chess n=74 same=true
+12-17 14:59:57.204 D/SCAN    ( 3794): fake.chess n=74 same=true
+12-17 14:59:58.708 D/SCAN    ( 3794): fake.chess n=74 same=true
+           TOTAL PSS:    61662            TOTAL RSS:   127052       TOTAL SWAP PSS:      932
+killed renderer 3893
+PID2=3794
+PID3=3794
+  Window #0 Window{4947193 u0 pip-dismiss-overlay}:
+  Window #1 Window{b81631b u0 NotificationShade}:
+  Window #2 Window{c59cc64 u0 StatusBar}:
+  Window #3 Window{8cbee7d u0 sa.abunawaf.shatranj}:
+  Window #4 Window{f125d0e u0 sa.abunawaf.shatranj}:
+  Window #5 Window{781f76a u0 InputMethod}:
+  Window #6 Window{60dc4ea u0 fake.chess/fake.chess.Main}:
+  Window #7 Window{8b2e8fc u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}:
+  Window #8 Window{72d4f94 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}:
+  Window #9 Window{5201e49 u0 com.android.systemui.ImageWallpaper}:
+--- MARKS after kill:
+12-17 14:59:22.635 D/SCAN    ( 3794): fake.chess n=74 same=false
+12-17 14:59:22.635 D/PANEL   ( 3794): LINKED true a11y
+12-17 14:59:22.715 D/PANEL   ( 3794): TREE items=65 pieces=18 on=true mode=a11y
+12-17 14:59:22.715 D/PANEL   ( 3794): POS sf=undefined lite=true moves=
+12-17 14:59:22.826 D/MARKS   ( 3794): 52,36 board=Rect(0, 320 - 320, 640)
+12-17 14:59:24.126 D/SCAN    ( 3794): fake.chess n=74 same=true
+12-17 14:59:24.246 D/MARKS   ( 3794): 52,36 board=Rect(0, 320 - 320, 640)
+12-17 14:59:24.262 D/MARKS   ( 3794): 52,36 board=Rect(0, 320 - 320, 640)
+12-17 14:59:25.629 D/SCAN    ( 3794): fake.chess n=74 same=true
+12-17 14:59:27.131 D/SCAN    ( 3794): fake.chess n=74 same=true
+12-17 14:59:28.636 D/SCAN    ( 3794): fake.chess n=74 same=true
+12-17 14:59:30.140 D/SCAN    ( 3794): fake.chess n=74 same=true
+12-17 14:59:31.446 D/SCAN    ( 3794): fake.chess n=74 same=true
+12-17 14:59:31.643 D/SCAN    ( 3794): fake.chess n=74 same=true
+12-17 14:59:33.149 D/SCAN    ( 3794): fake.chess n=74 same=true
+12-17 14:59:34.651 D/SCAN    ( 3794): fake.chess n=74 same=true
+12-17 14:59:36.152 D/SCAN    ( 3794): fake.chess n=74 same=true
+12-17 14:59:36.271 D/SCAN    ( 3794): fake.chess n=74 same=true
+12-17 14:59:37.656 D/SCAN    ( 3794): fake.chess n=74 same=true
+12-17 14:59:39.162 D/SCAN    ( 3794): fake.chess n=74 same=true
+12-17 14:59:40.664 D/SCAN    ( 3794): fake.chess n=74 same=true
+12-17 14:59:41.391 D/FAKE    ( 3316): move e2e4
+12-17 14:59:41.898 D/SCAN    ( 3794): fake.chess n=74 same=true
+12-17 14:59:42.168 D/SCAN    ( 3794): fake.chess n=74 same=true
+12-17 14:59:43.671 D/SCAN    ( 3794): fake.chess n=74 same=true
+12-17 14:59:45.175 D/SCAN    ( 3794): fake.chess n=74 same=true
+12-17 14:59:46.678 D/SCAN    ( 3794): fake.chess n=74 same=true
+12-17 14:59:47.421 D/FAKE    ( 3316): move e7e5
+12-17 14:59:47.925 D/SCAN    ( 3794): fake.chess n=74 same=true
+12-17 14:59:48.181 D/SCAN    ( 3794): fake.chess n=74 same=true
+12-17 14:59:49.685 D/SCAN    ( 3794): fake.chess n=74 same=true
+12-17 14:59:51.189 D/SCAN    ( 3794): fake.chess n=74 same=true
+12-17 14:59:52.694 D/SCAN    ( 3794): fake.chess n=74 same=true
+12-17 14:59:54.197 D/SCAN    ( 3794): fake.chess n=74 same=true
+12-17 14:59:55.701 D/SCAN    ( 3794): fake.chess n=74 same=true
+12-17 14:59:57.204 D/SCAN    ( 3794): fake.chess n=74 same=true
+12-17 14:59:58.708 D/SCAN    ( 3794): fake.chess n=74 same=true
+12-17 15:00:00.210 D/SCAN    ( 3794): fake.chess n=74 same=true
+12-17 15:00:00.609 D/SCAN    ( 3794): fake.chess n=74 same=true
+12-17 15:00:01.713 D/SCAN    ( 3794): fake.chess n=74 same=true
+12-17 15:00:03.217 D/SCAN    ( 3794): fake.chess n=74 same=true
+12-17 15:00:04.596 I/ActivityManager(  497): Process com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 (pid 3893) has died: vis FGS 
+12-17 15:00:04.719 D/SCAN    ( 3794): fake.chess n=74 same=true
+12-17 15:00:05.204 D/SCAN    ( 3794): fake.chess n=74 same=false
+12-17 15:00:05.214 D/PANEL   ( 3794): TREE items=65 pieces=18 on=true mode=a11y
+12-17 15:00:05.222 D/PANEL   ( 3794): POS sf=undefined lite=true moves=
+12-17 15:00:05.314 D/MARKS   ( 3794): 57,42 board=Rect(0, 320 - 320, 640)
+12-17 15:00:05.329 D/MARKS   ( 3794): 57,42 board=Rect(0, 320 - 320, 640)
+12-17 15:00:05.443 D/MARKS   ( 3794): 57,42 board=Rect(0, 320 - 320, 640)
+12-17 15:00:05.459 D/MARKS   ( 3794): 57,42 board=Rect(0, 320 - 320, 640)
+12-17 15:00:05.793 D/MARKS   ( 3794): 52,36 board=Rect(0, 320 - 320, 640)
+12-17 15:00:05.997 D/MARKS   ( 3794): 52,36 board=Rect(0, 320 - 320, 640)
+12-17 15:00:06.221 D/SCAN    ( 3794): fake.chess n=74 same=true
+12-17 15:00:06.614 D/MARKS   ( 3794): 52,36 board=Rect(0, 320 - 320, 640)
+12-17 15:00:07.408 D/MARKS   ( 3794): 52,36 board=Rect(0, 320 - 320, 640)
+12-17 15:00:07.723 D/SCAN    ( 3794): fake.chess n=74 same=true
+12-17 15:00:08.906 D/PANEL   ( 3794): NO-TEST-AUTOLINK (second start)
+12-17 15:00:09.225 D/SCAN    ( 3794): fake.chess n=74 same=true
+12-17 15:00:09.428 D/MARKS   ( 3794): 52,36 board=Rect(0, 320 - 320, 640)
+12-17 15:00:09.439 D/MARKS   ( 3794): 52,36 board=Rect(0, 320 - 320, 640)
+12-17 15:00:10.728 D/SCAN    ( 3794): fake.chess n=74 same=true
+12-17 15:00:12.232 D/SCAN    ( 3794): fake.chess n=74 same=true
+12-17 15:00:13.735 D/SCAN    ( 3794): fake.chess n=74 same=true
+12-17 15:00:15.238 D/SCAN    ( 3794): fake.chess n=74 same=true
+12-17 15:00:16.742 D/SCAN    ( 3794): fake.chess n=74 same=true
+12-17 15:00:18.245 D/SCAN    ( 3794): fake.chess n=74 same=true
+12-17 15:00:19.732 D/FAKE    ( 3316): move g1f3
+12-17 15:00:19.749 D/SCAN    ( 3794): fake.chess n=74 same=true
+12-17 15:00:20.237 D/SCAN    ( 3794): fake.chess n=74 same=true
+12-17 15:00:21.252 D/SCAN    ( 3794): fake.chess n=74 same=true
+12-17 15:00:25.763 D/SCAN    ( 3794): fake.chess n=74 same=true
+12-17 15:00:25.769 D/FAKE    ( 3316): move b8c6
+12-17 15:00:26.274 D/SCAN    ( 3794): fake.chess n=74 same=true
+12-17 15:00:27.266 D/SCAN    ( 3794): fake.chess n=74 same=true
+12-17 15:00:28.769 D/SCAN    ( 3794): fake.chess n=74 same=true
+12-17 15:00:30.273 D/SCAN    ( 3794): fake.chess n=74 same=true
+12-17 15:00:33.280 D/SCAN    ( 3794): fake.chess n=74 same=true
+12-17 15:00:34.784 D/SCAN    ( 3794): fake.chess n=74 same=true
+12-17 15:00:36.287 D/SCAN    ( 3794): fake.chess n=74 same=true
+12-17 15:00:37.792 D/SCAN    ( 3794): fake.chess n=74 same=true
+12-17 15:00:39.296 D/SCAN    ( 3794): fake.chess n=74 same=true
+12-17 15:00:42.303 D/SCAN    ( 3794): fake.chess n=74 same=true
+12-17 15:00:43.805 D/SCAN    ( 3794): fake.chess n=74 same=true
+12-17 15:00:45.308 D/SCAN    ( 3794): fake.chess n=74 same=true
+12-17 15:00:45.876 D/FAKE    ( 3316): move f1c4
+12-17 15:00:46.381 D/SCAN    ( 3794): fake.chess n=74 same=true
+12-17 15:00:51.322 D/SCAN    ( 3794): fake.chess n=74 same=true
+12-17 15:00:51.900 D/FAKE    ( 3316): move g8f6
+12-17 15:00:52.405 D/SCAN    ( 3794): fake.chess n=74 same=true
+12-17 15:00:52.824 D/SCAN    ( 3794): fake.chess n=74 same=true
+12-17 15:00:54.327 D/SCAN    ( 3794): fake.chess n=74 same=true
+12-17 15:00:58.836 D/SCAN    ( 3794): fake.chess n=74 same=true
+12-17 15:01:00.337 D/SCAN    ( 3794): fake.chess n=74 same=true
+12-17 15:01:07.852 D/SCAN    ( 3794): fake.chess n=74 same=true
+12-17 15:01:09.355 D/SCAN    ( 3794): fake.chess n=74 same=true
+12-17 15:01:10.858 D/SCAN    ( 3794): fake.chess n=74 same=true
