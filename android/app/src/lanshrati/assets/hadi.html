@@ -577,6 +577,10 @@ $('btOpen').onclick=()=>{if(!APP){toast('يشتغل في شاشة السيارة
   let L=[];try{L=JSON.parse(Android.listApps())}catch(e){}
   const a=L.find(x=>/بلوتوث|bluetooth|bt ?music|蓝牙/i.test(x.n)||/bt.?music|btmusic|bluetooth/i.test(x.pkg));
   if(a&&Android.openApp(a.pkg))return;Android.openSettings('android.settings.BLUETOOTH_SETTINGS')};
+/* اسم أغنية البلوتوث وحالة الجوال (نفس باقي الواجهات) */
+setInterval(()=>{const v=$('btView');if(!v||v.hidden||!window.BTM||!BTM.info)return;let i={};try{i=JSON.parse(BTM.info())}catch(e){return}
+  v.querySelector('.song').textContent=i.t||(i.con?'الجوال شابك ✓':'موسيقى البلوتوث');
+  v.querySelector('.sub').textContent=i.t?(i.a||'')+(i.p===false?' · موقّف':''):(i.con?'شغّل أغنية من جوالك':'شغّل من جوالك وتحكّم من هنا')},1500);
 $('mapG').onclick=()=>{if(APP&&Android.openApp('com.google.android.apps.maps'))return;openUrl('geo:0,0?q=')};
 $('mapW').onclick=()=>{if(APP&&Android.openApp('com.waze'))return;toast('ويز مو موجود في الجهاز')};
 

@@ -44,6 +44,9 @@ public class BtMedia {
     private static final String AC = "com.autochips.bluetooth.avrcpct.";
     private static final String AC_MEDIA = AC + "AvrcpCtPlayerUtility.action.ACTION_MEDIA_DATA_UPDATE";
     private static final String AC_PLAY = AC + "AvrcpCtPlayerUtility.action.ACTION_PLAYBACK_DATA_UPDATE";
+    private static final String HZ_SONG = "bt_song.title.change.action";
+    private static final String HZ_BTAUDIO = "com.hzbhd.intent.action.btaudio";
+    private static final String A2DP_OLD = "android.bluetooth.a2dp.action.SINK_STATE_CHANGED";
     private static final String[] WATCH = {
             AC_MEDIA, AC_PLAY,
             AC + "BluetoothAvrcpCtService.action.ACTION_BTMUSIC_INTERACTIVE",
@@ -55,7 +58,9 @@ public class BtMedia {
             "autochips.intent.action.CONTROL_A2DP", "autochips.intent.action.CONTROL_DATA",
             "com.hzbhd.android.MCU_KEY_IND_ACTION", "com.hzbhd.intent.action.sourcechange",
             "com.hzbhd.action.autoplaymedia", "ACTION_BTMUSIC_ACTION_MANAGE", "ACTION_BTMUSIC_INTERACTIVE",
-            "com.android.music.metachanged", "com.android.music.playstatechanged"
+            "com.android.music.metachanged", "com.android.music.playstatechanged",
+            // رسائل لقيناها في برامج شاشة hzbhd نفسها (من فحص شاشة المستخدم): اسم أغنية البلوتوث وحالته
+            HZ_SONG, HZ_BTAUDIO, A2DP_OLD
     };
     private final java.util.LinkedList<String> log = new java.util.LinkedList<>();
     private volatile long acSeen = 0;
@@ -88,6 +93,40 @@ public class BtMedia {
         return null;
     }
 
+    /** نفس extra بس يجرّب أكثر من اسم، وبدون فرق بين الحروف الكبيرة والصغيرة (شاشات hzbhd تسمّيها بأشكال مختلفة) */
+    private static String extraAny(Intent i, String... names) {
+        try {
+            android.os.Bundle e = i.getExtras();
+            if (e == null) return null;
+            for (String n : names) {
+                String nl = n.toLowerCase(Locale.ROOT);
+                for (String k : e.keySet()) {
+                    String kl = k.toLowerCase(Locale.ROOT);
+                    if (kl.equals(nl) || kl.endsWith("." + nl) || kl.endsWith("_" + nl)) {
+                        Object v = e.get(k);
+                        if (v instanceof byte[]) v = new String((byte[]) v, java.nio.charset.StandardCharsets.UTF_8).trim();
+                        if (v != null && !String.valueOf(v).isEmpty()) return String.valueOf(v);
+                    }
+                }
+            }
+        } catch (Exception ignored) {}
+        return null;
+    }
+
+    /** أول نص في الرسالة (لرسالة اسم الأغنية لو ما عرفنا اسم الخانة) */
+    private static String firstText(Intent i) {
+        try {
+            android.os.Bundle e = i.getExtras();
+            if (e != null) for (String k : e.keySet()) {
+                Object v = e.get(k);
+                if (v instanceof CharSequence && v.toString().trim().length() > 0) return v.toString().trim();
+            }
+        } catch (Exception ignored) {}
+        return null;
+    }
+
+    private void onBtJs(int st) { ui.post(() -> web.evaluateJavascript("window.onBt&&window.onBt(" + st + ")", null)); }
+
     private final Activity act;
     private final WebView web;
     private final Handler ui = new Handler(Looper.getMainLooper());
@@ -111,14 +150,32 @@ public class BtMedia {
                 if (a == null) return;
                 for (String w : WATCH) if (w.equals(a)) {
                     logIntent(i);
+                    // شاشات hzbhd القديمة: رسالة حالة البلوتوث (2 أو 4 = شابك، 0 = فاصل)
+                    if (A2DP_OLD.equals(a)) {
+                        int ss = i.getIntExtra("android.bluetooth.a2dp.extra.SINK_STATE", i.getIntExtra(BluetoothProfile.EXTRA_STATE, -1));
+                        boolean was = System.currentTimeMillis() - acSeen < 15 * 60 * 1000;
+                        if (ss == 0) { acSeen = 0; acPlay = -1; avT = ""; avA = ""; onBtJs(10); }
+                        else if (ss == 2 || ss == 4) { acSeen = System.currentTimeMillis(); if (ss == 4) acPlay = 1; if (!was) onBtJs(11); }
+                        return;
+                    }
                     acSeen = System.currentTimeMillis();
                     String t = extra(i, "MEDIA_TITLE"), ar = extra(i, "MEDIA_ARTIST");
                     if (t == null) t = extra(i, "track");
                     if (ar == null) ar = extra(i, "artist");
+                    // أسماء ثانية تستخدمها شاشات hzbhd
+                    if (t == null) t = extraAny(i, "SONG_TITLE", "SongTitle", "ID3_TITLE", "ID3_SONG", "title", "song", "currentSong", "current_song");
+                    if (ar == null) ar = extraAny(i, "ARTIST_NAME", "artistName", "ID3_ARTIST", "artist_name");
+                    if (t == null && HZ_SONG.equals(a)) t = firstText(i);
                     if (t != null) { avT = t; avA = ar == null ? "" : ar; }
                     String ps = extra(i, "PLAYBACK_STATUS");
                     if (ps == null) ps = extra(i, "PLAY_STATUS");
-                    if (ps != null) try { acPlay = Integer.parseInt(ps.trim()); } catch (Exception ignored) {}
+                    if (ps == null) ps = extraAny(i, "PLAYSTATE", "PLAY_STATE", "A2DP_PLAY_STATE", "isPlaying", "playing");
+                    if (ps != null) {
+                        String pv = ps.trim();
+                        if (pv.equalsIgnoreCase("true")) acPlay = 1;
+                        else if (pv.equalsIgnoreCase("false")) acPlay = 0;
+                        else try { acPlay = Integer.parseInt(pv); } catch (Exception ignored) {}
+                    }
                     return;
                 }
                 if (TRACK.equals(a)) {

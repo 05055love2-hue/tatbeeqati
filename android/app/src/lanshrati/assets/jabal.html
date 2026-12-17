@@ -417,7 +417,7 @@ function paintNow(){
   let t,s,pr=-1,playing=false,art='';
   if(yt){const i=window.YMOD&&YMOD.info||{};if(ymOn()&&i.has&&i.t){t=i.t;s=i.a||'';playing=i.p!==false;art=YMOD.art||'';if(i.dur>0&&i.pos>=0)pr=Math.min(100,i.pos/i.dur*100)}
     else{t=ymOn()?YMOD.name():'يوتيوب';s='اضغط الصورة وشغّل أي مقطع'}}
-  else if(S.tab===1){t='موسيقى البلوتوث';s='اضغط وافتح مشغّل البلوتوث'}
+  else if(S.tab===1){const i=btInfo();t=i.t||(i.con?'الجوال شابك ✓':'موسيقى البلوتوث');s=i.t?(i.a||'')+(i.p===false?' · موقّف':''):(i.con?'شغّل أغنية من جوالك':'اضغط وافتح مشغّل البلوتوث');playing=!!i.t&&i.p!==false}
   else{t='الخرائط';s='اضغط وافتح الملاحة'}
   $('nowT').textContent=t;$('nowS').textContent=s;$('dYt').textContent=yt?t:'يوتيوب';
   const th=$('ytThumb');th.style.backgroundImage=art?'url("'+art+'")':'';th.classList.toggle('art',!!art);
