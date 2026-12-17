@@ -22,6 +22,7 @@ R=$(adb shell ps -A -o PID,NAME | grep -i sandboxed | awk '{print $1}' | head -1
 adb shell dumpsys meminfo $R | grep -E "TOTAL" | head -2 | tee -a $OUT/summary.txt
 echo "--- marks before kill:" >> $OUT/summary.txt; grep MARKS $OUT/logcat.txt | tail -3 >> $OUT/summary.txt
 # نقتل محرك الصفحة (مثل ما يسوي النظام لما تخلص الذاكرة)
+sleep 5; adb shell dumpsys meminfo $R | grep -E "TOTAL PSS" | tee -a $OUT/summary.txt
 adb shell kill -9 $R; echo "killed renderer $R" | tee -a $OUT/summary.txt
 sleep 15; shot 2-after-kill
 PID2=$(adb shell pidof $P); echo "PID2=$PID2" | tee -a $OUT/summary.txt
@@ -32,5 +33,6 @@ adb shell am broadcast -a fake.MOVE --es m g1f3; sleep 3
 adb shell am broadcast -a fake.MOVE --es m b8c6; sleep 20; shot 4-after-moves2
 PID3=$(adb shell pidof $P); echo "PID3=$PID3" | tee -a $OUT/summary.txt
 kill $LC
-{ echo "--- MARKS after kill:"; awk '/killed|Render|died|FATAL|PANEL|MARKS/' $OUT/logcat.txt | grep -E "MARKS|POS|LINKED|Render process|FATAL|Process: sa.abunawaf|has died|SF " | tail -60; } >> $OUT/summary.txt
+adb shell dumpsys window windows | grep -E "mCurrentFocus|Window #" | head -20 >> $OUT/summary.txt
+{ echo "--- MARKS after kill:"; awk '/killed|Render|died|FATAL|PANEL|MARKS/' $OUT/logcat.txt | true; grep -E "FAKE|PANEL|MARKS|Render process|FATAL|AndroidRuntime|Process: sa.abunawaf|has died" $OUT/logcat.txt | grep -v "SF error" | uniq | tail -150; } >> $OUT/summary.txt
 cat $OUT/summary.txt

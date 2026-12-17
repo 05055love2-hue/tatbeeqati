@@ -4,6 +4,9 @@ on:
   push:
     branches: ['test/shatranj-*']
 
+permissions:
+  contents: write
+
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -11,6 +14,7 @@ jobs:
       fail-fast: false
       matrix:
         v: [control, fix]
+        api: [30, 34]
     steps:
       - uses: actions/checkout@v5
         with: { fetch-depth: 2 }
@@ -45,13 +49,21 @@ jobs:
       - name: emulator
         uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 30
+          api-level: ${{ matrix.api }}
           target: google_apis
           arch: x86_64
           disable-animations: true
-          script: bash .github/shatranj-test/run.sh out-${{ matrix.v }}
+          script: bash .github/shatranj-test/run.sh out-${{ matrix.v }}-${{ matrix.api }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: out-${{ matrix.v }}
-          path: out-${{ matrix.v }}
+          name: out-${{ matrix.v }}-${{ matrix.api }}
+          path: out-${{ matrix.v }}-${{ matrix.api }}
+      - name: results to branch (screenshots)
+        if: always()
+        run: |
+          D=out-${{ matrix.v }}-${{ matrix.api }}; [ -d "$D" ] || exit 0
+          W=$(mktemp -d); cp -r "$D" "$W/"; cd "$W"
+          git init -q; git checkout -q -b r; git add -A
+          git -c user.name=ci -c user.email=ci@x commit -q -m "$D"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" r:refs/heads/test-results/$D

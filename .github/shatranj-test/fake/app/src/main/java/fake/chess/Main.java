@@ -49,6 +49,7 @@ public class Main extends Activity {
 
     void move(String m) {
         if (m == null || m.length() < 4) return;
+        android.util.Log.d("FAKE", "move " + m);
         int a = sq(m.substring(0, 2)), z = sq(m.substring(2, 4));
         b[z] = b[a]; b[a] = null; paint();
     }

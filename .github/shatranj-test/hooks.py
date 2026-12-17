@@ -12,7 +12,7 @@ edit(J + 'Bubble.java', '        try { x.makePanel(); } catch (Throwable e) { la
 edit(J + 'Bubble.java', '        web.addJavascriptInterface(new LinkJs(), "Link");\n',
      '        web.addJavascriptInterface(new LinkJs(), "Link");\n        web.setWebChromeClient(new android.webkit.WebChromeClient(){ public boolean onConsoleMessage(android.webkit.ConsoleMessage m){ android.util.Log.d("PANEL", m.message()); return true; }});\n')
 edit(A, '  rebuild(); paintBtns(); update();\n})();',
-     "  var _ot = window.onTree; window.onTree = function(d){ _ot(d); console.log('POS sf=' + (worker && worker.sf) + ' lite=' + sfFailed + ' moves=' + st.moves.join(' ')); };\n"
+     "  var _ot = window.onTree; window.onTree = function(d){ var np = d.items.filter(function(it){ return /pawn|king/i.test(it[0]); }).length; console.log('TREE items=' + d.items.length + ' pieces=' + np + ' on=' + link.on + ' mode=' + link.mode); try { _ot(d); } catch(e){ console.log('TREEERR ' + e); } console.log('POS sf=' + (worker && worker.sf) + ' lite=' + sfFailed + ' moves=' + st.moves.join(' ')); };\n"
      "  setTimeout(function(){ try { if (localStorage.getItem('t.linked')) { console.log('NO-TEST-AUTOLINK (second start)'); return; } localStorage.setItem('t.linked','1'); if (!link.on && Link.a11yOn()) document.getElementById('bLink').onclick(); console.log('LINKED ' + link.on + ' ' + link.mode); } catch(e){ console.log('LINKERR ' + e); } }, 4000);\n"
      "  rebuild(); paintBtns(); update();\n})();")
 print('hooks ok')
