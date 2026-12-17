@@ -52,7 +52,10 @@ svg.ic{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-
 #gSvg{flex:1;min-height:0;width:100%;margin-top:2px}
 .clk{direction:ltr;font-size:30px;font-weight:300;line-height:1;margin-top:-4px}
 .dt{direction:rtl;font-size:12.5px;line-height:1.4;margin-top:4px}
-.wxr{direction:rtl;display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px;margin-top:6px;padding:6px 12px;border-radius:14px;background:var(--soft)}
+.wxr{direction:rtl;display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;margin-top:6px;padding:6px 10px;border-radius:14px;background:var(--soft);max-width:100%;white-space:nowrap;overflow:hidden}
+.wxr span{overflow:hidden;text-overflow:ellipsis}
+#lnMic{display:none!important}
+.rail #rMic{display:none}.rail #rMic.on2{display:flex;color:var(--a1)}
 /* الملاحة */
 #cNav .hd{display:flex;align-items:flex-start;direction:rtl;gap:8px}
 #cNav h3{margin:0;font-size:19px}
@@ -100,9 +103,9 @@ html.dk #cFav{background:linear-gradient(160deg,rgba(40,44,46,.9),rgba(26,40,46,
 .rail button.on{background:linear-gradient(160deg,var(--a1),var(--a2));color:#fff;box-shadow:0 6px 16px var(--ag)}
 .rail hr{width:24px;border:0;border-top:1px solid var(--ln);margin:2px 0}
 /* الشريط اللي تحت */
-.dock{grid-column:1/5;display:flex;gap:10px;direction:rtl}
-.dock>button{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:9px;font-size:14px;border-radius:20px;padding:0 8px;background:var(--card);border:1px solid var(--cardB);box-shadow:var(--sh);transition:background .6s}
-.dock .sm{flex:none;width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:var(--g);box-shadow:0 4px 10px var(--gs,rgba(0,0,0,.12)),inset 0 1px 0 rgba(255,255,255,.45)}
+.dock{grid-column:1/5;display:flex;gap:8px;direction:rtl}
+.dock>button{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:7px;font-size:13.5px;border-radius:20px;padding:0 6px;background:var(--card);border:1px solid var(--cardB);box-shadow:var(--sh);transition:background .6s}
+.dock .sm{flex:none;width:36px;height:36px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:var(--g);box-shadow:0 4px 10px var(--gs,rgba(0,0,0,.12)),inset 0 1px 0 rgba(255,255,255,.45)}
 .dock .sm svg{width:22px;height:22px}
 .dock>button>span:last-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pgd{position:absolute;left:50%;bottom:4px;transform:translateX(-50%);display:flex;gap:6px;z-index:5}
@@ -227,6 +230,7 @@ html.dk .sheet{background:rgba(0,0,0,.5)}
     <button class="tap on" id="rHome" aria-label="الرئيسية"><svg class="ic" width="22" height="22" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v8a2 2 0 0 1-2 2h-4v-6H9v6H5a2 2 0 0 1-2-2z"/></svg></button>
     <button class="tap" data-go="apps" aria-label="كل التطبيقات"><svg class="ic" width="22" height="22" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></svg></button>
     <button class="tap" data-go="phone" aria-label="الهاتف"><svg class="ic" width="22" height="22" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></button>
+    <button class="tap" id="rMic" aria-label="أمر صوتي"><svg class="ic" width="22" height="22" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg></button>
     <hr>
     <button class="tap" id="rNight" aria-label="نهاري أو ليلي"><svg class="ic" width="22" height="22" viewBox="0 0 24 24"><path id="rNightI" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
     <button class="tap" data-go="set" aria-label="شكل الواجهة"><svg class="ic" width="22" height="22" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 0 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 0 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 0 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 0 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
@@ -320,13 +324,13 @@ function opts(){
   $('oMode').innerHTML=MODES.map((m,i)=>chip(S.mode===i,m[0],m[1])).join('');
   $('oCol').innerHTML=COL.map((c,i)=>chip(S.col===i,c[0],`linear-gradient(150deg,${c[1]},${c[2]})`)).join('')}
 $('oMode').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;S.mode=[...b.parentNode.children].indexOf(b);sto.set('mode',S.mode);paint();say(S.mode===0?'تلقائي: نهاري بالنهار وليلي بالليل':S.mode===1?'الوضع نهاري':'الوضع ليلي')});
-$('oCol').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;S.col=[...b.parentNode.children].indexOf(b);sto.set('col',S.col);paint();say('صار اللون '+COL[S.col][0])});
+$('oCol').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;S.col=[...b.parentNode.children].indexOf(b);sto.set('col',S.col);paint();say(window.LANG==='en'?'Colour: '+T(COL[S.col][0]):'صار اللون '+COL[S.col][0])});
 $('rNight').onclick=()=>{const dk=dark();S.mode=dk?1:2;sto.set('mode',S.mode);paint();say(dk?'الوضع نهاري':'الوضع ليلي')};
 setInterval(()=>{if(S.mode===0)paint()},60e3);
 $('setX').onclick=()=>$('setS').hidden=true;
 $('setS').addEventListener('click',e=>{if(e.target.id==='setS')$('setS').hidden=true});
 $('edB').onclick=()=>{$('setS').hidden=true;if(window.LSED&&LSED.start)LSED.start();else location.hash='lsedit'};
-function nextCol(){S.col=(S.col+1)%COL.length;sto.set('col',S.col);paint();say('صار اللون '+COL[S.col][0])}
+function nextCol(){S.col=(S.col+1)%COL.length;sto.set('col',S.col);paint();say(window.LANG==='en'?'Colour: '+T(COL[S.col][0]):'صار اللون '+COL[S.col][0])}
 
 /* ─── شعار السيارة ─── */
 const LG=window.HV_LOGOS||[];
@@ -497,6 +501,8 @@ function agrid(){const L=apps(),q=$('aq').value.trim().toLowerCase();
 $('aq').oninput=agrid;
 $('agrid').addEventListener('click',e=>{const b=e.target.closest('.ap');if(b&&!openPkg(b.dataset.p))say('ما انفتح')});
 
+/* زر الأمر الصوتي في الشريط الجانبي بدل الزر العائم (يطلع بس إذا الأوامر الصوتية شغالة) */
+(function(){let m=null;const sync=()=>{m=m||document.getElementById('lnMic');$('rMic').classList.toggle('on2',!!m&&m.style.display==='flex')};setInterval(sync,1200);setTimeout(sync,300);$('rMic').onclick=()=>{m=m||document.getElementById('lnMic');if(m)m.click()}})();
 paint();emb();paintNow();setTimeout(()=>{mapLoad();if(S.tab===2)mapLoad($('mapF2'))},1500);
 </script>
 <script src="ln-dock.js"></script>
