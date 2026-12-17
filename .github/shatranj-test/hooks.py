@@ -15,4 +15,7 @@ edit(A, '  rebuild(); paintBtns(); update();\n})();',
      "  var _ot = window.onTree; window.onTree = function(d){ var np = d.items.filter(function(it){ return /pawn|king/i.test(it[0]); }).length; console.log('TREE items=' + d.items.length + ' pieces=' + np + ' on=' + link.on + ' mode=' + link.mode); try { _ot(d); } catch(e){ console.log('TREEERR ' + e); } console.log('POS sf=' + (worker && worker.sf) + ' lite=' + sfFailed + ' moves=' + st.moves.join(' ')); };\n"
      "  setTimeout(function(){ try { if (localStorage.getItem('t.linked')) { console.log('NO-TEST-AUTOLINK (second start)'); return; } localStorage.setItem('t.linked','1'); if (!link.on && Link.a11yOn()) document.getElementById('bLink').onclick(); console.log('LINKED ' + link.on + ' ' + link.mode); } catch(e){ console.log('LINKERR ' + e); } }, 4000);\n"
      "  rebuild(); paintBtns(); update();\n})();")
+edit(J + 'ChessA11y.java', '        if (json.equals(lastSent)) return; // ما تغيّر شي\n',
+     '        android.util.Log.d("SCAN", pkg + " n=" + n + " same=" + json.equals(lastSent));\n        if (json.equals(lastSent)) return; // ما تغيّر شي\n')
+edit(J + 'ChessA11y.java', '        if (root == null) return;\n', '        if (root == null) { android.util.Log.d("SCAN", "root=null"); return; }\n')
 print('hooks ok')
