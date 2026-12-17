@@ -7,6 +7,7 @@
   window.T = function (s) { return s; };
   if (lang !== 'en') return;
   var D = {
+  "لانشر الصفاء":"Clear Launcher","لانشر الصفاء · لانشراتي · برمجة أبو نواف · الإصدار":"Clear Launcher · Lanshrati · By Abu Nawaf · Version","جميع الحقوق محفوظة":"All rights reserved","وين رايح اليوم؟":"Where to today?","الدوام":"Work","بنزين":"Fuel","تطبيقاتي":"My apps","سيارتك ويوتيوب":"Your car & YouTube","الشعار أبيض / بألوانه":"Logo white / in color","ابحث عن شعار":"Search logos","واجهة بيضاء صافية مثل شاشات السيارات الحديثة: شعار سيارتك مع عداد السرعة، بطاقة الملاحة، ومشغّل يوتيوب، وتطبيقاتك بأيقونات ملونة، مع وضع ليلي وتلقائي و5 ألوان":"A clean white screen like modern cars: your car logo with a speedometer, a navigation card, a YouTube player and your apps with colorful icons, with night and auto modes and 5 colors","واجهة بيضاء":"White theme","نهاري وليلي":"Day & night","5 ألوان":"5 colors",
   'يوتيوب داخل الشاشة': 'YouTube on screen',
   'لانشر الزجاج': 'Glass launcher', 'لون الواجهة': 'Interface colour', 'الوضع': 'Mode', 'تلقائي (نهار وليل)': 'Auto (day & night)', 'نهاري': 'Day', 'ليلي': 'Night', 'الشكل': 'Look', 'الزجاج': 'Glass', 'البحيرة (القديم)': 'Lake (old)', 'الوضع نهاري': 'Day mode', 'الوضع ليلي': 'Night mode', 'الوضع تلقائي: نهاري بالنهار وليلي بالليل': 'Auto mode: day by day, night by night', 'سرعتك آخر دقائق': 'Your speed, last minutes', 'مدة الرحلة': 'Trip time', 'المسافة': 'Distance', 'الحرارة': 'Temp', 'الاتجاه': 'Heading',
   'اختر أي مقطع من المربع': 'Pick any video in the box',
