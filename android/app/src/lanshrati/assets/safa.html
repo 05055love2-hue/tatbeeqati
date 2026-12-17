@@ -316,7 +316,7 @@ let S={col:sto.get('col',0),mode:sto.get('mode',0),tab:sto.get('tab',0),yt:sto.g
 function dark(){if(S.mode===2)return true;if(S.mode===1)return false;const h=new Date().getHours();return h<6||h>=18}
 function paint(){const c=COL[S.col]||COL[0],r=document.documentElement.style;
   r.setProperty('--a1',c[1]);r.setProperty('--a2',c[2]);r.setProperty('--ag',c[3]);r.setProperty('--m1',c[4]);r.setProperty('--m2',c[5]);
-  const dk=dark();document.documentElement.classList.toggle('dk',dk);
+  const dk=dark(),was=document.documentElement.classList.contains('dk');document.documentElement.classList.toggle('dk',dk);if(was!==dk&&typeof emb==='function'&&S.logo)try{emb()}catch(e){}
   $('rNightI').setAttribute('d',dk?'M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4':'M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z');
   opts()}
 function chip(on,label,sw){return `<button class="chip" aria-pressed="${on}"><span class="sw" style="background:${sw}"></span>${window.T?T(label):label}</button>`}
@@ -334,7 +334,8 @@ function nextCol(){S.col=(S.col+1)%COL.length;sto.set('col',S.col);paint();say(w
 
 /* ─── شعار السيارة ─── */
 const LG=window.HV_LOGOS||[];
-const lsrc=s=>(S.fx==='white'?'logos/w/':'logos/')+s+'.webp';
+/* في الوضع الليلي الشعار يصير أبيض عشان يبان */
+const lsrc=s=>(S.fx==='white'||document.documentElement.classList.contains('dk')?'logos/w/':'logos/')+s+'.webp';
 function emb(){const L=LG.find(x=>x[0]===S.logo),el=$('emb');
   if(!S.logo||!L){el.className='emb empty';el.innerHTML='<svg class="ic" width="26" height="26" viewBox="0 0 24 24"><path d="M3 13l2-5h14l2 5v5H3zM7 18v2M17 18v2M3 13h18"/></svg><span>'+(window.T?T('اختر شعار سيارتك'):'اختر شعار سيارتك')+'</span>';return}
   el.className='emb';el.innerHTML='<img alt="'+(EN?L[1]:L[2])+'" src="'+lsrc(S.logo)+'" onerror="this.src=\'logos/'+S.logo+'.webp\'">'}
