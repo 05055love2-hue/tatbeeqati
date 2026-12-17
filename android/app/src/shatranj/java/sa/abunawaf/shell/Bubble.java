@@ -150,7 +150,23 @@ public class Bubble {
         head.addView(headBtn("✕", v -> { ChessA11y.want = false; Link.stop(null); close(); }), new LinearLayout.LayoutParams(dp(40), -1));
         panel.addView(head, new LinearLayout.LayoutParams(-1, dp(38)));
 
-        web = new WebView(ctx);
+        web = makeWeb();
+        panel.addView(web, new LinearLayout.LayoutParams(-1, 0, 1f));
+
+        pp = new WindowManager.LayoutParams(w, h, overlayType(),
+                WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE | WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN, PixelFormat.TRANSLUCENT);
+        pp.gravity = Gravity.TOP | Gravity.START;
+        pp.x = (m.widthPixels - w) / 2;
+        pp.y = sp().getInt("py", dp(70));
+        head.setOnTouchListener(new Dragger(pp, false, null));
+    }
+
+    private boolean revived = false;
+
+    /** صفحة المساعد (لوحة الشطرنج والمحرك) */
+    @SuppressLint("SetJavaScriptEnabled")
+    private WebView makeWeb() {
+        WebView web = new WebView(ctx);
         WebSettings s = web.getSettings();
         s.setJavaScriptEnabled(true);
         s.setDomStorageEnabled(true);
@@ -162,18 +178,40 @@ public class Bubble {
                 return loader.shouldInterceptRequest(r.getUrl());
             }
             @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) { return true; }
+            // لو صفحة المساعد طاحت (غالبًا الذاكرة ما كفت المحرك القوي في الجوال):
+            // نرجّعها بدل ما يطيح التطبيق كله ويرجع بدون ربط (وهذا اللي كان يخفي التحديد)
+            @android.annotation.TargetApi(26)
+            @Override public boolean onRenderProcessGone(WebView v, android.webkit.RenderProcessGoneDetail d) {
+                sp().edit().putBoolean("lite", true).apply(); // من الحين نستخدم المحرك الخفيف في هالجوال
+                main.post(() -> reviveWeb(v));
+                return true;
+            }
+            @Override public void onPageFinished(WebView v, String url) {
+                if (!revived || v != Bubble.this.web) return;
+                revived = false;
+                // نرجّع الوضع مثل ما كان: السطر المصغّر والربط
+                v.evaluateJavascript("window.setCompact&&setCompact(" + compact + ")", null);
+                if (Link.active()) v.evaluateJavascript("window.onLinkState&&onLinkState(true)", null);
+                else if (ChessA11y.want) v.evaluateJavascript("window.autoLink&&autoLink()", null);
+            }
         });
         web.setBackgroundColor(Color.parseColor("#16181d"));
         web.addJavascriptInterface(new LinkJs(), "Link");
-        web.loadUrl("https://appassets.androidplatform.net/assets/panel.html");
-        panel.addView(web, new LinearLayout.LayoutParams(-1, 0, 1f));
+        web.loadUrl("https://appassets.androidplatform.net/assets/panel.html" + (sp().getBoolean("lite", false) ? "?lite=1" : ""));
+        return web;
+    }
 
-        pp = new WindowManager.LayoutParams(w, h, overlayType(),
-                WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE | WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN, PixelFormat.TRANSLUCENT);
-        pp.gravity = Gravity.TOP | Gravity.START;
-        pp.x = (m.widthPixels - w) / 2;
-        pp.y = sp().getInt("py", dp(70));
-        head.setOnTouchListener(new Dragger(pp, false, null));
+    /** نبني صفحة المساعد من جديد مكان اللي طاحت (اللعبة محفوظة فترجع مثل ما كانت) */
+    private void reviveWeb(WebView dead) {
+        if (dead != web || panel == null) return;
+        int idx = panel.indexOfChild(dead);
+        try { panel.removeView(dead); } catch (Exception ignored) {}
+        try { dead.destroy(); } catch (Exception ignored) {}
+        try {
+            revived = true;
+            web = makeWeb();
+            panel.addView(web, idx >= 0 ? idx : panel.getChildCount(), new LinearLayout.LayoutParams(-1, 0, 1f));
+        } catch (Throwable e) { web = null; lastError = "اللوحة: " + e; }
     }
 
     /** أوامر الربط اللي تجي من اللوحة (window.Link) */

@@ -93,7 +93,8 @@
   function find(u){ var lg = pos.legal(); for (var i=0;i<lg.length;i++) if (E.uci(lg[i])===u) return lg[i]; return 0; }
 
   // ====== المحرك (في الخلفية) ======
-  var busy = false, sfFailed = false;
+  // lite=1: صفحة المساعد طاحت قبل في هالجوال (الذاكرة ما كفت)، فنستخدم المحرك الخفيف
+  var busy = false, sfFailed = /[?&]lite=1/.test(location.search);
   // أقوى محرك شطرنج (Stockfish) بنفس طريقة المحرك القديم، ولو ما اشتغل نرجع للقديم
   function SFWorker(){
     // ما نرسل طلب جديد والمحرك يفكر (يطيح)، نوقفه وننتظر «bestmove» وبعدين نرسل الأخير
@@ -121,14 +122,15 @@
       else send(j);
     };
     a.terminate = function(){ try { w.terminate(); } catch(e){} };
-    w.postMessage('uci'); w.postMessage('setoption name Hash value 64'); w.postMessage('isready');
+    w.postMessage('uci'); w.postMessage('setoption name Hash value 16'); w.postMessage('isready');
     return a;
   }
   function newWorker(){
     try {
       worker = sfFailed ? new Worker('engine.js') : SFWorker();
       worker.onmessage = function(e){ var d=e.data; if (d.done) { busy = false; if (d.id===thinkId) clearTimeout(watch); } if (d.id!==thinkId) return; onResult(d); };
-      worker.onerror = function(){ worker = null; busy = false; clearTimeout(watch); if (myTurn()) syncThink(thinkId); }; // لو المحرك طاح نكمل بدونه
+      var self = worker;
+      worker.onerror = function(){ if (worker !== self) return; worker = null; busy = false; clearTimeout(watch); if (self.sf) newWorker(); if (myTurn()) syncThink(thinkId); }; // لو المحرك طاح نكمل بدونه (والقوي يرجع للخفيف)
     } catch(e){ worker = null; }
   }
   newWorker();
@@ -453,6 +455,8 @@
     document.querySelector('#bLink').innerHTML = '<span>🔗</span>' + (on ? 'مربوط' : 'ربط');
     if (!on && HAS_LINK) try { Link.mark(-1, -1); } catch(e){}
   }
+  // بعد ما ترجع الصفحة من طيحة: نرجّع الربط بإمكانية الوصول لحاله
+  window.autoLink = function(){ try { if (HAS_LINK && !link.on && Link.a11yOn()) document.getElementById('bLink').onclick(); } catch(e){} };
   window.onLinkState = function(on, msg){ setLinked(!!on); if (msg) tip(msg, on ? '' : 'over', on ? '🔗' : '⚠️'); if (on) update(); };
   window.setCompact = function(c){ document.body.classList.toggle('compact', !!c); };
   document.getElementById('tip').onclick = function(){ if (HAS_LINK && document.body.classList.contains('compact')) Link.expand(); };
