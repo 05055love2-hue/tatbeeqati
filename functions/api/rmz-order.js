@@ -38,5 +38,10 @@ export async function onRequestPost({ request, env }) {
   const url = pd.redirect_url || d.payment_url;
   if (!url) return json({ ok: false, msg: 'رمز ما عطاني صفحة الدفع (رمز 7)', detail: (p.j && (p.j.message || p.j.error)) || JSON.stringify(p.j).slice(0, 200) }, 502);
   const tx = await makeTicket(secret, d.checkout_url, dev, ref, today());
+  // نحفظ الطلب عشان لو الزبون قفل الصفحة قبل ما يطلع كوده، لانشراتي يقدر يجيبه لحاله (api/mycode)
+  if (env.DB) { try {
+    await env.DB.prepare('CREATE TABLE IF NOT EXISTS rmz_pend(ck TEXT PRIMARY KEY, dev TEXT, ref TEXT, day INTEGER, t INTEGER, done INTEGER DEFAULT 0)').run();
+    await env.DB.prepare('INSERT OR IGNORE INTO rmz_pend(ck,dev,ref,day,t) VALUES(?,?,?,?,?)').bind(d.checkout_url, dev, ref || '', today(), Date.now()).run();
+  } catch (e) {} }
   return json({ ok: true, url, tx });
 }

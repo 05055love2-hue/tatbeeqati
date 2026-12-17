@@ -182,6 +182,23 @@
   .sub .btns button{background:#eef2f7;color:#0f172a}
   .sub .m{color:#dc2626}.sub .m.ok{color:#059669}
   .sub .esc button{border-color:#e2e8f0;color:#334155}
+  /* عدّاد الأيام الباقية في صفحة الاشتراك */
+  .sub .left{display:flex;align-items:center;gap:12px;margin:10px 0 2px;padding:10px 14px;border-radius:16px;background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;max-width:100%}
+  .sub .left.warn{background:#fff7e6;border-color:#f6cf75;color:#8a5a00}
+  .sub .left .n{direction:ltr;font-size:38px;font-weight:900;line-height:1;min-width:54px;text-align:center;font-variant-numeric:tabular-nums}
+  .sub .left .t{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;font-size:14px;line-height:1.35}
+  .sub .left .t b{font-size:16px;font-weight:800}
+  .sub .left .bar{height:6px;border-radius:6px;background:rgba(6,95,70,.14);overflow:hidden;margin-top:3px}
+  .sub .left.warn .bar{background:rgba(138,90,0,.15)}
+  .sub .left .bar i{display:block;height:100%;border-radius:6px;background:#10b981}
+  .sub .left.warn .bar i{background:#f5a524}
+  /* لو الخط كبير والصفحة طولت: تنزل بالسحب بدل ما ينقص أعلاها */
+  .sub{overflow-y:auto}.sub>.card{margin:auto}
+  .sub .left{margin-top:6px;padding:8px 12px}
+  /* كود اشتراك المشترك يطلع له في صفحة الاشتراك */
+  .sub .myc{display:flex;align-items:center;gap:8px;margin:6px 0 0;padding:5px 8px 5px 10px;border-radius:12px;background:#eef2ff;border:1px solid #c7d2fe;color:#1e3a8a;font-size:13px;white-space:nowrap}
+  .sub .myc code{direction:ltr;flex:1;min-width:0;font:900 16px/1.2 monospace;letter-spacing:1px;white-space:nowrap;color:#1e1b4b;text-align:center}
+  .sub .myc button{border:0;border-radius:9px;padding:4px 10px;background:#4f46e5;color:#fff;font-size:13px;white-space:nowrap}
   .grid button{color:#0f172a}
   .ov input,.ov select,.ov textarea{background:#fff;border-color:#e2e8f0;color:#0f172a}
   .ov input::placeholder{color:#94a3b8}
@@ -272,6 +289,8 @@ html.lite .lpBlob{will-change:auto}
 <div class="ov sub" id="subOv"><div class="card">
   <button class="ib x" id="subX" aria-label="إغلاق">✕</button>
   <div><div style="font-size:40px">🔓</div><h2 id="subT">اشترك في لانشراتي</h2><div id="subS" style="color:#b8c4d8;font-size:15px">كل الواجهات مفتوحة لك سنة كاملة</div>
+    <div class="left" id="subLeft" style="display:none"><div class="n" id="subLeftN"></div><div class="t"><b><span id="subLeftU"></span> <span id="subLeftW"></span></b><span><span id="subLeftL"></span> <span id="subLeftD" translate="no"></span></span><div class="bar"><i id="subLeftBar"></i></div></div></div>
+    <div class="myc" id="subCode" style="display:none"><span>كود اشتراكك</span><code id="subCodeV" translate="no"></code><button id="subCodeCp">📋 نسخ</button></div>
     <div class="pr">30 ريال في السنة (8 دولار)</div>
     <ol><li>اضغط «ادفع واشترك» وادفع بباي بال أو بطاقتك</li><li>بعد الدفع يرجع لك التطبيق ويتفعّل لحاله ✅</li><li>عندك كود؟ اكتبه تحت واضغط «فعّل»</li></ol></div>
   <div><div style="font-size:13px;color:#9fb0c8">رقم شاشتك</div><div class="dev" id="devId">----</div>
@@ -1504,9 +1523,47 @@ function licBadge(){const l=licSync(),b=$('licBadge');
 function openSub(lock){const l=lic();$('devId').textContent=fmtDev(DEVID);$('subM').textContent='';$('subM').className='m';
   $('subT').textContent=lock?'خلصت التجربة المجانية 🔒':l.state==='trial'?'أنت في التجربة المجانية 🎁':(l.state==='sub'?'أنت مشترك ✓':'اشترك في لانشراتي');
   $('subS').textContent=lock?'اشترك وتنفتح لك كل الواجهات سنة كاملة، ودربي ولانشري مجانية لك دايمًا':(l.state==='sub'?'اشتراكك شغّال لين '+l.exp+'، وتقدر تجدّده من هنا':'كل الواجهات مفتوحة لك سنة كاملة');
+  subLeft(l);if(l.state!=='sub'&&typeof pullCode==='function')setTimeout(pullCode,600);
   $('subX').style.display='';$('subEsc').style.display='none';$('subOv').classList.add('show')}
+/* عدّاد الأيام الباقية: كم يوم باقي وإيش تاريخ النهاية (للمشترك وللتجربة المجانية) */
+function subLeft(l){const box=$('subLeft');if(!box)return;subCode(l);
+  if(l.state!=='sub'&&l.state!=='trial'){box.style.display='none';return}
+  const en=window.LANG==='en',now=new Date(),MO=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+  const day=d=>en?d.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}):d.getDate()+' '+MO[d.getMonth()]+' '+d.getFullYear();
+  const hm=d=>{let h=d.getHours(),m=String(d.getMinutes()).padStart(2,'0'),pm=h>=12;h=h%12||12;return h+':'+m+(en?(pm?' PM':' AM'):(pm?' م':' ص'))};
+  const unit=(n,last)=>last?'آخر يوم':n>=3&&n<=10?'أيام باقية':'يوم باقي';
+  let n,txt,pct,warn,lead,who,last=false;
+  if(l.owner){$('subLeftN').textContent='∞';$('subLeftU').textContent='اشتراك دايم';$('subLeftW').textContent='';$('subLeftL').textContent='كل الواجهات مفتوحة لك دايمًا';$('subLeftD').textContent='';
+    $('subLeftBar').style.width='100%';box.className='left';box.style.display='';return}
+  if(l.state==='sub'){const p=String(l.exp).split('-').map(Number),e=new Date(p[0],p[1]-1,p[2]),t0=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+    const d=Math.round((e-t0)/864e5);n=Math.max(0,d);who='على اشتراكك';lead='ينتهي اشتراكك';
+    txt=d<=0?(en?'today':'اليوم'):d===1?(en?'tomorrow':'بكرة'):(en?'on ':'يوم ')+day(e);pct=Math.min(1,n/365);warn=n<=7;if(n===0){n=1;last=true}}
+  else{const e=new Date(l.until);n=l.left;who='على التجربة المجانية';lead='تنتهي التجربة';
+    txt=(en?'on ':'يوم ')+day(e)+(en?' at ':' الساعة ')+hm(e);pct=Math.min(1,Math.max(0,(l.until-now)/(TRIAL_DAYS*864e5)));warn=n<=1;last=n===1}
+  $('subLeftN').textContent=n;$('subLeftU').textContent=unit(n,last);$('subLeftW').textContent=who;$('subLeftL').textContent=lead;$('subLeftD').textContent=txt;
+  $('subLeftBar').style.width=Math.max(4,Math.round(pct*100))+'%';box.className='left'+(warn?' warn':'');box.style.display=''}
 $('subX').onclick=()=>$('subOv').classList.remove('show');
-$('payBtn').onclick=()=>{const rf=($('refIn').value||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(rf)st.set('ref',rf);const r2=rf||st.get('ref','');const u=PAY+'?dev='+DEVID+(r2&&r2!==DEVID?'&ref='+r2:'');APP?Android.openIntent(u):open(u)};
+/* كود اشتراكك: يطلع للمشترك في صفحة الاشتراك عشان يحتفظ فيه أو ينسخه */
+function subCode(l){const b=$('subCode');if(!b)return;const L=st.get('lic',null),c=L&&L.code?String(L.code).toUpperCase().replace(/[^A-Z0-9]/g,''):'';
+  if(l.state!=='sub'||l.owner||c.length!==12){b.style.display='none';return}
+  $('subCodeV').textContent=c.replace(/(.{4})(.{4})(.{4})/,'$1-$2-$3');b.style.display=''}
+$('subCodeCp').onclick=()=>{const v=$('subCodeV').textContent;(navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(()=>toast('انسخ الكود ✅')).catch(()=>toast('كودك: '+v))};
+/* العدّاد يتحدّث لحاله وصفحة الاشتراك مفتوحة */
+setInterval(()=>{if($('subOv').classList.contains('show'))subLeft(lic())},60000);
+/* الكود يوصل للمشترك لحاله: نسأل موقع أبو نواف «فيه كود مدفوع لهالشاشة؟» ولو فيه يتفعّل على طول
+   (لو دفع من جواله وقفل الصفحة قبل ما يطلع الكود، أو ما كتبه) */
+const MYCODE='https://tatbeeqati-app.pages.dev/api/mycode';let pcBusy=0;
+function pullCode(){if(!APP||OWNER.includes(DEVID)||pcBusy)return;const L=st.get('lic',null),cur=lic();pcBusy=1;
+  fetch(MYCODE,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({dev:DEVID})}).then(r=>r.ok?r.json():null).then(j=>{pcBusy=0;
+    if(!j||!j.ok||!j.code)return;const c=String(j.code).toUpperCase().replace(/[^A-Z0-9]/g,'');if(c.length!==12)return;
+    const have=L&&L.code?String(L.code).toUpperCase().replace(/[^A-Z0-9]/g,''):'';
+    if(cur.state==='sub'&&(have===c||(j.exp&&L&&L.exp>=j.exp)))return;
+    const tr=st.get('pcTry',null);if(tr&&tr.c===c&&Date.now()-tr.t<6e5)return;st.set('pcTry',{c,t:Date.now()});
+    st.set('payW',0);toast('وصلك كود اشتراكك ✅');window.__keepSub=1;autoAct(j.code)}).catch(()=>{pcBusy=0})}
+setTimeout(()=>{if(lic().state!=='sub')pullCode()},15000);
+/* بعد ما يضغط «ادفع واشترك» نشيّك كل 20 ثانية لمدة ساعة، وكل ما يفتح صفحة الاشتراك */
+setInterval(()=>{const w=st.get('payW',0);if((w&&Date.now()-w<36e5)||($('subOv').classList.contains('show')&&lic().state!=='sub'))pullCode()},20000);
+$('payBtn').onclick=()=>{st.set('payW',Date.now());const rf=($('refIn').value||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(rf)st.set('ref',rf);const r2=rf||st.get('ref','');const u=PAY+'?dev='+DEVID+(r2&&r2!==DEVID?'&ref='+r2:'');APP?Android.openIntent(u):open(u)};
 /* بعد الدفع يرجع العميل للتطبيق بالكود، ويتفعّل لحاله */
 function autoAct(c){openSub(false);$('codeIn').value=c;$('actBtn').click()}
 const _osh=window.onShared;window.onShared=t=>{if(String(t).startsWith('lic:'))autoAct(String(t).slice(4));else if(_osh)_osh(t)};
@@ -1518,8 +1575,8 @@ $('escHome').onclick=()=>{APP?(Android.openIntent('intent:#Intent;action=android
 $('actBtn').onclick=async()=>{const code=$('codeIn').value.trim();if(code.replace(/[^A-Za-z0-9]/g,'').length<12){$('subM').textContent='الكود 12 حرف، تأكد منه';return}
   $('actBtn').disabled=true;$('actBtn').textContent='لحظة…';
   try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({dev:DEVID,code})});const j=await r.json();
-    if(j.ok){st.set('lic',{code,exp:j.exp,dev:DEVID});licSync();$('subM').className='m ok';$('subM').textContent='تم التفعيل ✅ مشترك لين '+j.exp;licBadge();
-      setTimeout(()=>{$('subOv').classList.remove('show');$('codeIn').value=''},1500)}
+    if(j.ok){st.set('lic',{code,exp:j.exp,dev:DEVID});licSync();$('subM').className='m ok';$('subM').textContent='تم التفعيل ✅ مشترك لين '+j.exp;licBadge();subLeft(lic());
+      const keep=window.__keepSub;window.__keepSub=0;setTimeout(()=>{if(!keep)$('subOv').classList.remove('show');$('codeIn').value=''},1500)}
     else $('subM').textContent=j.msg||'الكود ما اشتغل'}
   catch(e){$('subM').textContent='تأكد إن النت شغّال وجرّب مرة ثانية'}
   $('actBtn').disabled=false;$('actBtn').textContent='فعّل'};
