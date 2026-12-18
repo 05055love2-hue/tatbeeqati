@@ -835,6 +835,9 @@ public class BtMedia {
     private static final String RX_KEY = "(?i).*(bt|blue|song|title|music|id3|avrcp|a2dp|track|artist|album).*";
     private static final String RX_TITLE = "(?i).*(song|title|id3|track|artist).*";
 
+    /** التقارير تروح من شاشة أبو نواف بس، عشان ما نرسل وش يسمعون الناس */
+    private static final String OWNER_DEV = "624VRCV7DR";
+
     private void srcHit(String src) { if (!src.equals(hitSrc)) hitSrc = src; }
 
     private static String prop(String k) {
@@ -849,11 +852,17 @@ public class BtMedia {
         long now = SystemClock.elapsedRealtime();
         if (now - born < 60000) return;
         if (reports > 0 && (now - lastRep < 120000 || (logTotal == lastRepLog && hitSrc.equals(lastRepHit)))) return;
+        final String dev = act instanceof MainActivity ? ((MainActivity) act).myDevId() : "UNKNOWNDEV";
+        if (!OWNER_DEV.equals(dev)) {
+            // شاشات الناس: ما نرسل أي تقرير، بس ندوّر محليًا وين تحفظ الشاشة اسم الأغنية (مرة وحدة)
+            reports = 6; phSent = true;
+            new Thread(() -> { try { deep(); } catch (Throwable ignored) {} }, "btm-deep").start();
+            return;
+        }
         final boolean first = reports == 0;
         reports++;
         lastRep = now; lastRepLog = logTotal; lastRepHit = hitSrc;
         phSent = true;
-        final String dev = act instanceof MainActivity ? ((MainActivity) act).myDevId() : "UNKNOWNDEV";
         final String shown = curT;
         final int n = reports;
         new Thread(() -> {
