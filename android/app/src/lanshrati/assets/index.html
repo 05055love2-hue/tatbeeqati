@@ -1128,7 +1128,13 @@ function ytAutoPick(){if(!APP||st.get('ytAuto',0)||ytApp())return;st.set('ytAuto
   if(!m)return;const M=st.get('ytApps',[]).filter(x=>x.pkg!==m.pkg);M.push({n:m.n,pkg:m.pkg,img:m.img});st.set('ytApps',M.slice(-10));st.set('ytApp',m.pkg);
   nyLast='';paintTabs();nySync();toast('المربع صار يعرض «'+m.n+'» ✅')}
 setTimeout(ytAutoPick,1500);
-const curBr=()=>BOX==='map'?NMP:BOX==='bt'||ytExt()?null:NYT;
+/* مربع «خرائط» في الشاشة الرئيسية: خريطة لانشراتي الحية (lmap.js) تتبع السيارة والمسار، إلا إذا اخترت قوقل ماب أو ويز من الإعدادات */
+const boxMapLive=()=>!!(window.LNAV&&LNAV.mode&&LNAV.mode()==='in'&&window.LMap);
+function boxMapPaint(){const on=BOX==='map'&&boxMapLive();$('screen').querySelectorAll('.ytHost').forEach(h=>{let m=h.querySelector('[data-boxmap]');
+  if(on&&!m){m=document.createElement('div');m.setAttribute('data-boxmap','1');m.setAttribute('data-lmap','');m.style.cssText='position:absolute;top:0;left:0;width:100%;height:100%;z-index:1;pointer-events:none';h.appendChild(m)}
+  if(m){m.style.display=on?'':'none';if(!on)m.removeAttribute('data-lmap');else m.setAttribute('data-lmap','')}
+  const e=h.querySelector('.ytEmpty');if(e)e.style.visibility=on?'hidden':''});if(on)setTimeout(()=>window.LMap&&LMap.draw(),50)}
+const curBr=()=>BOX==='map'?(boxMapLive()?null:NMP):BOX==='bt'||ytExt()?null:NYT;
 function boxSet(k){BOX=k;st.set('boxMode',k);nyLast='';
   if(k==='music'&&NYT){NYT.setMode('https://music.youtube.com/','')}
   else if(k==='yt'&&NYT){const v=YVS.find(x=>x[0]===(st.get('yv','m')==='music'?'m':st.get('yv','m')))||YVS[0];NYT.setMode(v[2],v[3])}
@@ -1138,7 +1144,7 @@ function paintTabs(){$('screen').querySelectorAll('[data-box]').forEach(b=>{cons
     const ext=ytExt(),hb=e.closest('.ytHost');if(hb){if(!hb.dataset.bg)hb.dataset.bg=hb.style.background||'-';hb.style.background=ext?'transparent':(hb.dataset.bg==='-'?'':hb.dataset.bg)}e.innerHTML=BOX==='bt'||ext?(ext?ico(P.yt,c,30,1):ico(P.bt,c,30))+'<span data-btt style="max-width:94%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+(ext?esc(ytAppName()):'موسيقى البلوتوث')+'</span><small data-bta style="opacity:.8;font-size:13px;max-width:94%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+(ext?'اضغط وافتحه، وشغّل أي مقطع':'اضغط عشان تفتح البلوتوث')+'</small><small data-btp class="tap" style="display:none;margin-top:4px;font-size:12px;padding:5px 10px;border-radius:10px;border:1px solid '+c+'">فعّل أسماء الأغاني ⚙️</small><div data-btapps class="ltr" style="display:flex;gap:8px;margin-top:6px;flex-wrap:wrap;justify-content:center;max-width:96%"></div>':e.dataset.o;
     if(!ext&&e.dataset.art!==undefined){delete e.dataset.art;e.style.background='';e.style.justifyContent='';e.style.textShadow='';if(e.dataset.c0!==undefined)e.style.color=e.dataset.c0}else if(ext)delete e.dataset.art;
     const sp=e.querySelector('span');if(sp&&BOX!=='bt'&&!ext)sp.textContent=BOX==='map'?'الخرائط':'اضغط وشغّل مقطع';
-    if(BOX==='bt')btAppsDraw(e,c);else if(ext)ytAppsDraw(e,c)})}
+    if(BOX==='bt')btAppsDraw(e,c);else if(ext)ytAppsDraw(e,c)});boxMapPaint()}
 /* أيقونات تطبيقات اليوتيوب اللي أضفتها: تضغط وحدة تصير هي المختارة وتنفتح */
 function ytAppsDraw(e,c){const w=e.querySelector('[data-btapps]');if(!w)return;const L=st.get('ytApps',[]);w.innerHTML='';if(L.length<2)return;
   L.forEach(a=>{const b=document.createElement('button');b.className='tap';b.title=a.n;
@@ -1267,7 +1273,7 @@ function act(k){
     case 'set':openSet();break;
     case 'nav':if(window.LNAV&&LNAV.take())break;if(!openPkgs(KNOWN.nav)&&APP)Android.openIntent('geo:0,0?q=')||toast('ما لقيت تطبيق خرائط');break;
     case 'yt':if(ytApp()&&APP){ytAppOpen();break}ytOv();break;
-    case 'ytbox':if(BOX==='bt'){btOpen();break}if(ytExt()){ytAppOpen();break}ytOv();break;
+    case 'ytbox':if(BOX==='map'&&boxMapLive()){LNAV.open();break}if(BOX==='bt'){btOpen();break}if(ytExt()){ytAppOpen();break}ytOv();break;
     case 'ythome':if(ytExt()){ytAppOpen();break}curBr()?curBr().home():ytOv();break;
     case 'ytback':if(ytExt()){ytExtKey('prev');break}curBr()?curBr().back():ytOv();break;
     case 'yt-10':if(ytExt()){ytExtKey('prev');break}if(BOX==='bt'){btKey(88);break}if(NYT){nyRun("var b=document.querySelector('.ytp-prev-button,button[aria-label*=\\'revious\\'],button[aria-label*=\\'السابق\\']');if(b&&b.offsetParent)b.click();else{var v=document.querySelector('video');if(v&&v.currentTime>5)v.currentTime=0;else history.back()}");break}try{player.previousVideo();setTimeout(()=>{try{if(player.getCurrentTime()>5)player.seekTo(0,true)}catch(e){}},400)}catch(e){}break;
@@ -1442,7 +1448,7 @@ function openSet(){ytAppRowDraw();try{window.MZ_drawSet&&MZ_drawSet(rowOpts)}cat
   $('zVal').onclick=()=>{LS_set('zoom','auto');zs()};
   $('edBtn').onclick=edStart;
   rowOpts('adRow',[['0','مطفي'],['1','شغّال']],(window.X&&X.getPref)?(X.getPref('adskip')||'0'):'0',v=>{if(window.X&&X.setPref){X.setPref('adskip',v);toast(v==="1"?"تم ✅ يشتغل من المقطع الجاي":"تم إطفاؤه")}else toast('يشتغل في السيارة')});
-  rowOpts('lnNavRow',[['in','خريطة لانشراتي'],['ext','قوقل ماب أو ويز']],st.get('navMode','in'),v=>st.set('navMode',v));
+  rowOpts('lnNavRow',[['in','خريطة لانشراتي'],['ext','قوقل ماب أو ويز']],st.get('navMode','in'),v=>{st.set('navMode',v);try{boxMapPaint();nyLast='';nySync()}catch(e){}});
   rowOpts('lnBtRow',[['in','لوحة لانشراتي'],['ext','برنامج البلوتوث']],st.get('btMode','in'),v=>st.set('btMode',v));
   rowOpts('flipRow',[[false,'مكانه الأصلي'],[true,'بدّل الجهة']],st.get('flip',false),v=>{st.set('flip',v);layoutApply()});
   rowOpts('ytwRow',[['s','صغير'],['m','وسط'],['l','كبير']],st.get('ytw','m'),v=>{st.set('ytw',v);layoutApply()});
@@ -1703,6 +1709,7 @@ if(!S.theme){S.theme='darbi';st.set('theme','darbi');setTimeout(openThemes,400)}
 <script src="ls.js"></script>
 <script src="notes.js"></script>
 <script src="mz.js"></script><script src="lnav.js"></script><script src="lcmp.js"></script><script src="lbt.js"></script>
+<script>/* مربع الخرائط الحي يحتاج lnav.js، فنرسمه بعد ما ينزل */try{boxMapPaint();nyLast='';nySync()}catch(e){}addEventListener('lnavmode',function(){try{boxMapPaint();nyLast='';nySync()}catch(e){}})</script>
 <script src="ed.js"></script>
 <script src="ask.js"></script>
 <script src="sx.js"></script>

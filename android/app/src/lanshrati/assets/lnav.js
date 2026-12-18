@@ -84,7 +84,7 @@
     $('zi').onclick = function () { map && map.zoomIn(); };
     $('zo').onclick = function () { map && map.zoomOut(); };
     $('cfg').onclick = function () { var e = $('set'); e.style.display = e.style.display === 'block' ? 'none' : 'block'; paintMode(); };
-    box.querySelectorAll('[data-mode]').forEach(function (b) { b.onclick = function () { s('Mode', b.getAttribute('data-mode')); paintMode(); toast(b.getAttribute('data-mode') === 'in' ? 'زر الخرائط يفتح خريطة لانشراتي' : 'زر الخرائط يفتح قوقل ماب أو ويز'); }; });
+    box.querySelectorAll('[data-mode]').forEach(function (b) { b.onclick = function () { s('Mode', b.getAttribute('data-mode')); paintMode(); try { dispatchEvent(new CustomEvent('lnavmode')); } catch (e) {} toast(b.getAttribute('data-mode') === 'in' ? 'زر الخرائط يفتح خريطة لانشراتي' : 'زر الخرائط يفتح قوقل ماب أو ويز'); }; });
     $('start').onclick = function () { navOn = !navOn; follow = true; paintPanel(); if (navOn && fix) map.setView(fix, 17); };
     $('cl').onclick = clearDest;
     $('gm').onclick = function () { ext('g'); };
@@ -137,7 +137,9 @@
     if (!me1) me1 = L.marker(ll, { icon: meIco, interactive: false, keyboard: false, zIndexOffset: 1000 }).addTo(map); else me1.setLatLng(ll);
     paintHead();
     if (follow) map.setView(ll, map.getZoom() < 12 ? 16 : map.getZoom(), { animate: true });
-    if (dest) progress(sp);
+    // وصل الموقع بعد ما اخترت الوجهة؟ نحسب المسار الحين (ومو أكثر من مرة كل 8 ثواني لو النت ضعيف)
+    if (dest && !route) { if (Date.now() - lastRoute > 8000) getRoute(false); }
+    else if (dest) progress(sp);
   }
   function paintHead() {
     var el = me1 && me1.getElement && me1.getElement(); if (!el) return;
@@ -207,7 +209,7 @@
       var r = d.routes[0], pts = r.geometry.coordinates.map(function (c) { return L.latLng(c[1], c[0]); });
       var cum = [0]; for (var k = 1; k < pts.length; k++) cum.push(cum[k - 1] + pts[k - 1].distanceTo(pts[k]));
       var steps = []; (r.legs || []).forEach(function (l) { (l.steps || []).forEach(function (st) { steps.push(st); }); });
-      route = { pts: pts, cum: cum, len: cum[cum.length - 1] || r.distance, dist: r.distance, dur: r.duration, left: r.distance, tleft: r.duration, steps: steps, at: 0 };
+      route = { pts: pts, ptsA: pts.map(function (q) { return [q.lat, q.lng]; }), cum: cum, len: cum[cum.length - 1] || r.distance, dist: r.distance, dur: r.duration, left: r.distance, tleft: r.duration, steps: steps, at: 0 };
       if (line) line.setLatLngs(pts); else line = L.polyline(pts, { color: '#3d8bff', weight: 7, opacity: .9 }).addTo(map);
       if (fit) map.fitBounds(line.getBounds(), { padding: [70, 70] });
       progress(0); paintPanel();
@@ -243,6 +245,8 @@
   function mins(sec) { var m = Math.round(sec / 60); return m < 60 ? m + ' دقيقة' : Math.floor(m / 60) + ' س ' + (m % 60) + ' د'; }
   function clock(t) { var d = new Date(t), h = d.getHours(), m = d.getMinutes(), ap = h < 12 ? 'ص' : 'م'; h = h % 12 || 12; return h + ':' + (m < 10 ? '0' : '') + m + ' ' + ap; }
   function paintPanel(note) {
+    // نبلّغ الخريطة الصغيرة في الشاشة الرئيسية (lmap.js) إن المسار تغيّر
+    try { dispatchEvent(new CustomEvent('lnav')); } catch (e) {}
     var bt = $('bt'); if (!bt) return;
     bt.style.display = dest ? 'flex' : 'none'; if (!dest) return;
     $('dn').textContent = 'إلى: ' + (dest.n || 'الوجهة');
@@ -287,10 +291,11 @@
   function close() {
     if (!box) return;
     box.classList.remove('lv-on'); box.querySelector('[data-lnav-mark]').className = ''; $('rs').style.display = 'none'; $('set').style.display = 'none';
-    if (!navOn) stopGps();
+    // فيه وجهة؟ نخلي الموقع شغّال عشان الخريطة الصغيرة في الشاشة الرئيسية تتابع المسار
+    if (!navOn && !dest) stopGps();
   }
   addEventListener('pagehide', stopGps);
-  document.addEventListener('visibilitychange', function () { if (document.hidden && !navOn) stopGps(); else if (!document.hidden && on()) startGps(); });
+  document.addEventListener('visibilitychange', function () { if (document.hidden && !navOn) stopGps(); else if (!document.hidden && (on() || dest)) startGps(); });
   // زر الرجوع في الشاشة
   addEventListener('keydown', function (e) { if (on() && (e.key === 'Escape' || e.key === 'Backspace' && document.activeElement !== $('q'))) close(); }, true);
 
@@ -298,6 +303,12 @@
     open: open, close: close, isOpen: on,
     /** زر الخرائط في أي واجهة: يفتح خريطة لانشراتي إذا هذا الاختيار، وإلا يرجّع false ويكمّل الزر مثل قبل */
     take: function (q) { if (mode() !== 'in') return false; open(q || null); return true; },
-    mode: mode
+    mode: mode,
+    /** حالة المسار للخريطة الصغيرة في الشاشة الرئيسية */
+    state: function () {
+      if (!dest) return null;
+      return { dest: { lat: dest.lat, lng: dest.lng, n: dest.n }, pts: route ? route.ptsA : [], nav: navOn,
+        next: route ? nextStep() : '', info: route ? km(route.left) + ' · ' + mins(route.tleft) + ' · توصل ' + clock(Date.now() + route.tleft * 1000) : '' };
+    }
   };
 })();

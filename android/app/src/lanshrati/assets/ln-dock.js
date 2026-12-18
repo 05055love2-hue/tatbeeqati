@@ -261,7 +261,9 @@
       var host = v.tagName === 'IFRAME' || v.tagName === 'VIDEO' ? v.parentNode : v;
       if (!host || host === document.body) return;
       var c = host.querySelector(':scope>[data-lnmv]');
-      if (!on) { if (c) c.remove(); return; }
+      // المربع يعرض الخريطة الحية؟ الخريطة مو فيديو، فتبقى ظاهرة والسيارة ماشية
+      var bm = host.querySelector(':scope>[data-boxmap]'), isMap = bm && bm.style.display !== 'none';
+      if (!on || isMap) { if (c) c.remove(); return; }
       if (c || v.getBoundingClientRect().width < 80) return;
       if (getComputedStyle(host).position === 'static') host.style.position = 'relative';
       c = document.createElement('div'); c.setAttribute('data-lnmv', '1');
