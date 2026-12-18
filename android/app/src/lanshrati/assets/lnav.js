@@ -34,7 +34,7 @@
   }
 
   var CSS = '.lnv{position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:2147483000;background:#0e141c;color:#f3f6fa;font-family:CairoF,ReadexF,Tajawal,system-ui,sans-serif;direction:rtl;display:none}' +
-    '.lnv.lv-on{display:block}.lnv .lv-m{position:absolute;inset:0;direction:ltr;background:#1a2230}' +
+    '.lnv.lv-on{display:block}.lnv .lv-m{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;direction:ltr;background:#1a2230}' +
     '.lnv .lv-tp{position:absolute;top:10px;right:10px;left:10px;display:flex;gap:8px;z-index:1000;align-items:flex-start}' +
     '.lnv .lv-sb{flex:1;max-width:560px;display:flex;flex-direction:column;gap:6px}' +
     '.lnv .lv-sr{display:flex;background:rgba(18,24,34,.92);border:1px solid rgba(255,255,255,.14);border-radius:16px;overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,.35)}' +
@@ -271,8 +271,9 @@
     build();
     box.classList.add('lv-on'); box.querySelector('[data-lnav-mark]').className = 'ov show';
     load(function () {
-      initMap();
-      setTimeout(function () { map.invalidateSize(); }, 60);
+      try { initMap(); } catch (e) { status('الخريطة ما اشتغلت: ' + (e && e.message || e)); return; }
+      // الشاشات القديمة تاخذ وقت لين تعرف مقاس الخريطة، فنعيد الحساب أكثر من مرة
+      [60, 400, 1200].forEach(function (t) { setTimeout(function () { try { map.invalidateSize(); } catch (e) {} }, t); });
       startGps();
       var d = g('Dest', null);
       if (q && typeof q === 'object' && q.lat) setDest(q);
