@@ -46,11 +46,12 @@ jobs:
 
       - name: بناء لانشراتي
         working-directory: android
-        env:
-          # رقم 12 = نفس رقم آخر إصدار (1012)، عشان نسخة التجربة ما توقف التحديث الرسمي الجاي (1013)
-          GITHUB_RUN_NUMBER: '12'
         run: |
           echo "sdk.dir=$ANDROID_HOME" > local.properties
+          # رقم 1012 = نفس آخر إصدار، عشان نسخة التجربة تركب فوقه وما توقف التحديث الرسمي الجاي (1013)
+          # (GitHub ما يسمح نغيّر رقم التشغيل، فنثبّته هنا وقت البناء بس)
+          sed -i 's/^def runNo = .*/def runNo = 1012/' app/build.gradle
+          grep -n '^def runNo' app/build.gradle
           # اسم الإصدار يبين إنها تجربة (التغيير هنا بس، ملف البناء نفسه ما يتغير)
           sed -i 's/versionName "1.0.${runNo}"/versionName "1.0.${runNo}-test"/' app/build.gradle
           grep -n 'versionName' app/build.gradle
