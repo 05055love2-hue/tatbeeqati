@@ -34,27 +34,27 @@
   }
 
   var CSS = '.lnv{position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:2147483000;background:#0e141c;color:#f3f6fa;font-family:CairoF,ReadexF,Tajawal,system-ui,sans-serif;direction:rtl;display:none}' +
-    '.lnv.on{display:block}.lnv .m{position:absolute;inset:0;direction:ltr;background:#1a2230}' +
-    '.lnv .tp{position:absolute;top:10px;right:10px;left:10px;display:flex;gap:8px;z-index:1000;align-items:flex-start}' +
-    '.lnv .sb{flex:1;max-width:560px;display:flex;flex-direction:column;gap:6px}' +
-    '.lnv .sr{display:flex;background:rgba(18,24,34,.92);border:1px solid rgba(255,255,255,.14);border-radius:16px;overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,.35)}' +
-    '.lnv input{flex:1;min-width:0;background:none;border:0;color:#fff;font:inherit;font-size:18px;padding:12px 14px;outline:none}' +
-    '.lnv button{font:inherit;cursor:pointer;border:0;color:#fff}' +
-    '.lnv .b{background:rgba(18,24,34,.92);border:1px solid rgba(255,255,255,.14);border-radius:14px;min-width:52px;height:50px;font-size:17px;padding:0 14px;box-shadow:0 6px 20px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;gap:6px}' +
-    '.lnv .b.p{background:#2f7bff;border-color:#2f7bff}.lnv .b.g{background:#1f9d55;border-color:#1f9d55}.lnv .b.on{background:#2f7bff}' +
-    '.lnv .rs{background:rgba(18,24,34,.96);border:1px solid rgba(255,255,255,.14);border-radius:14px;max-height:52vh;overflow:auto;display:none}' +
-    '.lnv .rs div{padding:11px 14px;border-bottom:1px solid rgba(255,255,255,.08);font-size:16px;line-height:1.35}.lnv .rs div small{display:block;color:#9fb0c4;font-size:13px}' +
-    '.lnv .sd{position:absolute;left:10px;bottom:120px;display:flex;flex-direction:column;gap:8px;z-index:1000}' +
-    '.lnv .bt{position:absolute;right:10px;left:10px;bottom:10px;z-index:1000;display:none;background:rgba(18,24,34,.95);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:12px 14px;gap:12px;align-items:center;flex-wrap:wrap;box-shadow:0 6px 20px rgba(0,0,0,.4)}' +
-    '.lnv .bt .i{flex:1;min-width:220px}.lnv .bt .d{font-size:15px;color:#9fb0c4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lnv .bt .v{font-size:24px;font-weight:700;direction:rtl}.lnv .bt .v span{font-size:15px;font-weight:400;color:#9fb0c4}' +
-    '.lnv .bt .k{display:flex;gap:8px;flex-wrap:wrap}.lnv .nx{font-size:16px;color:#cfe0ff;margin-top:2px}' +
-    '.lnv .msg,.lnv .st{position:absolute;left:50%;transform:translateX(-50%);z-index:1001;background:rgba(10,14,20,.92);border:1px solid rgba(255,255,255,.18);padding:10px 16px;border-radius:14px;font-size:16px;max-width:80vw;text-align:center}' +
-    '.lnv .msg{top:76px}.lnv .st{bottom:96px;display:none}' +
+    '.lnv.lv-on{display:block}.lnv .lv-m{position:absolute;inset:0;direction:ltr;background:#1a2230}' +
+    '.lnv .lv-tp{position:absolute;top:10px;right:10px;left:10px;display:flex;gap:8px;z-index:1000;align-items:flex-start}' +
+    '.lnv .lv-sb{flex:1;max-width:560px;display:flex;flex-direction:column;gap:6px}' +
+    '.lnv .lv-sr{display:flex;background:rgba(18,24,34,.92);border:1px solid rgba(255,255,255,.14);border-radius:16px;overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,.35)}' +
+    '.lnv input{all:unset;box-sizing:border-box;flex:1;min-width:0;background:none;border:0;color:#fff;font:inherit;font-size:18px;padding:12px 14px;outline:none}' +
+    '.lnv button{all:unset;box-sizing:border-box;font:inherit;cursor:pointer;color:#fff;text-align:center}' +
+    '.lnv .lv-b{background:rgba(18,24,34,.92);border:1px solid rgba(255,255,255,.14);border-radius:14px;min-width:52px;height:50px;font-size:17px;padding:0 14px;box-shadow:0 6px 20px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;gap:6px}' +
+    '.lnv .lv-b.lv-p{background:#2f7bff;border-color:#2f7bff}.lnv .lv-b.lv-g{background:#1f9d55;border-color:#1f9d55}.lnv .lv-b.lv-on{background:#2f7bff}' +
+    '.lnv .lv-rs{background:rgba(18,24,34,.96);border:1px solid rgba(255,255,255,.14);border-radius:14px;max-height:52vh;overflow:auto;display:none}' +
+    '.lnv .lv-rs div{padding:11px 14px;border-bottom:1px solid rgba(255,255,255,.08);font-size:16px;line-height:1.35}.lnv .lv-rs div small{display:block;color:#9fb0c4;font-size:13px}' +
+    '.lnv .lv-sd{position:absolute;left:10px;bottom:120px;display:flex;flex-direction:column;gap:8px;z-index:1000}' +
+    '.lnv .lv-bt{position:absolute;right:10px;left:10px;bottom:10px;z-index:1000;display:none;background:rgba(18,24,34,.95);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:12px 14px;gap:12px;align-items:center;flex-wrap:wrap;box-shadow:0 6px 20px rgba(0,0,0,.4)}' +
+    '.lnv .lv-bt .lv-i{flex:1;min-width:220px}.lnv .lv-bt .lv-d{font-size:15px;color:#9fb0c4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lnv .lv-bt .lv-v{font-size:24px;font-weight:700;direction:rtl}.lnv .lv-bt .lv-v span{font-size:15px;font-weight:400;color:#9fb0c4}' +
+    '.lnv .lv-bt .lv-k{display:flex;gap:8px;flex-wrap:wrap}.lnv .lv-nx{font-size:16px;color:#cfe0ff;margin-top:2px}' +
+    '.lnv .lv-msg,.lnv .lv-st{position:absolute;left:50%;transform:translateX(-50%);z-index:1001;background:rgba(10,14,20,.92);border:1px solid rgba(255,255,255,.18);padding:10px 16px;border-radius:14px;font-size:16px;max-width:80vw;text-align:center}' +
+    '.lnv .lv-msg{top:76px}.lnv .lv-st{bottom:96px;display:none}' +
     '.lnv .leaflet-control-attribution{font-size:10px;background:rgba(255,255,255,.7)}' +
-    '.lnv .me{width:44px;height:44px;margin:-22px 0 0 -22px;transition:transform .4s}' +
-    '.lnv .set{position:absolute;top:70px;left:10px;z-index:1002;background:rgba(18,24,34,.97);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:14px;display:none;width:320px;font-size:16px}' +
-    '.lnv .set .r{display:flex;gap:8px;margin-top:8px}.lnv .set .r button{flex:1;padding:10px;border-radius:12px;background:rgba(255,255,255,.08)}.lnv .set .r button.on{background:#2f7bff}' +
-    '.lnv .dk .leaflet-tile-pane{filter:brightness(.78) contrast(1.05) saturate(.85)}';
+    '.lnv .lv-me{width:44px;height:44px;margin:-22px 0 0 -22px;transition:transform .4s}' +
+    '.lnv .lv-set{position:absolute;top:70px;left:10px;z-index:1002;background:rgba(18,24,34,.97);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:14px;display:none;width:320px;font-size:16px}' +
+    '.lnv .lv-set .lv-r{display:flex;gap:8px;margin-top:8px}.lnv .lv-set .lv-r button{flex:1;padding:10px;border-radius:12px;background:rgba(255,255,255,.08)}.lnv .lv-set .lv-r button.lv-on{background:#2f7bff}' +
+    '.lnv .lv-dk .leaflet-tile-pane{filter:brightness(.78) contrast(1.05) saturate(.85)}';
 
   function build() {
     if (box) return;
@@ -62,17 +62,17 @@
     box = document.createElement('div'); box.className = 'lnv'; box.setAttribute('data-lnav', '1');
     box.innerHTML =
       '<i class="ov show" data-lnav-mark style="display:none!important"></i>' +
-      '<div class="m dk" data-n="map"></div>' +
-      '<div class="tp">' +
-      ' <button class="b" data-n="x" aria-label="رجوع">✕ رجوع</button>' +
-      ' <div class="sb"><div class="sr"><input data-n="q" placeholder="وين رايح؟ اكتب اسم مكان" enterkeyhint="search"><button class="b p" data-n="go" style="border-radius:0;box-shadow:none">بحث</button></div><div class="rs" data-n="rs"></div></div>' +
-      ' <button class="b" data-n="cfg" aria-label="إعدادات الخريطة">⚙</button>' +
+      '<div class="lv-m lv-dk" data-n="map"></div>' +
+      '<div class="lv-tp">' +
+      ' <button class="lv-b" data-n="x" aria-label="رجوع">✕ رجوع</button>' +
+      ' <div class="lv-sb"><div class="lv-sr"><input data-n="q" placeholder="وين رايح؟ اكتب اسم مكان" enterkeyhint="search"><button class="lv-b lv-p" data-n="go" style="border-radius:0;box-shadow:none">بحث</button></div><div class="lv-rs" data-n="rs"></div></div>' +
+      ' <button class="lv-b" data-n="cfg" aria-label="إعدادات الخريطة">⚙</button>' +
       '</div>' +
-      '<div class="set" data-n="set"><div>زر الخرائط في الواجهة يفتح:</div><div class="r"><button data-mode="in">خريطة لانشراتي</button><button data-mode="ext">قوقل ماب أو ويز</button></div></div>' +
-      '<div class="sd"><button class="b" data-n="zi" aria-label="تكبير">＋</button><button class="b" data-n="zo" aria-label="تصغير">－</button><button class="b" data-n="me" aria-label="موقعي">◎ موقعي</button></div>' +
-      '<div class="msg" data-n="msg" style="display:none"></div><div class="st" data-n="st"></div>' +
-      '<div class="bt" data-n="bt"><div class="i"><div class="d" data-n="dn"></div><div class="v" data-n="dv"></div><div class="nx" data-n="nx"></div></div>' +
-      ' <div class="k"><button class="b g" data-n="start">▶ ابدأ</button><button class="b" data-n="gm">قوقل ماب</button><button class="b" data-n="wz">ويز</button><button class="b" data-n="cl">إلغاء</button></div></div>';
+      '<div class="lv-set" data-n="set"><div>زر الخرائط في الواجهة يفتح:</div><div class="lv-r"><button data-mode="in">خريطة لانشراتي</button><button data-mode="ext">قوقل ماب أو ويز</button></div></div>' +
+      '<div class="lv-sd"><button class="lv-b" data-n="zi" aria-label="تكبير">＋</button><button class="lv-b" data-n="zo" aria-label="تصغير">－</button><button class="lv-b" data-n="me" aria-label="موقعي">◎ موقعي</button></div>' +
+      '<div class="lv-msg" data-n="msg" style="display:none"></div><div class="lv-st" data-n="st"></div>' +
+      '<div class="lv-bt" data-n="bt"><div class="lv-i"><div class="lv-d" data-n="dn"></div><div class="lv-v" data-n="dv"></div><div class="lv-nx" data-n="nx"></div></div>' +
+      ' <div class="lv-k"><button class="lv-b lv-g" data-n="start">▶ ابدأ</button><button class="lv-b" data-n="gm">قوقل ماب</button><button class="lv-b" data-n="wz">ويز</button><button class="lv-b" data-n="cl">إلغاء</button></div></div>';
     document.body.appendChild(box);
     ['touchstart', 'touchmove', 'touchend', 'mousedown', 'mousemove', 'mouseup', 'click', 'wheel', 'contextmenu', 'keydown'].forEach(function (ev) {
       box.addEventListener(ev, function (e) { e.stopPropagation(); }, { passive: ev !== 'contextmenu' && ev !== 'wheel' });
@@ -80,7 +80,7 @@
     $('x').onclick = close;
     $('go').onclick = function () { search($('q').value); };
     $('q').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); search($('q').value); } });
-    $('me').onclick = function () { follow = true; $('me').classList.add('on'); if (fix) map.setView(fix, Math.max(map.getZoom(), 16)); else waitMsg(); };
+    $('me').onclick = function () { follow = true; $('me').classList.add('lv-on'); if (fix) map.setView(fix, Math.max(map.getZoom(), 16)); else waitMsg(); };
     $('zi').onclick = function () { map && map.zoomIn(); };
     $('zo').onclick = function () { map && map.zoomOut(); };
     $('cfg').onclick = function () { var e = $('set'); e.style.display = e.style.display === 'block' ? 'none' : 'block'; paintMode(); };
@@ -92,9 +92,9 @@
     addEventListener('online', function () { if (!on()) return; toast('رجع الإنترنت'); if (map) map.eachLayer(function (l) { if (l.redraw) l.redraw(); }); if (dest && !route) getRoute(true); });
     addEventListener('offline', function () { if (on()) toast('ما فيه إنترنت: الخريطة والبحث يحتاجون نت'); });
   }
-  function paintMode() { var m = mode(); box.querySelectorAll('[data-mode]').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-mode') === m); }); }
+  function paintMode() { var m = mode(); box.querySelectorAll('[data-mode]').forEach(function (b) { b.classList.toggle('lv-on', b.getAttribute('data-mode') === m); }); }
   function mode() { return g('Mode', 'in'); }
-  function on() { return box && box.classList.contains('on'); }
+  function on() { return box && box.classList.contains('lv-on'); }
 
   function initMap() {
     if (map) return;
@@ -105,9 +105,9 @@
     tl.on('tileerror', function () { tileFail++; if (tileFail >= 4 && tileOk === 0) toast(navigator.onLine === false ? 'ما فيه إنترنت: الخريطة ما تحمّلت' : 'الخريطة ما تحمّلت، تأكد من الإنترنت'); });
     tl.on('tileload', function () { tileOk++; });
     tl.addTo(map);
-    map.on('dragstart', function () { follow = false; $('me').classList.remove('on'); });
+    map.on('dragstart', function () { follow = false; $('me').classList.remove('lv-on'); });
     map.on('contextmenu', function (e) { setDest({ lat: e.latlng.lat, lng: e.latlng.lng, n: 'النقطة اللي اخترتها' }); });
-    meIco = L.divIcon({ className: '', iconSize: [0, 0], html: '<svg class="me" viewBox="-22 -22 44 44"><circle r="20" fill="#5aa8ff" opacity=".25"/><circle r="9" fill="#2f7bff" stroke="#fff" stroke-width="3" data-dot/><path data-arr d="M0 -15 L9 9 L0 4 L-9 9Z" fill="#fff" stroke="#2f7bff" stroke-width="2" stroke-linejoin="round" style="display:none"/></svg>' });
+    meIco = L.divIcon({ className: '', iconSize: [0, 0], html: '<svg class="lv-me" viewBox="-22 -22 44 44"><circle r="20" fill="#5aa8ff" opacity=".25"/><circle r="9" fill="#2f7bff" stroke="#fff" stroke-width="3" data-dot/><path data-arr d="M0 -15 L9 9 L0 4 L-9 9Z" fill="#fff" stroke="#2f7bff" stroke-width="2" stroke-linejoin="round" style="display:none"/></svg>' });
   }
 
   function waitMsg() { status(navigator.onLine === false ? 'ما فيه إنترنت، والموقع ننتظره من GPS…' : 'ننتظر موقعك من GPS…'); }
@@ -183,14 +183,14 @@
     dest = d; route = null; navOn = false; s('Dest', d);
     if (destM) destM.setLatLng([d.lat, d.lng]); else destM = L.marker([d.lat, d.lng], { keyboard: false }).addTo(map);
     if (line) { map.removeLayer(line); line = null; }
-    follow = false; $('me').classList.remove('on');
+    follow = false; $('me').classList.remove('lv-on');
     map.setView([d.lat, d.lng], Math.max(map.getZoom(), 14));
     paintPanel(); getRoute(true);
   }
   function clearDest() {
     dest = null; route = null; navOn = false; s('Dest', null);
     if (destM) { map.removeLayer(destM); destM = null; } if (line) { map.removeLayer(line); line = null; }
-    paintPanel(); follow = true; $('me').classList.add('on'); if (fix) map.setView(fix, 16);
+    paintPanel(); follow = true; $('me').classList.add('lv-on'); if (fix) map.setView(fix, 16);
   }
   function getRoute(fit, i) {
     if (!dest) return;
@@ -269,7 +269,7 @@
 
   function open(q) {
     build();
-    box.classList.add('on'); box.querySelector('[data-lnav-mark]').className = 'ov show';
+    box.classList.add('lv-on'); box.querySelector('[data-lnav-mark]').className = 'ov show';
     load(function () {
       initMap();
       setTimeout(function () { map.invalidateSize(); }, 60);
@@ -279,13 +279,13 @@
       else if (q && typeof q === 'string') { $('q').value = q; search(q); }
       else if (d && !dest) setDest(d);
       else if (fix) { follow = true; map.setView(fix, 16); }
-      $('me').classList.toggle('on', follow);
+      $('me').classList.toggle('lv-on', follow);
       if (navigator.onLine === false) toast('ما فيه إنترنت: الخريطة تحتاج نت');
     });
   }
   function close() {
     if (!box) return;
-    box.classList.remove('on'); box.querySelector('[data-lnav-mark]').className = ''; $('rs').style.display = 'none'; $('set').style.display = 'none';
+    box.classList.remove('lv-on'); box.querySelector('[data-lnav-mark]').className = ''; $('rs').style.display = 'none'; $('set').style.display = 'none';
     if (!navOn) stopGps();
   }
   addEventListener('pagehide', stopGps);
