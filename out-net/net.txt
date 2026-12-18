@@ -1,0 +1,25 @@
+osm_wv_ref | 200 image/png 33298 | https://tile.openstreetmap.org/15/20632/14061.png
+osm_wv_noref | 200 image/png 6725 | https://tile.openstreetmap.org/15/20632/14061.png
+osm_curl | 200 image/png 6725 | https://tile.openstreetmap.org/15/20632/14061.png
+osm_de | 200 image/png 31668 | https://tile.openstreetmap.de/15/20632/14061.png
+osm_fr_hot | 200 image/png 33604 | https://a.tile.openstreetmap.fr/hot/15/20632/14061.png
+carto | 200 image/png 2049 | https://a.basemaps.cartocdn.com/rastertiles/voyager/15/20632/14061.png
+carto_dark | 200 image/png 2513 | https://a.basemaps.cartocdn.com/dark_all/15/20632/14061.png
+esri | 200 image/jpeg 42660 | https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/15/14061/20632
+nominatim | 200 application/json; charset=utf-8 937 | https://nominatim.openstreetmap.org/search?format=jsonv2&limit=2&accept-language=ar&q=%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6
+photon | 200 application/json 727 | https://photon.komoot.io/api/?q=riyadh&limit=2
+osrm | 200 application/json; charset=UTF-8 617 | https://router.project-osrm.org/route/v1/driving/46.6753,24.7136;46.75,24.80?overview=false
+osrm_de | 200 application/json; charset=UTF-8 617 | https://routing.openstreetmap.de/routed-car/route/v1/driving/46.6753,24.7136;46.75,24.80?overview=false
+out-net/carto.bin: PNG image data, 256 x 256, 4-bit colormap, non-interlaced
+out-net/carto_dark.bin: PNG image data, 256 x 256, 4-bit colormap, non-interlaced
+out-net/esri.bin: JPEG image data, JFIF standard 1.01, resolution (DPI), density 96x96, segment length 16, baseline, precision 8, 256x256, components 3
+out-net/nominatim.bin: JSON text data
+out-net/osm_curl.bin: PNG image data, 256 x 256, 8-bit colormap, non-interlaced
+out-net/osm_de.bin: PNG image data, 256 x 256, 8-bit colormap, non-interlaced
+out-net/osm_fr_hot.bin: PNG image data, 256 x 256, 8-bit colormap, non-interlaced
+out-net/osm_wv_noref.bin: PNG image data, 256 x 256, 8-bit colormap, non-interlaced
+out-net/osm_wv_ref.bin: PNG image data, 256 x 256, 8-bit colormap, non-interlaced
+out-net/osrm.bin: JSON text data
+out-net/osrm_de.bin: JSON text data
+out-net/photon.bin: JSON text data
+[{"place_id":47243012,"licence":"Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright","osm_type":"node","osm_id":315358390,"lat":"24.6389160","lon":"46.7160104","category":"place","type":"city","place_rank":15,"importance":0.6771953344627474,"addresstype":"city","name":"الرياض","display_name":"الرياض, محافظة الرياض, منطقة الرياض, 12643, السعودية","boundingbox":["24.4789160","24.7989160","46.5560104","46.8760104"]},{"place_id":45181298,"licence":"Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright","osm_type":"rela

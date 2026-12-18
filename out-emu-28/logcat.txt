@@ -1,0 +1,92 @@
+12-18 13:54:50.656  1737  1737 D AndroidRuntime: >>>>>> START com.android.internal.os.ZygoteInit uid 0 <<<<<<
+12-18 13:54:50.902  1738  1738 D AndroidRuntime: >>>>>> START com.android.internal.os.ZygoteInit uid 0 <<<<<<
+12-18 13:54:53.029  1897  1897 I PackageManager: /system/app/WebViewStub changed; collecting certs
+12-18 13:54:53.236  1897  1897 I SystemServer: StartWebViewUpdateService
+12-18 13:54:53.236  1897  1897 I SystemServiceManager: Starting com.android.server.webkit.WebViewUpdateService
+12-18 13:54:53.238  1897  1897 D SystemServerTiming: StartWebViewUpdateService took to complete: 2ms
+12-18 13:55:13.746  1897  1910 D SystemServerInitThreadPool: Started executing WebViewFactoryPreparation
+12-18 13:55:13.746  1897  1910 I SystemServer: WebViewFactoryPreparation
+12-18 13:55:13.760  1897  1910 D WebViewLibraryLoader: Setting new address space to 141300560
+12-18 13:55:13.765  1897  1910 D SystemServerTimingAsync: WebViewFactoryPreparation took to complete: 19ms
+12-18 13:55:13.765  1897  1910 D SystemServerInitThreadPool: Finished executing WebViewFactoryPreparation
+12-18 13:55:13.879  2130  2130 I WebViewZygoteInit: Starting WebViewZygoteInit
+12-18 13:55:13.879  2130  2130 I WebViewZygoteInit: --zygote-socket=com.android.internal.os.WebViewZygoteInit/19fe35a9-47c3-44d5-bdbd-76e68a5f1741
+12-18 13:55:13.904  1897  1914 I ActivityManager: Start proc 2149:WebViewLoader-x86/1037 [android.webkit.WebViewLibraryLoader$RelroFileCreator] for 
+12-18 13:55:13.919  2149  2149 W WebViewLoader-: Unexpected CPU variant for X86 using defaults: x86_64
+12-18 13:55:13.920  2155  2155 W WebViewLoader-: Unexpected CPU variant for X86 using defaults: x86_64
+12-18 13:55:13.942  1897  1909 I ActivityManager: Start proc 2155:WebViewLoader-x86_64/1037 [android.webkit.WebViewLibraryLoader$RelroFileCreator] for 
+12-18 13:55:13.944  2155  2155 V WebViewLibraryLoader: RelroFileCreator (64bit = true), lib: /system/app/Chrome/Chrome.apk!/lib/x86_64/libmonochrome.so
+12-18 13:55:13.947  2149  2149 V WebViewLibraryLoader: RelroFileCreator (64bit = false), lib: /system/app/Chrome/Chrome.apk!/lib/x86/libmonochrome.so
+12-18 13:55:13.972  2149  2149 I WebViewLoader-: System.exit called, status: 0
+12-18 13:55:13.972  2149  2149 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-18 13:55:13.985  2155  2155 I WebViewLoader-: System.exit called, status: 0
+12-18 13:55:13.985  2155  2155 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-18 13:55:13.989  1897  2108 I ActivityManager: Process WebViewLoader-x86_64 (pid 2155) has died: psvc PER 
+12-18 13:55:13.991  1897  1908 I ActivityManager: Process WebViewLoader-x86 (pid 2149) has died: psvc PER 
+12-18 13:55:14.155  1897  1897 V SettingsProvider: Notifying for 0: content://settings/global/webview_provider
+12-18 13:55:14.871  1897  2079 I Zygote  : Process: zygote socket ABSTRACT/com.android.internal.os.WebViewZygoteInit/19fe35a9-47c3-44d5-bdbd-76e68a5f1741 opened, supported ABIS: x86_64,x86
+12-18 13:55:14.871  1897  2079 D WebViewZygote: Preloading package /system/app/Chrome/Chrome.apk /system/app/Chrome/lib/x86:/system/app/Chrome/Chrome.apk!/lib/x86
+12-18 13:55:14.881  1897  2079 I Zygote  : Process: zygote socket ABSTRACT/com.android.internal.os.WebViewZygoteInit/19fe35a9-47c3-44d5-bdbd-76e68a5f1741 opened, supported ABIS: x86_64,x86
+12-18 13:55:14.891  2130  2130 I WebViewZygoteInit: Beginning package preload
+12-18 13:55:14.892  2130  2130 I webview_zygote: The ClassLoaderContext is a special shared library.
+12-18 13:55:14.933  2130  2130 I WebViewZygoteInit: Package preload done
+12-18 13:55:17.609  2739  2739 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-18 13:55:18.297  2739  2739 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-18 13:55:18.892  2739  2739 D AndroidRuntime: Shutting down VM
+12-18 13:55:22.389  1897  1925 V BackupManagerService: restoreAtInstall pkg=sa.abunawaf.lanshrati token=1 restoreSet=0
+12-18 13:55:22.525  2064  3068 W GCM     : Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:sa.abunawaf.lanshrati flg=0x4000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+12-18 13:55:22.530  2064  3070 W GCM     : Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:sa.abunawaf.lanshrati flg=0x4000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+12-18 13:55:22.543  2193  2193 D ImsResolver: maybeAddedImsService, packageName: sa.abunawaf.lanshrati
+12-18 13:55:22.740  2410  2487 I ChromeSync: [Sync,SyncIntentOperation] Handling the intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:sa.abunawaf.lanshrati flg=0x4000010 cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+12-18 13:55:22.763  2410  3093 I FontLog : Package sa.abunawaf.lanshrati has no metadata [CONTEXT service_id=132 ]
+12-18 13:55:22.842  2410  2487 I ChromeSync: [Persistence,AffiliationManager] One of affiliation or grouping data for android://UefZqw8nb0sEbuCMRUzkTepJxSj6gsoYoDm3JAUjr26ROEru941qMfM9VlmQ6wP7MCv6RXwp66ASHC0nAmOukA==@sa.abunawaf.lanshrati/ was not found. Marking affiliation data as stale...
+12-18 13:55:23.279  3332  3332 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-18 13:55:23.521  3332  3332 D AndroidRuntime: Calling main entry com.android.commands.monkey.Monkey
+12-18 13:55:23.522  3332  3332 W Monkey  : args: [-p, sa.abunawaf.lanshrati, -c, android.intent.category.LAUNCHER, 1]
+12-18 13:55:23.522  3332  3332 W Monkey  :  arg: "sa.abunawaf.lanshrati"
+12-18 13:55:23.522  3332  3332 W Monkey  : data="sa.abunawaf.lanshrati"
+12-18 13:55:23.627  1897  2061 I ActivityManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=sa.abunawaf.lanshrati/sa.abunawaf.shell.MainActivity} from uid 2000
+12-18 13:55:23.661  1897  1914 I ActivityManager: Start proc 3412:sa.abunawaf.lanshrati/u0a86 for activity sa.abunawaf.lanshrati/sa.abunawaf.shell.MainActivity
+12-18 13:55:23.682  3332  3332 I AndroidRuntime: VM exiting with result code 0.
+12-18 13:55:24.031  3412  3412 I WebViewFactory: Loading com.android.chrome version 69.0.3497.100 (code 349710067)
+12-18 13:55:24.096  3412  3442 E cr_VariationsUtils: Failed reading seed file "/data/user/0/sa.abunawaf.lanshrati/app_webview/variations_seed_new": /data/user/0/sa.abunawaf.lanshrati/app_webview/variations_seed_new (No such file or directory)
+12-18 13:55:24.096  3412  3442 E cr_VariationsUtils: Failed reading seed file "/data/user/0/sa.abunawaf.lanshrati/app_webview/variations_seed": /data/user/0/sa.abunawaf.lanshrati/app_webview/variations_seed (No such file or directory)
+12-18 13:55:24.107  3412  3412 I chromium: [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
+12-18 13:55:24.113  1897  1914 I ActivityManager: Start proc 3443:com.android.chrome:webview_service/u0a78 for service com.android.chrome/org.chromium.android_webview.services.VariationsSeedServer
+12-18 13:55:24.156  3443  3443 W webview_servic: Unexpected CPU variant for X86 using defaults: x86_64
+12-18 13:55:24.158  3412  3412 I cr_BrowserStartup: Initializing chromium process, singleProcess=false
+12-18 13:55:24.159  1897  1914 I ActivityManager: Start proc 3449:com.android.chrome:sandboxed_process0/u0i0 for webview_service sa.abunawaf.lanshrati/org.chromium.content.app.SandboxedProcessService0
+12-18 13:55:24.305  3443  3443 I webview_servic: The ClassLoaderContext is a special shared library.
+12-18 13:55:24.505  3449  3509 I chromium: [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
+12-18 13:55:24.632  3443  3512 E cr_VariationsUtils: Failed reading seed file "/data/user/0/com.android.chrome/app_webview/variations_seed": /data/user/0/com.android.chrome/app_webview/variations_seed (No such file or directory)
+12-18 13:55:24.645  1897  1920 I ActivityManager: Displayed sa.abunawaf.lanshrati/sa.abunawaf.shell.MainActivity: +996ms
+12-18 13:55:24.683  1736  1762 W SurfaceFlinger: Attempting to set client state on removed layer: Splash Screen sa.abunawaf.lanshrati#0
+12-18 13:55:24.683  1736  1762 W SurfaceFlinger: Attempting to destroy on removed layer: Splash Screen sa.abunawaf.lanshrati#0
+12-18 13:55:24.726  3412  3439 W cr_CrashFileManager: /data/user/0/sa.abunawaf.lanshrati/cache/WebView/Crash Reports does not exist or is not a directory
+12-18 13:55:25.482  1736  1736 D SurfaceFlinger: duplicate layer name: changing sa.abunawaf.lanshrati/sa.abunawaf.shell.MainActivity to sa.abunawaf.lanshrati/sa.abunawaf.shell.MainActivity#1
+12-18 13:55:29.561  3412  3412 I chromium: [INFO:CONSOLE(0)] "Unrecognized Content-Security-Policy directive 'require-trusted-types-for'.
+12-18 13:55:29.561  3412  3412 I chromium: ", source: https://m.youtube.com/ (0)
+12-18 13:55:29.562  3412  3412 I chromium: [INFO:CONSOLE(1)] "The key "" is not recognized and ignored.", source: https://m.youtube.com/ (1)
+12-18 13:55:34.462  3412  4026 D ProfileInstaller: Installing profile for sa.abunawaf.lanshrati
+12-18 13:55:34.656  1897  2630 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:sa.abunawaf.lanshrati flg=0x4000010 (has extras) } to com.android.musicfx/.Compatibility$Receiver
+12-18 13:55:34.656  1897  1912 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:sa.abunawaf.lanshrati flg=0x4000010 (has extras) } to com.google.android.gms/.games.chimera.GamesSystemBroadcastReceiverProxy
+12-18 13:55:34.656  1897  1912 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:sa.abunawaf.lanshrati flg=0x4000010 (has extras) } to com.google.android.gms/.gass.chimera.PackageChangeBroadcastReceiver
+12-18 13:55:34.656  1897  1912 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:sa.abunawaf.lanshrati flg=0x4000010 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-18 13:55:34.657  1897  1912 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:sa.abunawaf.lanshrati flg=0x4000010 (has extras) } to com.google.android.googlequicksearchbox/com.google.android.apps.gsa.googlequicksearchbox.GelStubAppWatcher
+12-18 13:55:34.657  1897  1912 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:sa.abunawaf.lanshrati flg=0x4000010 (has extras) } to com.google.android.ims/.receivers.RcsAutoStartReceiver
+12-18 13:55:35.244  3412  3412 I chromium: [INFO:CONSOLE(0)] "Refused to display 'https://accounts.google.com/v3/signin/identifier?continue=https://m.youtube.com/signin?action_handle_signin%3Dtrue%26app%3Dm%26hl%3Den%26next%3D%252Fsignin_passive%26feature%3Dmobile_passive%26noapp%3D1&hl=en&ltmpl=mobile&passive=true&service=youtube&uilel=3&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S1058368423:1797602135687707' in a frame because it set 'X-Frame-Options' to 'deny'.", source: https://m.youtube.com/ (0)
+12-18 13:55:36.198  3412  3412 I chromium: [INFO:CONSOLE(0)] "Unrecognized Content-Security-Policy directive 'require-trusted-types-for'.
+12-18 13:55:36.198  3412  3412 I chromium: ", source: data:, (0)
+12-18 13:55:36.680  3412  3412 I chromium: [INFO:CONSOLE(1)] "'webkitURL' is deprecated. Please use 'URL' instead.", source:  (1)
+12-18 13:55:36.872  3412  3412 E chromium: [ERROR:web_contents_delegate.cc(175)] WebContentsDelegate::CheckMediaAccessPermission: Not supported.
+12-18 13:55:36.872  3412  3412 E chromium: [ERROR:web_contents_delegate.cc(175)] WebContentsDelegate::CheckMediaAccessPermission: Not supported.
+12-18 13:55:39.509  3412  3412 I chromium: [INFO:CONSOLE(0)] "The resource https://i.ytimg.com/generate_204 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.", source:  (0)
+12-18 13:55:41.359  1897  1914 I ActivityManager: Start proc 4387:com.android.chrome/u0a78 for service com.android.chrome/org.chromium.chrome.browser.customtabs.CustomTabsConnectionService
+12-18 13:55:41.581  2064  2989 I aopq    : Scheduling Phenotype for a PhenotypeSyncImmediately(6, org.chromium.net.cronet) one off with window [1, 2] in seconds [CONTEXT service_id=51 ]
+12-18 13:55:42.255  1897  3162 I ActivityManager: Killing 3443:com.android.chrome:webview_service/u0a78 (adj 906): empty #17
+12-18 13:56:24.681  1897  5383 I PackageManager.DexOptimizer: Running dexopt (dexoptNeeded=1) on: /data/app/sa.abunawaf.lanshrati-A4_tZCjoLyeuD-9H5bQE_A==/base.apk pkg=sa.abunawaf.lanshrati isa=x86_64 dexoptFlags=boot_complete,debuggable,public,enable_hidden_api_checks targetFilter=verify oatDir=/data/app/sa.abunawaf.lanshrati-A4_tZCjoLyeuD-9H5bQE_A==/oat classLoaderContext=PCL[]
+12-18 13:56:24.681  1742  1957 V installed: DexInv: --- BEGIN '/data/app/sa.abunawaf.lanshrati-A4_tZCjoLyeuD-9H5bQE_A==/base.apk' ---
+12-18 13:56:24.687  5476  5476 I dex2oat : /system/bin/dex2oat --input-vdex-fd=-1 --output-vdex-fd=10 --compiler-filter=verify --debuggable --classpath-dir=/data/app/sa.abunawaf.lanshrati-A4_tZCjoLyeuD-9H5bQE_A== --class-loader-context=PCL[] --generate-mini-debug-info --compact-dex-level=none --compilation-reason=boot
+12-18 13:56:25.361  1742  1957 V installed: DexInv: --- END '/data/app/sa.abunawaf.lanshrati-A4_tZCjoLyeuD-9H5bQE_A==/base.apk' (success) ---
+12-18 13:56:25.372  1897  5383 I BackgroundDexOptService: Pinning optimized code {com.google.android.gms, sa.abunawaf.lanshrati}
+12-18 13:56:40.327  3412  3412 I chromium: [INFO:CONSOLE(0)] "[Report Only] Refused to load the image 'android-webview-video-poster:default_video_poster/3071910129037835252' because it violates the following Content Security Policy directive: "img-src https://youtube.com https://*.youtube.com https://youtu.be https://www.youtubekids.com https://www.youtube-nocookie.com https://www.youtubeeducation.com https://*.ytimg.com https://*.ggpht.com https://gstatic.com https://*.gstatic.com https://lh3.google.com https://lh4.google.com https://lh5.google.com https://lh6.google.com https://lh7-eu.google.com https://lh7-qw.google.com https://lh7-rt.google.com https://lh7-us.google.com https://lh3.googleusercontent.com https://lh4.googleusercontent.com https://lh5.googleusercontent.com https://lh6.googleusercontent.com https://lh7-eu.googleusercontent.com https://lh7-qw.googleusercontent.com https://lh7-rt.googleusercontent.com https://lh7-us.googleusercontent.com https://play-lh.googleusercontent.com https://yt3.googleusercontent.com https://yt4.googleusercontent.com https://*.playables.usercontent.goog https://*.allownetworkplayables.usercontent.goog https://*.h5games.usercontent.goog https://donate.static.usercontent.goog https://www.googleadservices.com https://*.doubleclick.net https://*.googlesyndication.com https://*.2mdn.net https://*.googlevideo.com https://www.googletagmanager.com https://video.google.com https://youtube.googleapis.com https://inputtools.google.com https://translate.google.com https://translate.googleapis.com https://clients1.google.com https://accounts.google.com blob: https://www.google.ad https://www.google.ae https://www.google.al https://www.google.am https://www.google.as https://www.google.at https://www.google.az https://www.google.ba https://www.google.be https://www.google.bf https://www.google.bg https://www.google.bi https://www.google.bj https://www.google.bs https://www.google.bt https://www.google.by https://www.google.ca https://www.google.cd https://www.google.cf https://www.google.cg https://www.google.ch https://www.google.ci https://www.google.cl https://www.google.cm https://www.google.cn https://www.google.co.ao https://www.google.co.bw https://www.google.co.ck https://www.google.co.cr https://www.google.co.id https://www.google.co.il https://www.google.co.im https://www.google.co.in https://www.google.co.je https://www.google.co.jp https://www.google.co.ke https://www.google.co.kr https://www.google.co.ls https://www.google.co.ma https://www.google.co.mz https://www.google.co.nz https://www.google.co.th https://www.google.co.tz https://www.google.co.ug https://www.google.co.uk https://www.google.co.uz https://www.google.co.ve https://www.google.co.vi https://www.google.co.za https://www.google.co.zm https://www.google.co.zw https://www.google.com https://www.google.com.af https://www.google.com.ag https://www.google.com.ai https://www.google.com.ar https://www.google.com.au https://www.google.com.bd https://www.google.com.bh https://www.google.com.bn https://www.google.com.bo https://www.google.com.br https://www.google.com.bz https://www.google.com.cn https://www.google.com.co https://www.google.com.cu https://www.google.com.cy https://www.google.com.do https://www.google.com.ec https://www.google.com.eg https://www.google.com.et https://www.google.com.fj https://www.google.com.gh https://www.google.com.gi https://www.google.com.gt https://www.google.com.hk https://www.google.com.jm https://www.google.com.kh https://www.google.com.kw https://www.google.com.lb https://www.google.com.ly https://www.google.com.mm https://www.google.com.mt https://www.google.com.mx https://www.google.com.my https://www.google.com.na https://www.google.com.ng https://www.google.com.ni https://www.google.com.np https://www.google.com.om https://www.google.com.pa https://www.google.com.pe https://www.google.com.pg https://www.google.com.ph https://www.google.com.pk https://www.google.com.pr https://www.google.com.py https://www.google.com.qa https://www.google.com.sa https://www.google.com.sb https://www.googl
