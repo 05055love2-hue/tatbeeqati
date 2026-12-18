@@ -420,6 +420,8 @@ html.lite .lpBlob{will-change:auto}
  <!-- السيارة والقيادة -->
  <section class="sp" data-p="car">
   <div class="it"><p class="l">🎤 الأوامر الصوتية (زر المايك على الشاشة)</p><div class="row" id="voiceRow"></div><div class="sNote">اضغط المايك وقل مثلاً: ودّني البيت، أقرب بنزينة، التالي، قصّر الصوت، متى الصلاة. وأول مرة قل «احفظ البيت» وأنت عند بيتك.</div></div>
+  <div class="it"><p class="l">🗺️ زر الخرائط يفتح</p><div class="row" id="lnNavRow"></div></div>
+  <div class="it"><p class="l">🔵 زر البلوتوث يفتح</p><div class="row" id="lnBtRow"></div><div class="sNote">لوحة لانشراتي تعرض صوت جوالك واسم الأغنية والأجهزة المقترنة والمتصلة.</div></div>
   <div class="it"><p class="l">حد السرعة (للتنبيه)</p><div class="row" id="limRow"></div></div>
   <div class="it"><p class="l">⏱️ عداد السرعة على الشاشة</p><div class="row" id="mzSpdRow"></div></div>
   <div class="it"><p class="l">🔔 صوت إذا تعدّيت حد السرعة</p><div class="row" id="mzBeepRow"></div></div>
@@ -1280,7 +1282,7 @@ function act(k){
     case 'music':if(!openPkgs(KNOWN.music)&&APP)Android.openIntent('intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.APP_MUSIC;end')||toast('ما لقيت تطبيق موسيقى');break;
     case 'apps':openApps(null);break;
     case 'recent':window.lnRecents?lnRecents():toast('حدّث لانشراتي');break;
-    case 'bt':if(!APP){toast('يشتغل في السيارة');break}btFind(k=>{if(k&&Android.openApp(k)){st.set('btPkg',k);return}Android.openSettings('android.settings.BLUETOOTH_SETTINGS')});break;
+    case 'bt':if(window.LBT&&LBT.take(()=>act('bt')))break;if(!APP){toast('يشتغل في السيارة');break}btFind(k=>{if(k&&Android.openApp(k)){st.set('btPkg',k);return}Android.openSettings('android.settings.BLUETOOTH_SETTINGS')});break;
     case 'wifi':wifiToggle();break;
   }
 }
@@ -1440,6 +1442,8 @@ function openSet(){ytAppRowDraw();try{window.MZ_drawSet&&MZ_drawSet(rowOpts)}cat
   $('zVal').onclick=()=>{LS_set('zoom','auto');zs()};
   $('edBtn').onclick=edStart;
   rowOpts('adRow',[['0','مطفي'],['1','شغّال']],(window.X&&X.getPref)?(X.getPref('adskip')||'0'):'0',v=>{if(window.X&&X.setPref){X.setPref('adskip',v);toast(v==="1"?"تم ✅ يشتغل من المقطع الجاي":"تم إطفاؤه")}else toast('يشتغل في السيارة')});
+  rowOpts('lnNavRow',[['in','خريطة لانشراتي'],['ext','قوقل ماب أو ويز']],st.get('navMode','in'),v=>st.set('navMode',v));
+  rowOpts('lnBtRow',[['in','لوحة لانشراتي'],['ext','برنامج البلوتوث']],st.get('btMode','in'),v=>st.set('btMode',v));
   rowOpts('flipRow',[[false,'مكانه الأصلي'],[true,'بدّل الجهة']],st.get('flip',false),v=>{st.set('flip',v);layoutApply()});
   rowOpts('ytwRow',[['s','صغير'],['m','وسط'],['l','كبير']],st.get('ytw','m'),v=>{st.set('ytw',v);layoutApply()});
   rowOpts('czRow',[['s','صغيرة'],['m','وسط'],['l','كبيرة']],st.get('cz','m'),v=>{st.set('cz',v);layoutApply()});

@@ -92,6 +92,7 @@
     if (k === 'apps') return drawer();
     if (k === 'recent') return recents();
     if (k === 'bt') {
+      if (window.LBT && LBT.take(function () { run('bt'); })) return;
       var p = ls('btPkg', '');
       if (!p) { var best = apps().filter(function (a) { return /بلوتوث|bluetooth|\bbt\b|蓝牙/i.test(a.n) || /bt.?music|btmusic|bluetooth|\.bt\b|\.bt\./i.test(a.pkg); })[0]; if (best) p = best.pkg; }
       if (p && Android.openApp(p)) { lsSet('btPkg', p); return; }

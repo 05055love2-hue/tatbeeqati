@@ -38,6 +38,8 @@ public class Extra {
         w.addJavascriptInterface(new Js(a), "RUN");
         try { Gps.attach(a, w); } catch (Throwable ignored) {}
         try { Voice.attach(a, w); } catch (Throwable ignored) {}
+        // أجهزة البلوتوث الحقيقية (المقترنة والمتصلة) للوحة البلوتوث
+        try { BtDev.attach(a, w); } catch (Throwable ignored) {}
         // التحديث التلقائي: كل ربع ساعة، وبدون ضغطة إذا الأندرويد يسمح
         try { Upd.attach(a, w); } catch (Throwable ignored) {}
         // قراءات «فحص سيارتي» توصل هنا وتطلع في مربع الواجهة

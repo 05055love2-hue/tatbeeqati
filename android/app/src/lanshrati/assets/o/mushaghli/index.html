@@ -649,6 +649,7 @@ function qApp(k){let c=null;try{c=JSON.parse(store.get('q_'+k,'null'))}catch(e){
   const L=apps();if(c&&L.some(a=>a.pkg===c.pkg))return c;
   const f=QFIND[k];return L.find(a=>f.pk.includes(a.pkg))||L.find(a=>f.w.some(w=>(a.n+' '+a.pkg).toLowerCase().includes(w)))||null}
 function quick(k){
+  if(k==='bt'&&window.LBT&&LBT.take(()=>quick(k)))return;
   const a=qApp(k);
   if(NATIVE){
     if(a&&Native.open(a.pkg)){toast('يفتح '+a.n+'…');return}

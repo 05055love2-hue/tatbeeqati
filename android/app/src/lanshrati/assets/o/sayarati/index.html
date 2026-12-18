@@ -1466,6 +1466,7 @@ function devStatus(){
 if(navigator.getBattery&&!(window.Native&&Native.status)){navigator.getBattery().then(b=>{const u=()=>setBat(Math.round(b.level*100),b.charging);u();b.addEventListener('levelchange',u);b.addEventListener('chargingchange',u)}).catch(()=>{})}
 const SYS={bt:'android.settings.BLUETOOTH_SETTINGS',wifi:'android.settings.WIFI_SETTINGS',sound:'android.settings.SOUND_SETTINGS',display:'android.settings.DISPLAY_SETTINGS',loc:'android.settings.LOCATION_SOURCE_SETTINGS',apps:'android.settings.APPLICATION_SETTINGS',home:'android.settings.HOME_SETTINGS',all:'android.settings.SETTINGS'};
 function sysOpen(k){
+  if(k==='bt'&&window.LBT&&LBT.take(()=>sysOpen(k)))return;
   if(window.Native&&Native.openAction){ if(!Native.openAction(SYS[k])&&!Native.openAction(SYS.all)) toast('الشاشة ما تدعم هذا الاختصار'); }
   else toast('هذا الاختصار يشتغل داخل التطبيق على الشاشة');
 }

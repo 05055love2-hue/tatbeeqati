@@ -437,7 +437,7 @@ function act(k){
   if(k==='yt'){openYt();return}
   if(k==='nav'){if(window.LNAV&&LNAV.take())return;if(openPkg('com.google.android.apps.maps')||openPkg('com.waze'))return;openFind(/map|خرائط|waze|navi/i,'الخرائط');return}
   if(k==='music'||k==='phone'){if(openPkg('com.hzbhd.bluetooth'))return;openFind(k==='phone'?/phone|dialer|هاتف|bluetooth|بلوتوث/i:/music|موسيق|bluetooth|بلوتوث|media/i,k==='phone'?'الهاتف':'الموسيقى');return}
-  if(k==='bt'){if(APP){try{if(Android.openSettings('android.settings.BLUETOOTH_SETTINGS'))return}catch(e){}}openPkg('com.hzbhd.bluetooth')||say('البلوتوث ينفتح في شاشة السيارة');return}
+  if(k==='bt'){if(window.LBT&&LBT.take(()=>act('bt')))return;if(APP){try{if(Android.openSettings('android.settings.BLUETOOTH_SETTINGS'))return}catch(e){}}openPkg('com.hzbhd.bluetooth')||say('البلوتوث ينفتح في شاشة السيارة');return}
   if(k==='radio'){openFind(/radio|راديو|fm\b/i,'الراديو');return}
   if(k==='files'){openFind(/file|ملفات|explorer|manager/i,'الملفات');return}
 }

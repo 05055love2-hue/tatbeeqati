@@ -20,7 +20,7 @@
   function sync() {
     if (!open || !window.YTN) return;
     var key = 'off';
-    if (!window.lnMoving && !document.hidden && !(window.LNAV && LNAV.isOpen())) {
+    if (!window.lnMoving && !document.hidden && !(window.LNAV && LNAV.isOpen()) && !(window.LBT && LBT.isOpen())) {
       var r = box.getBoundingClientRect(); if (window.__vr) r = window.__vr(r);
       var v = window.visualViewport, d = (window.devicePixelRatio || 1) * ((v && v.scale) || 1);
       key = [r.left, r.top, r.width, r.height].map(function (n) { return Math.round(n * d) }).join(',');

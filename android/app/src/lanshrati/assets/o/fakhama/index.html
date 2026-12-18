@@ -757,7 +757,7 @@ DEST.forEach(([i,n,q])=>{const b=document.createElement('button');b.className='p
 $('where').onclick=e=>{e.stopPropagation();if(window.LNAV&&LNAV.take())return;const m=findPkg(/com\.google\.android\.apps\.maps/)||findPkg(/waze/);if(m&&NATIVE)openApp(m);else go('geo:0,0?q=')};
 
 /* ===== الهاتف ===== */
-function act(a){return NATIVE&&Native.openAction&&Native.openAction(a)}
+function act(a){if(a==='android.settings.BLUETOOTH_SETTINGS'&&window.LBT&&LBT.take(()=>act(a)))return true;return NATIVE&&Native.openAction&&Native.openAction(a)}
 $('callB').onclick=()=>{const bt=findPkg(/com\.syu\.bt|microntek\.bt|fyt\.bt|btphone/);if(bt&&NATIVE){openApp(bt);return}if(!act('android.intent.action.DIAL'))toast('يفتح الاتصال داخل التطبيق')};
 $('btB').onclick=()=>{if(!act('android.settings.BLUETOOTH_SETTINGS'))toast('يفتح البلوتوث داخل التطبيق')};
 $('waB').onclick=()=>openApp(findPkg(/com\.whatsapp/));

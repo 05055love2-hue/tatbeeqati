@@ -484,7 +484,7 @@ if(!Array.isArray(DOCK)) DOCK=['youtube','bt','radio','maps'];
 function info(x){return typeof x==='string'?CATALOG[x]:x;}
 function iconHTML(a){ if(a.img) return '<img src="'+a.img+'" alt="">'; return a.i?a.i:(a.e||'🔗');}
 function launch(a){
-  if(a.sp==='bt') return go(BT[BT_I]);
+  if(a.sp==='bt'){if(window.LBT&&LBT.take(()=>launch(a)))return;return go(BT[BT_I]);}
   if(a.sp==='radio') return go(pkgIntent(RADIO));
   if(a.sp==='dial') return go('intent:#Intent;action=android.intent.action.DIAL;end');
   if(a.pkg && APP){ if(Android.openApp(a.pkg)) return; if(a.url){openUrl(a.url);return;} toast(a.n+' مو موجود في الجهاز'); return; }
