@@ -56,8 +56,10 @@ class Gps implements LocationListener, Application.ActivityLifecycleCallbacks {
     }
 
     @Override public void onLocationChanged(Location l) {
-        String js = String.format(Locale.US, "window.__gps&&__gps(%f,%f,%f,%s)", l.getLatitude(), l.getLongitude(),
-                l.hasAccuracy() ? l.getAccuracy() : 50f, l.hasSpeed() ? String.format(Locale.US, "%f", l.getSpeed()) : "null");
+        // الخامس: اتجاه السيارة من GPS (للخريطة والبوصلة وهي ماشية)
+        String js = String.format(Locale.US, "window.__gps&&__gps(%f,%f,%f,%s,%s)", l.getLatitude(), l.getLongitude(),
+                l.hasAccuracy() ? l.getAccuracy() : 50f, l.hasSpeed() ? String.format(Locale.US, "%f", l.getSpeed()) : "null",
+                l.hasBearing() ? String.format(Locale.US, "%f", l.getBearing()) : "null");
         try { w.evaluateJavascript(js, null); } catch (Throwable ignored) {}
     }
 

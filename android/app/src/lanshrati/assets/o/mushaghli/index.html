@@ -653,7 +653,7 @@ function quick(k){
   if(NATIVE){
     if(a&&Native.open(a.pkg)){toast('يفتح '+a.n+'…');return}
     if(QACT[k]&&Native.openAction&&Native.openAction(QACT[k])){toast('يفتح '+QN[k]+'…');return}
-    if(k==='maps'){go('geo:0,0?q=');return}
+    if(k==='maps'){if(window.LNAV&&LNAV.take())return;go('geo:0,0?q=');return}
     toast('ما لقيت تطبيق '+QN[k]+'، اضغط مطوّل على الزر واختره');return}
   toast('يفتح '+QN[k]+' داخل التطبيق')}
 document.querySelectorAll('[data-q]').forEach(b=>{let t,long=false;
@@ -1508,7 +1508,7 @@ function runCmd(t){const n=norm(t);
   if(/حاسبه|استهلاك/.test(n)){openTools('fuel');return}
   if(/رد سريع|ارسل موقعي|موقعي/.test(n)){openTools('reply');return}
   let m=n.match(/^(?:ودني|وديني|خذني|روح|وصلني|دلني)(?: علي| الي| ل| لـ)? (.+)$/);
-  if(m){const pl=m[1].replace(/^(علي|الي)\s+/,'');say('أبشر، أوديك '+pl+' 🗺️');go('geo:0,0?q='+encodeURIComponent(pl));return}
+  if(m){const pl=m[1].replace(/^(علي|الي)\s+/,'');say('أبشر، أوديك '+pl+' 🗺️');if(window.LNAV&&LNAV.take(pl))return;go('geo:0,0?q='+encodeURIComponent(pl));return}
   if(/يوتيوب/.test(n)){const q=n.replace(/يوتيوب ميوزك|يوتيوب|افتح|شغل|ابحث|دور|عن|في|على|علي|لي|من/g,' ').trim();
     if(q)ytSearch(q);else if(ymOn()){ymOpen();say('هذا يوتيوب ▶️')}else{if(window.YT&&YT.home)YT.home();if(FULL)$('bFull').click();say('هذا يوتيوب ▶️')}return}
   if(/خرائط|خريطه|ماب|الملاحه/.test(n)){quick('maps');return}
@@ -1727,7 +1727,7 @@ $('toolOv').onclick=e=>{if(e.target.id==='toolOv')$('toolOv').classList.remove('
 <script src="../../ln-dock.js"></script>
 <script src="../../ls.js"></script>
 <script src="../../notes.js"></script>
-<script src="../../mz.js"></script>
+<script src="../../mz.js"></script><script src="../../lnav.js"></script><script src="../../lcmp.js"></script><script src="../../lbt.js"></script>
 <script src="../../ed.js"></script>
 </body>
 </html>

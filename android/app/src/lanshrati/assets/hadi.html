@@ -230,6 +230,7 @@
       <div class="song">الخرائط</div>
       <button class="pick" id="mapG">📍 خرائط قوقل</button>
       <button class="pick" id="mapW">🚗 ويز</button>
+      <button class="pick" id="mapL">🗺️ خريطة لانشراتي</button>
     </div>
     <div class="view" id="musicView" hidden>
       <div class="disc" id="disc"></div>
@@ -582,6 +583,7 @@ setInterval(()=>{const v=$('btView');if(!v||v.hidden||!window.BTM||!BTM.info)ret
   v.querySelector('.song').textContent=i.t||(i.con?'الجوال شابك ✓':'موسيقى البلوتوث');
   v.querySelector('.sub').textContent=i.t?(i.a||'')+(i.p===false?' · موقّف':''):(i.con?'شغّل أغنية من جوالك':'شغّل من جوالك وتحكّم من هنا')},1500);
 $('mapG').onclick=()=>{if(APP&&Android.openApp('com.google.android.apps.maps'))return;openUrl('geo:0,0?q=')};
+$('mapL').onclick=()=>{if(window.LNAV)LNAV.open();else toast('حدّث لانشراتي')};
 $('mapW').onclick=()=>{if(APP&&Android.openApp('com.waze'))return;toast('ويز مو موجود في الجهاز')};
 
 /* ================= مشغل الأغاني ================= */
@@ -640,7 +642,7 @@ applyAll(); tick(); setInterval(tick,1000); drawDock(); drawMyList(); drawCatalo
 <script src="ls.js"></script>
 <script src="ytin.js"></script>
 <script src="notes.js"></script>
-<script src="mz.js"></script>
+<script src="mz.js"></script><script src="lnav.js"></script><script src="lcmp.js"></script><script src="lbt.js"></script>
 <script src="ed.js"></script>
 </body>
 </html>

@@ -10,8 +10,9 @@
     var r = Math.PI / 180, x = (b.longitude - a.longitude) * r * Math.cos((a.latitude + b.latitude) / 2 * r), y = (b.latitude - a.latitude) * r;
     return Math.sqrt(x * x + y * y) * 6371000;
   }
-  window.__gps = function (lat, lon, acc, speed) {
-    var now = Date.now(), c = { latitude: lat, longitude: lon, accuracy: acc, speed: speed, heading: null, altitude: null, altitudeAccuracy: null };
+  window.__gps = function (lat, lon, acc, speed, bearing) {
+    // bearing (اتجاه السيارة) يجي من التطبيق الجديد، والقديم ما يرسله
+    var now = Date.now(), c = { latitude: lat, longitude: lon, accuracy: acc, speed: speed, heading: typeof bearing === 'number' ? bearing : null, altitude: null, altitudeAccuracy: null };
     // بعض الشاشات ما ترسل السرعة، فنحسبها من المسافة
     if (c.speed == null) {
       var dt = fix ? (now - at) / 1000 : 0;

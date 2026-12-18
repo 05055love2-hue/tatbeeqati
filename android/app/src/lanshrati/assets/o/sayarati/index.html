@@ -1587,6 +1587,7 @@ function navSearch(){const q=$('nvInp').value.trim();if(!q){toast('اكتب ال
 function startNav(){
   const q=$('nvInp').value.trim()||lastDest;
   if(!q){toast('اختر وجهة أولاً');go('nav');setTimeout(()=>$('nvInp').focus(),300);return}
+  if(window.LNAV&&LNAV.take(q))return;
   openUrl('https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(q)+'&travelmode=driving');
 }
 $('nvInp').addEventListener('keydown',e=>{if(e.key==='Enter')navSearch()});
@@ -2040,7 +2041,7 @@ function blackOn(){
 <script src="../../ln-dock.js"></script>
 <script src="../../ls.js"></script>
 <script src="../../notes.js"></script>
-<script src="../../mz.js"></script>
+<script src="../../mz.js"></script><script src="../../lnav.js"></script><script src="../../lcmp.js"></script><script src="../../lbt.js"></script>
 <script src="../../ed.js"></script>
 <script>
 /* لانشراتي: يتابع مكان مربع اليوتيوب والخريطة باستمرار، عشان لو تغيّر ترتيب الشاشة يلحقه المربع */

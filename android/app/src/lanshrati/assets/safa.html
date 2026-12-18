@@ -473,7 +473,7 @@ function act(k){
   if(k==='apps'){show('pApps');return}
   if(k==='set'){$('about').textContent=T('لانشر الصفاء · لانشراتي · برمجة أبو نواف · الإصدار')+' '+(APP?Android.version():'1.0')+' · '+T('جميع الحقوق محفوظة');opts();$('setS').hidden=false;return}
   if(k==='yt'){openYt();return}
-  if(k==='nav'){if(openPkg('com.google.android.apps.maps')||openPkg('com.waze'))return;openFind(/map|خرائط|waze|navi/i,'الخرائط');return}
+  if(k==='nav'){if(window.LNAV&&LNAV.take())return;if(openPkg('com.google.android.apps.maps')||openPkg('com.waze'))return;openFind(/map|خرائط|waze|navi/i,'الخرائط');return}
   if(k==='music'||k==='phone'){if(openPkg('com.hzbhd.bluetooth'))return;openFind(k==='phone'?/phone|dialer|هاتف|bluetooth|بلوتوث/i:/music|موسيق|bluetooth|بلوتوث|media/i,k==='phone'?'الهاتف':'الموسيقى');return}
   if(k==='bt'){if(APP){try{if(Android.openSettings('android.settings.BLUETOOTH_SETTINGS'))return}catch(e){}}openPkg('com.hzbhd.bluetooth')||say('البلوتوث ينفتح في شاشة السيارة');return}
   if(k==='radio'){openFind(/radio|راديو|\bfm\b|اذاعة|إذاعة/i,'الراديو');return}
@@ -510,7 +510,7 @@ paint();emb();paintNow();setTimeout(()=>{mapLoad();if(S.tab===2)mapLoad($('mapF2
 <script src="ls.js"></script>
 <script src="ytin.js"></script>
 <script src="notes.js"></script>
-<script src="mz.js"></script>
+<script src="mz.js"></script><script src="lnav.js"></script><script src="lcmp.js"></script><script src="lbt.js"></script>
 <script src="ed.js"></script>
 </body>
 </html>

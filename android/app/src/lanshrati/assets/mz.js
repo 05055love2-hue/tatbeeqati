@@ -276,7 +276,7 @@
   function doAct(a) {
     try {
       if (a === 'next' || a === 'prev' || a === 'toggle') { if (window.BTM && BTM.ctl) BTM.ctl(a); return; }
-      if (a === 'maps') { if (!(A && A.openApp && A.openApp('com.google.android.apps.maps'))) A && A.openIntent && A.openIntent('geo:0,0?q='); return; }
+      if (a === 'maps') { if (window.LNAV && LNAV.take()) return; if (!(A && A.openApp && A.openApp('com.google.android.apps.maps'))) A && A.openIntent && A.openIntent('geo:0,0?q='); return; }
       if (a === 'yt') { var p = g('ytApp', '') || 'com.google.android.youtube'; if (A && A.openApp) A.openApp(String(p).split('/')[0]); return; }
       if (a === 'home') { location.href = ROOT + 'index.html'; return; }
       if (a === 'apps') { location.href = ROOT + 'index.html#apps'; return; }

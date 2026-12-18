@@ -98,7 +98,7 @@
       return Android.openSettings('android.settings.BLUETOOTH_SETTINGS');
     }
     if (k === 'music') { if (!tryPkgs(['com.spotify.music', 'com.anghami', 'com.google.android.apps.youtube.music', 'com.android.music'])) Android.openIntent('intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.APP_MUSIC;end') || msg('ما لقيت تطبيق موسيقى'); return; }
-    if (k === 'nav') { if (!tryPkgs(['com.google.android.apps.maps', 'com.waze'])) Android.openIntent('geo:0,0?q=') || msg('ما لقيت تطبيق خرائط'); return; }
+    if (k === 'nav') { if (window.LNAV && LNAV.take()) return; if (!tryPkgs(['com.google.android.apps.maps', 'com.waze'])) Android.openIntent('geo:0,0?q=') || msg('ما لقيت تطبيق خرائط'); return; }
   }
   function drawer() {
     var o = document.getElementById('lnApps');

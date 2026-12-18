@@ -574,7 +574,7 @@ $('ytBtn').addEventListener('click',()=>{const f=$('yt');f.hidden=!f.hidden;$('y
 $('yt').addEventListener('submit',e=>{e.preventDefault();const q=$('ytQ').value.trim();if(!q){openYt();return}
   const v=vObj(),u='https://www.youtube.com/results?search_query='+encodeURIComponent(q);
   if(APP&&v&&v.pkg){try{if(Android.openIntent('intent:'+u.replace('https:','')+'#Intent;scheme=https;package='+v.pkg+';end'))return}catch(e){}}openUrl(u)});
-$('mapBtn').addEventListener('click',()=>{if(openPkg('com.google.android.apps.maps'))return;if(openPkg('com.waze'))return;openUrl(APP?'geo:0,0?q=':'https://www.google.com/maps')});
+$('mapBtn').addEventListener('click',()=>{if(window.LNAV&&LNAV.take())return;if(openPkg('com.google.android.apps.maps'))return;if(openPkg('com.waze'))return;openUrl(APP?'geo:0,0?q=':'https://www.google.com/maps')});
 
 /* الخلفيات: حسب الوقت أو ألبوم يتبدّل، ومعها لون الأزرار */
 const clearBtn=$('clearImg'),BGS=window.MZ_BG;
@@ -663,7 +663,7 @@ tick();setInterval(tick,10000);
 <script src="ls.js"></script>
 <script src="ytin.js"></script>
 <script src="notes.js"></script>
-<script src="mz.js"></script>
+<script src="mz.js"></script><script src="lnav.js"></script><script src="lcmp.js"></script><script src="lbt.js"></script>
 <script src="ed.js"></script>
 </body>
 </html>

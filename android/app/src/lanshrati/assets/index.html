@@ -1263,7 +1263,7 @@ function act(k){
   switch(k){
     case 'themes':openThemes();break;
     case 'set':openSet();break;
-    case 'nav':if(!openPkgs(KNOWN.nav)&&APP)Android.openIntent('geo:0,0?q=')||toast('ما لقيت تطبيق خرائط');break;
+    case 'nav':if(window.LNAV&&LNAV.take())break;if(!openPkgs(KNOWN.nav)&&APP)Android.openIntent('geo:0,0?q=')||toast('ما لقيت تطبيق خرائط');break;
     case 'yt':if(ytApp()&&APP){ytAppOpen();break}ytOv();break;
     case 'ytbox':if(BOX==='bt'){btOpen();break}if(ytExt()){ytAppOpen();break}ytOv();break;
     case 'ythome':if(ytExt()){ytAppOpen();break}curBr()?curBr().home():ytOv();break;
@@ -1698,7 +1698,7 @@ if(!S.theme){S.theme='darbi';st.set('theme','darbi');setTimeout(openThemes,400)}
 <script src="ln-dock.js"></script>
 <script src="ls.js"></script>
 <script src="notes.js"></script>
-<script src="mz.js"></script>
+<script src="mz.js"></script><script src="lnav.js"></script><script src="lcmp.js"></script><script src="lbt.js"></script>
 <script src="ed.js"></script>
 <script src="ask.js"></script>
 <script src="sx.js"></script>

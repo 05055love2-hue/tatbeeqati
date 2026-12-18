@@ -383,7 +383,7 @@ setInterval(paint,1500);
 function act(k){
   if(k==='set'){spinOpts();$('about').textContent='لانشر BYD · لانشراتي · برمجة أبو نواف · الإصدار '+(APP?Android.version():'1.0')+' · جميع الحقوق محفوظة';$('setS').hidden=false;return}
   if(k==='yt'){openYt();return}
-  if(k==='nav'){if(openPkg('com.google.android.apps.maps')||openPkg('com.waze'))return;openFind(/map|خرائط|waze|navi/i,'الخرائط');return}
+  if(k==='nav'){if(window.LNAV&&LNAV.take())return;if(openPkg('com.google.android.apps.maps')||openPkg('com.waze'))return;openFind(/map|خرائط|waze|navi/i,'الخرائط');return}
   if(k==='music'){if(openPkg('com.hzbhd.bluetooth'))return;openFind(/music|موسيق|bluetooth|بلوتوث|media/i,'الموسيقى');return}
   if(k==='bt'){if(APP){try{if(Android.openSettings('android.settings.BLUETOOTH_SETTINGS'))return}catch(e){}}openPkg('com.hzbhd.bluetooth')||say('البلوتوث ينفتح في شاشة السيارة');return}
   if(k==='run'){if(window.lnRecents){lnRecents();return}say('التطبيقات المفتوحة تطلع في شاشة السيارة');return}
@@ -494,7 +494,7 @@ emb();pickCar(Math.min(S.car,CARS.length-1));paint();
 <script src="ls.js"></script>
 <script src="ytin.js"></script>
 <script src="notes.js"></script>
-<script src="mz.js"></script>
+<script src="mz.js"></script><script src="lnav.js"></script><script src="lcmp.js"></script><script src="lbt.js"></script>
 <script src="ed.js"></script>
 </body>
 </html>

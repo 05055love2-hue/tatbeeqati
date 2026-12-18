@@ -751,10 +751,10 @@ const MEDIA=[[/com\.google\.android\.youtube$|youtube(?!.*music)/i,'يوتيوب
 
 /* ===== الملاحة ===== */
 const DEST=[['home','البيت','home'],['fuel','محطة بنزين','محطة وقود'],['cup','قهوة','كوفي'],['mosque','مسجد','مسجد']];
-function nav(q){const m=findPkg(/com\.google\.android\.apps\.maps|com\.waze/);go('geo:0,0?q='+encodeURIComponent(q));}
+function nav(q){if(window.LNAV&&LNAV.take(q))return;const m=findPkg(/com\.google\.android\.apps\.maps|com\.waze/);go('geo:0,0?q='+encodeURIComponent(q));}
 DEST.forEach(([i,n,q])=>{const b=document.createElement('button');b.className='pill';b.innerHTML=ic(i)+'<span></span>';b.lastChild.textContent=n;
   b.onclick=e=>{e.stopPropagation();if(q==='home'){const h=store.get('home','');if(!h){const v=prompt('اكتب عنوان البيت أو اسم الحي:');if(v){store.set('home',v);nav(v)}return}nav(h)}else nav(q+' قريب')};$('dest').appendChild(b)});
-$('where').onclick=e=>{e.stopPropagation();const m=findPkg(/com\.google\.android\.apps\.maps/)||findPkg(/waze/);if(m&&NATIVE)openApp(m);else go('geo:0,0?q=')};
+$('where').onclick=e=>{e.stopPropagation();if(window.LNAV&&LNAV.take())return;const m=findPkg(/com\.google\.android\.apps\.maps/)||findPkg(/waze/);if(m&&NATIVE)openApp(m);else go('geo:0,0?q=')};
 
 /* ===== الهاتف ===== */
 function act(a){return NATIVE&&Native.openAction&&Native.openAction(a)}
@@ -1337,7 +1337,7 @@ document.querySelectorAll('.ov').forEach(o=>o.onclick=e=>{if(e.target===o)o.clas
 <script src="../../ln-dock.js"></script>
 <script src="../../ls.js"></script>
 <script src="../../notes.js"></script>
-<script src="../../mz.js"></script>
+<script src="../../mz.js"></script><script src="../../lnav.js"></script><script src="../../lcmp.js"></script><script src="../../lbt.js"></script>
 <script src="../../ed.js"></script>
 </body>
 </html>
