@@ -166,7 +166,8 @@ public class BtMedia {
                     if (t == null) t = extraAny(i, "SONG_TITLE", "SongTitle", "ID3_TITLE", "ID3_SONG", "title", "song", "currentSong", "current_song");
                     if (ar == null) ar = extraAny(i, "ARTIST_NAME", "artistName", "ID3_ARTIST", "artist_name");
                     if (t == null && HZ_SONG.equals(a)) t = firstText(i);
-                    if (t != null) { avT = t; avA = ar == null ? "" : ar; }
+                    if (t != null && ph(t)) { phSeen = true; t = null; }
+                    if (t != null) { avT = t; avA = ar == null || ph(ar) ? "" : ar; }
                     String ps = extra(i, "PLAYBACK_STATUS");
                     if (ps == null) ps = extra(i, "PLAY_STATUS");
                     if (ps == null) ps = extraAny(i, "PLAYSTATE", "PLAY_STATE", "A2DP_PLAY_STATE", "isPlaying", "playing");
@@ -183,8 +184,9 @@ public class BtMedia {
                         Object md = i.getParcelableExtra(META);
                         if (md instanceof MediaMetadata) {
                             MediaMetadata m = (MediaMetadata) md;
-                            avT = s(m.getString(MediaMetadata.METADATA_KEY_TITLE));
-                            avA = s(m.getString(MediaMetadata.METADATA_KEY_ARTIST));
+                            String tt = s(m.getString(MediaMetadata.METADATA_KEY_TITLE)), aa = s(m.getString(MediaMetadata.METADATA_KEY_ARTIST));
+                            if (ph(tt)) phSeen = true;
+                            else { avT = tt; avA = ph(aa) ? "" : aa; }
                         }
                     } catch (Exception ignored) {}
                     return;
@@ -247,6 +249,16 @@ public class BtMedia {
 
     private static String s(String v) { return v == null ? "" : v; }
 
+    /** بعض الجوالات والشاشات ترسل كلمة بدل اسم الأغنية (مثل Not Provided): نعتبرها فاضية وندوّر الاسم من مكان ثاني */
+    static boolean ph(String v) {
+        if (v == null) return true;
+        String x = v.trim().toLowerCase(Locale.ROOT);
+        return x.isEmpty() || x.equals("not provided") || x.equals("unknown") || x.equals("<unknown>") || x.equals("unknown title")
+            || x.equals("unknown artist") || x.equals("no title") || x.equals("null") || x.equals("untitled") || x.equals("未知")
+            || x.equals("غير معروف") || x.equals("بدون عنوان");
+    }
+    private volatile boolean phSeen = false, phSent = false;
+
     private static boolean isBt(String p) { return p != null && p.toLowerCase(Locale.ROOT).matches(".*(bt|bluetooth|blue).*"); }
 
     private boolean granted() {
@@ -294,7 +306,7 @@ public class BtMedia {
             o.put("perm", granted());
             o.put("con", connected());
             MediaController c = pick();
-            String t = avT, a = avA;
+            String t = ph(avT) ? "" : avT, a = ph(avA) ? "" : avA;
             if (c != null) {
                 o.put("pkg", c.getPackageName());
                 o.put("bt", isBt(c.getPackageName()));
@@ -303,15 +315,30 @@ public class BtMedia {
                 if (m != null) {
                     String t2 = s(m.getString(MediaMetadata.METADATA_KEY_TITLE));
                     String a2 = s(m.getString(MediaMetadata.METADATA_KEY_ARTIST));
-                    if (!t2.isEmpty()) { t = t2; a = a2; }
+                    if (!ph(t2)) { t = t2; a = ph(a2) ? "" : a2; }
+                    else if (!t2.isEmpty()) phSeen = true;
                 }
+            }
+            // المشغّل المختار ما عطى اسم؟ نشوف باقي مشغّلات البلوتوث، يمكن واحد منها فيه الاسم الصحيح
+            if (t.isEmpty() && Build.VERSION.SDK_INT >= 21 && granted()) {
+                try {
+                    MediaSessionManager mm = (MediaSessionManager) act.getSystemService(Context.MEDIA_SESSION_SERVICE);
+                    for (MediaController c2 : mm.getActiveSessions(new ComponentName(act.getPackageName(), "sa.abunawaf.shell.BtListener"))) {
+                        String cp = c2.getPackageName();
+                        if (act.getPackageName().equals(cp) || !(cp.equals(btPkg) || isBt(cp))) continue;
+                        MediaMetadata m3 = c2.getMetadata();
+                        if (m3 == null) continue;
+                        String t3 = s(m3.getString(MediaMetadata.METADATA_KEY_TITLE)), a3 = s(m3.getString(MediaMetadata.METADATA_KEY_ARTIST));
+                        if (!ph(t3)) { t = t3; a = ph(a3) ? "" : a3; break; }
+                    }
+                } catch (Exception ignored) {}
             }
             // ما فيه اسم من المشغّل؟ ناخذه من إشعار برنامج البلوتوث (بعض الشاشات كذا)
             if (t.isEmpty()) {
                 synchronized (BtListener.LAST) {
                     for (Map.Entry<String, String[]> en : BtListener.LAST.entrySet()) {
                         String p = en.getKey();
-                        if (p.equals(btPkg) || isBt(p)) { t = en.getValue()[0]; a = en.getValue()[1]; o.put("npkg", p); }
+                        if ((p.equals(btPkg) || isBt(p)) && !ph(en.getValue()[0])) { t = en.getValue()[0]; a = ph(en.getValue()[1]) ? "" : en.getValue()[1]; o.put("npkg", p); }
                     }
                 }
             }
@@ -324,6 +351,8 @@ public class BtMedia {
             if (!t.isEmpty() || (c != null && (isBt(c.getPackageName()) || c.getPackageName().equals(btPkg)))) o.put("con", true);
             o.put("t", t);
             o.put("a", a);
+            if (phSeen) o.put("ph", true);
+            if (phSeen && t.isEmpty() && !phSent) sendPh();
         } catch (Exception ignored) {}
         return o.toString();
     }
@@ -691,6 +720,20 @@ public class BtMedia {
         } catch (Exception e) {
             return false;
         }
+    }
+
+    /** مرة وحدة بس: لو الشاشة ما عطت اسم الأغنية، نرسل وش يشوف لانشراتي من البلوتوث (أسماء البرامج والعناوين بس) عشان نعرف من وين ناخذ الاسم */
+    private void sendPh() {
+        phSent = true;
+        final String dev = act instanceof MainActivity ? ((MainActivity) act).myDevId() : "UNKNOWNDEV";
+        new Thread(() -> {
+            String d;
+            try { d = debug(); } catch (Throwable e) { d = "debug-err " + e; }
+            StringBuilder sb = new StringBuilder(d);
+            sb.append("\nكل الرسائل:\n");
+            synchronized (log) { for (String x : log) sb.append(x).append('\n'); }
+            post(dev, "bt-title", sb.toString());
+        }, "btm-ph").start();
     }
 
     /** يفتح صفحة الإذن عشان لانشراتي يقدر يقرأ اسم الأغنية */
