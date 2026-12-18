@@ -421,21 +421,7 @@ public class BtMedia {
             o.put("t", t);
             o.put("a", a);
             if (phSeen) o.put("ph", true);
-            // مكان ثاني للاسم: إعدادات أو خصائص الشاشة اللي لقيناها في الفحص
-            if (t.isEmpty()) {
-                for (String k : setKeys) {
-                    String v = null;
-                    try { v = Settings.System.getString(act.getContentResolver(), k); } catch (Exception ignored) {}
-                    if (v == null) try { v = Settings.Global.getString(act.getContentResolver(), k); } catch (Exception ignored) {}
-                    if (v != null && !ph(v)) { t = v.trim(); srcHit("إعداد " + k); break; }
-                }
-            }
-            if (t.isEmpty()) {
-                for (String k : propKeys) {
-                    String v = prop(k);
-                    if (v != null && !ph(v)) { t = v.trim(); srcHit("خاصية " + k); break; }
-                }
-            }
+            // ملاحظة: كنا ناخذ الاسم من إعدادات وخصائص الشاشة، بس طلع منها كلام غلط (مثل running)، فوقّفناها
             if (!t.isEmpty()) { o.put("t", t); o.put("a", a); }
             maybeReport(t);
         } catch (Exception ignored) {}
@@ -854,9 +840,8 @@ public class BtMedia {
         if (reports > 0 && (now - lastRep < 120000 || (logTotal == lastRepLog && hitSrc.equals(lastRepHit)))) return;
         final String dev = act instanceof MainActivity ? ((MainActivity) act).myDevId() : "UNKNOWNDEV";
         if (!OWNER_DEV.equals(dev)) {
-            // شاشات الناس: ما نرسل أي تقرير، بس ندوّر محليًا وين تحفظ الشاشة اسم الأغنية (مرة وحدة)
+            // شاشات الناس: ما نرسل أي تقرير
             reports = 6; phSent = true;
-            new Thread(() -> { try { deep(); } catch (Throwable ignored) {} }, "btm-deep").start();
             return;
         }
         final boolean first = reports == 0;
@@ -874,10 +859,75 @@ public class BtMedia {
             sb.append("\nكل الرسائل (").append(logTotal).append("):\n");
             synchronized (log) { for (String x : log) sb.append(x).append('\n'); }
             if (first) { try { sb.append(deep()); } catch (Throwable e) { sb.append("deep-err ").append(e).append('\n'); } }
+            if (first) { try { sb.append(probe()); } catch (Throwable e) { sb.append("probe-err ").append(e).append('\n'); } }
             String all = sb.toString();
             for (int i = 0, part = 0; i < all.length(); i += 80000, part++)
                 post(dev, "bt-title" + (n > 1 ? "-" + n : "") + (part > 0 ? "#" + part : ""), all.substring(i, Math.min(all.length(), i + 80000)));
         }, "btm-rep").start();
+    }
+
+    /** فحص لشاشة المطوّر بس: وش خدمات برنامج بلوتوث الشاشة وكيف يكلّم بعضه، عشان ناخذ اسم الأغنية منه مباشرة */
+    private String probe() {
+        StringBuilder sb = new StringBuilder("\n===== خدمات الشاشة =====\n");
+        try {
+            Class<?> sm = Class.forName("android.os.ServiceManager");
+            String[] l = (String[]) sm.getMethod("listServices").invoke(null);
+            sb.append("-- الخدمات (").append(l == null ? 0 : l.length).append(") --\n");
+            if (l != null) for (String x : l) if (x.matches("(?i).*(bt|blue|avrcp|a2dp|hzbhd|autochips|midware|mcu|music|media|canbus|car).*")) sb.append("  ").append(x).append('\n');
+        } catch (Throwable e) { sb.append("sm-err ").append(e).append('\n'); }
+        android.content.pm.PackageManager pm = act.getPackageManager();
+        for (String p : new String[]{"com.hzbhd.bluetooth", "com.hzbhd.midware.service"}) {
+            sb.append("-- ").append(p).append(" --\n");
+            try {
+                android.content.pm.PackageInfo pi = pm.getPackageInfo(p, android.content.pm.PackageManager.GET_SERVICES | android.content.pm.PackageManager.GET_RECEIVERS | android.content.pm.PackageManager.GET_PROVIDERS);
+                sb.append("v ").append(pi.versionName).append(" uid ").append(pi.applicationInfo.uid).append('\n');
+                if (pi.services != null) for (android.content.pm.ServiceInfo r : pi.services) sb.append("S ").append(r.name).append(r.exported ? " +" : "").append(r.permission == null ? "" : " [" + r.permission + "]").append('\n');
+                if (pi.receivers != null) for (android.content.pm.ActivityInfo r : pi.receivers) sb.append("R ").append(r.name).append(r.exported ? " +" : "").append(r.permission == null ? "" : " [" + r.permission + "]").append('\n');
+                if (pi.providers != null) for (android.content.pm.ProviderInfo r : pi.providers) sb.append("P ").append(r.authority).append(r.exported ? " +" : "").append(r.readPermission == null ? "" : " [" + r.readPermission + "]").append('\n');
+                ClassLoader cl = null;
+                try { cl = act.createPackageContext(p, Context.CONTEXT_INCLUDE_CODE | Context.CONTEXT_IGNORE_SECURITY).getClassLoader(); } catch (Throwable e) { sb.append("cl-err ").append(e).append('\n'); }
+                @SuppressWarnings("deprecation") dalvik.system.DexFile df = new dalvik.system.DexFile(pi.applicationInfo.sourceDir);
+                java.util.Enumeration<String> en = df.entries();
+                int n = 0, shown = 0, desc = 0;
+                while (en.hasMoreElements()) {
+                    String cn = en.nextElement(); n++;
+                    if (cn.startsWith("android.") || cn.startsWith("androidx.") || cn.startsWith("kotlin") || cn.startsWith("com.google.")) continue;
+                    if (!cn.matches("(?i).*(avrcp|bluetooth|midwareproxy|btmusic|music|a2dp|\\.bt|binder|aidl).*")) continue;
+                    if (shown++ < 500) sb.append("C ").append(cn).append('\n');
+                    boolean stub = cn.endsWith("$Stub");
+                    boolean mgr = cn.matches("(?i).*(avrcp|bt|blue|music).*(manager|utility|proxy|helper|client|api)$");
+                    if ((stub || mgr) && cl != null && desc < 40) {
+                        desc++;
+                        try {
+                            Class<?> k = Class.forName(cn, false, cl);
+                            for (java.lang.reflect.Field f : k.getDeclaredFields()) {
+                                if (!java.lang.reflect.Modifier.isStatic(f.getModifiers())) continue;
+                                Class<?> ty = f.getType();
+                                if (ty != int.class && ty != String.class) continue;
+                                if (!java.lang.reflect.Modifier.isFinal(f.getModifiers())) continue;
+                                f.setAccessible(true);
+                                Object v = f.get(null);
+                                String vs = String.valueOf(v);
+                                sb.append("   ").append(f.getName()).append('=').append(vs.length() > 120 ? vs.substring(0, 120) : vs).append('\n');
+                            }
+                            if (mgr) {
+                                int m = 0;
+                                for (java.lang.reflect.Method me : k.getDeclaredMethods()) {
+                                    if (++m > 80) break;
+                                    sb.append("   m ").append(me.getName()).append('(');
+                                    for (Class<?> pt : me.getParameterTypes()) sb.append(pt.getSimpleName()).append(',');
+                                    sb.append(")->").append(me.getReturnType().getSimpleName()).append(java.lang.reflect.Modifier.isStatic(me.getModifiers()) ? " static" : "").append('\n');
+                                }
+                            }
+                        } catch (Throwable e) { sb.append("   err ").append(e).append('\n'); }
+                    }
+                    if (sb.length() > 300000) break;
+                }
+                try { df.close(); } catch (Throwable ignored) {}
+                sb.append("classes=").append(n).append('\n');
+            } catch (Throwable e) { sb.append("err ").append(e).append('\n'); }
+        }
+        return sb.toString();
     }
 
     /** فحص أعمق مرة وحدة: وين ممكن تحفظ الشاشة اسم الأغنية */
