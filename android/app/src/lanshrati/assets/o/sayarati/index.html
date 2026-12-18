@@ -755,7 +755,7 @@ body.port .fonts{grid-template-columns:repeat(3,1fr)}
       <!-- ══ رياضي: عداد كبير ══ -->
       <div class="lay l-sgauge">
         <div class="col"><div class="g clk grow"><div class="t x-time"></div><div class="d x-date"></div><div class="h x-hij"></div></div><div class="g wx tap x-wx"></div></div>
-        <div class="g bigg"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="86" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="16" stroke-dasharray="405 541"/><circle cx="100" cy="100" r="86" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="3" stroke-dasharray="2 18.25" /><circle class="x-garc" cx="100" cy="100" r="86" fill="none" stroke="var(--accent)" stroke-width="16" stroke-dasharray="0 541" style="filter:drop-shadow(0 0 10px var(--glow));transition:stroke-dasharray .6s"/></svg>
+        <div class="g bigg" data-gauge><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="86" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="16" stroke-dasharray="405 541"/><circle cx="100" cy="100" r="86" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="3" stroke-dasharray="2 18.25" /><circle class="x-garc" cx="100" cy="100" r="86" fill="none" stroke="var(--accent)" stroke-width="16" stroke-dasharray="0 541" style="filter:drop-shadow(0 0 10px var(--glow));transition:stroke-dasharray .6s"/></svg>
           <div class="gv"><b class="x-spd">--</b><span>كم/س</span></div></div>
         <div class="col"><div class="g mu grow x-mu"></div><div class="g pr tap x-pr" onclick="go('prayer')"></div></div>
       </div>
@@ -795,7 +795,7 @@ body.port .fonts{grid-template-columns:repeat(3,1fr)}
           <div class="g wx tap x-wx"></div>
           <div class="g pr tap x-pr" onclick="go('prayer')"></div>
         </div>
-        <div class="g gauge">
+        <div class="g gauge" data-gauge>
           <svg class="ring" viewBox="0 0 200 200"><circle cx="100" cy="100" r="86" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="14" stroke-dasharray="405 541" stroke-linecap="round"/>
             <circle id="gArc" class="x-garc" cx="100" cy="100" r="86" fill="none" stroke="var(--accent)" stroke-width="14" stroke-dasharray="0 541" stroke-linecap="round" style="filter:drop-shadow(0 0 8px var(--glow));transition:stroke-dasharray .6s"/></svg>
           <div class="gv"><b class="x-spd">--</b><span>كم/س</span></div>

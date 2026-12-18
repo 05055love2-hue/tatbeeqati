@@ -614,7 +614,7 @@ qiyadati:{n:'قيادتي',d:'عداد سرعة كبير في النص، ورا�
      <button class="tap" data-act="rPlay" style="width:44px;height:44px;border-radius:22px;border:0;background:#ff8181;color:#ffffff;font-size:16px" data-rplay>▶</button>
      <button class="tap" data-act="rNext" style="width:44px;height:44px;border-radius:22px;border:1px solid #4f6082;background:transparent;color:#ffffff;font-size:20px">›</button></div></div></div>
    <div style="flex:1;display:flex;justify-content:center">
-    <svg width="380" height="340" viewBox="0 0 320 290" style="overflow:visible">
+    <svg data-gauge width="380" height="340" viewBox="0 0 320 290" style="overflow:visible">
      <defs><radialGradient id="qyG"><stop offset="0" stop-color="#ff8181" stop-opacity=".35"/><stop offset="1" stop-color="#ff8181" stop-opacity="0"/></radialGradient></defs>
      <circle cx="160" cy="160" r="150" fill="url(#qyG)"/>
      ${Array.from({length:31},(_,i)=>{const a=(135+i*9)*Math.PI/180,big=i%5===0,r1=big?140:144,r2=152;return '<line x1="'+(160+r1*Math.cos(a)).toFixed(1)+'" y1="'+(160+r1*Math.sin(a)).toFixed(1)+'" x2="'+(160+r2*Math.cos(a)).toFixed(1)+'" y2="'+(160+r2*Math.sin(a)).toFixed(1)+'" stroke="'+(big?'#ffc1c1':'#5d6c8c')+'" stroke-width="'+(big?3:1.5)+'" stroke-linecap="round"/>'}).join('')}
@@ -817,7 +817,7 @@ race:{n:'سباق',d:'رياضي بالأسود والأحمر، عدّاد سر
     <div style="display:flex;align-items:center;gap:12px"><span style="display:flex;gap:4px"><i style="width:8px;height:26px;background:${R};transform:skewX(-18deg)"></i><i style="width:8px;height:26px;background:${R};opacity:.6;transform:skewX(-18deg)"></i><i style="width:8px;height:26px;background:${R};opacity:.3;transform:skewX(-18deg)"></i></span><span style="font-size:28px;font-weight:800">سباق</span></div>
     <div style="display:flex;align-items:center;gap:14px"><span style="font-size:15px;color:#c8c8ce" data-wx-line></span><span class="ltr" style="font-size:28px;font-weight:800" data-time></span>${wifiBtn('#c8c8ce','#474755')}${themeBtn('#575767','#f9f9f9',4)}</div></div>
    <div data-row style="flex:1;min-height:0;display:flex;gap:20px">
-    <div style="width:470px;flex-shrink:0;position:relative">
+    <div data-gauge style="width:470px;flex-shrink:0;position:relative">
      <svg width="470" height="366" viewBox="0 0 540 420" style="position:absolute;top:0;left:0">
       <circle cx="270" cy="230" r="200" fill="none" stroke="#474755" stroke-width="26" stroke-dasharray="942 1257" transform="rotate(135 270 230)"/>
       <circle data-sarc="942" cx="270" cy="230" r="200" fill="none" stroke="#f9f9f9" stroke-width="26" stroke-dasharray="0 1257" transform="rotate(135 270 230)" opacity=".92"/>
@@ -918,7 +918,7 @@ sura:{n:'سرعة',d:'عدّاد سرعة كبير بإضاءة وردية وخ�
      <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">${wifiBtn('#f6dce4','rgba(255,255,255,.07)','rgba(255,255,255,.16)')}${themeBtn('rgba(255,255,255,.25)','#f6dce4')}</div>
      ${lpKv('مسافة الرحلة','<span data-trip>0</span>','كم',1)}${lpKv('مدة القيادة','<span data-dur>0:00</span>','',1)}${lpKv('متوسط السرعة','<span data-avg>0</span>','كم/س',1)}
      <div style="font-size:15px;color:#ecd0da" data-wx-line></div></div>
-    <div style="width:400px;height:400px;flex-shrink:0;position:relative">
+    <div data-gauge style="width:400px;height:400px;flex-shrink:0;position:relative">
      <svg width="400" height="400" viewBox="0 0 400 400" style="position:absolute;top:0;left:0"><defs><linearGradient id="lpg1" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#ff3d6e"/><stop offset=".6" stop-color="#ff8a5c"/><stop offset="1" stop-color="#ffd27a"/></linearGradient></defs>
       <circle cx="200" cy="200" r="186" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="18" stroke-dasharray="876 1169" transform="rotate(135 200 200)" stroke-linecap="round"/>
       <circle data-sarc="876" cx="200" cy="200" r="186" fill="none" stroke="url(#lpg1)" stroke-width="18" stroke-dasharray="0 1169" transform="rotate(135 200 200)" stroke-linecap="round"/>${tk}</svg>
@@ -972,7 +972,7 @@ anbar:{n:'عنبر',d:'عداد سرعة بثلاث وضعيات (فاخر، ا�
     <div data-anbc style="${C};flex:1;min-width:0;position:relative;display:flex;align-items:center;justify-content:center">
      <div style="position:absolute;top:12px;right:16px;display:flex;align-items:center;gap:7px;font-size:13px;color:${D}"><i style="width:7px;height:7px;border-radius:50%;background:${A};box-shadow:0 0 8px ${A}"></i><span data-anbn>فاخر</span></div>
      <div style="position:absolute;top:8px;left:12px">${themeBtn('rgba(233,184,114,.4)',A)}</div>
-     <svg data-anbg viewBox="0 0 300 300" style="width:100%;height:100%;direction:ltr"></svg>
+     <svg data-anbg data-gauge viewBox="0 0 300 300" style="width:100%;height:100%;direction:ltr"></svg>
     </div>
     <div data-anbr style="width:300px;flex-shrink:0;display:flex;flex-direction:column;gap:10px">
      <div class="tap" data-act="nav" style="${C};flex:1;min-height:0;position:relative">
