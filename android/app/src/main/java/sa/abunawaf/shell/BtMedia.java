@@ -60,7 +60,20 @@ public class BtMedia {
             "com.hzbhd.action.autoplaymedia", "ACTION_BTMUSIC_ACTION_MANAGE", "ACTION_BTMUSIC_INTERACTIVE",
             "com.android.music.metachanged", "com.android.music.playstatechanged",
             // رسائل لقيناها في برامج شاشة hzbhd نفسها (من فحص شاشة المستخدم): اسم أغنية البلوتوث وحالته
-            HZ_SONG, HZ_BTAUDIO, A2DP_OLD
+            HZ_SONG, HZ_BTAUDIO, A2DP_OLD,
+            // رسائل ثانية لقيناها في برامج الشاشة (بلوتوث Autochips): بعضها يحمل اسم الأغنية كـ ATTRIBUTE_ID / VALUE
+            AC + "BluetoothAvrcpCtService.action.GET_ITEM_ATTRIBUTES",
+            AC + "BluetoothAvrcpCtService.action.BROWSE_CHANGED",
+            AC + "BluetoothAvrcpCtService.action.GET_CAPABILITY_CNF",
+            AC + "BluetoothAvrcpCtService.action.REG_NOTIFICATION_ERROR",
+            AC + "BluetoothAvrcpCtService.action.SERVICE_CREATED",
+            "com.autochips.bluetooth.a2dpsink.BluetoothA2dpSinkService.action.SERVICE_CREATED",
+            "avrcp_reg_notification_track_changed_cnf_intent", "avrcp_reg_notification_playback_changed_cnf_intent",
+            "avrcp_reg_notification_pos_changed_cnf_intent", "avrcp_get_item_attributes_cnf_intent",
+            "avrcp_get_capability_cnf_intent", "avrcp_passthrough_command_cnf_intent",
+            "ACTION_GET_ELEMENT_ATTRIBUTES", "ACTION_MEDIA_DATA_UPDATE", "ACTION_PLAYBACK_DATA_UPDATE",
+            "SONG_TITLE_CHANGE_ACTION", "bt_music_avrcp_request", "com.hzbhd.intent.action.music",
+            "com.hzbhd.intent.action.btphone", "com.hzbhd.bluetooth.call.action"
     };
     private final java.util.LinkedList<String> log = new java.util.LinkedList<>();
     private volatile long acSeen = 0;
@@ -82,13 +95,14 @@ public class BtMedia {
             }
         } catch (Exception ignored) {}
         sb.append('}');
-        synchronized (log) { log.add(sb.toString()); while (log.size() > 60) log.removeFirst(); }
+        synchronized (log) { log.add(sb.toString()); while (log.size() > 80) log.removeFirst(); logTotal++; }
+        hzSeen = true;
     }
 
     private static String extra(Intent i, String suffix) {
         try {
             android.os.Bundle e = i.getExtras();
-            if (e != null) for (String k : e.keySet()) if (k.endsWith(suffix)) { Object v = e.get(k); return v == null ? "" : String.valueOf(v); }
+            if (e != null) for (String k : e.keySet()) if (k.endsWith(suffix)) { Object v = e.get(k); if (v instanceof byte[]) v = txt((byte[]) v); return v == null ? "" : String.valueOf(v); }
         } catch (Exception ignored) {}
         return null;
     }
@@ -104,7 +118,7 @@ public class BtMedia {
                     String kl = k.toLowerCase(Locale.ROOT);
                     if (kl.equals(nl) || kl.endsWith("." + nl) || kl.endsWith("_" + nl)) {
                         Object v = e.get(k);
-                        if (v instanceof byte[]) v = new String((byte[]) v, java.nio.charset.StandardCharsets.UTF_8).trim();
+                        if (v instanceof byte[]) v = txt((byte[]) v);
                         if (v != null && !String.valueOf(v).isEmpty()) return String.valueOf(v);
                     }
                 }
@@ -123,6 +137,58 @@ public class BtMedia {
             }
         } catch (Exception ignored) {}
         return null;
+    }
+
+    /** نص من بايتات: بعض الشاشات ترسل الاسم UTF-8 وبعضها UTF-16 (رقم 106 = UTF-8 في AVRCP) */
+    static String txt(byte[] b) {
+        if (b == null || b.length == 0) return "";
+        String r;
+        try {
+            // أول نجرّب UTF-8 بدقة، وإذا البايتات ما تصلح له نقرأها UTF-16
+            r = java.nio.charset.StandardCharsets.UTF_8.newDecoder()
+                    .onMalformedInput(java.nio.charset.CodingErrorAction.REPORT)
+                    .onUnmappableCharacter(java.nio.charset.CodingErrorAction.REPORT)
+                    .decode(java.nio.ByteBuffer.wrap(b)).toString();
+            int z = 0;
+            for (byte x : b) if (x == 0) z++;
+            int cc = 0;
+            for (int k = 0; k < r.length(); k++) { char ch = r.charAt(k); if (ch < 0x20 && ch != '\t' && ch != '\n' && ch != '\r') cc++; }
+            if (b.length > 1 && b.length % 2 == 0 && (z * 3 >= b.length || cc * 4 >= r.length())) throw new java.nio.charset.CharacterCodingException();
+        } catch (java.nio.charset.CharacterCodingException e) {
+            String le = new String(b, java.nio.charset.StandardCharsets.UTF_16LE), be = new String(b, java.nio.charset.StandardCharsets.UTF_16BE);
+            r = good(be) > good(le) ? be : le;
+        }
+        return r.replace("\uFEFF", "").replace("\u0000", "").trim();
+    }
+
+    /** كم حرف عادي (عربي أو إنجليزي أو رقم أو مسافة) في النص: نختار القراءة اللي فيها أكثر */
+    private static int good(String x) {
+        int g = 0;
+        for (int k = 0; k < x.length(); k++) { char ch = x.charAt(k); if ((ch >= 0x20 && ch < 0x7f) || (ch >= 0x600 && ch <= 0x6ff) || (ch >= 0xfb50 && ch <= 0xfeff)) g++; }
+        return g;
+    }
+
+    /** بلوتوث Autochips يرسل الاسم أزواج: ATTRIBUTE_ID_n = نوع المعلومة (1 اسم الأغنية، 2 الفنان) و VALUE_n = القيمة */
+    static String[] attrPairs(Intent i) {
+        String t = null, a = null;
+        try {
+            android.os.Bundle e = i.getExtras();
+            if (e == null) return null;
+            for (String k : e.keySet()) {
+                int at = k.lastIndexOf("ATTRIBUTE_ID_");
+                if (at < 0) continue;
+                String n = k.substring(at + 13);
+                Object id = e.get(k);
+                int idv;
+                try { idv = id instanceof Number ? ((Number) id).intValue() : Integer.parseInt(String.valueOf(id).trim()); } catch (Exception x) { continue; }
+                Object v = e.get(k.substring(0, at) + "VALUE_" + n);
+                if (v == null) continue;
+                String vs = v instanceof byte[] ? txt((byte[]) v) : String.valueOf(v).trim();
+                if (idv == 1 && t == null) t = vs;
+                else if (idv == 2 && a == null) a = vs;
+            }
+        } catch (Exception ignored) {}
+        return t == null && a == null ? null : new String[]{t, a};
     }
 
     private void onBtJs(int st) { ui.post(() -> web.evaluateJavascript("window.onBt&&window.onBt(" + st + ")", null)); }
@@ -165,7 +231,10 @@ public class BtMedia {
                     // أسماء ثانية تستخدمها شاشات hzbhd
                     if (t == null) t = extraAny(i, "SONG_TITLE", "SongTitle", "ID3_TITLE", "ID3_SONG", "title", "song", "currentSong", "current_song");
                     if (ar == null) ar = extraAny(i, "ARTIST_NAME", "artistName", "ID3_ARTIST", "artist_name");
+                    String[] ap = attrPairs(i);
+                    if (ap != null) { if (t == null) t = ap[0]; if (ar == null) ar = ap[1]; }
                     if (t == null && HZ_SONG.equals(a)) t = firstText(i);
+                    if (t != null && !ph(t)) srcHit("رسالة " + a.replace(AC, "AC."));
                     if (t != null && ph(t)) { phSeen = true; t = null; }
                     if (t != null) { avT = t; avA = ar == null || ph(ar) ? "" : ar; }
                     String ps = extra(i, "PLAYBACK_STATUS");
@@ -352,7 +421,23 @@ public class BtMedia {
             o.put("t", t);
             o.put("a", a);
             if (phSeen) o.put("ph", true);
-            if (phSeen && t.isEmpty() && !phSent) sendPh();
+            // مكان ثاني للاسم: إعدادات أو خصائص الشاشة اللي لقيناها في الفحص
+            if (t.isEmpty()) {
+                for (String k : setKeys) {
+                    String v = null;
+                    try { v = Settings.System.getString(act.getContentResolver(), k); } catch (Exception ignored) {}
+                    if (v == null) try { v = Settings.Global.getString(act.getContentResolver(), k); } catch (Exception ignored) {}
+                    if (v != null && !ph(v)) { t = v.trim(); srcHit("إعداد " + k); break; }
+                }
+            }
+            if (t.isEmpty()) {
+                for (String k : propKeys) {
+                    String v = prop(k);
+                    if (v != null && !ph(v)) { t = v.trim(); srcHit("خاصية " + k); break; }
+                }
+            }
+            if (!t.isEmpty()) { o.put("t", t); o.put("a", a); }
+            maybeReport(t);
         } catch (Exception ignored) {}
         return o.toString();
     }
@@ -734,6 +819,142 @@ public class BtMedia {
             synchronized (log) { for (String x : log) sb.append(x).append('\n'); }
             post(dev, "bt-title", sb.toString());
         }, "btm-ph").start();
+    }
+
+    /* ===== تقرير البلوتوث لشاشات hzbhd =====
+       قبل: تقرير واحد أول ما يجي Not Provided، وما يشوف اللي يجي بعده.
+       الحين: تقرير بعد دقيقة، وبعدها كل دقيقتين إذا جت رسائل جديدة (6 تقارير بالكثير لكل تشغيل)،
+       وأول تقرير فيه فحص أعمق: برامج البلوتوث، الإعدادات والخصائص اللي فيها كلمة أغنية أو بلوتوث، ومزوّدات البيانات */
+    private volatile boolean hzSeen = false;
+    private volatile int logTotal = 0, reports = 0, lastRepLog = -1;
+    private volatile long lastRep = 0;
+    private final long born = SystemClock.elapsedRealtime();
+    private volatile String hitSrc = "", lastRepHit = "";
+    private final List<String> setKeys = new java.util.concurrent.CopyOnWriteArrayList<>();
+    private final List<String> propKeys = new java.util.concurrent.CopyOnWriteArrayList<>();
+    private static final String RX_KEY = "(?i).*(bt|blue|song|title|music|id3|avrcp|a2dp|track|artist|album).*";
+    private static final String RX_TITLE = "(?i).*(song|title|id3|track|artist).*";
+
+    private void srcHit(String src) { if (!src.equals(hitSrc)) hitSrc = src; }
+
+    private static String prop(String k) {
+        try {
+            Class<?> c = Class.forName("android.os.SystemProperties");
+            return (String) c.getMethod("get", String.class).invoke(null, k);
+        } catch (Throwable e) { return null; }
+    }
+
+    private void maybeReport(String curT) {
+        if (!(hzSeen || phSeen) || reports >= 6) return;
+        long now = SystemClock.elapsedRealtime();
+        if (now - born < 60000) return;
+        if (reports > 0 && (now - lastRep < 120000 || (logTotal == lastRepLog && hitSrc.equals(lastRepHit)))) return;
+        final boolean first = reports == 0;
+        reports++;
+        lastRep = now; lastRepLog = logTotal; lastRepHit = hitSrc;
+        phSent = true;
+        final String dev = act instanceof MainActivity ? ((MainActivity) act).myDevId() : "UNKNOWNDEV";
+        final String shown = curT;
+        final int n = reports;
+        new Thread(() -> {
+            StringBuilder sb = new StringBuilder();
+            sb.append("تقرير ").append(n).append(" بعد ").append((SystemClock.elapsedRealtime() - born) / 1000).append(" ثانية\n");
+            sb.append("الاسم اللي يبين: ").append(shown == null || shown.isEmpty() ? "—" : shown).append('\n');
+            sb.append("مصدر الاسم: ").append(hitSrc.isEmpty() ? "—" : hitSrc).append('\n');
+            try { sb.append(debug()); } catch (Throwable e) { sb.append("debug-err ").append(e).append('\n'); }
+            sb.append("\nكل الرسائل (").append(logTotal).append("):\n");
+            synchronized (log) { for (String x : log) sb.append(x).append('\n'); }
+            if (first) { try { sb.append(deep()); } catch (Throwable e) { sb.append("deep-err ").append(e).append('\n'); } }
+            String all = sb.toString();
+            for (int i = 0, part = 0; i < all.length(); i += 80000, part++)
+                post(dev, "bt-title" + (n > 1 ? "-" + n : "") + (part > 0 ? "#" + part : ""), all.substring(i, Math.min(all.length(), i + 80000)));
+        }, "btm-rep").start();
+    }
+
+    /** فحص أعمق مرة وحدة: وين ممكن تحفظ الشاشة اسم الأغنية */
+    private String deep() {
+        StringBuilder sb = new StringBuilder("\n===== فحص أعمق =====\n");
+        android.content.pm.PackageManager pm = act.getPackageManager();
+        // 1) برامج الشاشة اللي لها علاقة بالبلوتوث والأغاني
+        sb.append("-- البرامج --\n");
+        java.util.List<android.content.pm.ProviderInfo> provs = new java.util.ArrayList<>();
+        try {
+            for (android.content.pm.PackageInfo pi : pm.getInstalledPackages(android.content.pm.PackageManager.GET_PROVIDERS | android.content.pm.PackageManager.GET_SERVICES)) {
+                String p = pi.packageName;
+                if (p.startsWith("sa.abunawaf")) continue;
+                boolean vend = p.matches("(?i).*(hzbhd|autochips|mcu|carlife|zlink).*");
+                if (!vend && !p.matches("(?i).*(bt|blue|music|media|audio|avrcp|a2dp).*")) continue;
+                sb.append("PKG ").append(p).append('\n');
+                if (pi.services != null) for (android.content.pm.ServiceInfo r : pi.services)
+                    if (r.exported) sb.append("  S ").append(r.name).append(r.permission == null ? "" : " [" + r.permission + "]").append('\n');
+                if (pi.providers != null) for (android.content.pm.ProviderInfo r : pi.providers) {
+                    sb.append("  P ").append(r.authority).append(r.exported ? " +" : "").append(r.readPermission == null ? "" : " [" + r.readPermission + "]").append('\n');
+                    if (r.exported && vend && r.authority != null) provs.add(r);
+                }
+            }
+        } catch (Throwable e) { sb.append("pkg-err ").append(e).append('\n'); }
+        // 2) مزوّدات البيانات حق برامج الشاشة: نقرأ أسماء الأعمدة وأول صف بس
+        sb.append("-- المزوّدات --\n");
+        int q = 0;
+        for (android.content.pm.ProviderInfo r : provs) {
+            for (String auth : r.authority.split(";")) {
+                if (auth.matches("(?i).*(contact|sms|mms|call|telephony|calendar|dictionary|download|account|passw).*")) continue;
+                for (String path : new String[]{"", "/id3info", "/id3_info", "/bt", "/btmusic", "/music", "/song", "/media"}) {
+                    if (++q > 60) break;
+                    android.database.Cursor c = null;
+                    try {
+                        c = act.getContentResolver().query(android.net.Uri.parse("content://" + auth + path), null, null, null, null);
+                        if (c == null) continue;
+                        sb.append("  ").append(auth).append(path).append(" صفوف=").append(c.getCount()).append(" أعمدة=").append(java.util.Arrays.toString(c.getColumnNames()));
+                        if (c.moveToFirst()) {
+                            sb.append(" أول=");
+                            for (int k = 0; k < c.getColumnCount() && k < 12; k++) {
+                                String v; try { v = c.getString(k); } catch (Exception x) { v = "?"; }
+                                sb.append(c.getColumnName(k)).append(':').append(v == null ? "" : v.length() > 60 ? v.substring(0, 60) : v).append(' ');
+                            }
+                        }
+                        sb.append('\n');
+                    } catch (Throwable e) {
+                        String m = String.valueOf(e);
+                        if (path.isEmpty()) sb.append("  ").append(auth).append(" خطأ ").append(m.length() > 90 ? m.substring(0, 90) : m).append('\n');
+                    } finally { if (c != null) try { c.close(); } catch (Exception ignored) {} }
+                }
+            }
+        }
+        // 3) الإعدادات اللي اسمها فيه بلوتوث أو أغنية
+        sb.append("-- الإعدادات --\n");
+        for (String tb : new String[]{"system", "global", "secure"}) {
+            android.database.Cursor c = null;
+            try {
+                c = act.getContentResolver().query(android.net.Uri.parse("content://settings/" + tb), new String[]{"name", "value"}, null, null, null);
+                if (c != null) while (c.moveToNext()) {
+                    String k = c.getString(0), v = c.getString(1);
+                    if (k == null || !k.matches(RX_KEY) || k.matches("(?i).*(pass|pin|key|token|ssid).*")) continue;
+                    sb.append("  ").append(tb).append(' ').append(k).append('=').append(v == null ? "" : v.length() > 80 ? v.substring(0, 80) : v).append('\n');
+                    if (k.matches(RX_TITLE) && !tb.equals("secure") && !setKeys.contains(k)) setKeys.add(k);
+                }
+            } catch (Throwable e) { sb.append("  ").append(tb).append(" خطأ ").append(e).append('\n'); }
+            finally { if (c != null) try { c.close(); } catch (Exception ignored) {} }
+        }
+        // 4) خصائص النظام اللي اسمها فيه بلوتوث أو أغنية
+        sb.append("-- الخصائص --\n");
+        try {
+            Process pr = Runtime.getRuntime().exec(new String[]{"getprop"});
+            java.io.BufferedReader br = new java.io.BufferedReader(new java.io.InputStreamReader(pr.getInputStream(), "UTF-8"));
+            String ln; int k = 0;
+            while ((ln = br.readLine()) != null && k < 300) {
+                int e = ln.indexOf("]:");
+                if (!ln.startsWith("[") || e < 0) continue;
+                String name = ln.substring(1, e);
+                if (!name.matches(RX_KEY) || name.matches("(?i).*(pass|pin|key|token|serial|imei).*")) continue;
+                sb.append("  ").append(ln.length() > 140 ? ln.substring(0, 140) : ln).append('\n'); k++;
+                if (name.matches(RX_TITLE) && !propKeys.contains(name)) propKeys.add(name);
+            }
+            br.close();
+            try { pr.destroy(); } catch (Exception ignored) {}
+        } catch (Throwable e) { sb.append("  getprop خطأ ").append(e).append('\n'); }
+        sb.append("مفاتيح نراقبها: ").append(setKeys).append(' ').append(propKeys).append('\n');
+        return sb.toString();
     }
 
     /** يفتح صفحة الإذن عشان لانشراتي يقدر يقرأ اسم الأغنية */

@@ -50,7 +50,7 @@ jobs:
           echo "sdk.dir=$ANDROID_HOME" > local.properties
           # رقم 1012 = نفس آخر إصدار، عشان نسخة التجربة تركب فوقه وما توقف التحديث الرسمي الجاي (1013)
           # (GitHub ما يسمح نغيّر رقم التشغيل، فنثبّته هنا وقت البناء بس)
-          sed -i 's/^def runNo = .*/def runNo = 1013/' app/build.gradle
+          sed -i 's/^def runNo = .*/def runNo = 1014/' app/build.gradle
           grep -n '^def runNo' app/build.gradle
           # اسم الإصدار يبين إنها تجربة (التغيير هنا بس، ملف البناء نفسه ما يتغير)
           sed -i 's/versionName "1.0.${runNo}"/versionName "1.0.${runNo}-test"/' app/build.gradle
