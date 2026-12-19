@@ -428,9 +428,24 @@ public class BtMedia {
         return o.toString();
     }
 
+    /** نسجّل ضغطة زر في لوحة البلوتوث (لتقرير شاشة المطوّر بس): وش البرنامج اللي راح له الأمر وهل فيه صوت شغّال */
+    private void logCtl(String cmd, MediaController c) {
+        try {
+            boolean music = false;
+            try { music = ((AudioManager) act.getSystemService(Context.AUDIO_SERVICE)).isMusicActive(); } catch (Exception ignored) {}
+            String st = "";
+            if (c != null) { try { android.media.session.PlaybackState ps = c.getPlaybackState(); st = ps == null ? "null" : String.valueOf(ps.getState()); } catch (Exception ignored) {} }
+            String bt = "";
+            try { bt = Settings.System.getString(act.getContentResolver(), "btState") + "/" + Settings.System.getString(act.getContentResolver(), "hzbhd.bluetooth.extra.CONNECTION_STATE"); } catch (Exception ignored) {}
+            String line = new java.text.SimpleDateFormat("HH:mm:ss", Locale.ROOT).format(new java.util.Date()) + " زر " + cmd + " -> " + (c == null ? "مفاتيح الوسائط" : c.getPackageName() + " حالة " + st) + " صوت " + music + " بلوتوث " + bt + " btPkg " + btPkg;
+            synchronized (log) { log.add(line); while (log.size() > 80) log.removeFirst(); logTotal++; }
+        } catch (Throwable ignored) {}
+    }
+
     @JavascriptInterface
     public void ctl(String cmd) {
         MediaController c = pick();
+        logCtl(cmd, c);
         if (c != null) {
             try {
                 MediaController.TransportControls tc = c.getTransportControls();
@@ -926,6 +941,78 @@ public class BtMedia {
                 try { df.close(); } catch (Throwable ignored) {}
                 sb.append("classes=").append(n).append('\n');
             } catch (Throwable e) { sb.append("err ").append(e).append('\n'); }
+        }
+        sb.append(probe2());
+        return sb.toString();
+    }
+
+    /** وصف كامل لكلاسات برنامج بلوتوث الشاشة اللي تتعامل مع الأغاني والأزرار */
+    private String probe2() {
+        StringBuilder sb = new StringBuilder("\n===== فحص 2 =====\n");
+        try {
+            Class<?> sm = Class.forName("android.os.ServiceManager");
+            String[] l = (String[]) sm.getMethod("listServices").invoke(null);
+            sb.append("-- كل الخدمات --\n");
+            if (l != null) for (String x : l) sb.append(x).append(' ');
+            sb.append('\n');
+            for (String nm : new String[]{"hzbhd.bluetooth", "hzbhd.sourceswitch", "hzbhd.misc"}) {
+                try {
+                    android.os.IBinder b = (android.os.IBinder) sm.getMethod("getService", String.class).invoke(null, nm);
+                    sb.append("svc ").append(nm).append(" = ").append(b == null ? "null" : b.getInterfaceDescriptor()).append('\n');
+                } catch (Throwable e) { sb.append("svc ").append(nm).append(" err ").append(e).append('\n'); }
+            }
+        } catch (Throwable e) { sb.append("sm-err ").append(e).append('\n'); }
+        ClassLoader cl = null;
+        try { cl = act.createPackageContext("com.hzbhd.bluetooth", Context.CONTEXT_INCLUDE_CODE | Context.CONTEXT_IGNORE_SECURITY).getClassLoader(); } catch (Throwable e) { sb.append("cl-err ").append(e).append('\n'); return sb.toString(); }
+        String[] names = {
+            "com.hzbhd.midwareproxy.binder.service.IBluetoothInterface$Stub",
+            "com.hzbhd.midwareproxy.binder.service.IBluetoothInterface",
+            "com.hzbhd.midwareproxy.bluetooth.bluetoothManager",
+            "com.hzbhd.midwareproxy.bluetooth.bluetoothManager$BLUETOOTH_CALLBACK_MSG",
+            "com.hzbhd.midwareproxy.bluetooth.BluetoothServiceManager",
+            "com.hzbhd.midwareproxy.bluetooth.BluetoothServiceManager$BLUETOOTH_CALLBACK_MSG",
+            "com.hzbhd.midwareproxy.bluetooth.BluetoothA2dpCallbackListener",
+            "com.hzbhd.midwareproxy.bluetooth.UiA2dpDoCallback",
+            "com.hzbhd.bluetooth.BaseBluetoothA2dpCallbackListener",
+            "com.hzbhd.bluetooth.a2dp.A2dpPlayFragment",
+            "com.hzbhd.bluetooth.a2dp.A2dpMainActivity",
+            "com.hzbhd.bluetooth.MainActivity",
+            "com.hzbhd.bluetooth.MainActivity$ContralReceiver",
+            "com.hzbhd.bluetooth.Bluetooth",
+            "com.hzbhd.bluetooth.constants.BluetoothConstants",
+            "com.hzbhd.bluetooth.receiver.BluetoothReceiver",
+            "com.autochips.bluetooth.avrcpct.AvrcpCtPlayerUtility",
+            "com.autochips.bluetooth.avrcpct.BluetoothAvrcpCtPlayerManage",
+            "com.autochips.bluetooth.avrcpct.BluetoothAvrcpCtService",
+            "com.autochips.bluetooth.LocalBluetoothProfileManager$BTProfile"
+        };
+        for (String cn : names) {
+            sb.append("## ").append(cn).append('\n');
+            try {
+                Class<?> k = Class.forName(cn, false, cl);
+                sb.append("  super ").append(k.getSuperclass() == null ? "-" : k.getSuperclass().getName());
+                for (Class<?> ii : k.getInterfaces()) sb.append(" impl ").append(ii.getName());
+                sb.append('\n');
+                try {
+                    for (java.lang.reflect.Field f : k.getDeclaredFields()) {
+                        boolean st = java.lang.reflect.Modifier.isStatic(f.getModifiers());
+                        sb.append("  f ").append(st ? "static " : "").append(f.getType().getSimpleName()).append(' ').append(f.getName());
+                        if (st && java.lang.reflect.Modifier.isFinal(f.getModifiers()) && (f.getType() == int.class || f.getType() == String.class)) {
+                            try { f.setAccessible(true); String v = String.valueOf(f.get(null)); sb.append('=').append(v.length() > 120 ? v.substring(0, 120) : v); } catch (Throwable ignored) {}
+                        }
+                        sb.append('\n');
+                    }
+                } catch (Throwable e) { sb.append("  fields-err ").append(e).append('\n'); }
+                try {
+                    for (java.lang.reflect.Method me : k.getDeclaredMethods()) {
+                        sb.append("  m ").append(java.lang.reflect.Modifier.isStatic(me.getModifiers()) ? "static " : "").append(me.getName()).append('(');
+                        for (Class<?> pt : me.getParameterTypes()) sb.append(pt.getSimpleName()).append(',');
+                        sb.append(")->").append(me.getReturnType().getSimpleName()).append('\n');
+                    }
+                } catch (Throwable e) { sb.append("  methods-err ").append(e).append('\n'); }
+                if (k.isEnum()) { try { sb.append("  enum ").append(java.util.Arrays.toString(k.getEnumConstants())).append('\n'); } catch (Throwable ignored) {} }
+            } catch (Throwable e) { sb.append("  err ").append(e).append('\n'); }
+            if (sb.length() > 400000) break;
         }
         return sb.toString();
     }
