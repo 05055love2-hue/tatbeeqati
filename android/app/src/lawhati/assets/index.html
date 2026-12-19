@@ -42,6 +42,23 @@
   .chips{display:flex;gap:6px;margin:8px 0 2px}.chips button{flex:1;font:inherit;font-size:13px;border:1px solid rgba(255,255,255,.12);background:#151b2e;color:#97a3bd;border-radius:12px;padding:8px 4px}.chips button.on{background:#5bc0be;color:#06221f;font-weight:800;border-color:#5bc0be}
   .tile.mt{font:inherit;color:#eef2fa;padding:18px 6px}.tile.mt b{font-size:34px}.tile.mt span{font-size:14px;white-space:normal}
   .row>div{min-width:0}input[type=date]{min-width:0;max-width:100%}
+  /* ☀️ الوضع النهاري (المرحلة 8) */
+  html.light body{background:#f2f4f9;color:#111827}
+  html.light header small,html.light label,html.light .foot{color:#5b6478}
+  html.light .card,html.light .tile,html.light .ib{background:#fff;border-color:rgba(0,0,0,.08);color:#111827}
+  html.light .tile.mt{color:#111827}
+  html.light input,html.light select,html.light textarea{background:#fff!important;color:#111827!important;border-color:rgba(0,0,0,.15)!important}
+  html.light .sm{background:#e7eaf1;color:#111827}
+  html.light nav{background:rgba(255,255,255,.97);border-top-color:rgba(0,0,0,.08)}
+  html.light nav button{color:#5b6478}html.light nav button.on{color:#0f766e}
+  html.light .chips button{background:#fff;color:#5b6478;border-color:rgba(0,0,0,.1)}html.light .chips button.on{background:#0f766e;color:#fff;border-color:#0f766e}
+  html.light .bar{background:rgba(0,0,0,.07)}
+  html.light [style*="color:#eef2fa"]{color:#111827!important}
+  html.light [style*="color:#ffd166"],html.light .pill.n{color:#a16207!important}
+  html.light [style*="color:#3ddc97"],html.light .pill.y,html.light .big2{color:#15803d!important}
+  html.light [style*="color:#5bc0be"]{color:#0f766e!important}
+  html.light [style*="color:#ff6b6b"]{color:#b91c1c!important}
+  html.light .code{color:#a16207}
   .qr{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.qr .sm{font-size:12px;padding:7px 10px}
 </style>
 </head>
@@ -115,6 +132,7 @@
   <div class="pg" id="p-set">
     <div class="card"><b>🔔 التنبيهات</b><p class="muted" style="font-size:14px;line-height:1.7">التطبيق يشيك كل ربع ساعة تقريبًا، وإذا فيه مشترك جديد أو كود انفعّل أو رسالة، يجيك إشعار.</p><button class="sm" id="tst">جرّب إشعار</button></div>
     <div class="card"><b>🔄 التحديث</b><p class="muted" style="font-size:14px">التطبيق يتحدث بروحه، وتقدر تشيك الحين.</p><button class="sm" id="chk">شيك على تحديث</button></div>
+    <div class="card"><b>🌓 المظهر</b><div class="chips" id="thm"><button data-th="auto">تلقائي</button><button data-th="light">☀️ نهاري</button><button data-th="dark">🌙 ليلي</button></div></div>
     <div class="card"><b>🚪 خروج</b><p class="muted" style="font-size:14px">يمسح كلمة السر من الجهاز ويوقف التنبيهات.</p><button class="sm" id="out" style="background:#5a2330">اطلع</button></div>
     <div class="foot" onclick="AN&&AN.checkUpdateNow&&AN.checkUpdateNow()">برمجة أبو نواف · الإصدار <span id="ver"></span></div>
   </div>
@@ -681,6 +699,12 @@ function ticketBar(items){
   box.querySelectorAll('[data-if]').forEach(b=>b.onclick=()=>{IFIL=b.dataset.if;guard('inbox','inbox',loadInbox)()});
   box.querySelectorAll('[data-ts]').forEach(b=>b.onclick=()=>post('/api/messages?status=1',{id:+b.dataset.ts,status:b.dataset.v}).then(()=>guard('inbox','inbox',loadInbox)()));
 }
+// 🌓 المظهر: تلقائي (حسب الجوال) أو نهاري أو ليلي
+function applyTheme(){const t=LS.get('theme')||'auto',dark=t==='dark'||(t==='auto'&&!(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches));
+  document.documentElement.classList.toggle('light',!dark);document.querySelectorAll('#thm [data-th]').forEach(b=>b.classList.toggle('on',b.dataset.th===t))}
+document.querySelectorAll('#thm [data-th]').forEach(b=>b.onclick=()=>{LS.set('theme',b.dataset.th);applyTheme()});
+try{matchMedia('(prefers-color-scheme: light)').addEventListener('change',applyTheme)}catch(x){}
+applyTheme();
 if(PASS&&ROLE==='owner'&&LW&&!LW.getPass())LW.setPass(PASS);
 show(!!PASS);
 </script>
