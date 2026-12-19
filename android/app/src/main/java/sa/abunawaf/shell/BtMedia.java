@@ -236,7 +236,7 @@ public class BtMedia {
                     if (t == null && HZ_SONG.equals(a)) t = firstText(i);
                     if (t != null && !ph(t)) srcHit("رسالة " + a.replace(AC, "AC."));
                     if (t != null && ph(t)) { phSeen = true; t = null; }
-                    if (t != null) { avT = t; avA = ar == null || ph(ar) ? "" : ar; }
+                    if (t != null) { avT = t; avA = ar == null || ph(ar) ? "" : ar; if (HZ_SONG.equals(a) && !ph(t)) hzTitleAt = System.currentTimeMillis(); }
                     String ps = extra(i, "PLAYBACK_STATUS");
                     if (ps == null) ps = extra(i, "PLAY_STATUS");
                     if (ps == null) ps = extraAny(i, "PLAYSTATE", "PLAY_STATE", "A2DP_PLAY_STATE", "isPlaying", "playing");
@@ -375,6 +375,8 @@ public class BtMedia {
             o.put("perm", granted());
             o.put("con", connected());
             MediaController c = pick();
+            // شاشات hzbhd: لو فيه أغنية من الجوال على بلوتوث الشاشة، ما نعرض مشغّل ثاني موقّف (مثل يوتيوب)
+            if (c != null && !playing(c) && hzActive()) c = null;
             String t = ph(avT) ? "" : avT, a = ph(avA) ? "" : avA;
             if (c != null) {
                 o.put("pkg", c.getPackageName());
@@ -428,6 +430,95 @@ public class BtMedia {
         return o.toString();
     }
 
+    /* ===== أوامر برنامج بلوتوث الشاشة (hzbhd / nFore) =====
+       برنامج البلوتوث في الشاشة يكلّم خدمة اسمها hzbhd.bluetooth، وفيها أوامر للجوال:
+       reqAvrcpPlay / reqAvrcpPause / reqAvrcpForward / reqAvrcpBackward مع عنوان الجوال. */
+    private volatile long hzTitleAt = 0;
+
+    /** فيه أغنية من الجوال على بلوتوث الشاشة جت خلال آخر نص ساعة */
+    private boolean hzActive() { return hzSeen && !avT.isEmpty() && !ph(avT) && System.currentTimeMillis() - hzTitleAt < 30 * 60 * 1000; }
+    private volatile Object hzSvc = null;
+    private volatile Class<?> hzIf = null;
+    private volatile long hzTry = 0;
+
+    private Object hzService() {
+        if (hzSvc != null) return hzSvc;
+        long now = SystemClock.elapsedRealtime();
+        if (now - hzTry < 20000) return null;
+        hzTry = now;
+        try {
+            Class<?> sm = Class.forName("android.os.ServiceManager");
+            android.os.IBinder b = (android.os.IBinder) sm.getMethod("getService", String.class).invoke(null, "hzbhd.bluetooth");
+            if (b == null) { hzLog("خدمة hzbhd.bluetooth مو موجودة"); return null; }
+            String d = b.getInterfaceDescriptor();
+            ClassLoader cl = null;
+            for (String p : new String[]{"com.hzbhd.bluetooth", "com.hzbhd.midware.service"}) {
+                try {
+                    ClassLoader c2 = act.createPackageContext(p, Context.CONTEXT_INCLUDE_CODE | Context.CONTEXT_IGNORE_SECURITY).getClassLoader();
+                    Class.forName(d + "$Stub", false, c2);
+                    cl = c2; break;
+                } catch (Throwable ignored) {}
+            }
+            if (cl == null) { hzLog("ما لقيت كود الخدمة " + d); return null; }
+            Class<?> stub = Class.forName(d + "$Stub", true, cl);
+            Object o = stub.getMethod("asInterface", android.os.IBinder.class).invoke(null, b);
+            hzIf = Class.forName(d, true, cl);
+            hzSvc = o;
+            hzLog("اتصلت بخدمة " + d);
+            return o;
+        } catch (Throwable e) { hzLog("خطأ الاتصال " + e); return null; }
+    }
+
+    private Object hzCall(String name, Object... args) throws Exception {
+        Object s = hzService();
+        if (s == null || hzIf == null) throw new IllegalStateException("no service");
+        Class<?>[] types = new Class<?>[args.length];
+        for (int k = 0; k < args.length; k++) types[k] = args[k] instanceof String ? String.class : args[k].getClass();
+        java.lang.reflect.Method m = hzIf.getMethod(name, types);
+        return m.invoke(s, args);
+    }
+
+    private String hzAddr() {
+        for (String n : new String[]{"getAvrcpConnectedDeviceAddress", "getA2dpConnectedDeviceAddress"}) {
+            try { Object v = hzCall(n); if (v != null && !String.valueOf(v).isEmpty()) return String.valueOf(v); } catch (Throwable ignored) {}
+        }
+        return null;
+    }
+
+    /** يرسل الأمر لجوال البلوتوث عن طريق برنامج الشاشة. يرجع true لو الخدمة قبلت الأمر */
+    private boolean hzCtl(String cmd) {
+        try {
+            if (hzService() == null) return false;
+            String addr = hzAddr();
+            if (addr == null) { hzLog("زر " + cmd + ": ما فيه جوال متصل"); return false; }
+            boolean music = false;
+            try { music = ((AudioManager) act.getSystemService(Context.AUDIO_SERVICE)).isMusicActive(); } catch (Exception ignored) {}
+            String m;
+            switch (cmd) {
+                case "next": m = "reqAvrcpForward"; break;
+                case "prev": m = "reqAvrcpBackward"; break;
+                case "play": m = "reqAvrcpPlay"; break;
+                case "pause": m = "reqAvrcpPause"; break;
+                default: m = (acPlay == 1 || (acPlay < 0 && music)) ? "reqAvrcpPause" : "reqAvrcpPlay";
+            }
+            Object r = hzCall(m, addr);
+            boolean ok = !(r instanceof Boolean) || (Boolean) r;
+            if (ok && "reqAvrcpPause".equals(m)) acPlay = 0;
+            if (ok && "reqAvrcpPlay".equals(m)) acPlay = 1;
+            hzLog("زر " + cmd + " -> " + m + " = " + r);
+            return ok;
+        } catch (Throwable e) {
+            Throwable c = e instanceof java.lang.reflect.InvocationTargetException && e.getCause() != null ? e.getCause() : e;
+            hzLog("زر " + cmd + " خطأ " + c);
+            return false;
+        }
+    }
+
+    private void hzLog(String x) {
+        String line = new java.text.SimpleDateFormat("HH:mm:ss", Locale.ROOT).format(new java.util.Date()) + " بلوتوث الشاشة: " + x;
+        synchronized (log) { log.add(line); while (log.size() > 80) log.removeFirst(); logTotal++; }
+    }
+
     /** نسجّل ضغطة زر في لوحة البلوتوث (لتقرير شاشة المطوّر بس): وش البرنامج اللي راح له الأمر وهل فيه صوت شغّال */
     private void logCtl(String cmd, MediaController c) {
         try {
@@ -446,6 +537,8 @@ public class BtMedia {
     public void ctl(String cmd) {
         MediaController c = pick();
         logCtl(cmd, c);
+        // لو الأغنية جاية من جوال على بلوتوث الشاشة (hzbhd) والمشغّل اللي لقيناه موقّف، الأمر للجوال مو له
+        if (c != null && !playing(c) && hzActive()) c = null;
         if (c != null) {
             try {
                 MediaController.TransportControls tc = c.getTransportControls();
@@ -457,6 +550,8 @@ public class BtMedia {
                 }
             } catch (Exception ignored) {}
         }
+        // شاشات hzbhd: نكلّم برنامج بلوتوث الشاشة مباشرة (نفس الأوامر اللي يستخدمها هو)
+        if (hzSeen && hzCtl(cmd)) return;
         int code = "next".equals(cmd) ? KeyEvent.KEYCODE_MEDIA_NEXT : "prev".equals(cmd) ? KeyEvent.KEYCODE_MEDIA_PREVIOUS
                 : "play".equals(cmd) ? KeyEvent.KEYCODE_MEDIA_PLAY : KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE;
         try {
