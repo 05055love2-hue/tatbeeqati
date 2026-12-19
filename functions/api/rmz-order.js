@@ -42,6 +42,11 @@ export async function onRequestPost({ request, env }) {
   if (env.DB) { try {
     await env.DB.prepare('CREATE TABLE IF NOT EXISTS rmz_pend(ck TEXT PRIMARY KEY, dev TEXT, ref TEXT, day INTEGER, t INTEGER, done INTEGER DEFAULT 0)').run();
     await env.DB.prepare('INSERT OR IGNORE INTO rmz_pend(ck,dev,ref,day,t) VALUES(?,?,?,?,?)').bind(d.checkout_url, dev, ref || '', today(), Date.now()).run();
+  } catch (e) {}
+  // جوال وإيميل المشتري ومبلغ الطلب (اللي تأكدنا منه فوق): عشان سجل العميل واسترجاع الاشتراك
+  try {
+    for (const c of ['mobile TEXT', 'email TEXT', 'amount TEXT']) { try { await env.DB.prepare('ALTER TABLE rmz_pend ADD COLUMN ' + c).run() } catch (e) {} }
+    await env.DB.prepare('UPDATE rmz_pend SET mobile=?, email=?, amount=? WHERE ck=?').bind(mob, email.toLowerCase(), String(parseFloat(d.amount) || ''), d.checkout_url).run();
   } catch (e) {} }
   return json({ ok: true, url, tx });
 }

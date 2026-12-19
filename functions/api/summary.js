@@ -2,6 +2,7 @@
 import { out, opts, day } from '../../lib/db.js';
 import { adminGate } from '../../lib/guard.js';
 import { codesReady } from '../../lib/codes.js';
+import { today } from '../../lib/lic.js';
 export const onRequestOptions = opts;
 const safe = f => async c => { try { return await f(c) } catch (e) { return out({ ok: false, error: 'db', msg: String(e && e.message || e).slice(0, 200) }, 500) } };
 const pw = v => { v = String(v || ''); try { v = decodeURIComponent(v) } catch (e) {} return v.trim() };
@@ -33,6 +34,9 @@ export const onRequestGet = safe(async ({ request, env }) => {
   // ⏳ اشتراكات تخلص خلال 30 يوم (أو خلصت من أقل من أسبوع)
   const in30 = new Date(Date.now() + 30 * 864e5).toISOString().slice(0, 10), ago7 = new Date(Date.now() - 7 * 864e5).toISOString().slice(0, 10);
   const expiring = await all("SELECT code, dev, exp, payer, email, src FROM codes WHERE act_t IS NOT NULL AND COALESCE(revoked,0)=0 AND exp<=? AND exp>=? ORDER BY exp", in30, ago7);
+  // الأيام الباقية تنحسب هنا في الخادم من تاريخ الانتهاء المحفوظ، بنفس الحساب اللي يقفل فيه الاشتراك
+  // (الكود يشتغل لين نهاية يوم الانتهاء بتوقيت غرينتش)، عشان الرقم ما يختلف بين جوال وثاني
+  { const BASE = Date.UTC(2026, 0, 1), td0 = today(); for (const x of expiring) x.left = Math.round((Date.parse(x.exp) - BASE) / 864e5) - td0; }
 
   // 🎁 التجربة المجانية (3 أيام من أول يوم ظهرت فيه الشاشة)
   const tEnd = new Date(Date.now() - 3 * 864e5).toISOString().slice(0, 10);

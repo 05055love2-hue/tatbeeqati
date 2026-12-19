@@ -245,6 +245,7 @@ function loadSum(){
     let h='<div class="card" style="text-align:center"><div class="muted">💰 دخلك من الاشتراكات هذا الشهر</div><div class="big2">'+cur+m.month+'</div><div class="muted">تقريبًا '+sar(m.month)+' ريال · '+m.monthCount+' اشتراك</div></div>';
     h+='<div class="tiles">'+tile(cur+m.total,'من البداية','#3ddc97')+tile(m.count,'دفعات','#eef2fa')+tile(d.subsNow,'مشترك الحين','#5bc0be')+(m.pending?tile(cur+m.pending,'🟡 معلّق','#ffd166'):'')+'</div>';
     h+='<div class="muted" style="padding:0 4px">المبالغ قبل خصم عمولة باي بال</div>';
+    h+='<div id="ordBox"></div>';
     h+='<div class="h3">🎁 التجربة المجانية</div><div class="tiles">'+tile(t.inTrial,'يجرّبون الحين','#ffd166')+tile(t.subbed,'اشتركوا','#3ddc97')+tile(t.left,'خلصت وما اشتركوا','#ff6b6b')+'</div>'
       +'<div class="card"><div class="row"><span>كم واحد يشترك بعد التجربة</span><b style="color:#3ddc97">'+t.rate+'%</b></div><div class="bar"><i style="width:'+t.rate+'%;background:#3ddc97"></i></div></div>';
     h+='<div class="card"><b>📣 عرض للي خلصت تجربتهم وما اشتركوا</b><textarea id="ofT" rows="3" maxlength="300" placeholder="مثال: باقي كل الواجهات تنتظرك، 30 ريال للسنة كاملة" style="width:100%;margin-top:8px;font:inherit;border-radius:12px;padding:10px;background:rgba(0,0,0,.3);color:#fff;border:1px solid rgba(255,255,255,.12)"></textarea><div id="ofS" class="muted" style="margin:4px 0 8px"></div><div class="row" style="justify-content:flex-start"><button class="sm" id="ofGo" style="background:#16a34a">أرسل العرض</button><button class="sm" id="ofNo">أوقف العرض</button></div></div>';
@@ -253,7 +254,7 @@ function loadSum(){
     if(na.length)h+='<div class="h3">💤 دفعوا وما فعّلوا الكود</div>'+na.map(x=>card('#ffd166','<div class="row"><b dir="ltr" style="letter-spacing:1px">'+fmt(x.code)+'</b><span class="pill n">⏳ ما انفعّل</span></div><div>'+(x.payer?'👤 '+e(x.payer)+' · ':'')+'دفع '+ago(x.t)+'</div><div class="muted">📺 <span dir="ltr">'+e(x.dev)+'</span></div>'
       +(x.email?'<div style="margin-top:8px"><button class="sm" style="background:#0a84ff" data-ra="'+e(x.email)+'" data-c="'+e(fmt(x.code))+'">🔔 ذكّره يفعّل</button></div>':''))).join('');
     h+='<div class="h3">⏳ اشتراكات قربت تخلص</div>';
-    h+=d.expiring.length?d.expiring.map(x=>{const left=Math.ceil((new Date(x.exp+'T23:59:59')-Date.now())/864e5),c=left<0?'#ff6b6b':left<=7?'#ffd166':'#5bc0be';
+    h+=d.expiring.length?d.expiring.map(x=>{const left=x.left!=null?x.left:Math.ceil((new Date(x.exp+'T23:59:59Z')-Date.now())/864e5),c=left<0?'#ff6b6b':left<=7?'#ffd166':'#5bc0be';
       return card(c,'<div class="row"><b dir="ltr">'+e(x.dev)+'</b><span style="color:'+c+'">'+(left<0?'خلص من '+(-left)+' يوم':left===0?'يخلص اليوم':'باقي '+left+' يوم')+'</span></div><div class="muted">'+(x.payer?'👤 '+e(x.payer)+' · ':'')+'ينتهي '+e(x.exp)+'</div>'
         +(x.email?'<div style="margin-top:8px"><button class="sm" style="background:#0a84ff" data-rm="'+e(x.email)+'" data-exp="'+e(x.exp)+'">🔔 ذكّره يجدد</button></div>':''))}).join(''):'<div class="card muted" style="text-align:center">ما فيه أحد قرب يخلص اشتراكه 👍</div>';
     h+='<div class="h3">🎨 أكثر الواجهات استخدام</div>';
@@ -272,6 +273,7 @@ function loadSum(){
       +'<div class="muted" style="margin-top:8px">الجهاز ينحسب مرة وحدة لكل تطبيق، وأجهزتك ما تنحسب. الأرقام تزيد أول ما تتحدث التطبيقات عند الناس للنسخة الجديدة</div></div>';
     $('sum').innerHTML=h;
     offerBox();
+    loadOrders();
     $('sum').querySelectorAll('[data-ra]').forEach(b=>b.onclick=()=>location.href='mailto:'+b.dataset.ra+'?subject='+encodeURIComponent('كود تفعيل لانشراتي')+'&body='+encodeURIComponent('هلا 👋 شكرًا على اشتراكك في لانشراتي 🌹\nهذا كود التفعيل حقك لو ما تفعّل عندك:\n'+b.dataset.c+'\nافتح لانشراتي ← اكتب الكود ← تفعيل. ولو صارت مشكلة رد علي برقم شاشتك.\nأبو نواف'));
     $('sum').querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>location.href='mailto:'+b.dataset.rm+'?subject='+encodeURIComponent('تجديد اشتراك لانشراتي')+'&body='+encodeURIComponent('هلا 👋 اشتراكك في لانشراتي ينتهي '+b.dataset.exp+'.\nتقدر تجدده من داخل التطبيق: اشترك ← ادفع، والكود يتفعّل بروحه.\nشكرًا لك 🌹 أبو نواف'));
   });
@@ -283,6 +285,24 @@ function offerBox(){
     .then(d=>{if(!d.ok)return alert('ما زبط، جرّب مرة ثانية');if(!text)$('ofT').value='';show(text?{text}:null)});
   $('ofGo').onclick=()=>{const t=$('ofT').value.trim();if(t&&confirm('يطلع العرض لكل اللي خلصت تجربتهم، أرسله؟'))send(t)};
   $('ofNo').onclick=()=>send('');
+}
+// 👥 العملاء والطلبات (المرحلة 2): سجل كل دفعة برقم طلب، مرتّب من الأكواد نفسها
+const OST={paid:['💰','تم تأكيد الدفع','#ffd166'],delivered:['📨','تم تسليم الكود','#5bc0be'],completed:['✅','مكتمل (انفعّل)','#3ddc97'],cancelled:['⛔','ملغي','#ff6b6b'],refunded:['↩️','مسترد','#97a3bd']};
+const OM={paypal:'💰 باي بال',rmz:'💳 مدى',manual:'🔵 يدوي',unknown:'🔴 بدون دفعة'};
+function loadOrders(){
+  const box=$('ordBox');if(!box)return Promise.resolve();
+  box.innerHTML='<div class="h3">👥 العملاء والطلبات</div><div class="spin">لحظة…</div>';
+  return api('/api/orders',auth()).then(d=>{
+    if(!d.ok){report('orders',d);box.innerHTML='<div class="h3">👥 العملاء والطلبات</div><div class="card muted" style="text-align:center">ما قدرت أجيب الطلبات الحين، جرّب ↻</div>';return}
+    const s=d.status||{},n=k=>s[k]||0;
+    let h='<div class="h3">👥 العملاء والطلبات</div><div class="tiles">'+tile(d.customers,'عميل','#eef2fa')+tile(d.total,'طلب','#5bc0be')+tile(n('completed'),'✅ مكتمل','#3ddc97')+tile(n('delivered')+n('paid'),'⏳ ما انفعّل','#ffd166')+(n('cancelled')?tile(n('cancelled'),'⛔ ملغي','#ff6b6b'):'')+'</div>';
+    const rows=(d.orders||[]).slice(0,5);
+    h+=rows.length?rows.map(o=>{const t=OST[o.status]||['•',o.status,'#97a3bd'];
+      return card(t[2],'<div class="row"><b dir="ltr">'+e(o.no)+'</b><span style="color:'+t[2]+'">'+t[0]+' '+t[1]+'</span></div>'
+        +'<div>'+(o.name?'👤 '+e(o.name)+' · ':'')+(OM[o.method]||e(o.method))+(o.amount?' · '+e(o.amount)+' '+e(o.cur):'')+'</div>'
+        +'<div class="muted">📺 <span dir="ltr">'+e(o.dev)+'</span> · '+D(o.t)+'</div>')}).join(''):'<div class="card muted" style="text-align:center">ما فيه طلبات للحين</div>';
+    box.innerHTML=h;
+  }).catch(x=>{report('orders',{error:'js',msg:String(x&&x.message||x)});box.innerHTML='<div class="card muted" style="text-align:center">ما قدرت أعرض الطلبات</div>'});
 }
 function loadAll(){
   $('upd').textContent='يحدّث…';

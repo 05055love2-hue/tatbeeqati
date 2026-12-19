@@ -121,7 +121,8 @@ public class Lw extends BroadcastReceiver {
                         String code = x.optString("code"), exp = x.optString("exp");
                         long end;
                         try { java.text.SimpleDateFormat f = new java.text.SimpleDateFormat("yyyy-MM-dd HH:mm", java.util.Locale.US); f.setTimeZone(java.util.TimeZone.getTimeZone("UTC")); end = f.parse(exp + " 23:59").getTime(); } catch (Exception e2) { continue; }
-                        long left = (end - now) / 86400000L;
+                        // الأيام الباقية من الخادم (نفس حساب قفل الاشتراك)، ولو ما جت نحسبها هنا
+                        long left = x.has("left") ? x.optLong("left") : (end - now) / 86400000L;
                         if (left < 0 || left > 7 || warned.contains("," + code + ",")) continue;
                         warned += code + ",";
                         if (first) continue;

@@ -2,6 +2,7 @@ import { saveCode, codesReady } from '../../lib/codes.js';
 import { addRef } from '../../lib/refs.js';
 import { json, CORS, cleanDev, enc, sig, dayToDate, licSecrets } from '../../lib/lic.js';
 import { ppReady, pp, PRICE, CUR } from '../../lib/pp.js';
+import { claimOrder, deliverOrder } from '../../lib/orders.js';
 const BASE = Date.UTC(2026, 0, 1);
 export const onRequestOptions = () => new Response(null, { headers: CORS });
 // يأكد الدفع من باي بال نفسه، وبعدها يطلّع كود سنة مربوط برقم الشاشة
@@ -31,11 +32,17 @@ export async function onRequestPost({ request, env }) {
     const end = cur && cur.e ? Math.round((Date.parse(cur.e) - BASE) / 864e5) : 0;
     if (end > paidDay) day = end + 365;
   }
-  const code = enc(day, 3) + await sig(secret, dev, day);
   const py = o.payer || {}, nm = py.name || {};
+  const payer = ((nm.given_name || '') + ' ' + (nm.surname || '')).trim();
+  // نحجز الدفعة: لو وصل تأكيد ثاني لنفس الدفعة في نفس اللحظة ياخذ نفس التاريخ، فما تنضاف سنة زيادة
+  const claim = await claimOrder(env, { pay_ref: 'pp:' + id, dev, day, method: 'paypal', amount: cap.amount.value, cur: cap.amount.currency_code,
+    name: payer, email: py.email_address || '' });
+  if (claim && claim.day) day = claim.day;
+  const code = enc(day, 3) + await sig(secret, dev, day);
   await saveCode(env, { code, dev, exp: dayToDate(day), src: 'paypal', order_id: id + (cap.id ? ' / ' + cap.id : ''),
-    payer: ((nm.given_name || '') + ' ' + (nm.surname || '')).trim(), email: py.email_address || '',
+    payer, email: py.email_address || '',
     amount: cap.amount.value, cur: cap.amount.currency_code, pstatus: cap.status });
+  if (claim) await deliverOrder(env, claim.id, code);
   if (ref.length >= 8 && ref !== dev) await addRef(env, dev, ref);
   return json({ ok: true, code: code.replace(/(.{4})(.{4})(.{4})/, '$1-$2-$3'), exp: dayToDate(day), dev });
 }

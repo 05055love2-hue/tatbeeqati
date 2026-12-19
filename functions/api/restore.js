@@ -25,14 +25,14 @@ export const onRequestPost = safe(async ({ request, env }) => {
   const mine = (await env.DB.prepare('SELECT code,exp FROM codes WHERE dev=? AND revoked=0').bind(dev).all()).results || [];
   for (const m of mine) { const ck = await checkCode(env, dev, m.code, false); if (ck.ok && ck.day >= today()) return out({ ok: true, code: fmt(m.code), exp: dayToDate(ck.day), same: true }) }
 
-  // اشتراكات هذا الإيميل (مدفوعة من باي بال، مو موقوفة، ما انتقلت)
-  const rows = (await env.DB.prepare("SELECT * FROM codes WHERE lower(email)=? AND revoked=0 AND src='paypal' ORDER BY exp DESC").bind(email).all()).results || [];
+  // اشتراكات هذا الإيميل (مدفوعة من باي بال أو مدى، مو موقوفة، ما انتقلت)
+  const rows = (await env.DB.prepare("SELECT * FROM codes WHERE lower(email)=? AND revoked=0 AND src IN ('paypal','rmz') ORDER BY exp DESC").bind(email).all()).results || [];
   let best = null;
   for (const o of rows) {
     const ck = await checkCode(env, o.dev, o.code, false);
     if (ck.ok && ck.day >= today()) { best = { o, day: ck.day }; break }
   }
-  if (!best) return out({ ok: false, msg: 'ما لقيت اشتراك ساري بهذا الإيميل. تأكد إنه نفس إيميل باي بال، أو تواصل مع أبو نواف' });
+  if (!best) return out({ ok: false, msg: 'ما لقيت اشتراك ساري بهذا الإيميل. تأكد إنه نفس الإيميل اللي دفعت فيه (باي بال أو مدى)، أو تواصل مع أبو نواف' });
 
   const { o, day } = best;
   const nc = enc(day, 3) + await sig(S.cur, dev, day);
