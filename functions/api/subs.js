@@ -9,7 +9,7 @@ export const onRequestOptions = opts;
 const safe = f => async c => { try { return await f(c) } catch (e) { return out({ ok: false, error: 'db', msg: String(e && e.message || e).slice(0, 200) }, 500) } };
 export const onRequestGet = safe(async ({ request, env }) => {
   if (!env.DB) return out({ ok: false, error: 'no-db' });
-  { const g = await adminGate(request, env, out); if (g) return g; }
+  { const g = await adminGate(request, env, out, ['orders']); if (g) return g; }
   const db = env.DB;
   await codesReady(db); await catalogReady(db); await syncOrders(env);
   const rows = (await db.prepare(`SELECT o.*, c.name, c.phone, c.email, p.name pname, p.days pdays, p.type ptype, k.exp kexp, k.act_t, k.revoked krev

@@ -6,7 +6,7 @@ export const onRequestOptions = opts;
 const safe = f => async c => { try { return await f(c) } catch (e) { return out({ ok: false, error: 'db', msg: String(e && e.message || e).slice(0, 200) }, 500) } };
 export const onRequestGet = safe(async ({ request, env }) => {
   if (!env.DB) return out({ ok: false, error: 'no-db' });
-  { const g = await adminGate(request, env, out); if (g) return g; }
+  { const g = await adminGate(request, env, out, ['products']); if (g) return g; }
   const u = new URL(request.url), pid = u.searchParams.get('stock');
   if (pid) {
     await catalogReady(env.DB);
@@ -17,7 +17,7 @@ export const onRequestGet = safe(async ({ request, env }) => {
 });
 export const onRequestPost = safe(async ({ request, env }) => {
   if (!env.DB) return out({ ok: false, error: 'no-db' });
-  { const g = await adminGate(request, env, out); if (g) return g; }
+  { const g = await adminGate(request, env, out, ['products']); if (g) return g; }
   const b = await body(request);
   if (b.action === 'save') return out(await saveProduct(env.DB, b.p || {}));
   if (b.action === 'delete') return out(await deleteProduct(env.DB, String(b.id || '')));

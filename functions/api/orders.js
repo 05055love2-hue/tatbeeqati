@@ -12,7 +12,7 @@ const safe = f => async c => { try { return await f(c) } catch (e) { return out(
 const STS = ['new', 'awaiting', 'paid', 'preparing', 'delivered', 'completed', 'cancelled', 'refunded'];
 export const onRequestGet = safe(async ({ request, env }) => {
   if (!env.DB) return out({ ok: false, error: 'no-db' });
-  { const g = await adminGate(request, env, out); if (g) return g; }
+  { const g = await adminGate(request, env, out, ['orders']); if (g) return g; }
   const db = env.DB;
   await codesReady(db); await catalogReady(db);
   await syncOrders(env);
@@ -42,7 +42,7 @@ export const onRequestGet = safe(async ({ request, env }) => {
 });
 export const onRequestPost = safe(async ({ request, env }) => {
   if (!env.DB) return out({ ok: false, error: 'no-db' });
-  { const g = await adminGate(request, env, out); if (g) return g; }
+  { const g = await adminGate(request, env, out, ['orders']); if (g) return g; }
   const b = await body(request), id = parseInt(b.id, 10) || 0;
   if (b.action === 'cancel' || b.action === 'refund') {
     const r = await adminSetStatus(env, id, b.action === 'cancel' ? 'cancelled' : 'refunded', String(b.note || '').slice(0, 200));

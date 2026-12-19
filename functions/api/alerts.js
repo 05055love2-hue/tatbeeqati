@@ -7,6 +7,7 @@ import { codesReady } from '../../lib/codes.js';
 import { syncOrders, orderNo } from '../../lib/orders.js';
 import { catalogReady, listProducts } from '../../lib/catalog.js';
 import { subOf } from '../../lib/subs.js';
+import { waReady, waSend } from '../../lib/wa.js';
 export const onRequestOptions = opts;
 const safe = f => async c => { try { return await f(c) } catch (e) { return out({ ok: false, error: 'db', msg: String(e && e.message || e).slice(0, 200) }, 500) } };
 const ready = db => db.prepare('CREATE TABLE IF NOT EXISTS notify_log(order_id INTEGER, kind TEXT, t INTEGER, channel TEXT, PRIMARY KEY(order_id, kind))').run();
@@ -14,7 +15,7 @@ const ready = db => db.prepare('CREATE TABLE IF NOT EXISTS notify_log(order_id I
 const kindOf = l => l >= 4 && l <= 7 ? 'd7' : l >= 2 && l <= 3 ? 'd3' : l === 1 || l === 0 ? 'd1' : l < 0 && l >= -3 ? 'expired' : null;
 export const onRequestGet = safe(async ({ request, env }) => {
   if (!env.DB) return out({ ok: false, error: 'no-db' });
-  { const g = await adminGate(request, env, out); if (g) return g; }
+  { const g = await adminGate(request, env, out, ['orders','support']); if (g) return g; }
   const db = env.DB;
   await codesReady(db); await catalogReady(db); await ready(db); await syncOrders(env);
   const sent = new Set(((await db.prepare('SELECT order_id, kind FROM notify_log').all()).results || []).map(r => r.order_id + ':' + r.kind));
@@ -41,17 +42,26 @@ export const onRequestGet = safe(async ({ request, env }) => {
   const nostock = rows.filter(o => o.status === 'preparing').map(pick);
   const low = (await listProducts(db, true)).filter(p => p.low && p.active).map(p => ({ id: p.id, name: p.name, avail: p.avail }));
   const notAct = rows.filter(o => o.product_id === 'lanshrati-year' && o.status === 'delivered' && (o.method === 'paypal' || o.method === 'rmz') && !o.act_t).map(pick);
-  const wa = !!(env.WHATSAPP_TOKEN && env.WHATSAPP_PHONE_ID);
+  const wa = waReady(env);
   return out({ ok: true, whatsapp_api: wa, reminders, fresh, nostock, low, notActivated: notAct, count: reminders.length + fresh.length + nostock.length + low.length });
 });
 // تعليم إنه انرسل (بعد ما تضغط واتساب أو إيميل)
 export const onRequestPost = safe(async ({ request, env }) => {
   if (!env.DB) return out({ ok: false, error: 'no-db' });
-  { const g = await adminGate(request, env, out); if (g) return g; }
+  { const g = await adminGate(request, env, out, ['orders','support']); if (g) return g; }
   await ready(env.DB);
   const b = await body(request), id = parseInt(b.id, 10) || 0, kind = String(b.kind || '');
   if (!id || !['d7', 'd3', 'd1', 'expired', 'paid', 'activated'].includes(kind)) return out({ ok: false }, 400);
   const k = kind === 'activated' ? 'paid' : kind;
+  // إرسال تلقائي بواتساب للأعمال (لو مربوط): ما نعلّمه «انرسل» إلا لو Meta قبل الرسالة فعلًا
+  if (b.channel === 'wa-api') {
+    const o = await env.DB.prepare(`SELECT o.*, c.name, c.phone, p.name pname, k.exp kexp FROM orders o LEFT JOIN customers c ON c.id=o.customer_id
+      LEFT JOIN products p ON p.id=o.product_id LEFT JOIN codes k ON k.code=o.code WHERE o.id=?`).bind(id).first();
+    if (!o || !o.phone) return out({ ok: false, msg: 'العميل ما له جوال' });
+    const params = kind === 'paid' ? [o.name || 'عميلنا', o.pname || '', orderNo(o.id), o.code || ''] : [o.name || 'عميلنا', o.pname || '', o.kexp || ''];
+    const r = await waSend(env, o.phone, kind, params);
+    if (!r.ok) return out(r);
+  }
   await env.DB.prepare('INSERT OR REPLACE INTO notify_log(order_id,kind,t,channel) VALUES(?,?,?,?)').bind(id, k, Date.now(), String(b.channel || 'manual').slice(0, 20)).run();
   await env.DB.prepare('INSERT INTO order_log(order_id,t,ev,note) VALUES(?,?,?,?)').bind(id, Date.now(), 'notified', k + ' · ' + String(b.channel || 'manual').slice(0, 20)).run();
   return out({ ok: true });

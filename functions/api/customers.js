@@ -9,7 +9,7 @@ export const onRequestOptions = opts;
 const safe = f => async c => { try { return await f(c) } catch (e) { return out({ ok: false, error: 'db', msg: String(e && e.message || e).slice(0, 200) }, 500) } };
 export const onRequestGet = safe(async ({ request, env }) => {
   if (!env.DB) return out({ ok: false, error: 'no-db' });
-  { const g = await adminGate(request, env, out); if (g) return g; }
+  { const g = await adminGate(request, env, out, ['orders','support']); if (g) return g; }
   const db = env.DB;
   await codesReady(db); await catalogReady(db); await syncOrders(env);
   const u = new URL(request.url), id = parseInt(u.searchParams.get('id'), 10);
@@ -28,7 +28,15 @@ export const onRequestGet = safe(async ({ request, env }) => {
         paid[o.cur || 'SAR'] = +((paid[o.cur || 'SAR'] || 0) + (parseFloat(o.amount) || 0)).toFixed(2);
     }
     for (const l of logs) { const o = orders.find(x => x.id === l.order_id); l.no = o ? o.no : ''; }
-    return out({ ok: true, customer: { ...c, no: 'C' + String(c.id).padStart(4, '0') }, orders, logs, paid });
+    // تذاكر الدعم من هالعميل (برقم شاشته أو جواله أو إيميله)
+    let tickets = [];
+    try {
+      const sc = c.dev && c.dev.length === 10 ? c.dev.slice(0, 4) + '-' + c.dev.slice(4, 8) + '-' + c.dev.slice(8) : '#';
+      tickets = (await db.prepare(`SELECT id, kind, app, body, t, reply, rt, COALESCE(status,'new') status FROM messages
+        WHERE (dev=? AND dev<>'') OR reach LIKE ? OR body LIKE ? OR (?<>'' AND reach LIKE ?) OR (?<>'' AND reach LIKE ?) ORDER BY t DESC LIMIT 50`)
+        .bind(c.dev || '#', '%' + sc + '%', '%' + sc + '%', c.phone || '', '%' + (c.phone || '#').slice(-9) + '%', c.email || '', '%' + (c.email || '#') + '%').all()).results || [];
+    } catch (e) {}
+    return out({ ok: true, customer: { ...c, no: 'C' + String(c.id).padStart(4, '0') }, orders, logs, paid, tickets });
   }
   const q = String(u.searchParams.get('q') || '').trim().slice(0, 60);
   let rows;

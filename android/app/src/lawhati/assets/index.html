@@ -93,12 +93,18 @@
     <button class="tile mt" data-go="ord" data-t="الطلبات"><b>🧾</b><span>الطلبات</span></button>
     <button class="tile mt" data-go="cust" data-t="العملاء"><b>👥</b><span>العملاء</span></button>
     <button class="tile mt" data-go="sub2" data-t="اشتراكات العملاء"><b>🗓️</b><span>اشتراكات العملاء</span></button>
+    <button class="tile mt" data-go="rep" data-t="التقارير"><b>📊</b><span>التقارير والأرباح</span></button>
+    <button class="tile mt" data-go="cpn" data-t="الكوبونات"><b>🎟️</b><span>الكوبونات</span></button>
+    <button class="tile mt" data-go="stf" data-t="الموظفين"><b>🧑‍💼</b><span>الموظفين والصلاحيات</span></button>
   </div></div>
   <div class="pg" id="p-prod"><div id="prod" class="spin">لحظة…</div></div>
   <div class="pg" id="p-ord">
     <div class="card"><input id="oq" placeholder="ابحث برقم الطلب أو الشاشة أو الجوال"></div>
     <div id="ord" class="spin">لحظة…</div>
   </div>
+  <div class="pg" id="p-rep"><div id="rep" class="spin">لحظة…</div></div>
+  <div class="pg" id="p-cpn"><div id="cpn" class="spin">لحظة…</div></div>
+  <div class="pg" id="p-stf"><div id="stf" class="spin">لحظة…</div></div>
   <div class="pg" id="p-alr"><div id="alr" class="spin">لحظة…</div></div>
   <div class="pg" id="p-sub2"><div id="sub2" class="spin">لحظة…</div></div>
   <div class="pg" id="p-cust">
@@ -148,11 +154,7 @@ const guard=(id,where,f)=>()=>Promise.resolve().then(f).catch(x=>fail(id,where,{
 const auth=()=>({headers:{'X-Pass':encodeURIComponent(PASS)}});
 
 function show(logged){$('login').style.display=logged?'none':'block';$('app').style.display=logged?'block':'none';if(logged)loadAll()}
-$('enter').onclick=()=>{const p=$('pass').value.trim();if(!p){$('lmsg').textContent='اكتب كلمة السر';return}
-  $('lmsg').textContent='لحظة…';
-  api('/api/codes',{headers:{'X-Pass':encodeURIComponent(p)}}).then(d=>{
-    if(!d.ok){$('lmsg').textContent=d.error==='pass'?'كلمة السر غلط':'صار خطأ، جرّب مرة ثانية';return}
-    PASS=p;LS.set('pass',p);LW&&LW.setPass(p);$('lmsg').textContent='';show(true)}).catch(()=>$('lmsg').textContent='تأكد من الإنترنت')};
+// الدخول في قسم المرحلة 7 تحت
 
 // التنقل
 function go(p,t){document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x.dataset.p===p));
@@ -244,8 +246,8 @@ function reach(m){const r=String(m.reach||'').trim();if(/^[^\s@]+@[^\s@]+\.[^\s@
 function loadInbox(){
   return api('/api/messages',auth()).then(d=>{
     if(!d.ok)return fail('inbox','inbox',d);
-    if(!(d.items||[]).length){$('inbox').innerHTML='<div class="spin">ما فيه رسائل</div>';return}
-    d.items=d.items||[];$('inbox').innerHTML=d.items.map(m=>'<div class="card"><div class="row muted"><span>'+(K[m.kind]||'')+(m.app?' · '+e(m.app):'')+'</span><span>'+D(m.t)+'</span></div><p style="margin:8px 0;white-space:pre-wrap;line-height:1.7">'+e(m.body)+'</p><div class="muted" style="font-size:13px">'+(e(m.name)||'بدون اسم')+(m.reach?' · '+e(m.reach):'')+' '+F(m.cc)+'</div><div class="row" style="justify-content:flex-start;margin-top:8px">'+(reach(m)?'<button class="sm" style="background:#0a84ff" data-r="'+e(reach(m))+'">✉️ رد عليه</button>':'')+'<button class="sm" data-id="'+m.id+'">🗑️ احذف</button></div>'
+    if(!(d.items||[]).length&&!IFIL){$('inbox').innerHTML='<div class="spin">ما فيه رسائل</div>';return}
+    d.items=(d.items||[]).filter(m=>!IFIL||(m.status||'new')===IFIL);$('inbox').innerHTML=d.items.map(m=>'<div class="card"><div class="row muted"><span>'+(K[m.kind]||'')+(m.app?' · '+e(m.app):'')+'</span><span>'+D(m.t)+'</span></div><p style="margin:8px 0;white-space:pre-wrap;line-height:1.7">'+e(m.body)+'</p><div class="muted" style="font-size:13px">'+(e(m.name)||'بدون اسم')+(m.reach?' · '+e(m.reach):'')+' '+F(m.cc)+'</div><div class="row" style="justify-content:flex-start;margin-top:8px">'+(reach(m)?'<button class="sm" style="background:#0a84ff" data-r="'+e(reach(m))+'">✉️ رد عليه</button>':'')+'<button class="sm" data-id="'+m.id+'">🗑️ احذف</button></div>'
       +(m.reply?'<p style="margin:8px 0;color:#4ade80;white-space:pre-wrap">↩️ ردك: '+e(m.reply)+'</p>':'')+(m.screen?'<textarea data-t="'+m.id+'" rows="2" placeholder="اكتب ردك، يطلع له على شاشته" style="width:100%;box-sizing:border-box;margin-top:8px;font:inherit;border-radius:10px;padding:8px"></textarea><button class="sm" style="background:#16a34a" data-send="'+m.id+'">📺 أرسل لشاشته</button>':'')
       +(reach(m)?'<div class="qr">'+QR.map((q,i)=>'<button class="sm" data-q="'+i+'" data-to="'+e(reach(m))+'">'+q[0]+'</button>').join('')+'</div>':'')+'</div>').join('');
     $('inbox').querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>location.href=b.dataset.r);
@@ -253,6 +255,7 @@ function loadInbox(){
     $('inbox').querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>{if(!confirm('تحذف الرسالة؟'))return;fetch(SITE+'/api/messages?id='+b.dataset.id,{method:'DELETE',headers:auth().headers}).then(loadInbox)});
     $('inbox').querySelectorAll('[data-send]').forEach(b=>b.onclick=()=>{const t=$('inbox').querySelector('[data-t="'+b.dataset.send+'"]').value.trim();if(!t)return;b.disabled=true;
       fetch(SITE+'/api/messages?reply=1',{method:'POST',headers:Object.assign({'Content-Type':'application/json'},auth().headers),body:JSON.stringify({id:+b.dataset.send,reply:t})}).then(r=>r.json()).then(j=>{if(!j.ok)throw 0;loadInbox()}).catch(()=>{b.disabled=false;alert('ما انرسل الرد، جرّب مرة ثانية')})});
+    ticketBar(d.items);
     const seen=+LS.get('seenMsg')||0,n=d.items.filter(m=>m.t>seen).length;
     if(seen&&n){$('bIn').textContent=n;$('bIn').style.display='block'}else if(!seen)LS.set('seenMsg',String(Date.now()));
   });
@@ -326,6 +329,8 @@ function loadOrders(){
   }).catch(x=>{report('orders',{error:'js',msg:String(x&&x.message||x)});box.innerHTML='<div class="card muted" style="text-align:center">ما قدرت أعرض الطلبات</div>'});
 }
 function loadAll(){
+  if(ROLE!=='owner'){staffMode();return}
+  applyRole();
   $('upd').textContent='يحدّث…';
   // كل قسم لحاله: لو واحد خرب الباقي يطلع عادي
   guard('subs','subs',loadSubs)().then(()=>Promise.all([guard('sum','sum',loadSum)(),guard('stats','stats',loadStats)(),guard('inbox','inbox',loadInbox)(),loadAlerts().catch(()=>{})])).then(()=>{$('upd').textContent='آخر تحديث '+new Date().toLocaleTimeString('ar-SA',{timeStyle:'short'});LW&&LW.seen()})
@@ -342,7 +347,7 @@ $('copy').onclick=()=>{const t=$('code').textContent;(navigator.clipboard?naviga
 $('wa').onclick=()=>{const t='هلا 👋 هذا كود تفعيل «لانشراتي»:\n'+$('code').textContent+'\n'+$('exp').textContent+'\nافتح لانشراتي ← اكتب الكود ← تفعيل. برمجة أبو نواف';location.href='https://wa.me/?text='+encodeURIComponent(t)};
 $('tst').onclick=()=>LW?LW.test():alert('التنبيهات تشتغل داخل التطبيق بس');
 $('chk').onclick=()=>AN&&AN.checkUpdateNow&&AN.checkUpdateNow();
-function logout(){PASS='';LS.set('pass','');LW&&LW.setPass('');show(false)}
+function logout(){PASS='';LS.set('pass','');LS.set('role','');ROLE='owner';LW&&LW.setPass('');show(false)}
 $('out').onclick=()=>{if(confirm('تطلع من لوحتي؟'))logout()};
 // وأنت في صفحة «كود» والكود ما انفعّل: يشيك كل 30 ثانية عشان تشوف ✅ أول ما يتفعّل
 setInterval(()=>{if(PASS&&GEN&&!document.hidden&&$('p-gen').classList.contains('on')){const x=CODES.find(c=>fmt(c.code)===GEN);if(!x||!x.act_t)guard('subs','subs',loadSubs)()}},30000);
@@ -350,7 +355,7 @@ setInterval(()=>{if(PASS&&GEN&&!document.hidden&&$('p-gen').classList.contains('
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&PASS)loadAll()});
 // ===== المرحلة 3: المنتجات ومخزون الأكواد والعملاء =====
 const post=(p,b)=>api(p,{method:'POST',headers:Object.assign({'Content-Type':'application/json'},auth().headers),body:JSON.stringify(b)});
-document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{go(b.dataset.go,b.dataset.t);if(b.dataset.go==='prod')loadProd();if(b.dataset.go==='cust')loadCust();if(b.dataset.go==='ord')guard('ord','ord',loadOrd)();if(b.dataset.go==='sub2')guard('sub2','sub2',loadSubs2)();if(b.dataset.go==='alr')guard('alr','alr',loadAlerts)()});
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{go(b.dataset.go,b.dataset.t);if(b.dataset.go==='prod')loadProd();if(b.dataset.go==='cust')loadCust();if(b.dataset.go==='ord')guard('ord','ord',loadOrd)();if(b.dataset.go==='sub2')guard('sub2','sub2',loadSubs2)();if(b.dataset.go==='alr')guard('alr','alr',loadAlerts)();if(b.dataset.go==='rep')guard('rep','rep',loadRep)();if(b.dataset.go==='cpn')guard('cpn','cpn',loadCpn)();if(b.dataset.go==='stf')guard('stf','stf',loadStf)()});
 const money=(v,c)=>e(v)+' '+(c==='SAR'?'ريال':e(c||''));
 const TY={generated:'🔑 كوده ينطلع لحاله (مثل لانشراتي)',stock:'📦 أكواد جاهزة من المخزون'};
 let PRODS=[];
@@ -450,7 +455,7 @@ function custOf(id){
       +'<div class="tiles">'+tile(os.length,'طلب','#eef2fa')+tile(cur.length,'اشتراك حالي','#3ddc97')+'</div><div class="card"><div class="muted">💵 دفع إجمالي</div><b>'+paid+'</b></div>'
       +'<div class="h3">🟢 الاشتراكات الحالية</div>'+(cur.length?cur.map(oc).join(''):'<div class="card muted">ما فيه</div>')
       +'<div class="h3">🕘 الاشتراكات والطلبات السابقة</div>'+(past.length?past.map(oc).join(''):'<div class="card muted">ما فيه</div>')
-      +'<div class="h3">📜 سجل العمليات</div><div class="card">'+((d.logs||[]).map(l=>'<div style="padding:6px 0;border-top:1px solid rgba(255,255,255,.07);font-size:13px">'+(EV[l.ev]||e(l.ev))+' · <span dir="ltr">'+e(l.no)+'</span>'+(l.note?' · <span dir="ltr">'+e(l.note)+'</span>':'')+'<div class="muted">'+D(l.t)+'</div></div>').join('')||'<div class="muted">ما فيه</div>')+'</div>';
+      +((d.tickets||[]).length?'<div class="h3">🎧 تذاكر الدعم</div>'+d.tickets.map(t=>{const s=TS[t.status||'new'];return card(s[2],'<div class="row"><span>'+s[0]+' '+s[1]+'</span><span class="muted">'+D(t.t)+'</span></div><div style="white-space:pre-wrap">'+e(t.body)+'</div>'+(t.reply?'<div style="color:#4ade80">↩️ '+e(t.reply)+'</div>':''))}).join(''):'')+'<div class="h3">📜 سجل العمليات</div><div class="card">'+((d.logs||[]).map(l=>'<div style="padding:6px 0;border-top:1px solid rgba(255,255,255,.07);font-size:13px">'+(EV[l.ev]||e(l.ev))+' · <span dir="ltr">'+e(l.no)+'</span>'+(l.note?' · <span dir="ltr">'+e(l.note)+'</span>':'')+'<div class="muted">'+D(l.t)+'</div></div>').join('')||'<div class="muted">ما فيه</div>')+'</div>';
     $('cust').innerHTML=h;$('cBack').onclick=()=>guard('cust','cust',loadCust)();scrollTo(0,0);
   });
 }
@@ -576,7 +581,105 @@ function loadAlerts(){
     $('alr').querySelectorAll('[data-dn]').forEach(b=>b.onclick=()=>{b.disabled=true;mark(+b.dataset.dn,b.dataset.k,'manual')});
   });
 }
-if(PASS&&LW&&!LW.getPass())LW.setPass(PASS);
+// ===== المرحلة 7: التقارير والكوبونات والدعم والموظفين =====
+let ROLE=LS.get('role')||'owner',IFIL='';
+const CAN={alr:['orders','support'],ord:['orders'],cust:['orders','support'],sub2:['orders'],prod:['products'],rep:[],cpn:[],stf:[]};
+const allowed=p=>ROLE==='owner'||(CAN[p]||[]).includes(ROLE);
+function applyRole(){
+  document.querySelectorAll('[data-go]').forEach(b=>b.style.display=allowed(b.dataset.go)?'':'none');
+  document.querySelectorAll('nav button').forEach(b=>{const p=b.dataset.p;b.style.display=ROLE==='owner'||p==='more'||(p==='inbox'&&ROLE==='support')?'':'none'});
+}
+function staffMode(){applyRole();go('more','المزيد');$('upd').textContent=ROLE_NAME[ROLE]||'';if(ROLE==='support')guard('inbox','inbox',loadInbox)();if(allowed('alr'))loadAlerts().catch(()=>{})}
+const ROLE_NAME={orders:'موظف إدارة طلبات',support:'موظف دعم فني',products:'موظف منتجات وأكواد'};
+// دخول: المدير بكلمة سر اللوحة، والموظف بكلمة سره
+$('enter').onclick=()=>{const p=$('pass').value.trim();if(!p){$('lmsg').textContent='اكتب كلمة السر';return}
+  $('lmsg').textContent='لحظة…';
+  api('/api/whoami',{headers:{'X-Pass':encodeURIComponent(p)}}).then(d=>{
+    if(!d.ok){$('lmsg').textContent=d.error==='pass'?'كلمة السر غلط':d.error==='locked'?d.msg:'صار خطأ، جرّب مرة ثانية';return}
+    PASS=p;ROLE=d.role||'owner';LS.set('pass',p);LS.set('role',ROLE);if(ROLE==='owner')LW&&LW.setPass(p);$('lmsg').textContent='';show(true)}).catch(()=>$('lmsg').textContent='تأكد من الإنترنت')};
+// التقارير
+const sr=v=>(Math.round(v*100)/100).toLocaleString('ar-SA')+' ريال';
+function loadRep(){
+  return api('/api/reports',auth()).then(d=>{
+    if(!d.ok)return fail('rep','rep',d);
+    const t=d.total,mx=Math.max(1,...d.days.map(x=>x.v));
+    let h='<div class="tiles">'+tile(sr(d.today),'اليوم','#3ddc97')+tile(sr(d.week),'هالأسبوع','#5bc0be')+tile(sr(d.month),'هالشهر','#ffd166')+'</div>'
+      +'<div class="card"><div class="row"><span>💰 إجمالي المبيعات</span><b>'+sr(t.gross)+'</b></div><div class="row"><span>↩️ المبالغ المستردة</span><b style="color:#ff6b6b">− '+sr(t.refunds)+'</b></div>'
+      +'<div class="row"><span>🏦 رسوم بوابة الدفع (تقريبًا)</span><b style="color:#ffd166">− '+sr(t.fees)+'</b></div><div class="row" style="border-top:1px solid rgba(255,255,255,.1);padding-top:6px;margin-top:6px"><span>✅ صافي الأرباح</span><b style="color:#3ddc97;font-size:20px">'+sr(t.net)+'</b></div>'
+      +'<div class="muted">'+t.count+' طلب مدفوع · متوسط الطلب '+sr(t.avg)+'. المبالغ بالدولار محسوبة بالريال ('+d.usd_sar+').</div></div>'
+      +'<div class="h3">📈 المبيعات اليومية (آخر 30 يوم)</div><div class="card"><div style="display:flex;align-items:flex-end;gap:2px;height:90px">'+d.days.map(x=>'<i title="'+x.d+'" style="flex:1;background:#5bc0be;border-radius:3px 3px 0 0;height:'+Math.max(2,Math.round(x.v*86/mx))+'px;opacity:'+(x.v?1:.25)+'"></i>').join('')+'</div><div class="row muted"><span>'+e(d.days[0].d)+'</span><span>'+e(d.days[29].d)+'</span></div></div>'
+      +'<div class="h3">🗓️ المبيعات الشهرية</div><div class="card">'+(d.months.length?d.months.map(m=>'<div class="row" style="padding:5px 0"><span dir="ltr">'+e(m.m)+'</span><span>'+m.n+' طلب · <b>'+sr(m.v)+'</b></span></div>').join(''):'<div class="muted">ما فيه</div>')+'</div>'
+      +'<div class="h3">🏆 أكثر المنتجات مبيعًا</div><div class="card">'+(d.topProducts.map(p=>'<div class="row" style="padding:5px 0"><span>'+e(p.name)+'</span><span>'+p.n+' · '+sr(p.v)+'</span></div>').join('')||'<div class="muted">ما فيه</div>')+'</div>'
+      +'<div class="h3">👑 العملاء الأكثر شراءً</div><div class="card">'+(d.topCustomers.map(c=>'<div class="row" style="padding:5px 0"><span dir="auto">'+e(c.name||'—')+'</span><span>'+c.n+' · '+sr(c.v)+'</span></div>').join('')||'<div class="muted">ما فيه</div>')+'</div>'
+      +'<div class="tiles">'+tile(d.orders,'كل الطلبات','#eef2fa')+tile(d.expired,'اشتراك منتهي','#ff6b6b')+'</div>'
+      +(d.stock.length?'<div class="h3">📦 الأكواد المتبقية</div><div class="card">'+d.stock.map(s=>'<div class="row" style="padding:5px 0"><span>'+e(s.name)+'</span><span style="color:'+(s.low?'#ff6b6b':'#3ddc97')+'">باقي '+s.avail+' · مباع '+s.sold+'</span></div>').join('')+'</div>':'')
+      +'<div class="card"><b>🏦 نسبة رسوم البوابة</b><div class="row"><div style="flex:1"><label>رمز (مدى) %</label><input id="fRmz" type="number" step="0.01" value="'+e(d.fees.rmz)+'"></div><div style="flex:1"><label>باي بال %</label><input id="fPp" type="number" step="0.01" value="'+e(d.fees.paypal)+'"></div></div><button class="sm" style="margin-top:8px" id="fSave">💾 حفظ النسب</button><div class="muted">رمز 9.33% محسوبة من طلب حقيقي (30 ريال وصل منها 27.20). باي بال حطها من كشف حسابك.</div></div>'
+      +'<button class="big" id="csv">⬇️ صدّر الطلبات (Excel / CSV)</button>';
+    $('rep').className='';$('rep').innerHTML=h;
+    $('fSave').onclick=()=>post('/api/reports',{action:'fees',rmz:$('fRmz').value,paypal:$('fPp').value}).then(j=>{if(!j.ok)alert('ما زبط');loadRep()});
+    $('csv').onclick=()=>api('/api/reports?csv=orders',auth()).then(j=>{if(!j.ok)return alert('ما زبط');
+      if(AN&&AN.saveAs&&AN.saveAs(j.name,j.csv))return;if(AN&&AN.share)return AN.share(j.csv);
+      const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([j.csv],{type:'text/csv'}));a.download=j.name;a.click()});
+  });
+}
+// الكوبونات
+function loadCpn(){
+  return Promise.all([api('/api/coupons',auth()),api('/api/products',auth())]).then(([d,pd])=>{
+    if(!d.ok)return fail('cpn','cpn',d);
+    const ps=(pd.products||[]);
+    let h='<div class="card" id="cForm"><b>🎟️ كوبون جديد</b><label>الكوبون (حروف إنجليزي وأرقام)</label><input id="c_code" class="ltr" placeholder="EID30">'
+      +'<div class="row"><div style="flex:1"><label>النوع</label><select id="c_kind"><option value="pct">نسبة %</option><option value="fixed">مبلغ ثابت</option></select></div><div style="flex:1"><label>القيمة</label><input id="c_value" type="number"></div></div>'
+      +'<div class="row"><div style="flex:1"><label>من تاريخ</label><input id="c_start" type="date"></div><div style="flex:1"><label>إلى تاريخ</label><input id="c_end" type="date"></div></div>'
+      +'<div class="row"><div style="flex:1"><label>حد الاستخدام</label><input id="c_max" type="number" placeholder="بدون حد"></div><div style="flex:1"><label>لعميل معيّن (جوال أو إيميل)</label><input id="c_cust" dir="ltr"></div></div>'
+      +'<label>المنتجات المشمولة (اتركها كلها بدون تحديد = الكل)</label><div>'+ps.map(p=>'<label style="display:flex;gap:8px;align-items:center;margin:4px 0;color:#eef2fa"><input type="checkbox" style="width:auto" value="'+e(p.id)+'" class="c_p"> '+e(p.name)+'</label>').join('')+'</div>'
+      +'<label>رقم منتج في رمز بسعر الخصم (عشان يشتغل مع الدفع بمدى)</label><input id="c_rmz" class="ltr" placeholder="اختياري">'
+      +'<button class="sm" style="margin-top:10px;background:#5bc0be;color:#06221f" id="cSave">💾 حفظ الكوبون</button><div class="msg" id="cMsg"></div>'
+      +'<div class="muted">رمز ما يقبل نغيّر السعر من عندنا، فعشان يشتغل الكوبون بالدفع بمدى سوّ في رمز منتج بسعر الخصم وحط رقمه هنا. الخادم يتأكد إن السعر يطابق.</div></div>';
+    h+=(d.coupons||[]).map(c=>card(c.active?'#5bc0be':'#97a3bd','<div class="row"><b dir="ltr">'+e(c.code)+'</b><span>'+(c.active?'🟢 شغّال':'⚪ موقوف')+'</span></div>'
+      +'<div>'+(c.kind==='pct'?e(c.value)+'%':e(c.value)+' ريال')+' خصم · استُخدم '+(c.used||0)+(c.max_uses?' من '+c.max_uses:'')+'</div>'
+      +'<div class="muted">'+(c.start?'من '+e(c.start)+' ':'')+(c.end?'إلى '+e(c.end):'')+(c.products?' · منتجات محددة':' · كل المنتجات')+(c.customer?' · لعميل: <span dir="ltr">'+e(c.customer)+'</span>':'')+(c.rmz_id?' · رمز '+e(c.rmz_id):' · ما له منتج في رمز')+'</div>'
+      +'<div class="qr"><button class="sm" data-ct="'+e(c.code)+'">'+(c.active?'⏸️ إيقاف':'▶️ تفعيل')+'</button><button class="sm" style="background:#5a2330" data-cd="'+e(c.code)+'">🗑️ حذف</button></div>')).join('');
+    $('cpn').className='';$('cpn').innerHTML=h;
+    $('cSave').onclick=()=>{const c={code:$('c_code').value,kind:$('c_kind').value,value:$('c_value').value,start:$('c_start').value,end:$('c_end').value,max_uses:$('c_max').value,customer:$('c_cust').value,
+      products:[...document.querySelectorAll('.c_p:checked')].map(x=>x.value).join(','),rmz_id:$('c_rmz').value,active:1};
+      post('/api/coupons',{action:'save',c}).then(j=>{if(!j.ok){$('cMsg').textContent=j.msg||'ما زبط';return}loadCpn()})};
+    $('cpn').querySelectorAll('[data-ct]').forEach(b=>b.onclick=()=>post('/api/coupons',{action:'toggle',code:b.dataset.ct}).then(loadCpn));
+    $('cpn').querySelectorAll('[data-cd]').forEach(b=>b.onclick=()=>{if(confirm('تحذف الكوبون؟'))post('/api/coupons',{action:'delete',code:b.dataset.cd}).then(loadCpn)});
+  });
+}
+// الموظفين وسجل العمليات الإدارية
+const ACT={'product-add':'➕ منتج','product-edit':'✏️ تعديل منتج','product-delete':'🗑️ حذف منتج','stock-import':'⬆️ استيراد أكواد','stock-bad':'⛔ كود تالف','order-cancel':'⛔ إلغاء طلب','order-refund':'↩️ استرداد','order-deliver':'📨 تسليم يدوي',renew:'🔁 تجديد',fees:'🏦 نسب الرسوم','coupon-save':'🎟️ كوبون','coupon-toggle':'🎟️ إيقاف/تفعيل كوبون','coupon-delete':'🗑️ حذف كوبون','staff-add':'👤 موظف جديد','staff-toggle':'👤 إيقاف/تفعيل موظف','staff-delete':'🗑️ حذف موظف'};
+function loadStf(){
+  return api('/api/staff',auth()).then(d=>{
+    if(!d.ok)return fail('stf','stf',d);
+    let h='<div class="card"><b>👤 موظف جديد</b><label>الاسم</label><input id="s_name"><label>الدور</label><select id="s_role">'+Object.entries(d.roles).map(r=>'<option value="'+r[0]+'">'+e(r[1])+'</option>').join('')+'</select>'
+      +'<label>كلمة سر الموظف (10 حروف أو أكثر)</label><input id="s_pass" type="password"><button class="sm" style="margin-top:10px;background:#5bc0be;color:#06221f" id="sAdd">➕ أضف</button><div class="msg" id="sMsg"></div>'
+      +'<div class="muted">الموظف يدخل لوحتي بكلمة سره، ويشوف بس أقسام دوره. كلمة السر تنحفظ مشفّرة، وما نقدر نرجع نشوفها.</div></div>';
+    h+=(d.staff||[]).map(s=>card(s.active?'#5bc0be':'#97a3bd','<div class="row"><b>'+e(s.name)+'</b><span>'+(s.active?'🟢 شغّال':'⚪ موقوف')+'</span></div><div>'+e(d.roles[s.role]||s.role)+'</div><div class="muted">آخر دخول '+(s.last_t?D(s.last_t):'—')+'</div>'
+      +'<div class="qr"><button class="sm" data-st="'+s.id+'">'+(s.active?'⏸️ إيقاف':'▶️ تفعيل')+'</button><button class="sm" style="background:#5a2330" data-sd="'+s.id+'">🗑️ حذف</button></div>')).join('');
+    h+='<div class="h3">📜 سجل العمليات الإدارية</div><div class="card">'+((d.log||[]).map(l=>'<div style="padding:6px 0;border-top:1px solid rgba(255,255,255,.07);font-size:13px">'+(ACT[l.act]||e(l.act))+(l.note?' · <span dir="auto">'+e(l.note)+'</span>':'')+'<div class="muted">'+e(l.who||'')+' · '+D(l.t)+'</div></div>').join('')||'<div class="muted">ما فيه</div>')+'</div>';
+    $('stf').className='';$('stf').innerHTML=h;
+    $('sAdd').onclick=()=>post('/api/staff',{action:'add',name:$('s_name').value,role:$('s_role').value,pass:$('s_pass').value}).then(j=>{if(!j.ok){$('sMsg').textContent=j.msg||'ما زبط';return}loadStf()});
+    $('stf').querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>post('/api/staff',{action:'toggle',id:+b.dataset.st}).then(loadStf));
+    $('stf').querySelectorAll('[data-sd]').forEach(b=>b.onclick=()=>{if(confirm('تحذف الموظف؟'))post('/api/staff',{action:'delete',id:+b.dataset.sd}).then(loadStf)});
+  });
+}
+// الدعم الفني: حالة كل تذكرة
+const TS={new:['🆕','جديدة','#ffd166'],progress:['🛠️','قيد المعالجة','#5bc0be'],closed:['✅','مغلقة','#3ddc97']};
+function ticketBar(items){
+  const box=$('inbox');if(!box)return;
+  const cards=[...box.querySelectorAll(':scope > .card')];if(cards.length!==items.length)return;
+  cards.forEach((el,i)=>{const m=items[i],s=TS[m.status||'new'];
+    const bar=document.createElement('div');bar.className='qr';bar.innerHTML='<span class="pill" style="border:1px solid '+s[2]+';color:'+s[2]+'">'+s[0]+' '+s[1]+'</span>'
+      +Object.keys(TS).filter(k=>k!==(m.status||'new')).map(k=>'<button class="sm" data-ts="'+m.id+'" data-v="'+k+'">'+TS[k][0]+' '+TS[k][1]+'</button>').join('');
+    el.insertBefore(bar,el.firstChild)});
+  const chips=document.createElement('div');chips.className='chips';
+  chips.innerHTML=[['','الكل']].concat(Object.entries(TS).map(x=>[x[0],x[1][0]+' '+x[1][1]])).map(f=>'<button data-if="'+f[0]+'" class="'+(IFIL===f[0]?'on':'')+'">'+f[1]+'</button>').join('');
+  box.insertBefore(chips,box.firstChild);
+  box.querySelectorAll('[data-if]').forEach(b=>b.onclick=()=>{IFIL=b.dataset.if;guard('inbox','inbox',loadInbox)()});
+  box.querySelectorAll('[data-ts]').forEach(b=>b.onclick=()=>post('/api/messages?status=1',{id:+b.dataset.ts,status:b.dataset.v}).then(()=>guard('inbox','inbox',loadInbox)()));
+}
+if(PASS&&ROLE==='owner'&&LW&&!LW.getPass())LW.setPass(PASS);
 show(!!PASS);
 </script>
 </body>

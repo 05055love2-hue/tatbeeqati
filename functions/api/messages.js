@@ -5,7 +5,7 @@ const pw = v => { v = String(v || ''); try { v = decodeURIComponent(v) } catch (
 // ينشئ جدول الرسائل لو ما كان موجود (القاعدة الجديدة بعد نقل الموقع كانت بدونه)
 const ready = db => db.prepare('CREATE TABLE IF NOT EXISTS messages(id INTEGER PRIMARY KEY AUTOINCREMENT, kind TEXT, app TEXT, name TEXT, reach TEXT, body TEXT, cc TEXT, ip TEXT, t INTEGER)').run();
 // أعمدة الرد تنضاف للجدول مرة وحدة
-const replyCols = async db => { for (const c of ['reply TEXT', 'rt INTEGER', 'dev TEXT']) { try { await db.prepare('ALTER TABLE messages ADD COLUMN ' + c).run() } catch (e) {} } };
+const replyCols = async db => { for (const c of ['reply TEXT', 'rt INTEGER', 'dev TEXT', "status TEXT DEFAULT 'new'", 'st_t INTEGER']) { try { await db.prepare('ALTER TABLE messages ADD COLUMN ' + c).run() } catch (e) {} } };
 // رقم الشاشة (XXXX-XXXX-XX) من خانة التواصل أو من نص الرسالة
 const screenOf = t => { const m = String(t || '').toUpperCase().match(/(?<![A-Z0-9])([A-Z0-9]{4})-([A-Z0-9]{4})-([A-Z0-9]{2})(?![A-Z0-9])/); return m ? m[1] + m[2] + m[3] : '' };
 const safe = f => async c => { try { return await f(c) } catch (e) { return out({ ok: false, error: 'db', msg: String(e && e.message || e).slice(0, 200) }, 500) } };
@@ -21,14 +21,23 @@ export const onRequestPost = safe(async ({ request, env, waitUntil }) => {
   if (!env.DB) return out({ ok: false, error: 'no-db' });
   await ready(env.DB);
   const b = await body(request);
+  // تذكرة دعم: تغيير الحالة (جديدة، قيد المعالجة، مغلقة)
+  if (new URL(request.url).searchParams.has('status')) {
+    const g = await adminGate(request, env, out, ['support']); if (g) return g;
+    await replyCols(env.DB);
+    const st = ['new', 'progress', 'closed'].includes(b.status) ? b.status : null;
+    if (!st) return out({ ok: false }, 400);
+    await env.DB.prepare('UPDATE messages SET status=?, st_t=? WHERE id=?').bind(st, Date.now(), parseInt(b.id, 10) || 0).run();
+    return out({ ok: true });
+  }
   // رد أبو نواف على رسالة (بكلمة السر)، ويطلع للعميل داخل لانشراتي
   if (new URL(request.url).searchParams.has('reply')) {
-    const g = await adminGate(request, env, out); if (g) return g;
+    const g = await adminGate(request, env, out, ['support']); if (g) return g;
     await replyCols(env.DB);
     const m = await env.DB.prepare('SELECT reach, body FROM messages WHERE id=?').bind(parseInt(b.id, 10) || 0).first();
     const dev = m ? screenOf(m.reach) || screenOf(m.body) : '', reply = String(b.reply || '').trim().slice(0, 800);
     if (!dev || !reply) return out({ ok: false, error: 'no-screen', msg: 'الرسالة ما فيها رقم شاشة' });
-    await env.DB.prepare('UPDATE messages SET reply=?, rt=?, dev=? WHERE id=?').bind(reply, Date.now(), dev, parseInt(b.id, 10)).run();
+    await env.DB.prepare("UPDATE messages SET reply=?, rt=?, dev=?, status=CASE WHEN COALESCE(status,'new')='new' THEN 'progress' ELSE status END WHERE id=?").bind(reply, Date.now(), dev, parseInt(b.id, 10)).run();
     return out({ ok: true });
   }
   const kind = ['idea', 'bug', 'other', 'appidea'].includes(b.kind) ? b.kind : 'other';
@@ -55,14 +64,14 @@ export const onRequestGet = safe(async ({ request, env }) => {
     const r = await env.DB.prepare('SELECT id, substr(body,1,200) body, reply, rt FROM messages WHERE dev=? AND reply IS NOT NULL ORDER BY rt DESC LIMIT 10').bind(dev).all();
     return out({ ok: true, items: r.results });
   }
-  { const g = await adminGate(request, env, out); if (g) return g; }
+  { const g = await adminGate(request, env, out, ['support']); if (g) return g; }
   await ready(env.DB); await replyCols(env.DB);
-  const r = await env.DB.prepare('SELECT id,kind,app,name,reach,body,cc,t,reply,rt FROM messages ORDER BY t DESC LIMIT 300').all();
+  const r = await env.DB.prepare("SELECT id,kind,app,name,reach,body,cc,t,reply,rt,COALESCE(status,'new') status FROM messages ORDER BY t DESC LIMIT 300").all();
   return out({ ok: true, items: r.results.map(m => ({ ...m, screen: screenOf(m.reach) || screenOf(m.body) })) });
 });
 export const onRequestDelete = safe(async ({ request, env }) => {
   if (!env.DB) return out({ ok: false, error: 'no-db' });
-  { const g = await adminGate(request, env, out); if (g) return g; }
+  { const g = await adminGate(request, env, out, ['support']); if (g) return g; }
   const id = parseInt(new URL(request.url).searchParams.get('id'), 10);
   await env.DB.prepare('DELETE FROM messages WHERE id=?').bind(id).run();
   return out({ ok: true });

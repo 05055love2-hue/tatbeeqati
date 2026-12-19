@@ -56,9 +56,13 @@ function form(id,btn){
   btn.style.display='none';
   const box=document.querySelector('[data-f="'+id+'"]');
   box.innerHTML='<label>اسمك</label><input id="n_'+id+'"><label>جوالك</label><input id="m_'+id+'" inputmode="tel" placeholder="05xxxxxxxx" dir="ltr">'
-    +'<label>إيميلك (توصلك عليه الفاتورة)</label><input id="e_'+id+'" type="email" dir="ltr"><button class="btn" id="g_'+id+'">ادفع</button><div class="msg" id="s_'+id+'"></div>';
+    +'<label>إيميلك (توصلك عليه الفاتورة)</label><input id="e_'+id+'" type="email" dir="ltr">'
+    +'<label>عندك كوبون؟ (اختياري)</label><div style="display:flex;gap:8px"><input id="c_'+id+'" dir="ltr" style="flex:1"><button class="btn" style="width:auto;margin:0;padding:10px 14px;background:#2a3450;color:#fff" id="k_'+id+'">تحقق</button></div><div class="muted" id="cm_'+id+'"></div>'
+    +'<button class="btn" id="g_'+id+'">ادفع</button><div class="msg" id="s_'+id+'"></div>';
+  $('k_'+id).onclick=()=>{const cm=$('cm_'+id);cm.textContent='لحظة…';post('/api/coupon-check',{product:id,code:$('c_'+id).value,mobile:$('m_'+id).value,email:$('e_'+id).value}).then(j=>{
+    cm.textContent=j.ok?'✅ الخصم '+j.discount+' · السعر بعد الخصم '+j.final:(j.msg||'الكوبون غير صحيح')})};
   $('g_'+id).onclick=()=>{const m=$('s_'+id);m.className='msg';m.textContent='لحظة…';$('g_'+id).disabled=true;
-    post('/api/shop-order',{product:id,name:$('n_'+id).value,mobile:$('m_'+id).value,email:$('e_'+id).value}).then(j=>{
+    post('/api/shop-order',{product:id,name:$('n_'+id).value,mobile:$('m_'+id).value,email:$('e_'+id).value,coupon:$('c_'+id).value.trim()}).then(j=>{
       if(!j.ok){$('g_'+id).disabled=false;m.className='msg err';m.textContent=j.msg||'ما زبط، جرّب مرة ثانية';return}
       save(j.tx);location.href=j.url})};
 }
