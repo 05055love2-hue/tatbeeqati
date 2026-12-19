@@ -322,6 +322,7 @@ html.lite .lpBlob{will-change:auto}
  <!-- الصفحة الرئيسية للإعدادات -->
  <section class="sp on" data-p="home">
   <div class="sNow" id="sNow"><i id="sNowImg"></i><div><small>واجهتك الحين</small><b id="sNowName"></b><span id="sNowLic"></span></div><button id="sNowGo">غيّر الواجهة ‹</button></div>
+  <div class="it" id="langTopIt"><p class="l">🌐 اللغة · Language</p><div class="row" id="langRow2" translate="no"></div></div>
   <div class="it" id="sxBgIt"><p class="l">🎨 خلفية الإعدادات</p><div class="row" id="sxBgRow"></div></div>
   <div class="sGrid" id="sGrid"></div>
   <div class="sRes" id="sRes"></div>
@@ -1460,7 +1461,7 @@ function openSet(){ytAppRowDraw();try{window.MZ_drawSet&&MZ_drawSet(rowOpts)}cat
   [['fPrayRow','pray'],['fAdhanRow','adhan'],['fDuaRow','dua'],['fResRow','resume']].forEach(([id,k])=>rowOpts(id,[[true,'شغّال'],[false,'مطفي']],FEAT(k),v=>{st.set('f_'+k,v);if(k==='pray')prayPaint()}));
   $('duaNow').onclick=()=>{$('setOv').classList.remove('show');duaOpen()};
   rowOpts('wifiRow',[[true,'تشغيل'],[false,'إيقاف']],wifiIs(),v=>wifiSet(v));
-  rowOpts('langRow',[['ar','العربية'],['en','English']],st.get('lang','ar'),v=>{st.set('lang',v);toast(v==='en'?'Switching to English…':'جاري التحويل للعربي…');setTimeout(()=>location.reload(),500)});
+  ['langRow','langRow2'].forEach(id=>{if($(id))rowOpts(id,[['ar','العربية'],['en','English']],st.get('lang','ar'),v=>{if(v===st.get('lang','ar'))return;st.set('lang',v);toast(v==='en'?'Switching to English…':'جاري التحويل للعربي…');setTimeout(()=>location.reload(),500)})});
   rowOpts('barRow',[[false,'يطلع'],[true,'مخفي']],APP?Android.getImmersive():false,v=>{APP?Android.setImmersive(v):toast('يشتغل في السيارة')});
 rowOpts('fmtRow',[['12','12 ساعة'],['24','24 ساعة']],S.fmt,v=>{S.fmt=v;st.set('fmt',v);tick()});
   rowOpts('limRow',[[80,'80'],[100,'100'],[120,'120'],[140,'140']],S.lim,v=>{S.lim=v;st.set('lim',v);setAll('[data-lim]','الحد '+v)});
@@ -1712,7 +1713,7 @@ if(!S.theme){S.theme='darbi';st.set('theme','darbi');setTimeout(openThemes,400)}
 <script>/* مربع الخرائط الحي يحتاج lnav.js، فنرسمه بعد ما ينزل */try{boxMapPaint();nyLast='';nySync()}catch(e){}addEventListener('lnavmode',function(){try{boxMapPaint();nyLast='';nySync()}catch(e){}})</script>
 <script src="ed.js"></script>
 <script src="ask.js"></script>
-<script src="sx.js"></script>
+<script src="sx.js"></script><script src="lsw.js"></script>
 
 <script>
 /* القمر الحقيقي: إضاءة شمس حقيقية على تضاريس القمر، والطور حسب اليوم الهجري (1 هلال، 15 بدر) */

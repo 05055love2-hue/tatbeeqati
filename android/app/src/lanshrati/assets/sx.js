@@ -253,6 +253,7 @@
     q = norm(q); var R = $('sRes'); R.innerHTML = '';
     G.style.display = q ? 'none' : ''; $('sNow').style.display = q ? 'none' : '';
     if ($('sxBgIt')) $('sxBgIt').style.display = q ? 'none' : '';
+    if ($('langTopIt')) $('langTopIt').style.display = q ? 'none' : '';
     R.classList.toggle('on', !!q); if (!q) return;
     var n = 0;
     [].forEach.call(G.children, function (cd) {
