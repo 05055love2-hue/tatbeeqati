@@ -89,6 +89,7 @@
   <!-- المزيد: المنتجات والعملاء (المرحلة 3) -->
   <div class="pg" id="p-more"><div class="tiles" id="moreT" style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
     <button class="tile mt" data-go="prod" data-t="المنتجات"><b>📦</b><span>المنتجات والأكواد</span></button>
+    <button class="tile mt" data-go="alr" data-t="التنبيهات"><b>🔔</b><span>التنبيهات والرسائل</span></button>
     <button class="tile mt" data-go="ord" data-t="الطلبات"><b>🧾</b><span>الطلبات</span></button>
     <button class="tile mt" data-go="cust" data-t="العملاء"><b>👥</b><span>العملاء</span></button>
     <button class="tile mt" data-go="sub2" data-t="اشتراكات العملاء"><b>🗓️</b><span>اشتراكات العملاء</span></button>
@@ -98,6 +99,7 @@
     <div class="card"><input id="oq" placeholder="ابحث برقم الطلب أو الشاشة أو الجوال"></div>
     <div id="ord" class="spin">لحظة…</div>
   </div>
+  <div class="pg" id="p-alr"><div id="alr" class="spin">لحظة…</div></div>
   <div class="pg" id="p-sub2"><div id="sub2" class="spin">لحظة…</div></div>
   <div class="pg" id="p-cust">
     <div class="card"><input id="cq" placeholder="ابحث بالجوال أو الاسم أو رقم الطلب أو رقم الشاشة"></div>
@@ -116,7 +118,7 @@
     <button data-p="gen" data-t="كود جديد"><i>🔑</i>كود</button>
     <button data-p="stats" data-t="الشاشات"><i>📊</i>الشاشات</button>
     <button data-p="inbox" data-t="الرسائل"><i>📥</i>الرسائل<em id="bIn"></em></button>
-    <button data-p="more" data-t="المزيد"><i>☰</i>المزيد</button>
+    <button data-p="more" data-t="المزيد"><i>☰</i>المزيد<em id="bMore"></em></button>
   </nav>
 </div>
 
@@ -326,7 +328,7 @@ function loadOrders(){
 function loadAll(){
   $('upd').textContent='يحدّث…';
   // كل قسم لحاله: لو واحد خرب الباقي يطلع عادي
-  guard('subs','subs',loadSubs)().then(()=>Promise.all([guard('sum','sum',loadSum)(),guard('stats','stats',loadStats)(),guard('inbox','inbox',loadInbox)()])).then(()=>{$('upd').textContent='آخر تحديث '+new Date().toLocaleTimeString('ar-SA',{timeStyle:'short'});LW&&LW.seen()})
+  guard('subs','subs',loadSubs)().then(()=>Promise.all([guard('sum','sum',loadSum)(),guard('stats','stats',loadStats)(),guard('inbox','inbox',loadInbox)(),loadAlerts().catch(()=>{})])).then(()=>{$('upd').textContent='آخر تحديث '+new Date().toLocaleTimeString('ar-SA',{timeStyle:'short'});LW&&LW.seen()})
     .catch(()=>$('upd').textContent='تأكد من الإنترنت');
 }
 // تطليع كود يدوي
@@ -348,7 +350,7 @@ setInterval(()=>{if(PASS&&GEN&&!document.hidden&&$('p-gen').classList.contains('
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&PASS)loadAll()});
 // ===== المرحلة 3: المنتجات ومخزون الأكواد والعملاء =====
 const post=(p,b)=>api(p,{method:'POST',headers:Object.assign({'Content-Type':'application/json'},auth().headers),body:JSON.stringify(b)});
-document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{go(b.dataset.go,b.dataset.t);if(b.dataset.go==='prod')loadProd();if(b.dataset.go==='cust')loadCust();if(b.dataset.go==='ord')guard('ord','ord',loadOrd)();if(b.dataset.go==='sub2')guard('sub2','sub2',loadSubs2)()});
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{go(b.dataset.go,b.dataset.t);if(b.dataset.go==='prod')loadProd();if(b.dataset.go==='cust')loadCust();if(b.dataset.go==='ord')guard('ord','ord',loadOrd)();if(b.dataset.go==='sub2')guard('sub2','sub2',loadSubs2)();if(b.dataset.go==='alr')guard('alr','alr',loadAlerts)()});
 const money=(v,c)=>e(v)+' '+(c==='SAR'?'ريال':e(c||''));
 const TY={generated:'🔑 كوده ينطلع لحاله (مثل لانشراتي)',stock:'📦 أكواد جاهزة من المخزون'};
 let PRODS=[];
@@ -454,7 +456,7 @@ function custOf(id){
 }
 // ===== المرحلة 4: الطلبات بمراحلها =====
 Object.assign(OST,{new:['🆕','طلب جديد','#97a3bd'],awaiting:['⌛','بانتظار الدفع','#97a3bd'],preparing:['🛠️','جارٍ تجهيز الاشتراك','#ffd166']});
-Object.assign(EV,{renewed:'🔁 تجديد','rmz-order':'🧾 رقم طلب رمز',awaiting:'⌛ انفتح الطلب وبانتظار الدفع',refunded:'↩️ تسجيل استرداد','no-stock':'⚠️ ما فيه كود متاح','admin-deliver':'📨 سلّمه المدير'});
+Object.assign(EV,{notified:'📲 انرسلت رسالة',renewed:'🔁 تجديد','rmz-order':'🧾 رقم طلب رمز',awaiting:'⌛ انفتح الطلب وبانتظار الدفع',refunded:'↩️ تسجيل استرداد','no-stock':'⚠️ ما فيه كود متاح','admin-deliver':'📨 سلّمه المدير'});
 const OF=[['','الكل'],['awaiting','⌛ بانتظار الدفع'],['paid','💰 مدفوع'],['preparing','🛠️ تجهيز'],['delivered','📨 تسلّم'],['completed','✅ مكتمل'],['cancelled','⛔ ملغي'],['refunded','↩️ مسترد']];
 let OFIL='',OQT=0;
 function loadOrd(){
@@ -534,6 +536,44 @@ function renewOrd(id,then){
     if(j.code){(navigator.clipboard?navigator.clipboard.writeText(j.code):Promise.reject()).catch(()=>{});alert('تم التجديد ✅ طلب '+j.no+'\nالكود الجديد (انسخته لك):\n'+j.code+(j.exp?'\nينتهي '+j.exp:''))}
     else alert(j.msg||('انفتح طلب التجديد '+j.no));
     then&&then();
+  });
+}
+// ===== المرحلة 6: التنبيهات والرسائل للعملاء =====
+const BUY=o=>o.product_id==='lanshrati-year'?SITE+'/buy?dev='+encodeURIComponent(o.dev||''):SITE+'/shop';
+const nm=o=>o.name?' '+o.name:'';
+const MSG={
+  paid:o=>'هلا'+nm(o)+' 👋 وصلتنا دفعتك لـ«'+o.pname+'» ✅\nرقم طلبك: '+o.no+'\nكودك: '+(o.product_id==='lanshrati-year'?fmt(o.code):o.code)+(o.product_id==='lanshrati-year'?'\nافتح لانشراتي ← الاشتراك ← اكتب الكود ← تفعيل.':'')+'\nأبو نواف',
+  activated:o=>'هلا'+nm(o)+' 👋 اشتراكك في «'+o.pname+'» تفعّل ✅'+(o.end?'\nينتهي '+o.end:'')+'\nشكرًا لك 🌹\nأبو نواف',
+  d7:o=>'هلا'+nm(o)+' 👋 تذكير: اشتراكك في «'+o.pname+'» باقي عليه '+o.left+' أيام (ينتهي '+o.end+').\nتقدر تجدد من هنا: '+BUY(o)+'\nأبو نواف',
+  d3:o=>'هلا'+nm(o)+' 👋 باقي '+o.left+' أيام على نهاية اشتراكك في «'+o.pname+'» ('+o.end+').\nجدد من هنا عشان ما يوقف: '+BUY(o)+'\nأبو نواف',
+  d1:o=>'هلا'+nm(o)+' 👋 اشتراكك في «'+o.pname+'» '+(o.left===0?'ينتهي اليوم':'ينتهي بكرة')+' ('+o.end+').\nجدد الحين: '+BUY(o)+'\nأبو نواف',
+  expired:o=>'هلا'+nm(o)+' 👋 اشتراكك في «'+o.pname+'» انتهى بتاريخ '+o.end+'.\nتقدر ترجعه بأي وقت من هنا: '+BUY(o)+'\nأبو نواف'};
+const KT={paid:'💰 نجاح الدفع وإرسال الكود',activated:'✅ تفعيل الاشتراك',d7:'⏳ باقي أسبوع',d3:'⏳ باقي 3 أيام',d1:'⚠️ باقي يوم',expired:'🔴 انتهى الاشتراك'};
+const waTo=p=>{const d=String(p||'').replace(/\D/g,'');return d.length>=9?'https://wa.me/'+(d.startsWith('05')?'966'+d.slice(1):d.startsWith('5')&&d.length===9?'966'+d:d):''};
+let ALR=null;
+function loadAlerts(){
+  return api('/api/alerts',auth()).then(d=>{
+    if(!d.ok)return fail('alr','alr',d);
+    ALR=d;const b=$('bMore');if(b){if(d.count){b.textContent=d.count;b.style.display='block'}else b.style.display='none'}
+    if(!$('p-alr').classList.contains('on'))return;
+    let h='';
+    if(!d.whatsapp_api)h+='<div class="card muted" style="font-size:13px">📲 الرسائل ترسلها أنت بضغطة (واتساب أو إيميل). الإرسال التلقائي يحتاج ربط واتساب للأعمال من Meta، وهذا للحين ما انربط.</div>';
+    if(d.nostock.length)h+=card('#ff6b6b','<b>🛠️ طلبات مدفوعة تنتظر كود ('+d.nostock.length+')</b><div>'+d.nostock.map(o=>'<span dir="ltr">'+e(o.no)+'</span> '+e(o.pname||'')).join('<br>')+'</div><div class="muted">أضف أكواد للمنتج وتنسلّم لحالها</div>');
+    if(d.low.length)h+=card('#ffd166','<b>📦 مخزون قرب يخلص</b><div>'+d.low.map(p=>e(p.name)+': باقي '+p.avail).join('<br>')+'</div>');
+    const item=o=>{const t=MSG[o.kind](o),w=waTo(o.phone);
+      return card(o.kind==='expired'||o.kind==='d1'?'#ff6b6b':o.kind==='paid'||o.kind==='activated'?'#3ddc97':'#ffd166',
+        '<div class="row"><b>'+KT[o.kind]+'</b><span dir="ltr" class="muted">'+e(o.no)+'</span></div><div>'+(o.name?'👤 '+e(o.name)+' · ':'')+e(o.pname||'')+(o.dev?' · 📺 <span dir="ltr">'+e(o.dev)+'</span>':'')+'</div>'
+        +'<div class="muted" style="white-space:pre-wrap;margin-top:6px;font-size:13px">'+e(t)+'</div>'
+        +'<div class="qr">'+(w?'<button class="sm" style="background:#25d366;color:#04230f" data-wa="'+o.id+'" data-k="'+o.kind+'">💬 واتساب</button>':'')
+        +(o.email?'<button class="sm" style="background:#0a84ff" data-em="'+o.id+'" data-k="'+o.kind+'">✉️ إيميل</button>':'')
+        +'<button class="sm" data-dn="'+o.id+'" data-k="'+o.kind+'">✔️ تم'+(w||o.email?'':' (ما له جوال ولا إيميل)')+'</button></div>')};
+    h+='<div class="h3">📨 رسائل للعملاء</div>'+(d.fresh.length||d.reminders.length?d.fresh.map(item).join('')+d.reminders.map(item).join(''):'<div class="card muted" style="text-align:center">ما فيه رسائل تنتظر 👍</div>');
+    $('alr').className='';$('alr').innerHTML=h;
+    const all=d.fresh.concat(d.reminders),find=(id,k)=>all.find(o=>o.id===+id&&o.kind===k);
+    const mark=(id,k,ch)=>post('/api/alerts',{id,kind:k,channel:ch}).then(()=>setTimeout(()=>guard('alr','alr',loadAlerts)(),400));
+    $('alr').querySelectorAll('[data-wa]').forEach(b=>b.onclick=()=>{const o=find(b.dataset.wa,b.dataset.k);mark(o.id,o.kind,'whatsapp');location.href=waTo(o.phone)+'?text='+encodeURIComponent(MSG[o.kind](o))});
+    $('alr').querySelectorAll('[data-em]').forEach(b=>b.onclick=()=>{const o=find(b.dataset.em,b.dataset.k);mark(o.id,o.kind,'email');location.href='mailto:'+o.email+'?subject='+encodeURIComponent(KT[o.kind].replace(/^\S+\s/,'')+' · '+o.pname)+'&body='+encodeURIComponent(MSG[o.kind](o))});
+    $('alr').querySelectorAll('[data-dn]').forEach(b=>b.onclick=()=>{b.disabled=true;mark(+b.dataset.dn,b.dataset.k,'manual')});
   });
 }
 if(PASS&&LW&&!LW.getPass())LW.setPass(PASS);

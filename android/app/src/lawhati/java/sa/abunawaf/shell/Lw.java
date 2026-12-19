@@ -134,6 +134,33 @@ public class Lw extends BroadcastReceiver {
                     s.edit().putString("warned", warned).apply();
                 }
             }
+            // 🛠️ طلب مدفوع ينتظر كود، و📦 مخزون قرب يخلص (مرة وحدة لكل طلب، ومرة باليوم لكل منتج)
+            String al = get(SITE + "/api/alerts", pass);
+            if (al != null) {
+                JSONObject d = new JSONObject(al);
+                if (d.optBoolean("ok")) {
+                    String seen = s.getString("alSeen", ",");
+                    String today = new java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.US).format(new java.util.Date());
+                    JSONArray ns = d.optJSONArray("nostock");
+                    if (ns != null) for (int k = 0; k < ns.length(); k++) {
+                        JSONObject x = ns.getJSONObject(k);
+                        String key = "n" + x.optLong("id");
+                        if (seen.contains("," + key + ",")) continue;
+                        seen += key + ",";
+                        if (!first) notify(c, 700 + (int) (x.optLong("id") % 90), "🛠️ طلب مدفوع ينتظر كود", x.optString("no") + " · " + x.optString("pname") + " · أضف أكواد للمخزون");
+                    }
+                    JSONArray lw = d.optJSONArray("low");
+                    if (lw != null) for (int k = 0; k < lw.length(); k++) {
+                        JSONObject x = lw.getJSONObject(k);
+                        String key = "l" + x.optString("id") + today;
+                        if (seen.contains("," + key + ",")) continue;
+                        seen += key + ",";
+                        if (!first) notify(c, 800 + Math.abs(x.optString("id").hashCode() % 90), "📦 مخزون الأكواد قرب يخلص", x.optString("name") + " · باقي " + x.optInt("avail"));
+                    }
+                    if (seen.length() > 4000) seen = "," + seen.substring(seen.length() - 2000);
+                    s.edit().putString("alSeen", seen).apply();
+                }
+            }
         } catch (Exception ignored) {}
         s.edit().putLong("lastT", maxT).putLong("lastAct", maxAct).putLong("lastMsg", maxMsg).putBoolean("init", true).apply();
     }
