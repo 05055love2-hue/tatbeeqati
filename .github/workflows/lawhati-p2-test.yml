@@ -1,0 +1,35 @@
+name: تجربة لوحتي (المرحلة 2)
+on:
+  push:
+    branches: ['test/lawhati-p2-shots']
+permissions:
+  contents: write
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: '17' }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.11.1' }
+      - name: بناء لوحتي (تجربة، ما ينشر شي)
+        working-directory: android
+        run: |
+          echo "sdk.dir=$ANDROID_HOME" > local.properties
+          gradle assembleLawhatiDebug --no-daemon -q 2>&1 | tail -30
+          ls -la app/build/outputs/apk/lawhati/debug/
+      - name: صور لوحتي بحجم الجوال
+        run: |
+          mkdir -p test-shots
+          python3 test-shots-src/make.py android/app/src/lawhati/assets/index.html test-shots-src/mock.js test-shots/preview.html
+          for w in 390 360; do
+            google-chrome --headless=new --no-sandbox --disable-gpu --hide-scrollbars --force-device-scale-factor=2 \
+              --window-size=$w,2600 --virtual-time-budget=6000 --screenshot=$PWD/test-shots/sum-$w.png "file://$PWD/test-shots/preview.html" 2>/dev/null || true
+          done
+          ls -la test-shots
+      - name: حفظ الصور في الفرع
+        run: |
+          git config user.name "github-actions"; git config user.email "actions@github.com"
+          git add -f test-shots/*.png
+          git commit -m "صور تجربة لوحتي" && git push || true
