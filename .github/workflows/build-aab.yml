@@ -1,0 +1,62 @@
+name: بناء نسخة Google Play (AAB)
+
+# يدوي بس: يبني ملف AAB لتطبيق واحد بنفس مفتاح التوقيع الحالي، ويحطه كملف مرفق للتشغيل (ما ينشر شي ولا يسوي إصدار)
+# ما يسوي مفتاح جديد أبدًا: لو ما لقى المفتاح يوقف
+on:
+  workflow_dispatch:
+    inputs:
+      app:
+        description: 'اسم التطبيق (مثل lawhati أو lanshrati)'
+        default: 'lawhati'
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  aab:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: '17' }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.11.1' }
+      - name: استرجاع مفتاح التوقيع
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/.abunawaf-key
+          key: abunawaf-signing-key-v1
+      - name: تجهيز مفتاح التوقيع (بدون مفتاح جديد)
+        env:
+          BK: ${{ secrets.KEY_BACKUP_PASS }}
+        run: |
+          mkdir -p ~/.abunawaf-key
+          if [ ! -f ~/.abunawaf-key/release.jks ] && [ ${#BK} -ge 16 ]; then
+            W=$(mktemp -d)
+            if git -C "$W" init -q && git -C "$W" fetch -q --depth 1 "https://github.com/${{ github.repository }}.git" key-backup 2>/dev/null; then
+              git -C "$W" checkout -q FETCH_HEAD
+              openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -in "$W/key.enc" -out /tmp/k.tgz -pass env:BK && tar -C ~ -xzf /tmp/k.tgz && rm -f /tmp/k.tgz
+            fi
+          fi
+          if [ ! -f ~/.abunawaf-key/release.jks ]; then echo "::error::ما لقينا مفتاح التوقيع الحالي، وقفنا عشان ما يتغيّر التوقيع"; exit 1; fi
+          P="$(cat ~/.abunawaf-key/pass)"; echo "::add-mask::$P"
+          echo "KEYSTORE_FILE=$HOME/.abunawaf-key/release.jks" >> $GITHUB_ENV
+          echo "KEYSTORE_PASS=$P" >> $GITHUB_ENV
+      - name: بناء AAB
+        working-directory: android
+        env:
+          APP: ${{ github.event.inputs.app }}
+        run: |
+          case "$APP" in *[!a-z]*|'') echo "::error::اسم غلط"; exit 1;; esac
+          echo "sdk.dir=$ANDROID_HOME" > local.properties
+          F="$(echo "${APP:0:1}" | tr a-z A-Z)${APP:1}"
+          gradle "bundle${F}Release" --no-daemon -q
+          f=$(find app/build/outputs/bundle -name '*.aab' | head -1); test -n "$f"
+          "$JAVA_HOME/bin/jarsigner" -verify "$f" | tail -1
+          cp "$f" "$GITHUB_WORKSPACE/$APP.aab"; ls -la "$GITHUB_WORKSPACE/$APP.aab"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ github.event.inputs.app }}-aab
+          path: ${{ github.event.inputs.app }}.aab
+          retention-days: 30
