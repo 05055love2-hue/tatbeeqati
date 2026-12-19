@@ -91,12 +91,14 @@
     <button class="tile mt" data-go="prod" data-t="المنتجات"><b>📦</b><span>المنتجات والأكواد</span></button>
     <button class="tile mt" data-go="ord" data-t="الطلبات"><b>🧾</b><span>الطلبات</span></button>
     <button class="tile mt" data-go="cust" data-t="العملاء"><b>👥</b><span>العملاء</span></button>
+    <button class="tile mt" data-go="sub2" data-t="اشتراكات العملاء"><b>🗓️</b><span>اشتراكات العملاء</span></button>
   </div></div>
   <div class="pg" id="p-prod"><div id="prod" class="spin">لحظة…</div></div>
   <div class="pg" id="p-ord">
     <div class="card"><input id="oq" placeholder="ابحث برقم الطلب أو الشاشة أو الجوال"></div>
     <div id="ord" class="spin">لحظة…</div>
   </div>
+  <div class="pg" id="p-sub2"><div id="sub2" class="spin">لحظة…</div></div>
   <div class="pg" id="p-cust">
     <div class="card"><input id="cq" placeholder="ابحث بالجوال أو الاسم أو رقم الطلب أو رقم الشاشة"></div>
     <div id="cust" class="spin">لحظة…</div>
@@ -346,7 +348,7 @@ setInterval(()=>{if(PASS&&GEN&&!document.hidden&&$('p-gen').classList.contains('
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&PASS)loadAll()});
 // ===== المرحلة 3: المنتجات ومخزون الأكواد والعملاء =====
 const post=(p,b)=>api(p,{method:'POST',headers:Object.assign({'Content-Type':'application/json'},auth().headers),body:JSON.stringify(b)});
-document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{go(b.dataset.go,b.dataset.t);if(b.dataset.go==='prod')loadProd();if(b.dataset.go==='cust')loadCust();if(b.dataset.go==='ord')guard('ord','ord',loadOrd)()});
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{go(b.dataset.go,b.dataset.t);if(b.dataset.go==='prod')loadProd();if(b.dataset.go==='cust')loadCust();if(b.dataset.go==='ord')guard('ord','ord',loadOrd)();if(b.dataset.go==='sub2')guard('sub2','sub2',loadSubs2)()});
 const money=(v,c)=>e(v)+' '+(c==='SAR'?'ريال':e(c||''));
 const TY={generated:'🔑 كوده ينطلع لحاله (مثل لانشراتي)',stock:'📦 أكواد جاهزة من المخزون'};
 let PRODS=[];
@@ -452,7 +454,7 @@ function custOf(id){
 }
 // ===== المرحلة 4: الطلبات بمراحلها =====
 Object.assign(OST,{new:['🆕','طلب جديد','#97a3bd'],awaiting:['⌛','بانتظار الدفع','#97a3bd'],preparing:['🛠️','جارٍ تجهيز الاشتراك','#ffd166']});
-Object.assign(EV,{awaiting:'⌛ انفتح الطلب وبانتظار الدفع',refunded:'↩️ تسجيل استرداد','no-stock':'⚠️ ما فيه كود متاح','admin-deliver':'📨 سلّمه المدير'});
+Object.assign(EV,{renewed:'🔁 تجديد','rmz-order':'🧾 رقم طلب رمز',awaiting:'⌛ انفتح الطلب وبانتظار الدفع',refunded:'↩️ تسجيل استرداد','no-stock':'⚠️ ما فيه كود متاح','admin-deliver':'📨 سلّمه المدير'});
 const OF=[['','الكل'],['awaiting','⌛ بانتظار الدفع'],['paid','💰 مدفوع'],['preparing','🛠️ تجهيز'],['delivered','📨 تسلّم'],['completed','✅ مكتمل'],['cancelled','⛔ ملغي'],['refunded','↩️ مسترد']];
 let OFIL='',OQT=0;
 function loadOrd(){
@@ -484,12 +486,17 @@ function ordOf(id){
       +(o.cid?'<div style="margin-top:8px"><button class="sm" id="oCust">👥 ملف العميل</button></div>':''));
     const can=[];
     if(!['cancelled','refunded'].includes(o.status))can.push('<button class="sm" style="background:#5a2330" data-act="cancel">⛔ إلغاء الطلب</button>');
+    if(['paid','preparing'].includes(o.status)&&o.ptype==='stock')can.unshift('<button class="sm" style="background:#16a34a" data-dl="1">📨 سلّم الكود من المخزون</button>');
+    if(['delivered','completed'].includes(o.status))can.unshift('<button class="sm" style="background:#0a84ff" data-rn="1">🔁 تجديد</button>');
     if(paid||o.status==='cancelled'&&o.paid_t)can.push('<button class="sm" style="background:#2a3450" data-act="refund">↩️ سجّل إنه انسترد</button>');
     if(can.length)h+='<div class="card"><div class="qr">'+can.join('')+'</div><div class="muted" style="margin-top:6px">الاسترداد هنا تسجيل بس، وإرجاع الفلوس نفسه تسويه من باي بال أو رمز. والإلغاء أو الاسترداد يوقف كود لانشراتي.</div></div>';
     h+='<div class="h3">📜 سجل الطلب</div><div class="card">'+((d.logs||[]).map(l=>'<div style="padding:6px 0;border-top:1px solid rgba(255,255,255,.07);font-size:13px">'+(EV[l.ev]||e(l.ev))+(l.note?' · <span dir="ltr">'+e(l.note)+'</span>':'')+'<div class="muted">'+D(l.t)+'</div></div>').join('')||'<div class="muted">ما فيه</div>')+'</div>';
     $('ord').innerHTML=h;scrollTo(0,0);
     $('oBack').onclick=()=>guard('ord','ord',loadOrd)();
     if($('oCust'))$('oCust').onclick=()=>{go('cust','العملاء');custOf(o.cid)};
+    $('ord').querySelectorAll('[data-dl]').forEach(b=>b.onclick=()=>{b.disabled=true;post('/api/orders',{action:'deliver',id:o.id}).then(j=>{if(!j.ok){b.disabled=false;return alert(j.msg||'ما زبط')}
+      (navigator.clipboard?navigator.clipboard.writeText(j.code):Promise.reject()).catch(()=>{});alert('تم التسليم ✅ الكود (انسخته لك):\n'+j.code);ordOf(o.id)})});
+    $('ord').querySelectorAll('[data-rn]').forEach(b=>b.onclick=()=>renewOrd(o.id,()=>ordOf(o.id)));
     $('ord').querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>{const a=b.dataset.act;
       if(!confirm(a==='cancel'?'تلغي الطلب؟ لو كان له كود لانشراتي بيتوقف':'تسجّل إن فلوس الطلب انستردت؟ الكود بيتوقف'))return;
       const note=prompt('ملاحظة (اختياري)')||'';b.disabled=true;
@@ -497,6 +504,38 @@ function ordOf(id){
   });
 }
 $('oq').oninput=()=>{clearTimeout(OQT);OQT=setTimeout(()=>guard('ord','ord',loadOrd)(),400)};
+// ===== المرحلة 5: اشتراكات العملاء والتجديد والتسليم =====
+const SF=[['','الكل'],['active','🟢 نشط'],['soon','🟡 ينتهي قريبًا'],['expired','🔴 منتهي'],['stopped','⛔ موقوف'],['pending','⏳ بانتظار التفعيل']];
+let SFIL='';
+function loadSubs2(){
+  return api('/api/subs'+(SFIL?'?state='+SFIL:''),auth()).then(d=>{
+    if(!d.ok)return fail('sub2','sub2',d);
+    const c=d.count||{},all=Object.values(c).reduce((a,b)=>a+b,0);
+    let h='<div class="chips" style="flex-wrap:wrap">'+SF.map(f=>'<button data-sf="'+f[0]+'" class="'+(SFIL===f[0]?'on':'')+'" style="flex:1 1 30%">'+f[1]+' ('+(f[0]?c[f[0]]||0:all)+')</button>').join('')+'</div>';
+    h+=(d.subs||[]).length?d.subs.map(o=>{const s=SUB[o.sub.state]||['','','#97a3bd'];
+      return card(s[2],'<div class="row"><b>'+e(o.pname||'')+'</b><span style="color:'+s[2]+'">'+s[0]+' '+s[1]+'</span></div>'
+        +'<div>'+(o.name?'👤 '+e(o.name)+' · ':'')+(o.dev?'📺 <span dir="ltr">'+e(o.dev)+'</span>':'')+(o.phone?' · 📞 <span dir="ltr">'+e(o.phone)+'</span>':'')+'</div>'
+        +'<div class="muted">🗓️ من '+e(o.sub.start||'—')+' إلى '+e(o.sub.end||'—')+'</div>'
+        +(o.sub.left!=null?'<div style="color:'+s[2]+';font-weight:800">'+(o.sub.left<0?'خلص من '+(-o.sub.left)+' يوم':o.sub.left===0?'يخلص اليوم':'باقي '+o.sub.left+' يوم')+'</div>':'')
+        +(o.renewals&&o.renewals.length?'<div class="muted">🔁 سجل التجديدات: '+o.renewals.map(r=>'<span dir="ltr">'+e(r.no)+'</span>'+(r.end?' (إلى '+e(r.end)+')':'')).join('، ')+'</div>':'')
+        +'<div class="qr"><button class="sm" data-on="'+o.id+'">🧾 الطلب <span dir="ltr">'+e(o.no)+'</span></button>'+(o.sub.state!=='stopped'?'<button class="sm" style="background:#0a84ff" data-rn="'+o.id+'">🔁 تجديد</button>':'')+'</div>')}).join(''):'<div class="spin">ما فيه اشتراكات هنا</div>';
+    $('sub2').className='';$('sub2').innerHTML=h;
+    $('sub2').querySelectorAll('[data-sf]').forEach(b=>b.onclick=()=>{SFIL=b.dataset.sf;guard('sub2','sub2',loadSubs2)()});
+    $('sub2').querySelectorAll('[data-on]').forEach(b=>b.onclick=()=>{go('ord','الطلبات');ordOf(+b.dataset.on)});
+    $('sub2').querySelectorAll('[data-rn]').forEach(b=>b.onclick=()=>renewOrd(+b.dataset.rn,()=>guard('sub2','sub2',loadSubs2)()));
+  });
+}
+// تجديد يدوي: لو العميل دفع لك بطريقة ثانية (تحويل أو كاش)
+function renewOrd(id,then){
+  if(!confirm('تجديد يدوي لهذا الاشتراك؟ استخدمه لو العميل دفع لك بطريقة ثانية، والمدة تنضاف على نهاية اشتراكه'))return;
+  const amount=prompt('كم دفع؟ (اتركه فاضي لو مجاني)','');if(amount===null)return;
+  post('/api/orders',{action:'renew',id,amount:amount.trim()}).then(j=>{
+    if(!j.ok)return alert(j.msg||'ما زبط');
+    if(j.code){(navigator.clipboard?navigator.clipboard.writeText(j.code):Promise.reject()).catch(()=>{});alert('تم التجديد ✅ طلب '+j.no+'\nالكود الجديد (انسخته لك):\n'+j.code+(j.exp?'\nينتهي '+j.exp:''))}
+    else alert(j.msg||('انفتح طلب التجديد '+j.no));
+    then&&then();
+  });
+}
 if(PASS&&LW&&!LW.getPass())LW.setPass(PASS);
 show(!!PASS);
 </script>

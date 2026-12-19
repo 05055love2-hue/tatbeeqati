@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>متجر أبو نواف</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;color:#fff;background:radial-gradient(900px 500px at 50% -10%,rgba(47,140,255,.28),transparent 60%),#0b1020;padding:22px 14px 60px}
+  .wrap{width:min(520px,100%);margin:0 auto}
+  h1{text-align:center;margin:6px 0 4px;font-size:26px}.sub{text-align:center;color:#b8c4d8;margin:0 0 18px}
+  .card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:22px;padding:18px;margin-bottom:14px}
+  .card img{width:100%;border-radius:14px;margin-bottom:10px;max-height:220px;object-fit:cover}
+  .price{font-weight:800;font-size:20px;color:#ffd27a}.price s{color:#97a3bd;font-size:15px;margin-inline-start:6px}
+  .muted{color:#9fb0c8;font-size:14px;line-height:1.7}
+  .tag{display:inline-block;background:#ffd27a22;color:#ffd27a;border-radius:10px;padding:2px 10px;font-size:12px;font-weight:800}
+  label{display:block;font-size:14px;color:#9fb0c8;margin:10px 0 6px}
+  input{width:100%;font:inherit;font-size:17px;background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.15);color:#fff;border-radius:12px;padding:12px}
+  .btn{display:block;width:100%;font:inherit;font-weight:800;font-size:17px;border:0;border-radius:15px;padding:14px;margin-top:12px;color:#05121f;background:#7cb7ff;cursor:pointer}
+  .btn[disabled]{opacity:.5}
+  .msg{margin-top:10px;min-height:20px;text-align:center}.msg.err{color:#ff8a8a}
+  .code{direction:ltr;text-align:center;font-size:24px;font-weight:900;letter-spacing:2px;color:#7ef0c0;background:rgba(60,220,150,.1);border:1px solid rgba(60,220,150,.4);border-radius:14px;padding:14px;margin:10px 0;word-break:break-all}
+  .foot{text-align:center;color:#6f7a93;font-size:12px;margin-top:20px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>متجر أبو نواف</h1><p class="sub">ادفع بمدى أو أبل باي أو فيزا، والكود يطلع لك هنا على طول</p>
+  <div id="done" class="card" style="display:none"></div>
+  <div id="list"><div class="card muted" style="text-align:center">لحظة…</div></div>
+  <div class="foot">برمجة أبو نواف</div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const e=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cur=c=>c==='SAR'?'ريال':e(c);
+const KEY='shop_tx';
+const save=tx=>{try{localStorage.setItem(KEY,JSON.stringify({tx,t:Date.now()}))}catch(x){}};
+const load=()=>{try{const v=JSON.parse(localStorage.getItem(KEY)||'null');return v&&Date.now()-v.t<3*864e5?v.tx:null}catch(x){return null}};
+const drop=()=>{try{localStorage.removeItem(KEY)}catch(x){}};
+const post=(u,b)=>fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).then(r=>r.json()).catch(()=>({ok:false,msg:'تأكد من الإنترنت'}));
+let P=[],timer=0;
+fetch('/api/shop').then(r=>r.json()).then(d=>{
+  P=(d&&d.products)||[];
+  $('list').innerHTML=P.length?P.map(p=>'<div class="card">'+(p.image?'<img src="'+e(p.image)+'" alt="">':'')
+    +'<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b style="font-size:19px">'+e(p.name)+'</b>'+(p.featured?'<span class="tag">⭐ الأكثر مبيعًا</span>':'')+'</div>'
+    +(p.descr?'<p class="muted" style="white-space:pre-wrap">'+e(p.descr)+'</p>':'')
+    +'<div class="price">'+e(p.price)+' '+cur(p.cur)+(p.old_price?'<s>'+e(p.old_price)+'</s>':'')+'</div>'
+    +'<div class="muted">المدة '+e(p.days)+' يوم'+(p.devices>1?' · '+e(p.devices)+' أجهزة':'')+'</div>'
+    +(p.available?'<button class="btn" data-buy="'+e(p.id)+'">اشترِ الحين</button>':'<button class="btn" disabled>نفذت الكمية</button>')+'<div data-f="'+e(p.id)+'"></div></div>').join('')
+    :'<div class="card muted" style="text-align:center">ما فيه منتجات للحين</div>';
+  document.querySelectorAll('[data-buy]').forEach(b=>b.onclick=()=>form(b.dataset.buy,b));
+}).catch(()=>$('list').innerHTML='<div class="card muted" style="text-align:center">ما قدرت أفتح المتجر، تأكد من الإنترنت</div>');
+function form(id,btn){
+  btn.style.display='none';
+  const box=document.querySelector('[data-f="'+id+'"]');
+  box.innerHTML='<label>اسمك</label><input id="n_'+id+'"><label>جوالك</label><input id="m_'+id+'" inputmode="tel" placeholder="05xxxxxxxx" dir="ltr">'
+    +'<label>إيميلك (توصلك عليه الفاتورة)</label><input id="e_'+id+'" type="email" dir="ltr"><button class="btn" id="g_'+id+'">ادفع</button><div class="msg" id="s_'+id+'"></div>';
+  $('g_'+id).onclick=()=>{const m=$('s_'+id);m.className='msg';m.textContent='لحظة…';$('g_'+id).disabled=true;
+    post('/api/shop-order',{product:id,name:$('n_'+id).value,mobile:$('m_'+id).value,email:$('e_'+id).value}).then(j=>{
+      if(!j.ok){$('g_'+id).disabled=false;m.className='msg err';m.textContent=j.msg||'ما زبط، جرّب مرة ثانية';return}
+      save(j.tx);location.href=j.url})};
+}
+function check(quiet){
+  const tx=load();if(!tx)return;
+  post('/api/shop-confirm',{tx}).then(j=>{
+    const d=$('done');
+    if(j.ok&&j.code){drop();clearInterval(timer);d.style.display='block';
+      d.innerHTML='<b style="font-size:19px">✅ تم الدفع، هذا كودك</b><div class="muted">'+e(j.product)+' · رقم الطلب <span dir="ltr">'+e(j.no)+'</span></div><div class="code">'+e(j.code)+'</div>'
+        +'<div class="muted">الاشتراك من '+e(j.start)+' إلى '+e(j.end)+'. انسخ الكود واحفظه.</div><button class="btn" id="cp">📋 نسخ الكود</button>';
+      $('cp').onclick=()=>{(navigator.clipboard?navigator.clipboard.writeText(j.code):Promise.reject()).then(()=>$('cp').textContent='✅ انتسخ').catch(()=>{})};return}
+    if(j.ok&&j.preparing){d.style.display='block';d.innerHTML='<b>✅ دفعتك وصلت</b><div class="muted">'+e(j.msg)+' · رقم الطلب <span dir="ltr">'+e(j.no)+'</span></div>';return}
+    if(j.wait){if(!quiet){d.style.display='block';d.innerHTML='<div class="muted">⏳ ننتظر تأكيد الدفع من رمز…</div>'}return}
+    drop();clearInterval(timer);
+  });
+}
+if(load()){check();timer=setInterval(()=>check(true),5000)}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)check(true)});
+addEventListener('focus',()=>check(true));
+</script>
+</body>
+</html>

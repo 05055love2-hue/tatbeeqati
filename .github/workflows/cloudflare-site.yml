@@ -9,6 +9,7 @@ on:
       - "admin.html"
       - "buy.html"
       - "buy-rmz.html"
+      - "shop.html"
       - "*.js"
       - "*.json"
       - "_headers"
@@ -39,7 +40,7 @@ jobs:
       - name: تجهيز ملفات الموقع (بدون التطبيقات والفيديوهات الثقيلة)
         run: |
           mkdir dist
-          cp index.html admin.html buy.html buy-rmz.html assistant.js guide.js apps.json details.json changelog.json _headers _redirects robots.txt sitemap.xml googlebb*.html dist/
+          cp index.html admin.html buy.html buy-rmz.html shop.html assistant.js guide.js apps.json details.json changelog.json _headers _redirects robots.txt sitemap.xml googlebb*.html dist/
           cp -r img icons shots try old-apps-updxxxxxxxxxxxxxxxxxxxxxxxx dist/
           mkdir -p dist/promo && cp -r promo/themes dist/promo/
           find dist -type f -size +24M -print -delete
