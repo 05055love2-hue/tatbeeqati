@@ -41,6 +41,7 @@
   .pill.y{background:#3ddc9726;color:#3ddc97;border:1px solid #3ddc9766}.pill.n{background:#ffd16622;color:#ffd166;border:1px solid #ffd16666}
   .chips{display:flex;gap:6px;margin:8px 0 2px}.chips button{flex:1;font:inherit;font-size:13px;border:1px solid rgba(255,255,255,.12);background:#151b2e;color:#97a3bd;border-radius:12px;padding:8px 4px}.chips button.on{background:#5bc0be;color:#06221f;font-weight:800;border-color:#5bc0be}
   .tile.mt{font:inherit;color:#eef2fa;padding:18px 6px}.tile.mt b{font-size:34px}.tile.mt span{font-size:14px;white-space:normal}
+  .row>div{min-width:0}input[type=date]{min-width:0;max-width:100%}
   .qr{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.qr .sm{font-size:12px;padding:7px 10px}
 </style>
 </head>
@@ -603,7 +604,8 @@ function loadRep(){
   return api('/api/reports',auth()).then(d=>{
     if(!d.ok)return fail('rep','rep',d);
     const t=d.total,mx=Math.max(1,...d.days.map(x=>x.v));
-    let h='<div class="tiles">'+tile(sr(d.today),'اليوم','#3ddc97')+tile(sr(d.week),'هالأسبوع','#5bc0be')+tile(sr(d.month),'هالشهر','#ffd166')+'</div>'
+    const n0=v=>Math.round(v).toLocaleString('ar-SA');
+    let h='<div class="tiles">'+tile(n0(d.today),'ريال اليوم','#3ddc97')+tile(n0(d.week),'ريال هالأسبوع','#5bc0be')+tile(n0(d.month),'ريال هالشهر','#ffd166')+'</div>'
       +'<div class="card"><div class="row"><span>💰 إجمالي المبيعات</span><b>'+sr(t.gross)+'</b></div><div class="row"><span>↩️ المبالغ المستردة</span><b style="color:#ff6b6b">− '+sr(t.refunds)+'</b></div>'
       +'<div class="row"><span>🏦 رسوم بوابة الدفع (تقريبًا)</span><b style="color:#ffd166">− '+sr(t.fees)+'</b></div><div class="row" style="border-top:1px solid rgba(255,255,255,.1);padding-top:6px;margin-top:6px"><span>✅ صافي الأرباح</span><b style="color:#3ddc97;font-size:20px">'+sr(t.net)+'</b></div>'
       +'<div class="muted">'+t.count+' طلب مدفوع · متوسط الطلب '+sr(t.avg)+'. المبالغ بالدولار محسوبة بالريال ('+d.usd_sar+').</div></div>'
