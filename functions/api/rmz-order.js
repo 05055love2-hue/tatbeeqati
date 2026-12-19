@@ -1,5 +1,6 @@
 import { json, CORS, cleanDev, today, licSecrets } from '../../lib/lic.js';
 import { rmzReady, rmz, PRICE_SAR, makeTicket, rmzProduct } from '../../lib/rmz.js';
+import { openOrder } from '../../lib/orders.js';
 export const onRequestOptions = () => new Response(null, { headers: CORS });
 // يفتح طلب في متجر رمز ويرجّع رابط صفحة الدفع بمدى
 export async function onRequestPost({ request, env }) {
@@ -48,5 +49,7 @@ export async function onRequestPost({ request, env }) {
     for (const c of ['mobile TEXT', 'email TEXT', 'amount TEXT']) { try { await env.DB.prepare('ALTER TABLE rmz_pend ADD COLUMN ' + c).run() } catch (e) {} }
     await env.DB.prepare('UPDATE rmz_pend SET mobile=?, email=?, amount=? WHERE ck=?').bind(mob, email.toLowerCase(), String(parseFloat(d.amount) || ''), d.checkout_url).run();
   } catch (e) {} }
+  // سجل الطلب: «بانتظار الدفع» لين رمز يقول اندفع
+  await openOrder(env, { pay_ref: 'rmz:' + d.checkout_url, dev, method: 'rmz', amount: PRICE_SAR, cur: 'SAR', phone: mob, email: email.toLowerCase() });
   return json({ ok: true, url, tx });
 }

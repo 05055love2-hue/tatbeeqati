@@ -89,9 +89,14 @@
   <!-- المزيد: المنتجات والعملاء (المرحلة 3) -->
   <div class="pg" id="p-more"><div class="tiles" id="moreT" style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
     <button class="tile mt" data-go="prod" data-t="المنتجات"><b>📦</b><span>المنتجات والأكواد</span></button>
+    <button class="tile mt" data-go="ord" data-t="الطلبات"><b>🧾</b><span>الطلبات</span></button>
     <button class="tile mt" data-go="cust" data-t="العملاء"><b>👥</b><span>العملاء</span></button>
   </div></div>
   <div class="pg" id="p-prod"><div id="prod" class="spin">لحظة…</div></div>
+  <div class="pg" id="p-ord">
+    <div class="card"><input id="oq" placeholder="ابحث برقم الطلب أو الشاشة أو الجوال"></div>
+    <div id="ord" class="spin">لحظة…</div>
+  </div>
   <div class="pg" id="p-cust">
     <div class="card"><input id="cq" placeholder="ابحث بالجوال أو الاسم أو رقم الطلب أو رقم الشاشة"></div>
     <div id="cust" class="spin">لحظة…</div>
@@ -341,7 +346,7 @@ setInterval(()=>{if(PASS&&GEN&&!document.hidden&&$('p-gen').classList.contains('
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&PASS)loadAll()});
 // ===== المرحلة 3: المنتجات ومخزون الأكواد والعملاء =====
 const post=(p,b)=>api(p,{method:'POST',headers:Object.assign({'Content-Type':'application/json'},auth().headers),body:JSON.stringify(b)});
-document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{go(b.dataset.go,b.dataset.t);if(b.dataset.go==='prod')loadProd();if(b.dataset.go==='cust')loadCust()});
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{go(b.dataset.go,b.dataset.t);if(b.dataset.go==='prod')loadProd();if(b.dataset.go==='cust')loadCust();if(b.dataset.go==='ord')guard('ord','ord',loadOrd)()});
 const money=(v,c)=>e(v)+' '+(c==='SAR'?'ريال':e(c||''));
 const TY={generated:'🔑 كوده ينطلع لحاله (مثل لانشراتي)',stock:'📦 أكواد جاهزة من المخزون'};
 let PRODS=[];
@@ -445,6 +450,53 @@ function custOf(id){
     $('cust').innerHTML=h;$('cBack').onclick=()=>guard('cust','cust',loadCust)();scrollTo(0,0);
   });
 }
+// ===== المرحلة 4: الطلبات بمراحلها =====
+Object.assign(OST,{new:['🆕','طلب جديد','#97a3bd'],awaiting:['⌛','بانتظار الدفع','#97a3bd'],preparing:['🛠️','جارٍ تجهيز الاشتراك','#ffd166']});
+Object.assign(EV,{awaiting:'⌛ انفتح الطلب وبانتظار الدفع',refunded:'↩️ تسجيل استرداد','no-stock':'⚠️ ما فيه كود متاح','admin-deliver':'📨 سلّمه المدير'});
+const OF=[['','الكل'],['awaiting','⌛ بانتظار الدفع'],['paid','💰 مدفوع'],['preparing','🛠️ تجهيز'],['delivered','📨 تسلّم'],['completed','✅ مكتمل'],['cancelled','⛔ ملغي'],['refunded','↩️ مسترد']];
+let OFIL='',OQT=0;
+function loadOrd(){
+  const q=($('oq')&&$('oq').value.trim())||'';
+  return api('/api/orders?status='+OFIL+(q?'&q='+encodeURIComponent(q):''),auth()).then(d=>{
+    if(!d.ok)return fail('ord','ord',d);
+    const s=d.status||{};
+    let h='<div class="chips" style="flex-wrap:wrap">'+OF.map(f=>'<button data-of="'+f[0]+'" class="'+(OFIL===f[0]?'on':'')+'" style="flex:1 1 30%">'+f[1]+(f[0]&&s[f[0]]?' ('+s[f[0]]+')':f[0]?'':' ('+d.total+')')+'</button>').join('')+'</div>';
+    h+=(d.orders||[]).length?d.orders.map(o=>{const t=OST[o.status]||['•',o.status,'#97a3bd'];
+      return '<div data-oid="'+o.id+'" style="cursor:pointer">'+card(t[2],'<div class="row"><b dir="ltr">'+e(o.no)+'</b><span style="color:'+t[2]+'">'+t[0]+' '+t[1]+'</span></div>'
+        +'<div>'+e(o.pname||'')+(o.amount?' · '+money(o.amount,o.cur):'')+' · '+(OM[o.method]||e(o.method))+'</div>'
+        +'<div class="muted">'+(o.name?'👤 '+e(o.name)+' · ':'')+(o.dev?'📺 <span dir="ltr">'+e(o.dev)+'</span> · ':'')+D(o.t)+'</div>')+'</div>'}).join(''):'<div class="spin">ما فيه طلبات هنا</div>';
+    $('ord').className='';$('ord').innerHTML=h;
+    $('ord').querySelectorAll('[data-of]').forEach(b=>b.onclick=()=>{OFIL=b.dataset.of;guard('ord','ord',loadOrd)()});
+    $('ord').querySelectorAll('[data-oid]').forEach(b=>b.onclick=()=>ordOf(+b.dataset.oid));
+  });
+}
+function ordOf(id){
+  $('ord').innerHTML='<div class="spin">لحظة…</div>';
+  api('/api/orders?id='+id,auth()).then(d=>{
+    if(!d.ok)return fail('ord','ord',d);
+    const o=d.order,t=OST[o.status]||['•',o.status,'#97a3bd'],paid=['paid','preparing','delivered','completed'].includes(o.status);
+    let h='<button class="sm" id="oBack">→ رجوع للطلبات</button>'+card(t[2],'<div class="row"><b dir="ltr" style="font-size:18px">'+e(o.no)+'</b><span style="color:'+t[2]+'">'+t[0]+' '+t[1]+'</span></div>'
+      +'<div>📦 '+e(o.pname||o.product_id||'')+'</div><div>💵 '+(o.amount?money(o.amount,o.cur):'—')+' · '+(OM[o.method]||e(o.method))+' · '+(paid||o.status==='refunded'?'الدفع مؤكد من الخادم':'الدفع ما تأكد')+'</div>'
+      +'<div>🗓️ طلب '+D(o.t)+(o.paid_t?' · اندفع '+D(o.paid_t):'')+(o.delivered_t?' · تسلّم '+D(o.delivered_t):'')+'</div>'
+      +(o.code?'<div>🔑 <span dir="ltr">'+e(o.product_id==='lanshrati-year'?fmt(o.code):o.code)+'</span></div>':'')
+      +(o.sub&&o.sub.end?'<div class="muted">الاشتراك من '+e(o.sub.start)+' إلى '+e(o.sub.end)+'</div>':'')
+      +'<div class="muted">'+(o.name?'👤 '+e(o.name)+' · ':'')+(o.phone?'📞 <span dir="ltr">'+e(o.phone)+'</span> · ':'')+(o.email?'<span dir="ltr">'+e(o.email)+'</span> · ':'')+(o.dev?'📺 <span dir="ltr">'+e(o.dev)+'</span>':'')+'</div>'
+      +(o.cid?'<div style="margin-top:8px"><button class="sm" id="oCust">👥 ملف العميل</button></div>':''));
+    const can=[];
+    if(!['cancelled','refunded'].includes(o.status))can.push('<button class="sm" style="background:#5a2330" data-act="cancel">⛔ إلغاء الطلب</button>');
+    if(paid||o.status==='cancelled'&&o.paid_t)can.push('<button class="sm" style="background:#2a3450" data-act="refund">↩️ سجّل إنه انسترد</button>');
+    if(can.length)h+='<div class="card"><div class="qr">'+can.join('')+'</div><div class="muted" style="margin-top:6px">الاسترداد هنا تسجيل بس، وإرجاع الفلوس نفسه تسويه من باي بال أو رمز. والإلغاء أو الاسترداد يوقف كود لانشراتي.</div></div>';
+    h+='<div class="h3">📜 سجل الطلب</div><div class="card">'+((d.logs||[]).map(l=>'<div style="padding:6px 0;border-top:1px solid rgba(255,255,255,.07);font-size:13px">'+(EV[l.ev]||e(l.ev))+(l.note?' · <span dir="ltr">'+e(l.note)+'</span>':'')+'<div class="muted">'+D(l.t)+'</div></div>').join('')||'<div class="muted">ما فيه</div>')+'</div>';
+    $('ord').innerHTML=h;scrollTo(0,0);
+    $('oBack').onclick=()=>guard('ord','ord',loadOrd)();
+    if($('oCust'))$('oCust').onclick=()=>{go('cust','العملاء');custOf(o.cid)};
+    $('ord').querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>{const a=b.dataset.act;
+      if(!confirm(a==='cancel'?'تلغي الطلب؟ لو كان له كود لانشراتي بيتوقف':'تسجّل إن فلوس الطلب انستردت؟ الكود بيتوقف'))return;
+      const note=prompt('ملاحظة (اختياري)')||'';b.disabled=true;
+      post('/api/orders',{action:a,id:o.id,note}).then(j=>{if(!j.ok)alert(j.msg||'ما زبط');ordOf(o.id);loadSum()})});
+  });
+}
+$('oq').oninput=()=>{clearTimeout(OQT);OQT=setTimeout(()=>guard('ord','ord',loadOrd)(),400)};
 if(PASS&&LW&&!LW.getPass())LW.setPass(PASS);
 show(!!PASS);
 </script>

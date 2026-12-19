@@ -1,5 +1,6 @@
 import { json, CORS, cleanDev } from '../../lib/lic.js';
 import { ppReady, pp, PRICE, CUR } from '../../lib/pp.js';
+import { openOrder } from '../../lib/orders.js';
 export const onRequestOptions = () => new Response(null, { headers: CORS });
 export async function onRequestPost({ request, env }) {
   if (!ppReady(env)) return json({ ok: false, msg: 'الدفع للحين ما تجهّز' }, 503);
@@ -17,5 +18,7 @@ export async function onRequestPost({ request, env }) {
     return json({ ok: false, msg: auth ? 'مفاتيح باي بال غلط أو ناقصة (رمز 1)' : 'ما قدرت أكلم باي بال (رمز 2)', detail: String(e.message).slice(0, 200) }, 502);
   }
   if (!r.j.id) return json({ ok: false, msg: 'باي بال رفض بدء الدفع (رمز 3)', detail: ((r.j.name || '') + ' ' + (r.j.message || '') + ' ' + JSON.stringify(r.j.details || '')).slice(0, 300) }, 502);
+  // سجل الطلب: «بانتظار الدفع» لين باي بال يأكد
+  await openOrder(env, { pay_ref: 'pp:' + String(r.j.id).replace(/[^A-Z0-9]/gi, ''), dev, method: 'paypal', amount: PRICE, cur: CUR });
   return json({ ok: true, id: r.j.id });
 }
