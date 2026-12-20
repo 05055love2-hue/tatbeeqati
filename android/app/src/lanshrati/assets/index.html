@@ -1509,7 +1509,9 @@ const fmtDev=d=>d.replace(/(.{4})(.{4})(.*)/,'$1-$2-$3');
 function trialStart(){if(APP&&Android.trialStart)return Android.trialStart();let t=st.get('trial',0);if(!t){t=Date.now();st.set('trial',t)}return t}
 /* شاشة صاحب التطبيق (أبو نواف): كل الواجهات مفتوحة دايمًا */
 const OWNER=['VETW5XPWJZ','624VRCV7DR'];
-function lic(){const L=st.get('lic',null),now=Date.now();
+/* الساعة المحمية: لو أحد رجّع تاريخ الشاشة لورا، نعتمد على أكبر وقت شفناه (أو وقت موقع أبو نواف)، عشان التجربة والاشتراك ما يطولون */
+function nowSafe(){const n=Date.now(),h=Math.max(+st.get('hwm',0)||0,+st.get('srvNow',0)||0);if(n>h+60e3)st.set('hwm',n);return Math.max(n,h)}
+function lic(){const L=st.get('lic',null),now=nowSafe();
   if(OWNER.includes(DEVID))return{state:'sub',owner:1,exp:'دايمًا',until:4102444800000};
   if(L&&L.dev===DEVID&&new Date(L.exp+'T23:59:59').getTime()>=now)return{state:'sub',exp:L.exp,until:new Date(L.exp+'T23:59:59').getTime()};
   const end=trialT()+TRIAL_DAYS*864e5;if(now<end)return{state:'trial',until:end,left:Math.max(1,Math.ceil((end-now)/864e5))};
@@ -1527,7 +1529,7 @@ function pingInstall(){if(!APP||OWNER.includes(DEVID))return;const d=new Date().
   fetch('https://tatbeeqati-app.pages.dev/api/installs',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({dev:DEVID,ver:VER,sub:lic().state==='sub'?1:0,th,code:L&&L.code||''})}).then(r=>r.ok?r.json():null).then(j=>{if(!j)return;st.set('pingDay',d);st.set('pingTh',th);st.set('pingCode',lc);
     if(j.revoked&&L){st.set('lic',null);licSync();licBadge();toast('⛔ كود الاشتراك انوقف')}
     else if(L&&j.exp&&L.exp!==j.exp){L.exp=j.exp;st.set('lic',L);licSync();licBadge()}
-    if(j.first)st.set('srvFirst',j.first);licGuard()}).catch(()=>{})}
+    if(j.first)st.set('srvFirst',j.first);if(j.now){st.set('srvNow',+j.now);if((+st.get('hwm',0)||0)>+j.now+2*864e5)st.set('hwm',+j.now)}/* وقت الموقع هو الصح: لو الشاشة كانت على تاريخ غلط لقدام نرجّعها */licGuard()}).catch(()=>{})}
 setTimeout(pingInstall,8000);setInterval(pingInstall,3600e3);
 function licBadge(){const l=licSync(),b=$('licBadge');
   if(l.state==='sub'){b.className='lic ok';b.textContent=l.owner?'👑 صاحب التطبيق · كل الواجهات مفتوحة':'✓ مشترك لين '+l.exp}

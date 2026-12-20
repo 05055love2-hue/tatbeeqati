@@ -88,7 +88,9 @@
   /* لو انتهى الاشتراك أو التجربة نرجع لصفحة لانشراتي الرئيسية */
   function guard() {
     var u = 0; try { u = +JSON.parse(localStorage.getItem('L_until') || '0') } catch (e) {}
-    if (u && Date.now() > u && !/\/index\.html$/.test(location.pathname.replace(/\/o\/[^/]+\/index\.html$/, '/x')) ) {
+    var h = 0; try { h = Math.max(+JSON.parse(localStorage.getItem('L_hwm') || '0') || 0, +JSON.parse(localStorage.getItem('L_srvNow') || '0') || 0) } catch (e) {}
+    var now = Math.max(Date.now(), h); /* التاريخ لو رجع لورا ما يمدد الاشتراك */
+    if (u && now > u && !/\/index\.html$/.test(location.pathname.replace(/\/o\/[^/]+\/index\.html$/, '/x')) ) {
       var root = location.pathname.indexOf('/o/') >= 0 ? '../../index.html' : 'index.html';
       location.replace(root);
     }

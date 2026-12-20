@@ -28,7 +28,7 @@ export async function onRequestPost({ request, env }) {
     .bind(dev, 'lanshrati', d, d, ver, sub, cc(request), th).run();
   // نرجّع أول يوم ظهرت فيه الشاشة، عشان التجربة المجانية ما ترجع لو حذف التطبيق ونزّله من جديد
   const r = await env.DB.prepare('SELECT first FROM installs WHERE dev=?').bind(dev).first();
-  return out({ ok: true, first: r ? r.first : d, revoked, exp });
+  return out({ ok: true, first: r ? r.first : d, revoked, exp, now: Date.now() }); /* وقت الموقع: يحمي التجربة لو تغيّر تاريخ الشاشة */
 }
 // الأرقام (لك بس، بكلمة السر)
 export const onRequestGet = safe(async ({ request, env }) => {
