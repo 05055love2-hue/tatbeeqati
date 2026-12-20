@@ -305,8 +305,8 @@ function texOf(src,cb){const im=new Image();im.onload=()=>{const c=document.crea
     const dot=nx*-.93+ny*-.1+nz*.35,tt=Math.max(0,Math.min(1,(dot+.06)/.26)),day=tt*tt*(3-2*tt),lit=day*(.42+.55*Math.max(0,dot)),rim=Math.pow(1-nz,2.4)*Math.max(0,Math.min(1,dot+.25));
     L.push(((py+GS/2)*GS+(px+GS/2))*4,row*TW,col,lit,rim,day)}
   MAP=new Float32Array(L)})();
-let gLast='';function globe(t){if(!TX||!MAP)return;const D=gimg.data,sp=(S.spin?40:120)*(LITE?2:1),rot=Math.floor(t/sp)%TW,crot=Math.floor(t/(sp*.8))%TW;
-  /* أخف: إذا الأرض ما تحركت ولا خطوة من آخر رسمة ما نعيد رسمها */const gk=rot+','+crot+','+(CL?1:0)+(NT?1:0);if(gk===gLast)return;gLast=gk;
+let gLast='';function globe(t){if(!TX||!MAP)return;const D=gimg.data,sp=(S.spin?40:120)*(LITE?2:1),rot=(Math.floor(t/(sp*2))*2)%TW,/* خطوتين كل رسمة: نفس سرعة الدوران ونص الشغل (الخطوة أقل من نقطة على الشاشة) */crot=Math.floor(t/(sp*.8))%TW;
+  /* أخف: إذا الأرض ما تحركت ولا خطوة من آخر رسمة ما نعيد رسمها *//* الغيوم تتحدث مع خطوة دوران الأرض نفسها، بدل رسمة زيادة لها لحالها (نفس السرعة) */const gk=rot+','+(CL?1:0)+(NT?1:0);if(gk===gLast)return;gLast=gk;
   for(let i=0;i<MAP.length;i+=6){const o=MAP[i],rb=MAP[i+1],cl0=MAP[i+2],k=rb+(cl0+rot)%TW,s=k*4,l=MAP[i+3],rm=MAP[i+4],dy=MAP[i+5];
     let r=TX[s],g=TX[s+1],b=TX[s+2],a=0;
     if(CL){a=CL[rb+(cl0+crot)%TW]/255*.9;r+=(245-r)*a;g+=(248-g)*a;b+=(255-b)*a}
@@ -480,9 +480,11 @@ try{navigator.geolocation.watchPosition(p=>{const c=p.coords;
 },()=>{},{enableHighAccuracy:true,maximumAge:1000,timeout:20000})}catch(e){}
 
 /* ─── الحلقة: نرسم بس الصفحة الظاهرة عشان الشاشة تبقى خفيفة ─── */
-let lt=0;function loop(t){requestAnimationFrame(loop);if(document.hidden)return;
+/* أخف: الشاشة تصحى بس وقت الرسمة الجاية، بدل 60 مرة بالثانية على الفاضي (نفس عدد الرسمات) */
+const loopGap=()=>S.pg==='pSport'?0:(S.pg==='pHome'?(LITE?160:70):(LITE?120:50));
+let lt=0;function loop(t){const g=loopGap();if(g)setTimeout(()=>requestAnimationFrame(loop),Math.max(0,g-(performance.now()-t))|0);else requestAnimationFrame(loop);if(document.hidden)return;
   if(S.pg==='pSport'){engine();return}
-  if(t-lt<(S.pg==='pHome'?(LITE?160:70):(LITE?120:50)))return;lt=t;
+  if(t-lt<g-4)return;lt=t;
   if(S.pg==='pHome'){loop.n=(loop.n||0)+1;if(loop.n%(LITE?10:3)===1)stars(t);globe(t)}else if(S.pg==='pDrive')aurora(t)}
 requestAnimationFrame(loop);
 

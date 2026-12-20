@@ -339,9 +339,10 @@ let last=performance.now(),lastRun=performance.now(),loopId=0;
 /* السما ترتسم 30 مرة بالثانية بس (أخف على الشاشة)، وأي خطأ ما يوقف الرسم */
 function frame(now){
   const my=++loopId;lastRun=performance.now();
-  requestAnimationFrame(t=>{if(my===loopId)frame(t)});
-  now=now||performance.now();
-  if(now-last<(LITEJ?150:66)||window.BUSY)return;
+  /* أخف: الشاشة تصحى بس وقت رسمة السما الجاية، بدل 60 مرة بالثانية على الفاضي (نفس عدد الرسمات) */
+  const gap=LITEJ?150:66;now=now||performance.now();
+  setTimeout(()=>requestAnimationFrame(t=>{if(my===loopId)frame(t)}),Math.max(0,gap-(performance.now()-now))|0);
+  if(now-last<gap-4||window.BUSY)return;
   try{drawSky(now)}catch(e){try{cx.globalAlpha=1;cx.globalCompositeOperation='source-over';cx.filter='none'}catch(x){}last=now}
 }
 /* الحارس: لو وقف الرسم أكثر من 3 ثواني يرجّعه */
@@ -490,9 +491,11 @@ function draw(v){const an=A(v),r=si===2?125:si===3?110:119;
   if(els.arc)els.arc.setAttribute('d',v>.5?arc(r,a0,an):'');if(els.arcB)els.arcB.setAttribute('d',v>.5?arc(r,a0,an):'');
   if(els.sg.length){const n=Math.round(v/MAX*els.sg.length);els.sg.forEach((p,i)=>p.setAttribute('stroke',i<n?(i>els.sg.length*.75?'#ff2d2d':i>els.sg.length*.5?'#ff9a1f':'#f5f5f5'):'#2b2b31'))}
   els.tx.textContent=Math.round(v)}
-showSpeed=v=>{want=clamp(v,0,MAX)};
+showSpeed=v=>{want=clamp(v,0,MAX);spKick()};
 build();draw(0);
-(function loop(){shown+=(want-shown)*.12;if(Math.abs(shown-lastDraw)>.05){draw(shown);lastDraw=shown}requestAnimationFrame(loop)})();
+/* العداد يتحرك بس لما تتغير السرعة، ويرتاح إذا ثبتت (نفس الحركة) */
+var spRun=false;function loop(){shown+=(want-shown)*.12;if(Math.abs(shown-lastDraw)>.05){draw(shown);lastDraw=shown}if(Math.abs(want-shown)>.05)requestAnimationFrame(loop);else{shown=want;if(Math.abs(shown-lastDraw)>.001){draw(shown);lastDraw=shown}spRun=false}}
+function spKick(){if(!spRun){spRun=true;requestAnimationFrame(loop)}}spKick();
 }
 let gotLoc=false,stillT=null;
 try{navigator.geolocation.watchPosition(p=>{

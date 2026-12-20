@@ -1585,7 +1585,8 @@ function drawW(c,w,h,v,sty,ts){c.clearRect(0,0,w,h);const N=24,M=N*2,bw=w/M,mid=
 }
 function fit(c){const w=c.clientWidth,h=c.clientHeight,dp=window.devicePixelRatio||1;if(!w||!h)return null;if(c.width!==Math.round(w*dp)||c.height!==Math.round(h*dp)){c.width=Math.round(w*dp);c.height=Math.round(h*dp)}const x=c.getContext('2d');x.setTransform(dp,0,0,dp,0,0);return [x,w,h]}
 const demo=new Array(24).fill(0);
-function wvFrame(ts){requestAnimationFrame(wvFrame);if(document.hidden||document.documentElement.classList.contains('bg-paused'))return;if(ts-lastF<33)return;lastF=ts;
+/* أخف: الشاشة تصحى بس وقت رسمة الموجة الجاية (30 بالثانية)، بدل 60 مرة على الفاضي */
+function wvFrame(ts){setTimeout(()=>requestAnimationFrame(wvFrame),Math.max(0,33-(performance.now()-ts))|0);if(document.hidden||document.documentElement.classList.contains('bg-paused'))return;if(ts-lastF<29)return;lastF=ts;
   /* المعاينة في الإعدادات */
   if($('setOv').classList.contains('show')&&document.querySelector('[data-sp="hello"].on')){for(let i=0;i<24;i++)demo[i]=(30+60*Math.abs(Math.sin(ts/(300+i*41)+i)))*(1-i/36);
     prevs.forEach(([c,k])=>{const f=fit(c);if(f){const save=HIST.slice();drawW(f[0],f[1],f[2],demo,k,ts);if(k==='pulse'){}else HIST.splice(0,HIST.length,...save)}})}
@@ -1594,7 +1595,13 @@ function wvFrame(ts){requestAnimationFrame(wvFrame);if(document.hidden||document
   if(REAL){const s=X.wave();if(s===''){REAL=false}else if(s==='0'){tg.fill(0);got=true}else{s.split(',').forEach((v,i)=>tg[i]=+v);got=true}}
   if(!got){for(let i=0;i<24;i++)tg[i]=playing?(28+50*Math.abs(Math.sin(ts/(260+i*37)+i))*(1-i/40))*(.6+Math.random()*.5):0}
   for(let i=0;i<24;i++)vals[i]+=(tg[i]-vals[i])*(tg[i]>vals[i]?.5:.18);
+  /* ما فيه صوت والموجة نزلت للصفر: ما نعيد نفس الرسمة الفاضية كل مرة */
+  let quiet=true;for(let i=0;i<24;i++)if(tg[i]>.5||vals[i]>.5){quiet=false;break}
+  if(quiet&&WS==='pulse'&&HIST.some(x=>x>.5))quiet=false;
+  const qk=quiet&&WC!=='rainbow'?WS+'|'+WC+'|'+getComputedStyle(B).getPropertyValue('--ac')+getComputedStyle(B).getPropertyValue('--ac2')+'|'+cv.clientWidth+'x'+cv.clientHeight:'';
+  if(qk&&wvQuiet===qk)return;wvQuiet=qk;
   const f=fit(cv);if(f)drawW(f[0],f[1],f[2],vals,WS,ts)}
+let wvQuiet='';
 requestAnimationFrame(wvFrame);setTimeout(wvApply,1500);
 
 /* ══ التشغيل التلقائي ويكمّل آخر مقطع ══ */

@@ -25,9 +25,10 @@
   .bgl{position:fixed;inset:0;display:none;z-index:0;overflow:hidden;direction:ltr;pointer-events:none}
   body[data-bg=flow] .bgl.flow, body[data-bg=stars] .bgl.stars, body[data-bg=waves] .bgl.waves,
   body[data-bg=aurora] .bgl.aurora, body[data-bg=hills] .bgl.hills, body[data-bg=photo] .bgl.photo{display:block}
-  .flow{background:linear-gradient(135deg,var(--bg1),var(--bg2),var(--bg1));background-size:300% 300%;animation:drift 30s steps(90) infinite}
-  @keyframes drift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
-  .glow{position:absolute;border-radius:50%;filter:blur(60px);opacity:.25}
+  /* أخف: التدرج ينرسم مرة وحدة ويتحرك كقطعة جاهزة، بدل ما تنعاد رسمة الشاشة كلها (نفس الشكل) */
+  .flow::before{content:"";position:absolute;left:0;top:-100%;width:300%;height:300%;background:linear-gradient(135deg,var(--bg1),var(--bg2),var(--bg1));will-change:transform;animation:drift 30s steps(90) infinite}
+  @keyframes drift{0%,100%{transform:translateX(0)}50%{transform:translateX(-66.6667%)}}
+  .glow{position:absolute;border-radius:50%;filter:blur(60px);opacity:.25;will-change:transform}
   .gA{width:40vw;height:40vw;background:var(--g1);top:-10vw;left:-10vw;animation:float 25s ease-in-out infinite}
   .gB{width:30vw;height:30vw;background:var(--g2);bottom:-8vw;right:-5vw;animation:float 32s ease-in-out infinite reverse}
   @keyframes float{0%,100%{transform:translate(0,0)}50%{transform:translate(4vw,3vh)}}
@@ -47,7 +48,7 @@
   .w1 path{fill:var(--g1)} .w2 path{fill:var(--g2)} .w3 path{fill:var(--accent)}
   @keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
   .aurora{background:#192b49}
-  .band{position:absolute;width:70vw;height:45vh;border-radius:50%;filter:blur(80px);opacity:.45;mix-blend-mode:screen}
+  .band{position:absolute;width:70vw;height:45vh;border-radius:50%;filter:blur(80px);opacity:.45;mix-blend-mode:screen;will-change:transform}
   .b1{background:var(--g1);top:-5vh;left:-10vw;animation:sway 22s ease-in-out infinite}
   .b2{background:var(--g2);top:15vh;right:-15vw;animation:sway 28s ease-in-out infinite reverse}
   .b3{background:var(--accent);bottom:-20vh;left:20vw;opacity:.25;animation:sway 35s ease-in-out infinite}
@@ -100,7 +101,7 @@
   .disc{width:clamp(70px,13vw,160px);aspect-ratio:1;border-radius:50%;
     background:radial-gradient(circle,var(--bg1) 18%,var(--g1) 19%,var(--g1) 45%,var(--bg2) 46%,var(--g2) 70%,var(--bg2) 71%);
     box-shadow:0 0 40px var(--g1);opacity:.9}
-  .disc.spin{animation:spin 6s linear infinite}
+  .disc.spin{animation:spin 6s linear infinite;will-change:transform}
   @keyframes spin{to{transform:rotate(360deg)}}
   .song{font-size:clamp(14px,1.8vw,22px);font-weight:500;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .sub{font-size:clamp(12px,1.3vw,16px);color:var(--soft)}
