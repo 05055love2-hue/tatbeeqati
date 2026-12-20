@@ -39,6 +39,21 @@
   }
   function place() {
     var W = innerWidth, H = innerHeight, rs = busy(), best = null, bs = 1e9;
+    /* بعض الواجهات تكبّر الصفحة كلها عشان تملأ الشاشة: نحسب التكبير عشان المايك ما يطلع برا الشاشة */
+    var kz = 1, ox = 0, oy = 0;
+    try {
+      for (var a = btn.parentElement; a && a !== document.documentElement; a = a.parentElement) {
+        var ca = getComputedStyle(a);
+        if (ca.transform !== 'none' || ca.filter !== 'none' || ca.perspective !== 'none') {
+          var RA = a.getBoundingClientRect();
+          if (a.offsetWidth > 0) kz = RA.width / a.offsetWidth;
+          if (!(kz > 0.2 && kz < 5)) { kz = 1; break; }
+          ox = RA.left + a.clientLeft * kz; oy = RA.top + a.clientTop * kz;
+          break;
+        }
+      }
+    } catch (e) { kz = 1; ox = 0; oy = 0; }
+    var SZ = 58 * kz;
     var xs = [12, W - SZ - 12], ys = [H - SZ - 112, H / 2 - SZ / 2, H - SZ - 190, 90, H - SZ - 12, 12];
     for (var yi = 0; yi < ys.length; yi++) for (var xi = 0; xi < xs.length; xi++) {
       var x = xs[xi], y = Math.max(8, Math.min(H - SZ - 8, ys[yi])), sc = 0;
@@ -50,7 +65,7 @@
       if (sc < bs) { bs = sc; best = [x, y]; }
       if (sc < 1) break;
     }
-    if (best) { var k2 = best[0] + ',' + best[1]; if (k2 !== spot) { spot = k2; btn.style.left = best[0] + 'px'; btn.style.top = best[1] + 'px'; btn.style.bottom = 'auto'; } }
+    if (best) { var k2 = best[0] + ',' + best[1]; if (k2 !== spot) { spot = k2; btn.style.left = Math.round((best[0] - ox) / kz) + 'px'; btn.style.top = Math.round((best[1] - oy) / kz) + 'px'; btn.style.bottom = 'auto'; } }
   }
   var tick = 0;
   function paint() {

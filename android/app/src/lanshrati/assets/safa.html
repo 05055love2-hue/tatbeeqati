@@ -384,7 +384,9 @@ try{navigator.geolocation.watchPosition(p=>{const c=p.coords;
 },()=>{},{enableHighAccuracy:true,maximumAge:1000,timeout:20000})}catch(e){}
 
 /* ─── الملاحة ─── */
-let mapAt=0;function mapLoad(f){f=f||$('mapF');if(!navigator.onLine)return;if(f.dataset.at&&Date.now()-f.dataset.at<5*60e3)return;f.dataset.at=Date.now();f.onload=()=>{f.style.opacity=1};f.src='https://maps.google.com/maps?q='+LAT+','+LNG+'&z=15&output=embed'}
+function mapNet(f,u){fetch('https://www.google.com/generate_204',{mode:'no-cors',cache:'no-store'}).then(()=>{f.onload=()=>{f.style.opacity=1};f.src=u}).catch(()=>{mapAt=0;delete f.dataset.at;f.style.opacity=0})}
+addEventListener('offline',()=>document.querySelectorAll('iframe[src*="maps.google"]').forEach(f=>f.style.opacity=0));
+let mapAt=0;function mapLoad(f){f=f||$('mapF');if(!navigator.onLine)return;if(f.dataset.at&&Date.now()-f.dataset.at<5*60e3)return;f.dataset.at=Date.now();mapNet(f,'https://maps.google.com/maps?q='+LAT+','+LNG+'&z=15&output=embed')}
 function navTo(q){const u='google.navigation:q='+encodeURIComponent(q);if(APP){try{if(Android.openIntent(u))return}catch(e){}try{if(Android.openIntent('geo:0,0?q='+encodeURIComponent(q)))return}catch(e){}}act('nav')}
 const DEST={home:['البيت','home'],work:['الدوام','work'],gas:['بنزين','gas station']};
 document.querySelectorAll('[data-dest]').forEach(b=>b.addEventListener('click',()=>{const d=DEST[b.dataset.dest];

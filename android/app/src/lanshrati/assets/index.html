@@ -1308,7 +1308,7 @@ function loadDev(cb){if(DEV)return cb();if(!APP){DEV=[];return cb()}$('appsGrid'
 function drawApps(){const g=$('appsGrid'),q=$('appsS').value.trim().toLowerCase();g.innerHTML='';
   let list=(DEV||[]).filter(a=>!q||a.n.toLowerCase().includes(q));
   if(pickIdx!==null){const base=DEF_DOCK.map(d=>({...d,e:1}));list=base.concat(list)}
-  if(!list.length){g.innerHTML='<p style="opacity:.7">هذا يشتغل في شاشة السيارة</p>';return}
+  if(!list.length){g.innerHTML='<p style="opacity:.7">'+(q&&(DEV||[]).length?'ما لقيت تطبيق بهذا الاسم':APP?'ما لقيت تطبيقات، جرّب مرة ثانية':'هذا يشتغل في شاشة السيارة')+'</p>';return}
   list.forEach(a=>{const b=document.createElement('button');b.innerHTML=(a.img?'<img src="'+a.img+'">':ico(P[a.k]||P.apps,'#2f8cff',40))+'<span>'+esc(a.n)+'</span>';
     b.onclick=()=>{if(pickBt==='yt'){pickBt=false;const M=st.get('ytApps',[]).filter(x=>x.pkg!==a.pkg);M.push({n:a.n,pkg:a.pkg,img:a.img});st.set('ytApps',M.slice(-10));st.set('ytApp',a.pkg);
         $('appsOv').classList.remove('show');ytAppRowDraw();nyLast='';paintTabs();nySync();toast('تم ✅ زر اليوتيوب يفتح «'+a.n+'»');return}

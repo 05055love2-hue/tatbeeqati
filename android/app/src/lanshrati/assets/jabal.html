@@ -385,8 +385,10 @@ stk.addEventListener('touchend',()=>{if(sy===null)return;sy=null;PN.forEach(p=>p
 let wl=0;stk.addEventListener('wheel',e=>{const n=Date.now();if(n-wl<500)return;wl=n;go2(S.active+(e.deltaY>0?1:-1))},{passive:true});
 document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',e=>{if(Math.abs(mv)>10){mv=0;return}e.stopPropagation();act(b.dataset.open)}));
 /* الخريطة الحية (تحتاج نت)، ولو ما فيه نت تبقى الرسمة */
+function mapNet(f,u){fetch('https://www.google.com/generate_204',{mode:'no-cors',cache:'no-store'}).then(()=>{f.onload=()=>{f.style.opacity=1};f.src=u}).catch(()=>{mapAt=0;delete f.dataset.at;f.style.opacity=0})}
+addEventListener('offline',()=>document.querySelectorAll('iframe[src*="maps.google"]').forEach(f=>f.style.opacity=0));
 let mapAt=0;function mapLoad(){if(!navigator.onLine||Date.now()-mapAt<5*60e3)return;mapAt=Date.now();const f=$('mapF');
-  f.onload=()=>{f.style.opacity=1};f.src='https://maps.google.com/maps?q='+LAT+','+LNG+'&z=15&output=embed'}
+  mapNet(f,'https://maps.google.com/maps?q='+LAT+','+LNG+'&z=15&output=embed')}
 /* بلوتوث */
 function btInfo(){let i={};try{if(window.BTM&&BTM.info)i=JSON.parse(BTM.info())}catch(e){}return i}
 function btPaint(){const i=btInfo();$('pBtT').textContent=i.t||(i.con?'الجوال شابك ✓':'موسيقى البلوتوث');

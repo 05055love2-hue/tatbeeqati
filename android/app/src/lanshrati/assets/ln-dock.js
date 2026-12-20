@@ -320,7 +320,7 @@
     var o = document.createElement('div');
     o.style.cssText = 'position:fixed;inset:0;z-index:2147483005;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;direction:rtl;font-family:sans-serif';
     var b = 'height:50px;border-radius:25px;border:0;font:700 17px sans-serif;padding:0 22px;margin:5px;color:#fff';
-    o.innerHTML = '<div style="background:#141c2e;color:#fff;border:1px solid #33415f;border-radius:26px;padding:26px 30px;max-width:560px;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.5)">' + LOGO.replace('width="26" height="26"', 'width="64" height="64"') + '<div style="font-size:23px;font-weight:800;margin:10px 0 6px">تخلي لانشراتي الواجهة الأساسية؟</div><div style="opacity:.8;font-size:16px;line-height:1.7;margin-bottom:16px">كل ما تشغّل السيارة أو تضغط زر الرئيسية يطلع لك لانشراتي على طول.<br>بتطلع لك قائمة: اختر «لانشراتي» ثم «دائمًا».</div><button data-y style="' + b + ';background:#0a84ff">ثبّته أساسي</button><button data-l style="' + b + ';background:#26324a">بعدين</button><div><button data-n style="background:none;border:0;color:#8fa0bf;font-size:14px;margin-top:8px">لا تسألني مرة ثانية</button></div></div>';
+    o.innerHTML = '<div style="background:#141c2e;color:#fff;border:1px solid #33415f;border-radius:26px;padding:26px 30px;max-width:560px;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.5)">' + LOGO.replace('width="26" height="26"', 'width="64" height="64"') + '<div style="font-size:23px;font-weight:800;margin:10px 0 6px">تخلي لانشراتي الواجهة الأساسية؟</div><div style="opacity:.8;font-size:16px;line-height:1.7;margin-bottom:16px">كل ما تشغّل السيارة أو تضغط زر الرئيسية يطلع لك لانشراتي على طول.<br>بتطلع لك قائمة: اختر «لانشراتي» ثم «دائمًا».</div><button data-y style="' + b + ';background:#0a84ff">ثبّته أساسي</button><button data-l style="' + b + ';background:#26324a">بعدين</button><div><button data-n style="background:none;border:0;color:#8fa0bf;font-size:15px;margin-top:4px;padding:12px 22px;min-height:44px">لا تسألني مرة ثانية</button></div></div>';
     document.body.appendChild(o);
     o.querySelector('[data-y]').onclick = function () { o.remove(); if (!RUN.makeDefaultHome()) msg('افتح الإعدادات ← التطبيقات ← التطبيقات الافتراضية ← الواجهة الرئيسية، واختر لانشراتي'); };
     o.querySelector('[data-l]').onclick = function () { o.remove(); };
@@ -402,4 +402,47 @@
     }).catch(function () {});
   }
   setTimeout(check, 20000); setInterval(check, 30 * 60e3);
+})();
+/* زر الرجوع في الشاشة: يقفل الصفحة أو النافذة المفتوحة (صفحة التطبيقات وغيرها) ويرجعك للرئيسية،
+   بدل ما يضغط المستخدم رجوع وما يصير شي. الواجهات اللي لها رجوع خاص فيها تشتغل أول • برمجة أبو نواف */
+(function () {
+  if (window.__lnBack) return; window.__lnBack = 1;
+  function vis(e) {
+    var r = e.getBoundingClientRect(); if (r.width < 4 || r.height < 4) return false;
+    var x = r.left + r.width / 2, y = r.top + r.height / 2;
+    if (x < 0 || y < 0 || x > innerWidth || y > innerHeight) return false;
+    var t = document.elementFromPoint(x, y); return !!t && (t === e || e.contains(t));
+  }
+  function layer(e) {
+    for (var a = e.parentElement; a && a !== document.body; a = a.parentElement) {
+      var c = getComputedStyle(a);
+      if ((c.position === 'fixed' || c.position === 'absolute') && (parseInt(c.zIndex, 10) || 0) >= 2) {
+        var r = a.getBoundingClientRect(); if (r.width * r.height > innerWidth * innerHeight * 0.3) return true;
+      }
+    }
+    return false;
+  }
+  function lnBack() {
+    var q = document.querySelectorAll('button,[role=button],[onclick]'), best = null, bt = 1e9;
+    for (var i = 0; i < q.length; i++) {
+      var e = q[i]; if (e.id === 'lnMic' || e.closest('#lnMic,[id^=yt]')) continue;
+      var tx = (e.textContent || '').trim(), al = (e.getAttribute('aria-label') || '').trim();
+      var isB = e.id === 'aBack' || /^(✕|×|✖️?)$/.test(tx) || /^(رجوع|إغلاق|سكّر|close|back)$/i.test(al);
+      if (!isB || !vis(e) || !(e.id === 'aBack' || layer(e))) continue;
+      var top = e.getBoundingClientRect().top; if (top < bt) { bt = top; best = e; }
+    }
+    if (best) { best.click(); return true; }
+    var h = document.querySelector('[data-pg="pHome"]');
+    if (h && !h.classList.contains('on') && vis(h)) { h.click(); return true; }
+    h = document.querySelector('[data-tgt="home"]');
+    if (h && !h.classList.contains('act') && vis(h)) { h.click(); return true; }
+    return false;
+  }
+  function hook() {
+    var own = window.appBack;
+    if (own && own.__ln) return;
+    var f = function () { try { if (own && own()) return true; } catch (e) { } try { return lnBack(); } catch (e) { return false; } };
+    f.__ln = 1; window.appBack = f;
+  }
+  hook(); addEventListener('load', function () { setTimeout(hook, 0); });
 })();
