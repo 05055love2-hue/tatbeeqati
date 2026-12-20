@@ -377,6 +377,17 @@ public class MainActivity extends Activity {
         super.onDestroy();
     }
 
+    /* الواجهة ظاهرة ولا فيه تطبيق ثاني فوقها: لو مخفية نوقف تحديث اسم الأغنية واليوتيوب عشان ما تتعب الشاشة
+       (الأذان وتنبيه ساهر والسرعة ما يتأثرون) */
+    static volatile boolean shown = true;
+    static boolean bgSave() { return !shown && "lanshrati".equals(BuildConfig.APK_NAME); }
+
+    @Override
+    protected void onStart() { super.onStart(); shown = true; }
+
+    @Override
+    protected void onStop() { shown = false; super.onStop(); }
+
     @Override
     protected void onResume() {
         super.onResume();

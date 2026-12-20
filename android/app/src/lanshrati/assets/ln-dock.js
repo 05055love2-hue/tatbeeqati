@@ -4,6 +4,8 @@
   /* الأوامر الصوتية في كل الواجهات */
   var vs = document.createElement('script'); vs.src = (location.pathname.indexOf('/o/') >= 0 ? '../../' : '') + 'voice.js'; document.body.appendChild(vs);
   /* دقة اللمس: مساحة ضغط أكبر للأزرار الصغيرة */
+  /* مركز التحكم: اسحب من فوق لتحت */
+  var cc = document.createElement('script'); cc.src = (location.pathname.indexOf('/o/') >= 0 ? '../../' : '') + 'lcc.js'; document.body.appendChild(cc);
   var tp = document.createElement('script'); tp.src = (location.pathname.indexOf('/o/') >= 0 ? '../../' : '') + 'ltap.js'; document.body.appendChild(tp);
   var home = location.pathname.indexOf('/o/') >= 0 ? '../../index.html#pick' : 'index.html#pick';
   var LOGO = '<svg viewBox="0 0 200 200" width="26" height="26"><defs><linearGradient id="lnG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a84ff"/><stop offset="1" stop-color="#8e44ff"/></linearGradient></defs><rect x="44" y="44" width="112" height="112" rx="26" transform="rotate(45 100 100)" fill="url(#lnG)"/><path d="M66 100 A34 34 0 0 0 134 100" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round"/><circle cx="100" cy="74" r="10" fill="#fff"/></svg>';

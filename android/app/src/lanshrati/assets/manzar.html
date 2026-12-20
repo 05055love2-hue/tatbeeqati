@@ -646,7 +646,7 @@ $('hiBtn').addEventListener('click',()=>{hiOn=!hiOn;sto.set('hi',hiOn);hiLbl();s
 $('nameBtn').addEventListener('click',()=>{$('nmIn').value=sto.get('name','');$('nmSheet').hidden=false});
 $('nmDone').addEventListener('click',()=>{sto.set('name',$('nmIn').value.trim());$('nmSheet').hidden=true;say('بيرحّب فيك باسمك أول ما تشتغل')});
 emb();
-{const c=document.createElement('div');c.className='credit';c.textContent='برمجة أبو نواف · v'+(APP&&Android.version?Android.version():'1.0');document.querySelector('.ui').appendChild(c)}
+/* الحقوق ورقم الإصدار في الإعدادات بس، مو على الواجهة */
 if(sto.get('hi',true)!==false){const h=document.createElement('div');h.className='hi';h.innerHTML=imgTag(brand)+'<b></b>';const n=sto.get('name','');h.querySelector('b').textContent=n?'هلا '+n+' 👋':'هلا وسهلا 👋';document.body.appendChild(h);setTimeout(()=>h.remove(),3900)}
 
 /* الساعة */

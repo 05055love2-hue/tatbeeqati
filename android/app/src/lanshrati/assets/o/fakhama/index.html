@@ -60,7 +60,7 @@ svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.7;stroke
 .sts span{font-size:16px;font-weight:700;color:var(--txt);direction:ltr}
 .sts button{background:none;border:0;color:inherit;font:inherit;display:flex;align-items:center;gap:6px;padding:4px;cursor:pointer}
 /* ===== البطاقات ===== */
-.rail{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px calc(50% - var(--cw)/2);scrollbar-width:none;--cw:calc((100vw - 36px - 28px)/3);align-items:stretch}
+.rail{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 18px;scrollbar-width:none;--cw:calc((100vw - 36px - 28px)/3);align-items:stretch}
 .rail::-webkit-scrollbar{display:none}
 .cd{flex:0 0 var(--cw);scroll-snap-align:center;border-radius:30px;position:relative;overflow:hidden;padding:22px 24px;display:flex;flex-direction:column;gap:10px;
   background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.06) 45%,rgba(10,16,28,.35));backdrop-filter:blur(6px);border:1px solid var(--line);
@@ -692,6 +692,8 @@ cards.forEach(()=>$('dots').appendChild(document.createElement('i')));
 let CUR=0;
 function markCur(){const r=rail.getBoundingClientRect(),mid=r.left+r.width/2;let best=0,bd=1e9;
   cards.forEach((c,i)=>{const b=c.getBoundingClientRect(),d=Math.abs(b.left+b.width/2-mid);if(d<bd){bd=d;best=i}});
+  /* أول وآخر بطاقة تلصق على طرف الشاشة (بدل ما يبقى نصها فاضي): إذا وصلنا الطرف نختارها */
+  {const sl=Math.abs(rail.scrollLeft),mx=rail.scrollWidth-rail.clientWidth;if(mx>2){if(sl<2&&(_want===0||_want===-2))best=0;else if(sl>mx-2&&(_want===cards.length-1||_want===-2))best=cards.length-1}}
   if(best===CUR&&cards[best].classList.contains('cur'))return;CUR=best;
   cards.forEach((c,i)=>c.classList.toggle('cur',i===best));
   [...$('dots').children].forEach((d,i)=>d.classList.toggle('on',i===best));
@@ -704,7 +706,7 @@ rail.addEventListener('scroll',()=>{busyOn();if(_mcq)return;_mcq=true;requestAni
 setTimeout(()=>{const ovs=[...document.querySelectorAll('.ov')];const chk=()=>{const o=ovs.some(x=>x.classList.contains('show'));
   document.documentElement.classList.toggle('ovopen',o);if(o){window.BUSY=true;document.documentElement.classList.add('busy')}else busyOn()};
   const mo=new MutationObserver(chk);ovs.forEach(x=>mo.observe(x,{attributes:true,attributeFilter:['class']}))},0);
-function goCard(k,smooth){const c=cards.find(x=>x.dataset.k===k);if(!c)return;
+let _want=-1;rail.addEventListener('pointerdown',()=>{_want=-2},{passive:true});rail.addEventListener('touchstart',()=>{_want=-2},{passive:true});function goCard(k,smooth){const c=cards.find(x=>x.dataset.k===k);if(!c)return;_want=cards.indexOf(c);
   /* لو البطاقة بعيدة (أكثر من وحدة) نقفز لها على طول بدل التمرير الطويل — التمرير الطويل يخلّي شاشة السيارة تفضى ثانية وهي ترسم البطاقات */
   const far=c!==cards[CUR]; /* أي ضغطة من الأيقونات تقفز للبطاقة على طول */
   if(far&&smooth!==false){rail.classList.remove('jmp');void rail.offsetWidth;rail.classList.add('jmp')}

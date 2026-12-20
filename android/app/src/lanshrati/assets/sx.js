@@ -356,6 +356,7 @@
     rowOpts('slpTapInRow', OO, !!s.slpTapIn, function (v) { setL('slpTapIn', v); if (v) toast('اضغط ضغطتين سريعة على مكان فاضي في الواجهة 😴'); });
     rowOpts('slpTapOutRow', [['one', 'ضغطة وحدة'], ['two', 'ضغطتين']], s.slpTapOut || 'one', function (v) { setL('slpTapOut', v); });
     $('slpNow').onclick = function () { ov.classList.remove('show'); setTimeout(function () { window.LS_sleepNow && LS_sleepNow(); }, 200); };
+    rowOpts('ccRow', OO, s.cc !== false, function (v) { setL('cc', v); if (v) toast('اسحب من فوق الشاشة لتحت 🎛️'); });
     rowOpts('swVolRow', OO, !!s.swVol, function (v) { setL('swVol', v); if (v) toast('اسحب فوق وتحت على طرف الشاشة اليمين 🔊'); });
     rowOpts('swBrRow', OO, !!s.swBr, function (v) { if (v && !hasRun('bright')) { toast('يشتغل في السيارة بعد التحديث'); return; } setL('swBr', v); if (v) toast('اسحب فوق وتحت على طرف الشاشة اليسار 🔆'); });
     $('edBtn2').onclick = function () { ov.classList.remove('show'); edStart(); };
@@ -381,11 +382,12 @@
   /* ===== نربطها بفتح الإعدادات القديم ===== */
   var _open = window.openSet;
   window.openSet = function (p) {
-    if (_open) _open();
+    /* لو صار خطأ في أي جزء من الإعدادات، تبقى الإعدادات تفتح (قبل كان يرجعك للواجهة على طول) */
+    try { if (_open) _open(); } catch (e) { try { console.error('openSet', e); } catch (x) {} }
     try { drawScreen(); } catch (e) {}
     try { bgApply(); bgRow(); } catch (e) {}
-    $('about').innerHTML = 'لانشراتي · برمجة أبو نواف · الإصدار ' + VER + '<br>جميع الحقوق محفوظة © المبرمج أبو نواف';
-    go(typeof p === 'string' && TITLES[p] ? p : 'home');
+    try { $('about').innerHTML = 'لانشراتي · برمجة أبو نواف · الإصدار ' + VER + '<br>جميع الحقوق محفوظة © المبرمج أبو نواف'; } catch (e) {}
+    try { go(typeof p === 'string' && TITLES[p] ? p : 'home'); } catch (e) {}
     ov.classList.add('show');
     // زر المساعد اللي تحت صار له مربع، فنخفي الزر المكرر
     try { var a = $('about'), pr = a && a.previousElementSibling; if (pr && pr.id !== 'mzInvBtn' && /المساعد/.test(pr.textContent)) pr.style.display = 'none'; } catch (e) {}

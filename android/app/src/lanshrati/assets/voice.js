@@ -33,7 +33,26 @@
       var e = q[i]; if (e === btn || btn.contains(e)) continue;
       var b = e.getBoundingClientRect(); if (b.width < 2 || b.height < 2) continue;
       var cs = getComputedStyle(e); if (cs.visibility === 'hidden' || cs.pointerEvents === 'none') continue;
+      /* الأزرار المخفية (صفحة ثانية شفافة تحت) ما نحسبها: نشوف وش اللي فعلًا ظاهر فوق */
+      var cx = b.left + b.width / 2, cy = b.top + b.height / 2;
+      if (cx >= 0 && cy >= 0 && cx <= innerWidth && cy <= innerHeight) {
+        var tp = document.elementFromPoint(cx, cy);
+        if (tp && tp !== btn && !btn.contains(tp) && tp !== e && !e.contains(tp) && !tp.contains(e)) continue;
+      }
       r.push(b);
+    }
+    /* الكلام الظاهر (عناوين وأرقام) نحسبه بوزن أخف، عشان المايك ما يغطيه إذا فيه مكان فاضي */
+    var tq = document.querySelectorAll('span,b,strong,em,small,label,h1,h2,h3,h4,p,i,div');
+    for (var j = 0; j < tq.length && j < 2500; j++) {
+      var el = tq[j]; if (el === btn || btn.contains(el) || el === box) continue;
+      var hasT = false; for (var c = el.firstChild; c; c = c.nextSibling) if (c.nodeType === 3 && c.textContent.trim()) { hasT = true; break; }
+      if (!hasT) continue;
+      var tb = el.getBoundingClientRect(); if (tb.width < 4 || tb.height < 4 || tb.width * tb.height > 60000) continue;
+      var tx = tb.left + tb.width / 2, ty = tb.top + tb.height / 2;
+      if (tx < 0 || ty < 0 || tx > innerWidth || ty > innerHeight) continue;
+      var tt = document.elementFromPoint(tx, ty);
+      if (!tt || !(tt === el || el.contains(tt) || tt === btn || btn.contains(tt))) continue;
+      r.push({ left: tb.left, right: tb.right, top: tb.top, bottom: tb.bottom, width: tb.width, height: tb.height, txt: 1 });
     }
     return r;
   }
@@ -59,7 +78,7 @@
       var x = xs[xi], y = Math.max(8, Math.min(H - SZ - 8, ys[yi])), sc = 0;
       for (var k = 0; k < rs.length; k++) {
         var b = rs[k], ix = Math.min(x + SZ + GAP, b.right) - Math.max(x - GAP, b.left), iy = Math.min(y + SZ + GAP, b.bottom) - Math.max(y - GAP, b.top);
-        if (ix > 0 && iy > 0) sc += (ix * iy) / Math.max(1, b.width * b.height) * 100 + (b.width * b.height < 40000 ? 50 : 0);
+        if (ix > 0 && iy > 0) sc += b.txt ? 20 : (ix * iy) / Math.max(1, b.width * b.height) * 100 + (b.width * b.height < 40000 ? 50 : 0);
       }
       sc += yi * 0.5 + xi * 0.2; /* إذا تساوت: المكان الأصلي أولى */
       if (sc < bs) { bs = sc; best = [x, y]; }

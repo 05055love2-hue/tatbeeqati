@@ -302,6 +302,7 @@ public class BtMedia {
         if (worker != null) return;
         worker = new Thread(() -> {
             while (alive) {
+                if (MainActivity.bgSave()) { try { Thread.sleep(3000); } catch (InterruptedException e) { break; } continue; }
                 try {
                     long now = System.currentTimeMillis();
                     if (now - infoAsk < 8000) infoCache = infoNow();

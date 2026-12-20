@@ -233,6 +233,7 @@ public class Compat {
             if (isYt) {
                 poll = new Runnable() {
                     @Override public void run() {
+                        if (MainActivity.bgSave()) { ui.postDelayed(this, 5000); return; }
                         if (w != null) {
                             w.evaluateJavascript("(function(){var v=document.querySelector('video');var t=(document.title||'').replace(/ - YouTube( Music)?$/,'');"
                                     + "var a=document.querySelector('.slim-owner-channel-name,.ytm-slim-owner-renderer a,.byline a');"
