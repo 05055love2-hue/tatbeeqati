@@ -5,7 +5,7 @@
   if (window.__lisl) return; window.__lisl = 1;
   var EN = window.LANG === 'en';
   function t(a, e) { return EN ? e : a; }
-  function on() { try { var s = JSON.parse(localStorage.getItem('LS_set') || '{}') || {}; return s.isl !== false; } catch (e) { return true; } }
+  function on() { try { var s = JSON.parse(localStorage.getItem('LS_set') || '{}') || {}; return s.isl === true; } catch (e) { return false; } } /* مطفية إلا إذا شغّلها صاحب الشاشة من الإعدادات */
   function lg(k, d) { try { var v = localStorage.getItem('L_' + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }
 
   var css = document.createElement('style');

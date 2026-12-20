@@ -356,7 +356,7 @@
     rowOpts('slpTapInRow', OO, !!s.slpTapIn, function (v) { setL('slpTapIn', v); if (v) toast('اضغط ضغطتين سريعة على مكان فاضي في الواجهة 😴'); });
     rowOpts('slpTapOutRow', [['one', 'ضغطة وحدة'], ['two', 'ضغطتين']], s.slpTapOut || 'one', function (v) { setL('slpTapOut', v); });
     $('slpNow').onclick = function () { ov.classList.remove('show'); setTimeout(function () { window.LS_sleepNow && LS_sleepNow(); }, 200); };
-    rowOpts('islRow', OO, s.isl !== false, function (v) { setL('isl', v); });
+    rowOpts('islRow', OO, s.isl === true, function (v) { setL('isl', v); });
     rowOpts('ccRow', OO, s.cc !== false, function (v) { setL('cc', v); if (v) toast('اسحب من فوق الشاشة لتحت 🎛️'); });
     rowOpts('swVolRow', OO, !!s.swVol, function (v) { setL('swVol', v); if (v) toast('اسحب فوق وتحت على طرف الشاشة اليمين 🔊'); });
     rowOpts('swBrRow', OO, !!s.swBr, function (v) { if (v && !hasRun('bright')) { toast('يشتغل في السيارة بعد التحديث'); return; } setL('swBr', v); if (v) toast('اسحب فوق وتحت على طرف الشاشة اليسار 🔆'); });
