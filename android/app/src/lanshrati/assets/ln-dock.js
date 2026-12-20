@@ -331,27 +331,21 @@
     o.querySelector('[data-n]').onclick = function () { lsSet('homeNo', 1); o.remove(); };
   }
   setTimeout(askHome, 3500);
-  /* الشريط اللي تحت: 6 أزرار بالكثير في كل الواجهات (طلب أبو نواف).
-     يبقى: زر لانشراتي، ثم التطبيقات وإعدادات الواجهة، ثم أزرار الواجهة نفسها بالترتيب، ثم الاختصارات المضافة.
+  /* الشريط اللي تحت: 6 تطبيقات بالكثير في كل الواجهات (طلب أبو نواف).
+     أزرار الواجهة نفسها ما تنحسب وتبقى دايم: لانشراتي، الإعدادات، صفحات الواجهة (القيادة، الرئيسية…)، كل التطبيقات، المفتوحة، أضف.
+     التطبيقات: تطبيقات الواجهة بترتيبها أول، ثم اللي يضيفها لانشراتي (بلوتوث، الموسيقى، خرائط).
      الزايد يختفي من الشريط بس (ما ينحذف من إعداداتك)، ويرجع إذا شلت تطبيق */
   var DOCK_MAX = 6;
+  var NOT_APP = /الإعدادات|الاعدادات|الضبط|شكل الواجهة|التطبيقات|المفتوحة|أضف|القيادة|رياضي|الأرض|الرئيسية|الصلاة|شاشة سودا|لانشراتي|settings|\bapps\b|recent|\bAdd\b|home|drive|sport/i;
+  function isApp(x, ln) { var k = x.getAttribute('data-lnsc'); if (x === ln || k === 'apps' || k === 'recent') return false; if (k) return true; return !NOT_APP.test(x.textContent); }
   function cap() {
     var ln = document.querySelector('[data-lnbtn]'); if (!ln) return;
     var d = ln.parentNode, list = items(d).filter(function (x) { return x.getAttribute('data-lncap') || getComputedStyle(x).display !== 'none'; });
-    var appsRe = /تطبيقات|\bapps\b/i, setRe = /الإعدادات|الاعدادات|الضبط|شكل الواجهة|settings/i;
-    var rank = function (x) {
-      if (x === ln) return 0;
-      var k = x.getAttribute('data-lnsc'), t = x.textContent;
-      if (k === 'apps' || (!k && appsRe.test(t)) || (!k && setRe.test(t))) return 1; /* التطبيقات وإعدادات الواجهة دايم */
-      if (!k && (t.indexOf('أضف') >= 0 || /\bAdd\b/.test(t))) return 5;
-      if (!k) return 2;                      /* أزرار الواجهة نفسها (صفحاتها وتطبيقاتها) بترتيبها */
-      if (k === 'recent') return 4;
-      return 3;                              /* بلوتوث والموسيقى والخرائط اللي يضيفها لانشراتي */
-    };
-    var order = list.map(function (x, i) { return { x: x, r: rank(x), i: i }; }).sort(function (a, b) { return a.r - b.r || a.i - b.i; });
+    var apps = list.filter(function (x) { return isApp(x, ln); });
+    var order = apps.map(function (x, i) { return { x: x, r: x.getAttribute('data-lnsc') ? 1 : 0, i: i }; }).sort(function (a, b) { return a.r - b.r || a.i - b.i; });
     var keep = order.slice(0, DOCK_MAX).map(function (o) { return o.x; }), changed = false;
     list.forEach(function (x) {
-      var show = keep.indexOf(x) >= 0;
+      var show = !isApp(x, ln) || keep.indexOf(x) >= 0;
       if (show && x.getAttribute('data-lncap')) { x.style.display = ''; x.removeAttribute('data-lncap'); changed = true; }
       else if (!show && !x.getAttribute('data-lncap')) { x.style.display = 'none'; x.setAttribute('data-lncap', '1'); changed = true; }
     });
