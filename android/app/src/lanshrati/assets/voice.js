@@ -142,6 +142,7 @@
     var mg = adj(ang(.833, .75));
     return [adj(ang(18.5, 5 / 24, 1)), adj(mid(.5)) + 1 / 60, adj(asr(13 / 24)), mg, mg + (ram ? 2 : 1.5)];
   }
+  window.LN_prTimes = prTimes;
   function prayer() {
     var l = g('loc', null), lat = l ? +l[0] : 24.71, lng = l ? +l[1] : 46.68, now = new Date();
     var N = EN ? ['Fajr', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'] : ['الفجر', 'الظهر', 'العصر', 'المغرب', 'العشاء'];

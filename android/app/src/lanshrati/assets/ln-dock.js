@@ -5,6 +5,8 @@
   var vs = document.createElement('script'); vs.src = (location.pathname.indexOf('/o/') >= 0 ? '../../' : '') + 'voice.js'; document.body.appendChild(vs);
   /* دقة اللمس: مساحة ضغط أكبر للأزرار الصغيرة */
   /* مركز التحكم: اسحب من فوق لتحت */
+  /* الجزيرة فوق الشاشة (الأغنية ووقت الأذان) */
+  var il = document.createElement('script'); il.src = (location.pathname.indexOf('/o/') >= 0 ? '../../' : '') + 'lisl.js'; document.body.appendChild(il);
   var cc = document.createElement('script'); cc.src = (location.pathname.indexOf('/o/') >= 0 ? '../../' : '') + 'lcc.js'; document.body.appendChild(cc);
   var tp = document.createElement('script'); tp.src = (location.pathname.indexOf('/o/') >= 0 ? '../../' : '') + 'ltap.js'; document.body.appendChild(tp);
   var home = location.pathname.indexOf('/o/') >= 0 ? '../../index.html#pick' : 'index.html#pick';
@@ -443,7 +445,7 @@
   function hook() {
     var own = window.appBack;
     if (own && own.__ln) return;
-    var f = function () { try { if (own && own()) return true; } catch (e) { } try { return lnBack(); } catch (e) { return false; } };
+    var f = function () { try { if (window.LISL_close && LISL_close()) return true; } catch (e) { } try { if (own && own()) return true; } catch (e) { } try { return lnBack(); } catch (e) { return false; } };
     f.__ln = 1; window.appBack = f;
   }
   hook(); addEventListener('load', function () { setTimeout(hook, 0); });
