@@ -49,7 +49,7 @@
     if (last) last.nodeValue = 'لانشراتي'; else b.appendChild(document.createTextNode('لانشراتي'));
   }
   function add() {
-    if (document.querySelector('[data-lnbtn]')) { shortcuts(); return true; }
+    if (document.querySelector('[data-lnbtn]')) { shortcuts(); cap(); return true; }
     var d = findDock(); if (!d) return false;
     var list = items(d), real = list.filter(function (x) { return x.textContent.indexOf('أضف') < 0 && x.textContent.indexOf('Add') < 0 && +getComputedStyle(x).opacity > 0.9; });
     var src = (real.length ? real : list)[(real.length ? real : list).length - 1], b = src.cloneNode(true);
@@ -68,14 +68,14 @@
     d.appendChild(b);
     fitDock(d);
     var p = document.getElementById('lnPill'); if (p) p.remove();
-    shortcuts();
+    shortcuts(); cap();
     return true;
   }
 
   /* أزرار ثابتة في كل الواجهات: التطبيقات، بلوتوث، الموسيقى، خرائط (إذا مو موجودة أصلاً) */
   function fitDock(d) {
-    var cs = getComputedStyle(d), n = items(d).length;
-    if (cs.display.indexOf('grid') >= 0) { var cols = cs.gridTemplateColumns.split(' ').length; if (n > cols) d.style.setProperty('grid-template-columns', 'repeat(' + n + ',minmax(0,1fr))', 'important'); }
+    var cs = getComputedStyle(d), n = items(d).filter(function (x) { return x.style.display !== 'none'; }).length;
+    if (cs.display.indexOf('grid') >= 0) { var cols = cs.gridTemplateColumns.split(' ').length; if (n > cols || (d.style.getPropertyValue('grid-template-columns') && n !== cols)) d.style.setProperty('grid-template-columns', 'repeat(' + n + ',minmax(0,1fr))', 'important'); }
     else if (cs.display.indexOf('flex') >= 0) { d.style.flexWrap = 'nowrap'; items(d).forEach(function (x) { x.style.minWidth = '0'; }); }
   }
   var I = function (p) { return '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + p + '</svg>'; };
@@ -331,6 +331,32 @@
     o.querySelector('[data-n]').onclick = function () { lsSet('homeNo', 1); o.remove(); };
   }
   setTimeout(askHome, 3500);
+  /* الشريط اللي تحت: 6 أزرار بالكثير في كل الواجهات (طلب أبو نواف).
+     يبقى: زر لانشراتي، ثم التطبيقات وإعدادات الواجهة، ثم أزرار الواجهة نفسها بالترتيب، ثم الاختصارات المضافة.
+     الزايد يختفي من الشريط بس (ما ينحذف من إعداداتك)، ويرجع إذا شلت تطبيق */
+  var DOCK_MAX = 6;
+  function cap() {
+    var ln = document.querySelector('[data-lnbtn]'); if (!ln) return;
+    var d = ln.parentNode, list = items(d).filter(function (x) { return x.getAttribute('data-lncap') || getComputedStyle(x).display !== 'none'; });
+    var appsRe = /تطبيقات|\bapps\b/i, setRe = /الإعدادات|الاعدادات|الضبط|شكل الواجهة|settings/i;
+    var rank = function (x) {
+      if (x === ln) return 0;
+      var k = x.getAttribute('data-lnsc'), t = x.textContent;
+      if (k === 'apps' || (!k && appsRe.test(t)) || (!k && setRe.test(t))) return 1; /* التطبيقات وإعدادات الواجهة دايم */
+      if (!k && (t.indexOf('أضف') >= 0 || /\bAdd\b/.test(t))) return 5;
+      if (!k) return 2;                      /* أزرار الواجهة نفسها (صفحاتها وتطبيقاتها) بترتيبها */
+      if (k === 'recent') return 4;
+      return 3;                              /* بلوتوث والموسيقى والخرائط اللي يضيفها لانشراتي */
+    };
+    var order = list.map(function (x, i) { return { x: x, r: rank(x), i: i }; }).sort(function (a, b) { return a.r - b.r || a.i - b.i; });
+    var keep = order.slice(0, DOCK_MAX).map(function (o) { return o.x; }), changed = false;
+    list.forEach(function (x) {
+      var show = keep.indexOf(x) >= 0;
+      if (show && x.getAttribute('data-lncap')) { x.style.display = ''; x.removeAttribute('data-lncap'); changed = true; }
+      else if (!show && !x.getAttribute('data-lncap')) { x.style.display = 'none'; x.setAttribute('data-lncap', '1'); changed = true; }
+    });
+    if (changed) fitDock(d);
+  }
   function shortcuts() {
     if (window.__lnDockFixed) return;  /* واجهة محددة أزرار شريطها (مثل المنظر: خمسة بس) */
     if (!/\/o\//.test(location.pathname) && /\/index\.html$/.test(location.pathname)) return; /* الواجهات الأساسية لها شريطها الخاص */
