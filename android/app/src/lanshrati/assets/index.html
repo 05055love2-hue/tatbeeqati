@@ -1192,9 +1192,11 @@ function btFind(cb){const k=st.get('btPkg','');if(k)return cb(k);
   loadDev(()=>{const L=DEV||[];const sc=a=>(/موسيقى|music|音乐/i.test(a.n)?2:0)+(/بلوتوث|bluetooth|\bbt\b|蓝牙/i.test(a.n)||/bt.?music|btmusic|bluetooth|\.bt\b|\.bt\./i.test(a.pkg)?3:0);
     const best=L.map(a=>[sc(a),a]).filter(x=>x[0]>=3).sort((x,y)=>y[0]-x[0])[0];cb(best?best[1].pkg:'')})}
 function btPickApp(m){pickIdx=null;pickBt=m||'pick';$('appsTitle').textContent=pickBt==='add'?'اختر التطبيق اللي تبيه في شاشة البلوتوث':'اختر برنامج البلوتوث حق شاشتك (مرة وحدة بس)';$('appsS').value='';$('appsOv').classList.add('show');loadDev(drawApps)}
+/* شاشات FYT: برنامج البلوتوث يفتح على صفحة الاتصال، فنفتح صفحة الموسيقى فيه مباشرة لو لقيناها */
+const btOpenK=k=>{try{if(HAS_BTM()&&BTM.openBtMusic&&BTM.openBtMusic(k))return true}catch(e){}return Android.openApp(k)};
 function btOpen(){if(!APP){toast('يشتغل في شاشة السيارة');return}
-  btFind(k=>{if(k&&Android.openApp(k)){st.set('btPkg',k);return}st.set('btPkg','');btPickApp()})}
-function btActivate(){if(!APP)return;btFind(k=>{if(!k||!Android.openApp(k))return;st.set('btPkg',k);
+  btFind(k=>{if(k&&btOpenK(k)){st.set('btPkg',k);return}st.set('btPkg','');btPickApp()})}
+function btActivate(){if(!APP)return;btFind(k=>{if(!k||!btOpenK(k))return;st.set('btPkg',k);
   setTimeout(()=>{try{BTM.front()}catch(e){}},2500);setTimeout(()=>{try{BTM.ctl('play')}catch(e){}},3500)})}
 let btCtlOk=false;
 const btKey=c=>{if(APP&&!btCtlOk){btOpen();return}const m={85:'pp',87:'next',88:'prev'}[c];if(HAS_BTM())try{BTM.ctl(m);setTimeout(btPoll,600);return}catch(e){}if(APP&&window.Native)try{Native.mediaKey(c)}catch(e){}};
@@ -1319,7 +1321,11 @@ function drawApps(){const g=$('appsGrid'),q=$('appsS').value.trim().toLowerCase(
       if(pickBt){pickBt=false;st.set('btPkg',a.pkg);$('appsOv').classList.remove('show');Android.openApp(a.pkg);toast('تم ✅ صار هذا برنامج البلوتوث');return}if(pickIdx!==null){S.dock[pickIdx]=a.e?{k:a.k,n:a.n}:{n:a.n,pkg:a.pkg,img:a.img};st.set('dock',S.dock);pickIdx=null;$('appsOv').classList.remove('show');render();toast('تم ✅')}else Android.openApp(a.pkg)};g.appendChild(b)})}
 let pickBt=false;
 $('btDbgBtn').onclick=()=>{const d=$('btDbg');if(!HAS_BTM()){toast('يشتغل في شاشة السيارة');return}try{BTM.setBtPkg(st.get('btPkg',''))}catch(e){}
-  try{d.textContent='شغّل أغنية من جوالك بلوتوث، وبعدين صوّر هذا وأرسله لي:\n\n'+BTM.debug()}catch(e){d.textContent='ما قدرت أفحص: '+e}d.style.display=''};
+  try{d.textContent='شغّل أغنية من جوالك بلوتوث، وبعدين صوّر هذا وأرسله لي:\n\n'+BTM.debug()}catch(e){d.textContent='ما قدرت أفحص: '+e}d.style.display='';
+  /* زر يرسل الفحص لأبو نواف (ما يرسل شي إلا لما تضغطه أنت) */
+  if(BTM.sendDbg){let b=$('btDbgSend');if(!b){b=document.createElement('button');b.id='btDbgSend';b.className='big sSec';b.style.marginTop='8px';d.parentNode.insertBefore(b,d.nextSibling)}
+    b.textContent='📤 أرسل الفحص لأبو نواف';b.disabled=false;
+    b.onclick=()=>{b.disabled=true;b.textContent='⏳ يرسل…';window.onDbgSent=ok=>{b.disabled=false;b.textContent=ok?'✅ وصل الفحص لأبو نواف':'❌ ما انرسل، تأكد إن النت شغّال وجرّب مرة ثانية'};try{BTM.sendDbg(DEVID)}catch(e){b.disabled=false;b.textContent='❌ '+e}}}};
 function openApps(){pickIdx=null;pickBt=false;$('appsTitle').textContent='كل التطبيقات';$('appsS').value='';$('appsOv').classList.add('show');loadDev(drawApps)}
 function pickFor(i){pickIdx=i;pickBt=false;$('appsTitle').textContent='اختر بدل «'+S.dock[i].n+'»';$('appsS').value='';$('appsOv').classList.add('show');loadDev(drawApps)}
 $('appsS').oninput=drawApps;

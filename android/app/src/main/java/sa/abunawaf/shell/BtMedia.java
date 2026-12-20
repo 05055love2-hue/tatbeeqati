@@ -206,9 +206,16 @@ public class BtMedia {
 
     BtMedia(Activity a, WebView w) { act = a; web = w; }
 
+    /** شاشات FYT (UIS7862 وبلوتوث Blink): الأغنية والأزرار من برنامج الشاشة. في باقي الشاشات تبقى null */
+    private volatile FytBt fyt = null;
+
+    /** فيه أغنية من الجوال على بلوتوث شاشة FYT */
+    private boolean fytSong() { FytBt f = fyt; return f != null && f.hasSong(); }
+
     void attach() {
         web.addJavascriptInterface(this, "BTM");
         startWorker();
+        try { fyt = FytBt.start(act); } catch (Throwable ignored) {}
         rx = new BroadcastReceiver() {
             @Override
             public void onReceive(Context c, Intent i) {
@@ -287,7 +294,7 @@ public class BtMedia {
         } catch (Exception ignored) {}
     }
 
-    void destroy() { alive = false; try { act.unregisterReceiver(rx); } catch (Exception ignored) {} }
+    void destroy() { alive = false; try { act.unregisterReceiver(rx); } catch (Exception ignored) {} FytBt f = fyt; fyt = null; if (f != null) try { f.close(); } catch (Throwable ignored) {} }
 
     /* ===== القراءة في الخلفية =====
        قبل: الواجهة كانت تسأل المشغّل كل ثانية ونص، وكل سؤال يوقّف الشاشة لين يجي الرد
@@ -378,6 +385,9 @@ public class BtMedia {
             MediaController c = pick();
             // شاشات hzbhd: لو فيه أغنية من الجوال على بلوتوث الشاشة، ما نعرض مشغّل ثاني موقّف (مثل يوتيوب)
             if (c != null && !playing(c) && hzActive()) c = null;
+            // شاشات FYT: نفس الشي، لو فيه أغنية من الجوال ما نعرض مشغّل ثاني موقّف
+            boolean fy = fytSong();
+            if (c != null && !playing(c) && fy) c = null;
             String t = ph(avT) ? "" : avT, a = ph(avA) ? "" : avA;
             if (c != null) {
                 o.put("pkg", c.getPackageName());
@@ -405,6 +415,16 @@ public class BtMedia {
                     }
                 } catch (Exception ignored) {}
             }
+            // شاشات FYT: الاسم والفنان وحالة التشغيل من برنامج الشاشة (ما يحتاج إذن الإشعارات)
+            FytBt f = fyt;
+            if (f != null && fy && (c == null || !playing(c))) {
+                String ft = f.title, fa = f.artist;
+                if (!ph(ft)) { t = ft; a = ph(fa) ? "" : fa; srcHit("FYT com.syu.ms"); }
+                if (c == null) { o.put("pkg", FytBt.BT); o.put("bt", true); if (f.playState >= 0) o.put("p", f.playState == 1); }
+                o.put("fyt", true);
+                if (f.durMs > 0) { o.put("dur", f.durMs); o.put("pos", f.posMs); }
+            }
+            if (f != null && f.connected()) { o.put("con", true); o.put("perm", true); }
             // ما فيه اسم من المشغّل؟ ناخذه من إشعار برنامج البلوتوث (بعض الشاشات كذا)
             if (t.isEmpty()) {
                 synchronized (BtListener.LAST) {
@@ -540,6 +560,9 @@ public class BtMedia {
         logCtl(cmd, c);
         // لو الأغنية جاية من جوال على بلوتوث الشاشة (hzbhd) والمشغّل اللي لقيناه موقّف، الأمر للجوال مو له
         if (c != null && !playing(c) && hzActive()) c = null;
+        // شاشات FYT: لو الأغنية من الجوال على بلوتوث الشاشة، الأمر يروح لبرنامج الشاشة
+        FytBt f = fyt;
+        if (f != null && f.connected() && (c == null || !playing(c)) && f.ctl(cmd)) return;
         if (c != null) {
             try {
                 MediaController.TransportControls tc = c.getTransportControls();
@@ -1253,6 +1276,8 @@ public class BtMedia {
                 sb.append("  ").append(en.getKey()).append(": ").append(en.getValue()[0]).append('\n');
         }
         sb.append("برنامج البلوتوث المختار: ").append(btPkg.isEmpty() ? "—" : btPkg).append('\n');
+        FytBt fy = fyt;
+        if (fy != null) sb.append(fy.report());
         sb.append("آخر اسم من البلوتوث: ").append(avT.isEmpty() ? "—" : avT).append('\n');
         sb.append("رسائل الشاشة: ");
         synchronized (log) {
@@ -1261,6 +1286,29 @@ public class BtMedia {
             for (java.util.Iterator<String> it = log.descendingIterator(); it.hasNext() && k < 8; k++) sb.append("  ").append(it.next()).append('\n');
         }
         return sb.toString();
+    }
+
+    /** شاشات FYT: يفتح صفحة موسيقى البلوتوث بدل صفحة الاتصال. يرجّع false في باقي الشاشات أو لو ما لقاها */
+    @JavascriptInterface
+    public boolean openBtMusic(String pkg) {
+        FytBt f = fyt;
+        if (f == null || pkg == null || !pkg.split("/")[0].equals(FytBt.BT)) return false;
+        return f.openMusic();
+    }
+
+    /** هل الشاشة FYT؟ */
+    @JavascriptInterface
+    public boolean isFyt() { return fyt != null; }
+
+    /** يرسل فحص البلوتوث لموقع أبو نواف، بس لما صاحب الشاشة يضغط الزر بنفسه. يرد window.onDbgSent(true/false) */
+    @JavascriptInterface
+    public void sendDbg(final String dev) {
+        new Thread(() -> {
+            String d;
+            try { d = debug(); } catch (Throwable e) { d = "debug-err " + e; }
+            boolean ok = post(dev == null || dev.isEmpty() ? "UNKNOWNDEV" : dev, "bt-fyt", "بنسخة " + BuildConfig.VERSION_NAME + "\n" + d);
+            ui.post(() -> web.evaluateJavascript("window.onDbgSent&&window.onDbgSent(" + ok + ")", null));
+        }, "btm-dbg").start();
     }
 
     /** هل فيه جوال شابك بلوتوث للصوت؟ */
