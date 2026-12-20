@@ -25,11 +25,42 @@
     clearTimeout(bt); bt = setTimeout(function () { box.style.display = 'none'; }, 4500);
     if (speak) try { VOICE.say(speak, EN ? 'en-US' : 'ar-SA'); } catch (e) { }
   }
+  /* مكان المايك: يدوّر على مكان فاضي ما فيه زر ثاني، عشان ما تنضغط أيقونة جنبه بالغلط */
+  var SZ = 58, GAP = 8, spot = '';
+  function busy() {
+    var r = [], q = document.querySelectorAll('button,a,input,select,.tap,[data-act],[data-dock],[onclick],[role=button]');
+    for (var i = 0; i < q.length; i++) {
+      var e = q[i]; if (e === btn || btn.contains(e)) continue;
+      var b = e.getBoundingClientRect(); if (b.width < 2 || b.height < 2) continue;
+      var cs = getComputedStyle(e); if (cs.visibility === 'hidden' || cs.pointerEvents === 'none') continue;
+      r.push(b);
+    }
+    return r;
+  }
+  function place() {
+    var W = innerWidth, H = innerHeight, rs = busy(), best = null, bs = 1e9;
+    var xs = [12, W - SZ - 12], ys = [H - SZ - 112, H / 2 - SZ / 2, H - SZ - 190, 90, H - SZ - 12, 12];
+    for (var yi = 0; yi < ys.length; yi++) for (var xi = 0; xi < xs.length; xi++) {
+      var x = xs[xi], y = Math.max(8, Math.min(H - SZ - 8, ys[yi])), sc = 0;
+      for (var k = 0; k < rs.length; k++) {
+        var b = rs[k], ix = Math.min(x + SZ + GAP, b.right) - Math.max(x - GAP, b.left), iy = Math.min(y + SZ + GAP, b.bottom) - Math.max(y - GAP, b.top);
+        if (ix > 0 && iy > 0) sc += (ix * iy) / Math.max(1, b.width * b.height) * 100 + (b.width * b.height < 40000 ? 50 : 0);
+      }
+      sc += yi * 0.5 + xi * 0.2; /* إذا تساوت: المكان الأصلي أولى */
+      if (sc < bs) { bs = sc; best = [x, y]; }
+      if (sc < 1) break;
+    }
+    if (best) { var k2 = best[0] + ',' + best[1]; if (k2 !== spot) { spot = k2; btn.style.left = best[0] + 'px'; btn.style.top = best[1] + 'px'; btn.style.bottom = 'auto'; } }
+  }
+  var tick = 0;
   function paint() {
     var cover = document.querySelector('.ov.show');
-    btn.style.display = on() && !cover ? 'flex' : 'none';
+    var show2 = on() && !cover;
+    btn.style.display = show2 ? 'flex' : 'none';
+    if (show2 && (tick++ % 4 === 0)) place();
   }
-  setInterval(paint, 700); paint();
+  addEventListener('resize', function () { spot = ''; tick = 0; });
+  setInterval(paint, 700); paint(); setTimeout(function () { tick = 0; paint(); }, 900);
   btn.onclick = function (e) {
     e.stopPropagation();
     if (!window.VOICE) { show(t('الأوامر الصوتية تشتغل في شاشة السيارة', 'Voice works on the car screen')); return; }

@@ -3,6 +3,8 @@
   if (window.__lnDock) return; window.__lnDock = 1;
   /* الأوامر الصوتية في كل الواجهات */
   var vs = document.createElement('script'); vs.src = (location.pathname.indexOf('/o/') >= 0 ? '../../' : '') + 'voice.js'; document.body.appendChild(vs);
+  /* دقة اللمس: مساحة ضغط أكبر للأزرار الصغيرة */
+  var tp = document.createElement('script'); tp.src = (location.pathname.indexOf('/o/') >= 0 ? '../../' : '') + 'ltap.js'; document.body.appendChild(tp);
   var home = location.pathname.indexOf('/o/') >= 0 ? '../../index.html#pick' : 'index.html#pick';
   var LOGO = '<svg viewBox="0 0 200 200" width="26" height="26"><defs><linearGradient id="lnG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a84ff"/><stop offset="1" stop-color="#8e44ff"/></linearGradient></defs><rect x="44" y="44" width="112" height="112" rx="26" transform="rotate(45 100 100)" fill="url(#lnG)"/><path d="M66 100 A34 34 0 0 0 134 100" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round"/><circle cx="100" cy="74" r="10" fill="#fff"/></svg>';
   /* زر «لانشراتي» يفتح الإعدادات على طول (والواجهات داخلها بضغطة) */
@@ -347,6 +349,16 @@
     var p = document.createElement('button'); p.id = 'lnPill';
     p.style.cssText = 'position:fixed;left:8px;bottom:8px;z-index:2147483001;display:flex;align-items:center;gap:6px;font:700 14px sans-serif;color:#fff;background:rgba(10,20,40,.75);border:1px solid rgba(255,255,255,.25);border-radius:16px;padding:6px 12px';
     p.innerHTML = LOGO.replace('width="26" height="26"', 'width="20" height="20"') + 'لانشراتي'; p.onclick = go; document.body.appendChild(p);
+    /* يختار زاوية فاضية ما فيها زر، عشان ما يغطي أزرار الواجهة */
+    setTimeout(function () {
+      var pw = p.offsetWidth, ph = p.offsetHeight, W = innerWidth, H = innerHeight, best = null, bs = 1e9;
+      var rs = [].map.call(document.querySelectorAll('button,a,.tap,[data-act],[data-dock],[onclick]'), function (e) { return e === p || p.contains(e) || e.id === 'lnMic' ? null : e.getBoundingClientRect(); }).filter(function (r) { return r && r.width > 1; });
+      [[8, H - ph - 8], [W - pw - 8, H - ph - 8], [8, 8], [W - pw - 8, 8]].forEach(function (c, i) {
+        var sc = i * 0.1; rs.forEach(function (b) { var ix = Math.min(c[0] + pw + 6, b.right) - Math.max(c[0] - 6, b.left), iy = Math.min(c[1] + ph + 6, b.bottom) - Math.max(c[1] - 6, b.top); if (ix > 0 && iy > 0) sc += ix * iy / Math.max(1, b.width * b.height) * 100 + 50; });
+        if (sc < bs) { bs = sc; best = c; }
+      });
+      if (best) { p.style.left = best[0] + 'px'; p.style.top = best[1] + 'px'; p.style.bottom = 'auto'; }
+    }, 300);
   }
   function start() { if (!add()) setTimeout(function () { if (!add()) pill(); }, 3000); setInterval(function () { if (!window.BUSY && !document.hidden) add(); }, 1500); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(start, 600); }); else setTimeout(start, 600);

@@ -85,6 +85,12 @@ public class MainActivity extends Activity {
 
         root = new FrameLayout(this);
         web = new WebView(this);
+        // لانشراتي: خلفية سودا بدل البيضا، عشان ما تومض الشاشة أبيض وقت التشغيل أو تغيير الواجهة
+        if ("lanshrati".equals(apk)) {
+            getWindow().setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(android.graphics.Color.BLACK));
+            root.setBackgroundColor(android.graphics.Color.BLACK);
+            web.setBackgroundColor(android.graphics.Color.BLACK);
+        }
         root.addView(web, new FrameLayout.LayoutParams(-1, -1));
         setContentView(root);
 
@@ -593,10 +599,11 @@ public class MainActivity extends Activity {
         public String apkName() { return BuildConfig.APK_NAME; }
 
         @JavascriptInterface
-        public boolean openIntent(String uri) { return openExternal(uri); }
+        public boolean openIntent(String uri) { if (twice(uri)) return true; return openExternal(uri); }
 
         @JavascriptInterface
         public boolean openApp(String pkg) {
+            if (twice(pkg)) return true;
             try {
                 Intent c = compIntent(pkg);
                 if (c != null) { startActivity(c); return true; }
@@ -862,6 +869,16 @@ public class MainActivity extends Activity {
         }
     }
 
+    /* منع الفتح مرتين: لو انضغط نفس التطبيق مرتين ورا بعض (أقل من ثانية) نفتحه مرة وحدة بس */
+    private String lastOpen = "";
+    private long lastOpenAt = 0;
+    private synchronized boolean twice(String k) {
+        long now = android.os.SystemClock.uptimeMillis();
+        if (k != null && k.equals(lastOpen) && now - lastOpenAt < 1000) return true;
+        lastOpen = k == null ? "" : k; lastOpenAt = now;
+        return false;
+    }
+
     /** "الحزمة/الشاشة": بعض شاشات السيارة تحط كذا تطبيق (بلوتوث، راديو، موسيقى) في حزمة وحدة، فنفتح الشاشة نفسها */
     static Intent compIntent(String v) {
         if (v == null || v.indexOf('/') < 0) return null;
@@ -946,11 +963,15 @@ public class MainActivity extends Activity {
             } catch (Throwable ignored) {}
         }
         // كل تطبيق لحاله: لو صار خطأ في واحد ما يوقف الباقي
+        Set<String> names = new HashSet<>();
         for (ResolveInfo r : all) {
             try {
                 String p = r.activityInfo.packageName;
+                String n = niceName(r.loadLabel(pm).toString(), p);
+                // نفس التطبيق بنفس الاسم مرتين (شاشتين له بنفس الاسم): نعرضه مرة وحدة
+                if (!names.add(p + "|" + n)) continue;
                 JSONObject o = new JSONObject();
-                o.put("n", r.loadLabel(pm).toString());
+                o.put("n", n);
                 o.put("pkg", perPkg.get(p) > 1 ? p + "/" + r.activityInfo.name : p);
                 String img = "";
                 try { img = iconData(r.loadIcon(pm)); } catch (Throwable ignored) {}
@@ -959,6 +980,21 @@ public class MainActivity extends Activity {
             } catch (Throwable ignored) {}
         }
         return out.toString();
+    }
+
+    /* اسم التطبيق: بعض تطبيقات النظام ما لها اسم وتطلع باسمها التقني (مثل com.xxx.yyy)، نخليه اسم مقروء */
+    static String niceName(String n, String pkg) {
+        n = n == null ? "" : n.trim();
+        if (n.isEmpty() || n.matches("(?i)[a-z0-9_]+(\\.[a-z0-9_]+)+") || n.equalsIgnoreCase(pkg)) {
+            String src = n.isEmpty() ? pkg : n;
+            String[] parts = src.split("\\.");
+            String last = parts[parts.length - 1];
+            if (parts.length > 1 && last.matches("(?i)(app|android|ui|main|launcher|activity)")) last = parts[parts.length - 2];
+            last = last.replace('_', ' ').trim();
+            if (last.isEmpty()) return src;
+            return Character.toUpperCase(last.charAt(0)) + last.substring(1);
+        }
+        return n;
     }
 
     private static long dirSize(File d) {
