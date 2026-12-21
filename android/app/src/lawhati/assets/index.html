@@ -719,7 +719,7 @@ function loadShared(){if(ROLE!=='owner')return Promise.resolve();
     if($('p-shr').classList.contains('on'))drawShared()})}
 function drawShared(){const box=$('shr'),d=SHR;if(!box)return;if(!d){box.innerHTML='<div class="card muted" style="text-align:center">لحظة…</div>';loadShared();return}
   const on=d.mode==='on';
-  let h='<div class="card"><div class="row"><b>'+(on?'🔒 القفل شغّال':'👀 مراقبة بس')+'</b><button class="sm" id="shrMode" style="background:'+(on?'#2a3450':'#0a84ff')+'">'+(on?'وقّف القفل':'شغّل القفل')+'</button></div>'
+  let h='<div class="card"><div class="row"><b>'+(on?'🔒 القفل شغّال':'👀 مراقبة بس')+'</b><button class="sm" id="shrMode"'+(on?'':' style="background:#0a84ff;color:#fff"')+'>'+(on?'وقّف القفل':'شغّل القفل')+'</button></div>'
     +'<div class="muted" style="margin-top:6px">'+(on?'الكود يشتغل على آخر شاشة فعّلته بس، وأي شاشة ثانية بنفس الكود تنقفل أول ما تتصل بالنت.':'نسجّل وننبّهك بس، وما نقفل أي شاشة.')+'</div>'
     +'<div class="muted">الكود أصلًا ما يشتغل إلا على رقم شاشته. هذا يكشف الشاشات اللي لها نفس الرقم'+(d.since?' · بدأ التسجيل '+D(d.since):' · التسجيل يبدأ أول ما يوصل التحديث للمشتركين')+'</div></div>';
   const L=d.list||[];
