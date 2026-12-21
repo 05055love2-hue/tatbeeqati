@@ -1,0 +1,112 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.11.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preLanshratiReleaseBuild UP-TO-DATE
+> Task :app:mergeLanshratiReleaseJniLibFolders
+> Task :app:mergeLanshratiReleaseNativeLibs NO-SOURCE
+> Task :app:stripLanshratiReleaseDebugSymbols NO-SOURCE
+> Task :app:extractLanshratiReleaseNativeSymbolTables NO-SOURCE
+> Task :app:mergeLanshratiReleaseNativeDebugMetadata NO-SOURCE
+> Task :app:generateLanshratiReleaseBuildConfig
+> Task :app:checkLanshratiReleaseDuplicateClasses
+> Task :app:javaPreCompileLanshratiRelease
+> Task :app:checkLanshratiReleaseAarMetadata
+> Task :app:generateLanshratiReleaseResValues
+> Task :app:mapLanshratiReleaseSourceSetPaths
+> Task :app:generateLanshratiReleaseResources
+> Task :app:packageLanshratiReleaseResources
+> Task :app:mergeLanshratiReleaseResources
+> Task :app:createLanshratiReleaseCompatibleScreenManifests
+> Task :app:extractDeepLinksLanshratiRelease
+> Task :app:parseLanshratiReleaseLocalResources
+> Task :app:processLanshratiReleaseMainManifest
+> Task :app:processLanshratiReleaseManifest
+> Task :app:desugarLanshratiReleaseFileDependencies
+> Task :app:mergeLanshratiReleaseStartupProfile
+> Task :app:processLanshratiReleaseManifestForPackage
+> Task :app:mergeLanshratiReleaseArtProfile
+> Task :app:mergeLanshratiReleaseShaders
+> Task :app:compileLanshratiReleaseShaders NO-SOURCE
+> Task :app:generateLanshratiReleaseAssets UP-TO-DATE
+> Task :app:processLanshratiReleaseResources
+> Task :app:mergeLanshratiReleaseAssets
+> Task :app:mergeExtDexLanshratiRelease
+
+> Task :app:compileLanshratiReleaseJavaWithJavac
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :app:dexBuilderLanshratiRelease
+> Task :app:mergeLanshratiReleaseGlobalSynthetics
+> Task :app:extractLanshratiReleaseVersionControlInfo
+> Task :app:processLanshratiReleaseJavaRes NO-SOURCE
+> Task :app:optimizeLanshratiReleaseResources
+> Task :app:compressLanshratiReleaseAssets
+> Task :app:collectLanshratiReleaseDependencies
+> Task :app:mergeLanshratiReleaseJavaResource
+> Task :app:sdkLanshratiReleaseDependencyData
+> Task :app:validateSigningLanshratiRelease
+> Task :app:writeLanshratiReleaseAppMetadata
+> Task :app:writeLanshratiReleaseSigningConfigVersions
+> Task :app:preLawhatiReleaseBuild UP-TO-DATE
+> Task :app:mergeLawhatiReleaseJniLibFolders
+> Task :app:mergeLawhatiReleaseNativeLibs NO-SOURCE
+> Task :app:stripLawhatiReleaseDebugSymbols NO-SOURCE
+> Task :app:extractLawhatiReleaseNativeSymbolTables NO-SOURCE
+> Task :app:mergeLawhatiReleaseNativeDebugMetadata NO-SOURCE
+> Task :app:generateLawhatiReleaseBuildConfig
+> Task :app:javaPreCompileLawhatiRelease
+> Task :app:checkLawhatiReleaseDuplicateClasses
+> Task :app:checkLawhatiReleaseAarMetadata
+> Task :app:generateLawhatiReleaseResValues
+> Task :app:mapLawhatiReleaseSourceSetPaths
+> Task :app:generateLawhatiReleaseResources
+> Task :app:mergeDexLanshratiRelease
+> Task :app:packageLawhatiReleaseResources
+> Task :app:createLawhatiReleaseCompatibleScreenManifests
+> Task :app:extractDeepLinksLawhatiRelease
+> Task :app:parseLawhatiReleaseLocalResources
+> Task :app:processLawhatiReleaseMainManifest
+> Task :app:processLawhatiReleaseManifest
+> Task :app:desugarLawhatiReleaseFileDependencies
+> Task :app:mergeLawhatiReleaseStartupProfile
+> Task :app:processLawhatiReleaseManifestForPackage
+> Task :app:mergeLawhatiReleaseResources
+> Task :app:compileLanshratiReleaseArtProfile
+> Task :app:mergeLawhatiReleaseArtProfile
+> Task :app:processLawhatiReleaseResources
+> Task :app:mergeLawhatiReleaseShaders
+> Task :app:mergeExtDexLawhatiRelease
+
+> Task :app:compileLawhatiReleaseJavaWithJavac
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :app:dexBuilderLawhatiRelease
+> Task :app:mergeLawhatiReleaseGlobalSynthetics
+> Task :app:packageLanshratiRelease
+> Task :app:createLanshratiReleaseApkListingFileRedirect
+> Task :app:assembleLanshratiRelease
+> Task :app:compileLawhatiReleaseShaders NO-SOURCE
+> Task :app:generateLawhatiReleaseAssets UP-TO-DATE
+> Task :app:mergeLawhatiReleaseAssets
+> Task :app:extractLawhatiReleaseVersionControlInfo
+> Task :app:processLawhatiReleaseJavaRes NO-SOURCE
+> Task :app:compressLawhatiReleaseAssets
+> Task :app:collectLawhatiReleaseDependencies
+> Task :app:sdkLawhatiReleaseDependencyData
+> Task :app:optimizeLawhatiReleaseResources
+> Task :app:validateSigningLawhatiRelease
+> Task :app:writeLawhatiReleaseAppMetadata
+> Task :app:writeLawhatiReleaseSigningConfigVersions
+> Task :app:mergeLawhatiReleaseJavaResource
+> Task :app:mergeDexLawhatiRelease
+> Task :app:compileLawhatiReleaseArtProfile
+> Task :app:packageLawhatiRelease
+> Task :app:createLawhatiReleaseApkListingFileRedirect
+> Task :app:assembleLawhatiRelease
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1797851597687.json
+[Incubating] Problems report is available at: file:///home/runner/work/tatbeeqati/tatbeeqati/android/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 30s
+78 actionable tasks: 78 executed
