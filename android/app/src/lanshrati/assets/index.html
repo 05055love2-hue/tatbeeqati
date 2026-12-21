@@ -3,6 +3,7 @@
 <head>
 <script>/* مهلة للطقس: ما ينتظر النت للأبد — برمجة أبو نواف */(function(){var f=window.fetch;if(!f)return;window.fetch=function(u,o){try{if(typeof u==='string'&&/open-meteo|bigdatacloud/.test(u)&&!(o&&o.signal)){var c=new AbortController(),t=setTimeout(function(){c.abort()},8000);return f.call(this,u,Object.assign({},o,{signal:c.signal})).finally(function(){clearTimeout(t)})}}catch(e){}return f.apply(this,arguments)}})()</script>
 <script>/* الوضع الخفيف لشاشات السيارات الضعيفة (من الإعدادات: تلقائي / شغّال / مطفي) */(function(){try{var v=localStorage.getItem('lite'),a=localStorage.getItem('L_liteAuto');if(v==='1'||(v===null&&a==='1'))document.documentElement.classList.add('lite')}catch(e){}})()</script>
+<script>/* لو صار خطأ في الصفحة نحفظه، عشان لو طلعت الشاشة فاضية في شاشة أبو نواف (بس) يوصلنا السبب • برمجة أبو نواف */(function(){var E=window.__lnErr=[],sent={};function add(m){try{E.push(String(m).slice(0,300));if(E.length>20)E.shift()}catch(x){}}addEventListener('error',function(e){add((e.message||e)+' @'+String(e.filename||'').split('/').pop()+':'+(e.lineno||0)+':'+(e.colno||0))});window.lnBlankErr=function(e){add('retry: '+(e&&e.stack||e))};window.lnBlankDiag=function(why){try{if(sent[why])return;sent[why]=1;var d=window.Android&&Android.deviceId?Android.deviceId():'';if(['VETW5XPWJZ','624VRCV7DR'].indexOf(d)<0)return;var ov=[].map.call(document.querySelectorAll('.ov.show'),function(o){var r=o.getBoundingClientRect();return o.id+' '+Math.round(r.width)+'x'+Math.round(r.height)}).join(',');var t='الشاشة فاضية: '+why+'\n'+navigator.userAgent+'\n'+location.href+'\ntheme '+localStorage.getItem('L_theme')+'\nov '+ov+'\nopenSet '+typeof window.openSet+'\n'+E.join('\n');fetch('https://tatbeeqati-app.pages.dev/api/diag',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({dev:d,part:'blank',text:t})}).catch(function(){})}catch(x){}}})()</script>
 <style>html.lite *,html.lite *:before,html.lite *:after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}</style>
 <meta charset="utf-8">
 <script src="gps.js"></script>
@@ -1630,8 +1631,13 @@ $('tripBtn').onclick=()=>{T={km:0,sec:0,start:Date.now()};st.set('trip',T);showD
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>$(b.dataset.close).classList.remove('show'));
 /* لو واجهتك صفحة لحالها (مثل لانشر الجبل) وسكّرت قائمة الواجهات بدون ما تختار، نرجّعك لها بدل الشاشة الزرقا */
 /* نرجع للواجهة بس بعد ما تقفل الإعدادات أو قائمة الواجهات (مو قبل ما تفتح)، عشان زر «لانشراتي» يدخلك فعلًا */
-let ovSeen=false;function backToPage(){const t=THEMES[S.theme];if(!(t&&t.page&&(location.hash==='#pick'||location.hash==='#set'||location.hash==='#reply')))return;if(document.querySelector('.ov.show,#askOv.show,.askOv.show')){ovSeen=true;return}if(ovSeen)location.replace(t.page)}
-setTimeout(()=>setInterval(backToPage,400),1500);
+/* ما تبقى الشاشة فاضية أبد: لو الإعدادات أو قائمة الواجهات ما ظهرت، نفتحها مرة ثانية، وإذا ما ظهرت بعد كذا نرجعك لواجهتك (بدل الشاشة السودا) */
+let ovSeen=false,ovMiss=0;window.__lnWd=1;
+function ovUp(){return [].some.call(document.querySelectorAll('.ov.show,#askOv.show,.askOv.show'),o=>{const r=o.getBoundingClientRect();return r.width>40&&r.height>40})}
+function backToPage(){const t=THEMES[S.theme];if(!(t&&t.page&&(location.hash==='#pick'||location.hash==='#set'||location.hash==='#reply')))return;if(ovUp()){ovSeen=true;ovMiss=0;return}if(ovSeen){location.replace(t.page);return}
+  ovMiss++;if(ovMiss===6){try{window.lnBlankDiag&&lnBlankDiag('ما طلعت بعد ثانيتين')}catch(e){}try{location.hash==='#pick'?openThemes():location.hash==='#reply'?openAsk():openSet()}catch(e){try{window.lnBlankErr&&lnBlankErr(e)}catch(x){}}}
+  if(ovMiss>=15){try{window.lnBlankDiag&&lnBlankDiag('رجّعناه للواجهة')}catch(e){}location.replace(t.page)}}
+setInterval(backToPage,400);
 window.appBack=()=>{const o=document.querySelectorAll('.ov.show');if(o.length){o[o.length-1].classList.remove('show');return true}return false};
 
 /* تنبيه السرعة */
@@ -1712,6 +1718,7 @@ setTimeout(licGuard,800);
 if(!S.theme){S.theme='darbi';st.set('theme','darbi');setTimeout(openThemes,400)}
 </script>
 <style>[data-topbar]{display:none!important}</style>
+<script>/* احتياط: لو صار خطأ قبل ما تشتغل الحماية اللي فوق، نرجعك لواجهتك بعد 8 ثواني بدل الشاشة الفاضية */setTimeout(function(){try{if(window.__lnWd||['#pick','#set','#reply'].indexOf(location.hash)<0)return;if([].some.call(document.querySelectorAll('.ov.show'),function(o){var r=o.getBoundingClientRect();return r.width>40&&r.height>40}))return;var k=JSON.parse(localStorage.getItem('L_theme')||'""'),t=null;try{t=THEMES[k]}catch(e){}if(t&&t.page){try{window.lnBlankDiag&&lnBlankDiag('الصفحة طاحت قبل الحماية')}catch(e){}location.replace(t.page)}}catch(e){}},8000)</script>
 <script src="ln-dock.js"></script>
 <script src="ls.js"></script>
 <script src="notes.js"></script>
