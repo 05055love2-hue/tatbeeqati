@@ -495,7 +495,7 @@ PAGES.diff=()=>{if(!dfA){dfA=DP($('dfA'),'g',now0(),diffRun);dfB=DP($('dfB'),'g'
 function diffRun(){const a=dfA.get(),b=dfB.get();if(!a||!b)return;const n=Math.abs(dd(a,b)),A=a<b?a:b,B=a<b?b:a;$('dfBig').textContent=n.toLocaleString('en')+' يوم';$('dfYmd').textContent=ymdTxt(ymd(A,B));
   let wk=0;for(let t=+A;t<+B;t+=DAY){const w=new Date(t).getUTCDay();if(w!==5&&w!==6)wk++}
   $('dfKv').innerHTML=[['بالأسابيع',Math.floor(n/7)+' أسبوع'+(n%7?' و'+nDays(n%7):'')],['بالهجري',ymdTxt(ymdH(A,B))],['أيام الدوام (بدون الجمعة والسبت)',wk.toLocaleString('en')+' يوم'],['بالساعات',(n*24).toLocaleString('en')+' ساعة'],
-    ['بالشهور',(()=>{const o=ymd(A,B),m=o.y*12+o.m;return m+' شهر'+(o.d?' و'+nDays(o.d):'')})()],['مع حساب أول يوم وآخر يوم',(n+1).toLocaleString('en')+' يوم'],
+    ['بالشهور',(()=>{const o=ymd(A,B),m=o.y*12+o.m;return (m?plural(m,'شهر','شهرين','أشهر','شهر'):'0 شهر')+(o.d?' و'+nDays(o.d):'')})()],['مع حساب أول يوم وآخر يوم',(n+1).toLocaleString('en')+' يوم'],
     ['بالدقائق',(n*1440).toLocaleString('en')+' دقيقة'],['من '+wd(A)+' إلى '+wd(B),fGs(A)+' ← '+fGs(B)]].map(([x,v])=>'<div><small>'+x+'</small><b>'+esc(v)+'</b></div>').join('')}
 PAGES.add=()=>{if(!adDP){adDP=DP($('adA'),'g',now0(),addRun);$('adN').oninput=addRun;$('adU').onchange=addRun;document.querySelectorAll('[data-ad]').forEach(b=>b.onclick=()=>{adSign=+b.dataset.ad;document.querySelectorAll('[data-ad]').forEach(x=>x.classList.toggle('on',x===b));addRun()})}addRun()};
 function addRun(){const a=adDP.get(),n=(+$('adN').value||0)*adSign,u=$('adU').value;if(!a)return;let r;
