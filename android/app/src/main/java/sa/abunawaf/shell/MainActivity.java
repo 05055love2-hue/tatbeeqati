@@ -71,6 +71,7 @@ public class MainActivity extends Activity {
     private boolean fullscreen = false;
     private String sharedText = "";
     private long pendingInstallId = -1;
+    private long lastDlId = -1; // آخر تحميل تطبيق، عشان عداد النسبة
     private BroadcastReceiver dlReceiver;
     private WebChromeClient chrome;
     private Compat compat;
@@ -839,10 +840,46 @@ public class MainActivity extends Activity {
                 r.setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE);
                 r.setDestinationUri(Uri.fromFile(f));
                 pendingInstallId = ((DownloadManager) getSystemService(DOWNLOAD_SERVICE)).enqueue(r);
+                lastDlId = pendingInstallId;
                 return true;
             } catch (Exception e) {
                 return false;
             }
+        }
+
+        /** عداد التحميل: كم تحمّل من آخر تطبيق (النسبة والحجم والحالة) */
+        @JavascriptInterface
+        public String dlProgress() {
+            JSONObject o = new JSONObject();
+            try {
+                o.put("s", "none");
+                if (lastDlId == -1) return o.toString();
+                DownloadManager dm = (DownloadManager) getSystemService(DOWNLOAD_SERVICE);
+                android.database.Cursor c = dm.query(new DownloadManager.Query().setFilterById(lastDlId));
+                if (c != null) {
+                    if (c.moveToFirst()) {
+                        long done = c.getLong(c.getColumnIndexOrThrow(DownloadManager.COLUMN_BYTES_DOWNLOADED_SO_FAR));
+                        long total = c.getLong(c.getColumnIndexOrThrow(DownloadManager.COLUMN_TOTAL_SIZE_BYTES));
+                        int st = c.getInt(c.getColumnIndexOrThrow(DownloadManager.COLUMN_STATUS));
+                        o.put("d", done); o.put("t", total);
+                        o.put("p", total > 0 ? (int) (done * 100 / total) : -1);
+                        o.put("s", st == DownloadManager.STATUS_SUCCESSFUL ? "ok" : st == DownloadManager.STATUS_FAILED ? "fail"
+                            : st == DownloadManager.STATUS_PAUSED ? "wait" : st == DownloadManager.STATUS_PENDING ? "wait" : "run");
+                    }
+                    c.close();
+                }
+            } catch (Exception ignored) {}
+            return o.toString();
+        }
+
+        /** إلغاء التحميل الجاري */
+        @JavascriptInterface
+        public void dlCancel() {
+            try {
+                if (lastDlId != -1) ((DownloadManager) getSystemService(DOWNLOAD_SERVICE)).remove(lastDlId);
+                if (pendingInstallId == lastDlId) pendingInstallId = -1;
+                lastDlId = -1;
+            } catch (Exception ignored) {}
         }
 
         @JavascriptInterface
