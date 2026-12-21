@@ -1,5 +1,6 @@
 import { day as today10, cc } from '../../lib/db.js';
 import { markActivated, isRevoked } from '../../lib/codes.js';
+import { noteActivate } from '../../lib/onescreen.js';
 import { json, CORS, cleanCode, cleanDev, dayToDate, today, licSecrets, checkCode } from '../../lib/lic.js';
 export const onRequestOptions = () => new Response(null, { headers: CORS });
 export async function onRequestPost({ request, env }) {
@@ -13,6 +14,8 @@ export async function onRequestPost({ request, env }) {
   if (await isRevoked(env, code)) return json({ ok: false, msg: 'هذا الكود موقوف، تواصل مع أبو نواف' });
   if (day < today()) return json({ ok: false, msg: 'الكود منتهي من ' + dayToDate(day) });
   await markActivated(env, code, dev, dayToDate(day), cc(request));
+  // نسجّل النسخة اللي فعّلت (كود واحد = شاشة وحدة). لو صار خطأ، التفعيل يمشي عادي
+  try { await noteActivate(env, code, dev, b.inst, b.model, cc(request)) } catch (e) {}
   // نسجّل الشاشة مشتركة في العدّاد على طول (لو صار خطأ، التفعيل يمشي عادي)
   try {
     const d10 = String(b.dev || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 32);

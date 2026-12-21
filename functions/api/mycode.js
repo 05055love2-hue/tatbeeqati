@@ -5,6 +5,7 @@ import { over } from '../../lib/guard.js';
 import { codesReady } from '../../lib/codes.js';
 import { json, CORS, cleanDev, today, dayToDate, licSecrets, checkCode } from '../../lib/lic.js';
 import { makeTicket } from '../../lib/rmz.js';
+import { mayPull } from '../../lib/onescreen.js';
 import { onRequestPost as rmzConfirm } from './rmz-confirm.js';
 export const onRequestOptions = () => new Response(null, { headers: CORS });
 const fmt = c => c.replace(/(.{4})(.{4})(.{4})/, '$1-$2-$3');
@@ -24,7 +25,11 @@ export async function onRequestPost(ctx) {
     const rows = (await env.DB.prepare('SELECT code FROM codes WHERE dev=? AND COALESCE(revoked,0)=0').bind(dev).all()).results || [];
     let best = null;
     for (const r of rows) { const ck = await checkCode(env, dev, r.code, false); if (ck.ok && ck.day >= today() && (!best || ck.day > best.day)) best = { code: r.code, day: ck.day } }
-    if (best) return json({ ok: true, code: fmt(best.code), exp: dayToDate(best.day) });
+    if (best) {
+      // كود واحد = شاشة وحدة: ما نعطي الكود لنسخة ثانية والأصلية شغّالة
+      if (!(await mayPull(env, best.code, b.inst))) return json({ ok: true, code: null, taken: true });
+      return json({ ok: true, code: fmt(best.code), exp: dayToDate(best.day) });
+    }
     // 2) دفع بمدى (رمز) وما طلع له كود: نسأل رمز عن طلباته اللي ما خلصت (آخر 3 أيام)
     try {
       await env.DB.prepare('CREATE TABLE IF NOT EXISTS rmz_pend(ck TEXT PRIMARY KEY, dev TEXT, ref TEXT, day INTEGER, t INTEGER, done INTEGER DEFAULT 0)').run();

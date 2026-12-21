@@ -157,6 +157,16 @@ public class Lw extends BroadcastReceiver {
                         seen += key + ",";
                         if (!first) notify(c, 800 + Math.abs(x.optString("id").hashCode() % 90), "📦 مخزون الأكواد قرب يخلص", x.optString("name") + " · باقي " + x.optInt("avail"));
                     }
+                    // 🚨 كود انفعّل على أكثر من شاشة (مرة وحدة لكل كود، وينبّه مرة ثانية لو زادت الشاشات)
+                    JSONArray sh = d.optJSONArray("shared");
+                    if (sh != null) for (int k = 0; k < sh.length(); k++) {
+                        JSONObject x = sh.getJSONObject(k);
+                        String key = "s" + x.optString("code") + "x" + x.optInt("n");
+                        if (seen.contains("," + key + ",")) continue;
+                        seen += key + ",";
+                        if (!first) notify(c, 600 + Math.abs(x.optString("code").hashCode() % 90), "🚨 كود انفعّل على أكثر من شاشة",
+                                "الشاشة " + x.optString("dev") + " · " + x.optInt("n") + " شاشات بنفس الكود");
+                    }
                     if (seen.length() > 4000) seen = "," + seen.substring(seen.length() - 2000);
                     s.edit().putString("alSeen", seen).apply();
                 }

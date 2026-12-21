@@ -2,7 +2,8 @@
 import { out, opts, day, cc, clip, body } from '../../lib/db.js';
 import { adminGate } from '../../lib/guard.js';
 import { isRevoked, checkSub } from '../../lib/codes.js';
-import { cleanCode } from '../../lib/lic.js';
+import { cleanCode, cleanDev } from '../../lib/lic.js';
+import { notePing } from '../../lib/onescreen.js';
 export const onRequestOptions = opts;
 const safe = f => async c => { try { return await f(c) } catch (e) { return out({ ok: false, error: 'db', msg: String(e && e.message || e).slice(0, 200) }, 500) } };
 const OWNER = ['VETW5XPWJZ', '624VRCV7DR']; // شاشة أبو نواف ما تنحسب
@@ -23,12 +24,16 @@ export async function onRequestPost({ request, env }) {
   // نتأكد من الكود نفسه (مو بس إنه موقوف): لازم يكون صحيح لهذي الشاشة وما خلص، ولو دفعته كانت معلّقة نسأل باي بال وش صار فيها
   let revoked = false, exp = null;
   if (b.code || b.sub) { const c = await checkSub(env, b.dev, b.code); revoked = c.bad; exp = c.exp; }
+  // كود واحد = شاشة وحدة: لو الكود شغّال على نسخة ثانية (شاشة بنفس الرقم) نقفل هذي
+  let taken = false;
+  if (!revoked && b.code && b.inst) { try { taken = (await notePing(env, cleanCode(b.code), cleanDev(b.dev), b.inst, b.model, cc(request))).taken } catch (e) {} }
+  if (taken) revoked = true;
   const sub = b.sub && !revoked ? 1 : 0;
   await env.DB.prepare('INSERT INTO installs(dev,app,first,last,ver,sub,cc,th) VALUES(?,?,?,?,?,?,?,?) ON CONFLICT(dev) DO UPDATE SET last=excluded.last, ver=excluded.ver, sub=excluded.sub, th=COALESCE(excluded.th,th)')
     .bind(dev, 'lanshrati', d, d, ver, sub, cc(request), th).run();
   // نرجّع أول يوم ظهرت فيه الشاشة، عشان التجربة المجانية ما ترجع لو حذف التطبيق ونزّله من جديد
   const r = await env.DB.prepare('SELECT first FROM installs WHERE dev=?').bind(dev).first();
-  return out({ ok: true, first: r ? r.first : d, revoked, exp, now: Date.now() }); /* وقت الموقع: يحمي التجربة لو تغيّر تاريخ الشاشة */
+  return out({ ok: true, first: r ? r.first : d, revoked, taken, exp, now: Date.now() }); /* وقت الموقع: يحمي التجربة لو تغيّر تاريخ الشاشة */
 }
 // الأرقام (لك بس، بكلمة السر)
 export const onRequestGet = safe(async ({ request, env }) => {

@@ -78,7 +78,7 @@
 <div id="app" style="display:none">
   <header><div><b id="ttl">الملخص</b><small id="upd"></small></div><div style="display:flex;gap:8px"><button class="ib" id="ref">↻</button><button class="ib" id="gear">⚙️</button></div></header>
 
-  <div class="pg on" id="p-sum"><div id="sum" class="spin">لحظة…</div></div>
+  <div class="pg on" id="p-sum"><div id="shrBan"></div><div id="sum" class="spin">لحظة…</div></div>
 
   <div class="pg" id="p-subs"><div id="subs" class="spin">لحظة…</div></div>
 
@@ -114,6 +114,7 @@
     <button class="tile mt" data-go="rep" data-t="التقارير"><b>📊</b><span>التقارير والأرباح</span></button>
     <button class="tile mt" data-go="cpn" data-t="الكوبونات"><b>🎟️</b><span>الكوبونات</span></button>
     <button class="tile mt" data-go="stf" data-t="الموظفين"><b>🧑‍💼</b><span>الموظفين والصلاحيات</span></button>
+    <button class="tile mt" data-go="shr" data-t="كود على أكثر من شاشة" style="position:relative"><b>🚨</b><span>كود على أكثر من شاشة</span><em id="bShr" style="display:none;position:absolute;top:8px;left:10px;background:#ff3b30;color:#fff;border-radius:10px;padding:0 7px;font-style:normal;font-size:12px;font-weight:800"></em></button>
   </div></div>
   <div class="pg" id="p-prod"><div id="prod" class="spin">لحظة…</div></div>
   <div class="pg" id="p-ord">
@@ -125,6 +126,7 @@
   <div class="pg" id="p-stf"><div id="stf" class="spin">لحظة…</div></div>
   <div class="pg" id="p-alr"><div id="alr" class="spin">لحظة…</div></div>
   <div class="pg" id="p-sub2"><div id="sub2" class="spin">لحظة…</div></div>
+  <div class="pg" id="p-shr"><div id="shr" class="spin">لحظة…</div></div>
   <div class="pg" id="p-cust">
     <div class="card"><input id="cq" placeholder="ابحث بالجوال أو الاسم أو رقم الطلب أو رقم الشاشة"></div>
     <div id="cust" class="spin">لحظة…</div>
@@ -705,6 +707,40 @@ function applyTheme(){const t=LS.get('theme')||'auto',dark=t==='dark'||(t==='aut
 document.querySelectorAll('#thm [data-th]').forEach(b=>b.onclick=()=>{LS.set('theme',b.dataset.th);applyTheme()});
 try{matchMedia('(prefers-color-scheme: light)').addEventListener('change',applyTheme)}catch(x){}
 applyTheme();
+// ===== 🚨 كود واحد = شاشة وحدة: الأكواد اللي انفعّلت على أكثر من شاشة =====
+// قسم لحاله: يقرأ /api/shared، ويطلع تنبيه في الملخص ورقم على «المزيد». ما يغيّر أي كود لحاله
+let SHR=null;
+const shrWhen=t=>t?D(t)+' ('+ago(t)+')':'';
+function loadShared(){if(ROLE!=='owner')return Promise.resolve();
+  return api('/api/shared',auth()).then(d=>{if(!d||!d.ok){const bx=$('shr');if(bx&&!SHR&&$('p-shr').classList.contains('on'))bx.innerHTML='<div class="card muted" style="text-align:center">'+(d&&d.error==='net'?'ما قدرت أوصل للموقع، تأكد من الإنترنت':'هذي الصفحة تشتغل أول ما ينزل تحديث الموقع')+'</div>';return}SHR=d;
+    const n=d.count||0,b=$('bShr');if(b){b.textContent=n;b.style.display=n?'block':'none'}
+    const ban=$('shrBan');if(ban)ban.innerHTML=n?card('#ff3b30','<div class="row"><b>🚨 '+(n===1?'كود واحد انفعّل':n+' أكواد انفعّلت')+' على أكثر من شاشة</b><button class="sm" style="background:#ff3b30" id="shrGo">شوفها</button></div><div class="muted">ممكن أحد شارك كوده مع غيره</div>'):'';
+    const g=$('shrGo');if(g)g.onclick=()=>{go('shr','كود على أكثر من شاشة');drawShared()};
+    if($('p-shr').classList.contains('on'))drawShared()})}
+function drawShared(){const box=$('shr'),d=SHR;if(!box)return;if(!d){box.innerHTML='<div class="card muted" style="text-align:center">لحظة…</div>';loadShared();return}
+  const on=d.mode==='on';
+  let h='<div class="card"><div class="row"><b>'+(on?'🔒 القفل شغّال':'👀 مراقبة بس')+'</b><button class="sm" id="shrMode" style="background:'+(on?'#2a3450':'#0a84ff')+'">'+(on?'وقّف القفل':'شغّل القفل')+'</button></div>'
+    +'<div class="muted" style="margin-top:6px">'+(on?'الكود يشتغل على آخر شاشة فعّلته بس، وأي شاشة ثانية بنفس الكود تنقفل أول ما تتصل بالنت.':'نسجّل وننبّهك بس، وما نقفل أي شاشة.')+'</div>'
+    +'<div class="muted">الكود أصلًا ما يشتغل إلا على رقم شاشته. هذا يكشف الشاشات اللي لها نفس الرقم'+(d.since?' · بدأ التسجيل '+D(d.since):' · التسجيل يبدأ أول ما يوصل التحديث للمشتركين')+'</div></div>';
+  const L=d.list||[];
+  h+=L.length?'<div class="h3">🚨 أكواد مشكوك فيها ('+L.length+')</div>'+L.map(x=>{const c=x.revoked?'#97a3bd':'#ff3b30';
+    return card(c,'<div class="row"><b dir="ltr" style="letter-spacing:1px">'+fmt(x.code)+'</b><span style="color:'+c+'">'+(x.revoked?'⛔ موقوف':'📺 '+x.copies.length+' شاشات')+'</span></div>'
+      +'<div>📺 رقم الشاشة <span dir="ltr">'+e(x.dev)+'</span>'+(x.payer?' · 👤 '+e(x.payer):'')+(x.exp?' · ينتهي '+e(x.exp):'')+'</div>'
+      +'<div style="color:#ff6b6b">⚠️ '+x.why.map(e).join(' · ')+'</div>'
+      +x.copies.map((c,i)=>'<div class="muted" style="margin-top:4px">'+(c.owner?'✅ الشغّالة الحين':'⛔ شاشة ثانية')+' · '+(c.model?'نوعها '+e(c.model)+' · ':'')+(F(c.cc)?F(c.cc)+' · ':'')+'أول مرة '+shrWhen(c.first)+' · آخر مرة '+shrWhen(Math.max(c.last,c.other_t||0))+(c.acts?' · فعّلت '+c.acts+' مرة':'')+'</div>').join('')
+      +(x.revoked?'':'<div style="margin-top:8px"><button class="sm" data-shrv="'+e(x.code)+'">⛔ وقّف الكود</button></div>'))}).join('')
+    :'<div class="card muted" style="text-align:center">✅ ما فيه أي كود انفعّل على أكثر من شاشة</div>';
+  box.innerHTML=h;
+  $('shrMode').onclick=()=>{const m=on?'watch':'on';
+    if(!confirm(on?'توقف القفل؟ كل الشاشات بنفس الكود ترجع تشتغل':'تشغّل القفل؟ الكود يشتغل على آخر شاشة فعّلته بس، والشاشات الثانية بنفس الكود تنقفل'))return;
+    post('/api/shared',{mode:m}).then(j=>{if(!j.ok)return alert(j.msg||'ما زبط، جرّب مرة ثانية');SHR.mode=m;drawShared()})};
+  box.querySelectorAll('[data-shrv]').forEach(b=>b.onclick=()=>{if(!confirm('توقف هذا الكود؟ كل الشاشات اللي عليه تتقفل أول ما تتصل بالنت'))return;
+    b.disabled=true;post('/api/codes',{code:b.dataset.shrv,revoke:1}).then(j=>{if(!j.ok){b.disabled=false;return alert('ما زبط، جرّب مرة ثانية')}loadShared().then(drawShared)})});
+}
+document.querySelectorAll('[data-go="shr"]').forEach(b=>b.addEventListener('click',()=>guard('shr','shr',drawShared)()));
+// يتحدّث مع باقي الأقسام
+{const _la=loadAll;loadAll=function(){const r=_la.apply(this,arguments);loadShared().catch(()=>{});return r}}
+$('ref').addEventListener('click',()=>loadShared().catch(()=>{}));
 if(PASS&&ROLE==='owner'&&LW&&!LW.getPass())LW.setPass(PASS);
 show(!!PASS);
 </script>

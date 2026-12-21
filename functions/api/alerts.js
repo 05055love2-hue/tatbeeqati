@@ -8,6 +8,7 @@ import { syncOrders, orderNo } from '../../lib/orders.js';
 import { catalogReady, listProducts } from '../../lib/catalog.js';
 import { subOf } from '../../lib/subs.js';
 import { waReady, waSend } from '../../lib/wa.js';
+import { sharedList } from '../../lib/onescreen.js';
 export const onRequestOptions = opts;
 const safe = f => async c => { try { return await f(c) } catch (e) { return out({ ok: false, error: 'db', msg: String(e && e.message || e).slice(0, 200) }, 500) } };
 const ready = db => db.prepare('CREATE TABLE IF NOT EXISTS notify_log(order_id INTEGER, kind TEXT, t INTEGER, channel TEXT, PRIMARY KEY(order_id, kind))').run();
@@ -43,7 +44,10 @@ export const onRequestGet = safe(async ({ request, env }) => {
   const low = (await listProducts(db, true)).filter(p => p.low && p.active).map(p => ({ id: p.id, name: p.name, avail: p.avail }));
   const notAct = rows.filter(o => o.product_id === 'lanshrati-year' && o.status === 'delivered' && (o.method === 'paypal' || o.method === 'rmz') && !o.act_t).map(pick);
   const wa = waReady(env);
-  return out({ ok: true, whatsapp_api: wa, reminders, fresh, nostock, low, notActivated: notAct, count: reminders.length + fresh.length + nostock.length + low.length });
+  // 🚨 كود انفعّل على أكثر من شاشة (للمدير بس، وما يدخل في العدّاد)
+  let shared = [];
+  if (env.__role === 'owner') { try { shared = (await sharedList(env)).list.map(x => ({ code: x.code, dev: x.dev, n: x.copies.length, why: x.why, last: x.last })) } catch (e) {} }
+  return out({ ok: true, whatsapp_api: wa, reminders, fresh, nostock, low, notActivated: notAct, shared, count: reminders.length + fresh.length + nostock.length + low.length });
 });
 // تعليم إنه انرسل (بعد ما تضغط واتساب أو إيميل)
 export const onRequestPost = safe(async ({ request, env }) => {
