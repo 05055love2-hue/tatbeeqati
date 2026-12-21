@@ -57,7 +57,7 @@ jobs:
           sed -i 's/versionName "1.0.${runNo}"/versionName "1.0.${runNo}-test"/' app/build.gradle
           grep -n 'versionName' app/build.gradle
           set -o pipefail
-          gradle assembleLanshratiRelease bundleLanshratiRelease --no-daemon --stacktrace 2>&1 | tee ../build.log
+          gradle assembleLanshratiRelease assembleLawhatiRelease --no-daemon --stacktrace 2>&1 | tee ../build.log
 
       - name: تجهيز الملفات
         if: always()
@@ -71,7 +71,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: lanshrati-test
+          name: onescreen-test
           path: out/
 
       # نحط الملفات في فرع منفصل اسمه test-apk-lanshrati عشان نقدر ننزلها (ما يشغل أي بناء ولا ينشر للناس)
@@ -79,9 +79,9 @@ jobs:
         if: success()
         run: |
           cd out
-          git init -q -b test-apk-lanshrati
+          git init -q -b test-apk-onescreen
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
           git commit -q -m "ملفات تجربة لانشراتي من ${GITHUB_SHA::7}"
-          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" test-apk-lanshrati
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" test-apk-onescreen
