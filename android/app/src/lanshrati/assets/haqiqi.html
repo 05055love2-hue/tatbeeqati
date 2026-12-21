@@ -127,6 +127,10 @@ html.lite #pApps{background:rgba(6,5,16,.85)}
 .car{position:relative;height:96px;border-radius:15px;overflow:hidden;background-size:cover;background-position:70% center;border:2px solid transparent;display:flex;align-items:flex-end;padding:6px 9px;font-size:13px;font-weight:700;text-shadow:0 1px 6px rgba(0,0,0,.8)}
 .car:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(0,0,0,.65))}
 .car span{position:relative;z-index:1}
+.car.add{flex-direction:column;align-items:center;justify-content:center;gap:4px;background:rgba(255,255,255,.08);border:2px dashed rgba(255,255,255,.35);text-shadow:none;cursor:pointer}
+.car.add:after{display:none}
+.car.add b{font-size:30px;line-height:1}
+.car .del{position:absolute;top:5px;left:5px;z-index:2;width:32px;height:32px;border-radius:16px;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:15px}
 .car[aria-pressed=true]{border-color:var(--a1);box-shadow:0 0 0 2px var(--ag)}
 .toast{position:absolute;left:50%;bottom:120px;transform:translateX(-50%) translateY(20px);background:rgba(20,14,40,.92);color:#fff;padding:10px 18px;border-radius:14px;font-size:14px;opacity:0;transition:.3s;pointer-events:none;z-index:90;direction:rtl}
 .toast.on{opacity:1;transform:translateX(-50%)}
@@ -197,9 +201,10 @@ html.lite #pApps{background:rgba(6,5,16,.85)}
 <!-- اختر سيارتك -->
 <div class="sheet" id="setS" hidden>
   <div class="box" style="width:700px">
-    <div style="display:flex;justify-content:space-between;align-items:center"><h3>اختر سيارتك</h3><button class="x" id="setX" aria-label="إغلاق">✕</button></div>
+    <div style="display:flex;justify-content:space-between;align-items:center"><h3>اختر سيارتك أو صورتك</h3><button class="x" id="setX" aria-label="إغلاق">✕</button></div>
     <div class="row" id="oCar" style="grid-template-columns:repeat(4,1fr)"></div>
-    <div class="sec">تغيير السيارة</div><div class="row" id="oAuto" style="grid-template-columns:1fr 1fr"></div>
+    <input type="file" id="picIn" accept="image/*" multiple hidden>
+    <div class="sec">تغيير الخلفية</div><div class="row" id="oAuto" style="grid-template-columns:1fr 1fr"></div>
     <div class="sec">يوتيوب والواجهة</div><div class="row" style="grid-template-columns:1fr 1fr"><button class="chip" id="ytPickB">اختر نسخة اليوتيوب</button><button class="chip" id="edB">✏️ عدّل أماكن الأشياء</button></div>
     <div class="t2" id="about" style="font-size:11px;text-align:center"></div>
   </div>
@@ -218,7 +223,7 @@ html.lite #pApps{background:rgba(6,5,16,.85)}
 <script>
 const APP=typeof Android!=='undefined';
 const $=id=>document.getElementById(id);
-const sto={get(k,d){try{const v=localStorage.getItem('HQ_'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('HQ_'+k,JSON.stringify(v))}catch(e){}}};
+const sto={get(k,d){try{const v=localStorage.getItem('HQ_'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('HQ_'+k,JSON.stringify(v));return true}catch(e){return false}}};
 let tt;const say=m=>{const t=$('toast');t.textContent=window.T?T(m):m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2400)};
 window.toast=say;
 function openUrl(u){if(APP){try{if(Android.openIntent(u))return true}catch(e){}return false}window.open(u,'_blank');return true}
@@ -243,30 +248,47 @@ const CARS=[
  ['sonata','هيونداي سوناتا','#7cc4ff','#b48cff','rgba(124,196,255,.42)','rgba(12,14,36,.8)'],
  ['accord','هوندا أكورد','#ffb38a','#ff8aa0','rgba(255,179,138,.45)','rgba(32,20,30,.8)']
 ];
+/* صورك من عندك: تنضاف بعد السيارات وتنحفظ في الشاشة نفسها (لين 6 صور) */
+let PICS=sto.get('pics',[]);if(!Array.isArray(PICS))PICS=[];
+const PDEF=['#ffd08a','#ff9a6a','rgba(255,208,138,.45)','rgba(20,18,30,.8)'];
+const ALL=()=>CARS.concat(PICS.map((u,i)=>['u'+i,'صورتك '+(i+1)].concat(PDEF,[u])));
+const bgOf=c=>c[6]||('hq/'+c[0]+'.jpg');
+const nameOf=c=>c[6]?(EN?'Your photo '+c[1].split(' ')[1]:c[1]):tx(c[1]);
 let S={car:sto.get('car',0),auto:sto.get('auto',false),tab:sto.get('tab',0),yt:sto.get('ytv','')};
-if(!(S.car>=0&&S.car<CARS.length))S.car=0;
-let front=1,shown=-1;
-function effCar(){if(!S.auto)return S.car;const d=new Date();return Math.floor((d-new Date(d.getFullYear(),0,1))/864e5)%CARS.length}
+if(!(S.car>=0&&S.car<ALL().length))S.car=0;
+let front=1,shown='';
+function effCar(){const n=ALL().length;if(!S.auto)return Math.min(S.car,n-1);const d=new Date();return Math.floor((d-new Date(d.getFullYear(),0,1))/864e5)%n}
 function paint(){
-  const i=effCar(),c=CARS[i],r=document.documentElement.style;
+  const L=ALL(),i=effCar(),c=L[i],r=document.documentElement.style,src=bgOf(c);
   r.setProperty('--a1',c[2]);r.setProperty('--a2',c[3]);r.setProperty('--ag',c[4]);r.setProperty('--lite',c[5]);
-  if(i!==shown){const url='url("hq/'+c[0]+'.jpg")';
-    if(shown<0){$('bg1').style.backgroundImage=url}
+  if(src!==shown){const url='url("'+src+'")';
+    if(!shown){$('bg1').style.backgroundImage=url}
     else{const nb=$(front===1?'bg2':'bg1'),ob=$(front===1?'bg1':'bg2');nb.style.backgroundImage=url;nb.style.opacity=1;ob.style.opacity=0;front=front===1?2:1}
-    shown=i}
+    shown=src}
   opts()}
 function chip(on,label,sw){return `<button class="chip" aria-pressed="${on}"><span class="sw" style="background:${sw}"></span>${tx(label)}</button>`}
-function opts(){
-  $('oCar').innerHTML=CARS.map((c,i)=>`<button class="car" aria-pressed="${!S.auto&&S.car===i}" style="background-image:url(hq/${c[0]}.jpg)"><span>${tx(c[1])}</span></button>`).join('');
-  $('oAuto').innerHTML=chip(!S.auto,'ثابتة على السيارة اللي أختارها',`linear-gradient(150deg,${CARS[S.car][2]},${CARS[S.car][3]})`)+chip(S.auto,'تتغير كل يوم لحالها','conic-gradient('+CARS.map(c=>c[2]).join(',')+','+CARS[0][2]+')')}
-$('oCar').addEventListener('click',e=>{const b=e.target.closest('.car');if(!b)return;S.car=[...b.parentNode.children].indexOf(b);S.auto=false;sto.set('car',S.car);sto.set('auto',false);paint();say(EN?'Car: '+T(CARS[S.car][1]):'صارت السيارة '+CARS[S.car][1])});
-$('oAuto').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;S.auto=[...b.parentNode.children].indexOf(b)===1;sto.set('auto',S.auto);paint();say(S.auto?'السيارة تتغير كل يوم لحالها':'السيارة ثابتة')});
+function opts(){const L=ALL();
+  $('oCar').innerHTML=L.map((c,i)=>`<button class="car" data-i="${i}" aria-pressed="${!S.auto&&S.car===i}" style="background-image:url('${bgOf(c)}')"><span>${nameOf(c)}</span>${c[6]?`<i class="del" data-d="${i-CARS.length}" role="button" aria-label="${tx('احذف الصورة')}">✕</i>`:''}</button>`).join('')
+    +(PICS.length<6?`<label class="car add" for="picIn"><b>＋</b><span>${tx('أضف صورة من عندك')}</span></label>`:'');
+  const cur=L[Math.min(S.car,L.length-1)];
+  $('oAuto').innerHTML=chip(!S.auto,'ثابتة على الصورة اللي أختارها',`linear-gradient(150deg,${cur[2]},${cur[3]})`)+chip(S.auto,'تتغير كل يوم لحالها','conic-gradient('+CARS.map(c=>c[2]).join(',')+','+CARS[0][2]+')')}
+function pickSay(){const c=ALL()[S.car];say(c[6]?(EN?'Your photo is set':'صارت الخلفية صورتك'):(EN?'Car: '+T(c[1]):'صارت السيارة '+c[1]))}
+$('oCar').addEventListener('click',e=>{const d=e.target.closest('.del');
+  if(d){e.preventDefault();const k=+d.dataset.d;PICS.splice(k,1);sto.set('pics',PICS);if(S.car>=CARS.length+k)S.car=Math.max(0,S.car-1);if(S.car>=ALL().length)S.car=0;sto.set('car',S.car);paint();say('انحذفت الصورة');return}
+  const b=e.target.closest('.car[data-i]');if(!b)return;S.car=+b.dataset.i;S.auto=false;sto.set('car',S.car);sto.set('auto',false);paint();pickSay()});
+/* إضافة صورة: تتصغّر لمقاس الشاشة عشان ما تثقّل */
+$('picIn').addEventListener('change',async e=>{let added=0;
+  for(const f of [...e.target.files].slice(0,6)){if(PICS.length>=6){say('تقدر تحط 6 صور بس، احذف وحدة أول');break}
+    try{const u=await new Promise((ok,no)=>{const im=new Image(),o=URL.createObjectURL(f);im.onload=()=>{const k=Math.min(1,1280/im.width,800/im.height),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(o);ok(c.toDataURL('image/jpeg',.8))};im.onerror=no;im.src=o});
+      PICS.push(u);if(!sto.set('pics',PICS)){PICS.pop();say('الذاكرة امتلت، احذف صورة وجرّب');break}added++}catch(x){say('الصورة ما انفتحت')}}
+  e.target.value='';if(added){S.car=ALL().length-1;S.auto=false;sto.set('car',S.car);sto.set('auto',false);paint();say(added>1?(EN?added+' photos added':'انضافت '+added+' صور'):'انضافت صورتك وصارت الخلفية')}});
+$('oAuto').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;S.auto=[...b.parentNode.children].indexOf(b)===1;sto.set('auto',S.auto);paint();say(S.auto?'الخلفية تتغير كل يوم لحالها':'الخلفية ثابتة')});
 setInterval(()=>{if(S.auto)paint()},10*60e3);
 $('setX').onclick=()=>$('setS').hidden=true;
 $('setS').addEventListener('click',e=>{if(e.target.id==='setS')$('setS').hidden=true});
 $('edB').onclick=()=>{$('setS').hidden=true;if(window.LSED&&LSED.start)LSED.start();else location.hash='lsedit'};
-/* ضغطة طويلة على الخلفية = السيارة اللي بعدها */
-function nextCar(){S.auto=false;sto.set('auto',false);S.car=(effCar()+1)%CARS.length;sto.set('car',S.car);paint();say(EN?'Car: '+T(CARS[S.car][1]):'صارت السيارة '+CARS[S.car][1])}
+/* ضغطة طويلة على الخلفية = اللي بعدها */
+function nextCar(){S.auto=false;sto.set('auto',false);S.car=(effCar()+1)%ALL().length;sto.set('car',S.car);paint();pickSay()}
 
 /* ─── الساعة والتاريخ والترحيب ─── */
 const MN=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'],DN=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
