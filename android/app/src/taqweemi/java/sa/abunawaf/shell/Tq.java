@@ -183,6 +183,17 @@ public class Tq {
         BG.put("tq_ov_rem", R.drawable.tq_ov_rem);
         BG.put("tq_neon_rem", R.drawable.tq_neon_rem);
         BG.put("tq_ovneon_rem", R.drawable.tq_ovneon_rem);
+        BG.put("tq_bg_hol", R.drawable.tq_bg_hol);
+        BG.put("tq_ov_hol", R.drawable.tq_ov_hol);
+        BG.put("tq_neon_hol", R.drawable.tq_neon_hol);
+        BG.put("tq_ovneon_hol", R.drawable.tq_ovneon_hol);
+        BG.put("tq_s_gold", R.drawable.tq_s_gold); BG.put("tq_os_gold", R.drawable.tq_os_gold);
+        BG.put("tq_s_sunset", R.drawable.tq_s_sunset); BG.put("tq_os_sunset", R.drawable.tq_os_sunset);
+        BG.put("tq_s_desert", R.drawable.tq_s_desert); BG.put("tq_os_desert", R.drawable.tq_os_desert);
+        BG.put("tq_s_emerald", R.drawable.tq_s_emerald); BG.put("tq_os_emerald", R.drawable.tq_os_emerald);
+        BG.put("tq_s_rose", R.drawable.tq_s_rose); BG.put("tq_os_rose", R.drawable.tq_os_rose);
+        BG.put("tq_s_ocean", R.drawable.tq_s_ocean); BG.put("tq_os_ocean", R.drawable.tq_os_ocean);
+        BG.put("tq_s_purple", R.drawable.tq_s_purple); BG.put("tq_os_purple", R.drawable.tq_os_purple);
         BG.put("tq_glass", R.drawable.tq_glass);
         BG.put("tq_ov_glass", R.drawable.tq_ov_glass);
         BG.put("tq_light", R.drawable.tq_light);
@@ -198,6 +209,18 @@ public class Tq {
             {"sea2", "#8a6326", "#24170a", "#f5c25b", "#a3711c"},
             {"occ", "#6a3fa0", "#1a0f2e", "#c9a2ff", "#6a3fa0"},
             {"rem", "#a3561a", "#2a1608", "#ffb36b", "#c26a1e"},
+            {"hol", "#1f7a8c", "#0a2128", "#7ee0f0", "#1f7a8c"},
+    };
+
+    /** الألوان الجديدة (نفسها في الواجهة STY2): {الاسم، النص، الثانوي، الرقم، المميّز، فاتح؟} */
+    static final String[][] STY2 = {
+            {"gold", "#FF2A1A00", "#BF2A1A00", "#FF3A2400", "#FF5A3A00", "1"},
+            {"sunset", "#FFFFFFFF", "#D9FFFFFF", "#FFFFFFFF", "#FFFFE29A", "0"},
+            {"desert", "#FF3B2410", "#FF6B4A2B", "#FF5A2E0C", "#FF7A3E10", "1"},
+            {"emerald", "#FFFFFFFF", "#D9FFFFFF", "#FFFFFFFF", "#FFA7F3D0", "0"},
+            {"rose", "#FFFFFFFF", "#E6FFFFFF", "#FFFFFFFF", "#FFFFF3F8", "0"},
+            {"ocean", "#FFFFFFFF", "#D9FFFFFF", "#FFFFFFFF", "#FF9EE7FF", "0"},
+            {"purple", "#FFFFFFFF", "#D9FFFFFF", "#FFFFFFFF", "#FFE0C8FF", "0"},
     };
 
     static String[] kc(String k) {
@@ -219,6 +242,10 @@ public class Tq {
     /** الشكل: [الخلفية، النص، النص الثانوي، الرقم، المميّز، خلفية الصف] */
     static int[] look(JSONObject cfg, String k, boolean round) {
         String s = cfg.optString("style", "classic");
+        for (String[] x : STY2) if (x[0].equals(s)) {
+            Integer b2 = BG.get((round ? "tq_os_" : "tq_s_") + s);
+            return new int[]{b2 == null ? R.drawable.tq_bg : b2, col(x[1]), col(x[2]), col(x[3]), col(x[4]), "1".equals(x[5]) ? R.drawable.tq_row_d : R.drawable.tq_row};
+        }
         String[] c = kc(k);
         Integer bg;
         int tx = col("#FFFFFF"), sub = col("#CCFFFFFF"), num = col("#FFFFFF"), acc = "date".equals(k) ? col("#F5C25B") : col("#FFFFFF"), row = R.drawable.tq_row;
@@ -235,7 +262,7 @@ public class Tq {
     static void sz(RemoteViews v, int id, float sp) { v.setTextViewTextSize(id, android.util.TypedValue.COMPLEX_UNIT_SP, sp); }
 
     static final Object[][] COUNTS = {
-            {TqWSal.class, "sal"}, {TqWSea.class, "sea"}, {TqWSea2.class, "sea2"}, {TqWOcc.class, "occ"}, {TqWRem.class, "rem"},
+            {TqWSal.class, "sal"}, {TqWSea.class, "sea"}, {TqWSea2.class, "sea2"}, {TqWOcc.class, "occ"}, {TqWRem.class, "rem"}, {TqWHol.class, "hol"},
     };
 
     static void updateWidgets(Context c) {
@@ -243,8 +270,13 @@ public class Tq {
         JSONObject d = today(c), cfg = cfg(c);
         String w = d == null ? "تقويمي" : dg(c, d.optString("w")), h = d == null ? "افتح التطبيق مرة" : dg(c, d.optString("h")), g = d == null ? "عشان يتحدّث التاريخ" : dg(c, d.optString("g"));
         int[] a = ids(c, TqWidget.class);
+        String dsh = shape(cfg, "date");
+        if (a != null && a.length > 0 && ("full".equals(dsh) || "page".equals(dsh) || "strip".equals(dsh))) {
+            m.updateAppWidget(a, dateShape(c, cfg, dsh, d, w, h, g));
+            a = null;
+        }
         if (a != null && a.length > 0) {
-            boolean round = "round".equals(shape(cfg, "date"));
+            boolean round = "round".equals(dsh);
             int[] L = look(cfg, "date", round);
             RemoteViews v = new RemoteViews(c.getPackageName(), R.layout.tq_widget);
             v.setInt(R.id.tqRoot, "setBackgroundResource", L[0]);
@@ -326,6 +358,54 @@ public class Tq {
             v.setOnClickPendingIntent(R.id.taRoot, openApp(c, 14));
             m.updateAppWidget(al, v);
         }
+    }
+
+    static String cntTxt(Context c, JSONArray q) {
+        if (q == null) return "—";
+        int n = q.optInt(0, -1);
+        return dg(c, n < 0 ? "—" : n == 0 ? "اليوم" : n + " يوم");
+    }
+
+    /** ويدجت تاريخ اليوم بأشكاله الجديدة: شامل، ورقة تقويم، شريط */
+    static RemoteViews dateShape(Context c, JSONObject cfg, String shp, JSONObject d, String w, String h, String g) {
+        int[] L = look(cfg, "date", false);
+        RemoteViews v;
+        if ("full".equals(shp)) {
+            v = new RemoteViews(c.getPackageName(), R.layout.tq_date_full);
+            v.setInt(R.id.tdfRoot, "setBackgroundResource", L[0]);
+            v.setTextViewText(R.id.tdfW, w); v.setTextColor(R.id.tdfW, L[4]);
+            v.setTextViewText(R.id.tdfH, h); v.setTextColor(R.id.tdfH, L[1]);
+            v.setTextViewText(R.id.tdfG, g); v.setTextColor(R.id.tdfG, L[2]);
+            JSONArray oc = d == null ? null : d.optJSONArray("occ"), ho = d == null ? null : d.optJSONArray("hol");
+            int[][] rows = {{R.id.tdfR1, R.id.tdfO, R.id.tdfON}, {R.id.tdfR2, R.id.tdfL, R.id.tdfLN}};
+            JSONArray[] qs = {oc, ho};
+            for (int i = 0; i < 2; i++) {
+                JSONArray q = qs[i];
+                v.setViewVisibility(rows[i][0], q == null ? android.view.View.GONE : android.view.View.VISIBLE);
+                if (q == null) continue;
+                v.setInt(rows[i][0], "setBackgroundResource", L[5]);
+                v.setTextViewText(rows[i][1], dg(c, q.optString(1))); v.setTextColor(rows[i][1], L[1]);
+                v.setTextViewText(rows[i][2], cntTxt(c, q)); v.setTextColor(rows[i][2], L[3]);
+            }
+            v.setOnClickPendingIntent(R.id.tdfRoot, openApp(c, 16));
+        } else if ("page".equals(shp)) {
+            v = new RemoteViews(c.getPackageName(), R.layout.tq_date_page);
+            v.setInt(R.id.tdpRoot, "setBackgroundResource", L[0]);
+            JSONArray p = d == null ? null : d.optJSONArray("pg");
+            v.setTextViewText(R.id.tdpT, p == null ? "تقويمي" : dg(c, p.optString(1))); v.setTextColor(R.id.tdpT, L[4]);
+            v.setTextViewText(R.id.tdpN, p == null ? "—" : dg(c, p.optString(0))); v.setTextColor(R.id.tdpN, L[3]);
+            v.setTextViewText(R.id.tdpW, p == null ? w : dg(c, p.optString(2))); v.setTextColor(R.id.tdpW, L[1]);
+            v.setTextViewText(R.id.tdpH, p == null ? h : dg(c, p.optString(3))); v.setTextColor(R.id.tdpH, L[2]);
+            v.setOnClickPendingIntent(R.id.tdpRoot, openApp(c, 17));
+        } else {
+            v = new RemoteViews(c.getPackageName(), R.layout.tq_date_strip);
+            v.setInt(R.id.tdsRoot, "setBackgroundResource", L[0]);
+            v.setTextViewText(R.id.tdsW, w); v.setTextColor(R.id.tdsW, L[4]);
+            v.setTextViewText(R.id.tdsH, h); v.setTextColor(R.id.tdsH, L[1]);
+            v.setTextViewText(R.id.tdsG, g); v.setTextColor(R.id.tdsG, L[2]);
+            v.setOnClickPendingIntent(R.id.tdsRoot, openApp(c, 18));
+        }
+        return v;
     }
 
     static void updateLock(Context c) {

@@ -27,6 +27,10 @@
             <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/tq_w_occ" />
         </receiver>
+        <receiver android:name="sa.abunawaf.shell.TqWHol" android:exported="true" android:label="الإجازة الجاية">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/tq_w_hol" />
+        </receiver>
         <receiver android:name="sa.abunawaf.shell.TqWRem" android:exported="true" android:label="موعدي الجاي">
             <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/tq_w_rem" />

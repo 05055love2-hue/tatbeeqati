@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/tdpRoot" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:gravity="center" android:padding="10dp" android:background="@drawable/tq_bg">
+    <TextView android:id="@+id/tdpT" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="#FFF5C25B" android:textSize="14sp" android:textStyle="bold" android:maxLines="1" />
+    <TextView android:id="@+id/tdpN" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="#FFFFFFFF" android:textSize="58sp" android:textStyle="bold" android:maxLines="1" android:includeFontPadding="false" />
+    <TextView android:id="@+id/tdpW" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="#FFFFFFFF" android:textSize="15sp" android:textStyle="bold" android:maxLines="1" />
+    <TextView android:id="@+id/tdpH" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="#FFB9CCE6" android:textSize="12sp" android:maxLines="1" />
+</LinearLayout>
