@@ -957,6 +957,7 @@ harir:{n:'حرير',d:'ألوان فاتحة تتموّج في الخلفية و
 byd:{n:'لانشر BYD',d:'الأرض الحقيقية تدور، وشاشة قيادة بالشفق القطبي، وصوت رياضي بشعارات السيارات، وشعار سيارتك',f:['الأرض الحقيقية تدور','الصوت الرياضي','شعار سيارتك'],pv:'radial-gradient(circle at 50% 35%,#2a6fd6,#02040c 65%)',c:'#4aa8ff',page:'byd.html'},
 safa:{n:'لانشر الصفاء',d:'واجهة بيضاء صافية مثل شاشات السيارات الحديثة: شعار سيارتك مع عداد السرعة، بطاقة الملاحة، ومشغّل يوتيوب، وتطبيقاتك بأيقونات ملونة، مع وضع ليلي وتلقائي و5 ألوان',f:['واجهة بيضاء','نهاري وليلي','5 ألوان'],pv:'linear-gradient(160deg,#ffffff,#e3eefa 60%,#9fc7ef)',c:'#2f7bff',page:'safa.html'},
 zujaj:{n:'لانشر الزجاج',d:'زجاج احترافي عائم: عداد سرعة كبير، بطاقات مايلة بعمق ثلاثي الأبعاد، ومشغّل يوتيوب، ووضع نهاري وليلي وتلقائي مع 6 ألوان، وتقدر ترجع للبحيرة من الإعدادات',f:['نهاري وليلي','زجاج ثلاثي الأبعاد','6 ألوان'],pv:'linear-gradient(160deg,#0b1030,#3b8bff 80%,#7fd0ff)',c:'#3b8bff',page:'zujaj.html'},
+haqiqi:{n:'سيارتي الحقيقية',d:'صور سيارات حقيقية خلف بطاقات زجاج: بوصلة وسجل الرحلة ومشغّل يوتيوب وبلوتوث وخرائط، وساعة كبيرة، وتختار سيارتك من 7 سيارات',f:['سيارات حقيقية','اختر سيارتك','بوصلة ورحلة'],pv:'linear-gradient(160deg,#2a1a40,#c86a4a 60%,#ffb36b)',c:'#ffab6b',page:'haqiqi.html'},
 buhaira:{n:'لانشر البحيرة',d:'جبال تنعكس على بحيرة وقت الغروب، وبطاقات زجاج للساعة والمشغّل والسرعة، و6 ألوان تختار منها، وصفحة تطبيقات تقلب مثل الصفحة',f:['6 ألوان','بطاقات زجاج','يوتيوب وبلوتوث وخرائط'],pv:'linear-gradient(160deg,#1a1240,#7a4aa8 55%,#f0a0c8)',c:'#c9a8ff',page:'buhaira.html'},
 jabal:{n:'لانشر الجبل',d:'واجهة فاتحة: جبل وشعار سيارتك وبطاقات مايلة، ومشغّل يوتيوب، وشاشة قيادة بعداد وبوصلة، مع 4 خلفيات و5 ألوان ووضع ليلي',f:['شعار سيارتك','وضع ليلي','شاشة قيادة'],pv:'linear-gradient(160deg,#3f6ea5,#e9ecf1)',c:'#3f6ea5',page:'jabal.html'},
 manzar:{n:'المنظر',d:'خلفيات تتبدّل وتتغير مع وقت اليوم، وشعار سيارتك في النص يرحّب فيك أول ما تشغّل، وألوان الأزرار تمشي مع الخلفية',f:['ألبوم خلفيات','ترحيب بشعار سيارتك','ألوان متناسقة'],pv:'linear-gradient(160deg,#2b1a6b,#ff8a5c)',c:'#ff9d5c',page:'manzar.html'},
@@ -1326,7 +1327,7 @@ function pickFor(i){pickIdx=i;pickBt=false;$('appsTitle').textContent='اختر 
 $('appsS').oninput=drawApps;
 
 /* الثيمات والإعدادات */
-const ORIG=['mushaghli','fakhama','sayarati','hadi'],NEW=['safa','zujaj','buhaira','manzar','byd','jabal','anbar','haval','jaw','orbit','qamar','sura','harir','suhail','madar','pearl','race','ghurub','mosaic','noir','mercedes','bmw','qiyadati','darbi','lanshari'];let FOC=null,GF='all';
+const ORIG=['mushaghli','fakhama','sayarati','hadi'],NEW=['haqiqi','safa','zujaj','buhaira','manzar','byd','jabal','anbar','haval','jaw','orbit','qamar','sura','harir','suhail','madar','pearl','race','ghurub','mosaic','noir','mercedes','bmw','qiyadati','darbi','lanshari'];let FOC=null,GF='all';
 const PVD=window.LANG==='en'?'pv-en/':'pv/'; /* صور الواجهات بالإنجليزي */
 function focusTheme(k){FOC=k;const t=THEMES[k];if(!t)return;const img='url('+PVD+k+'.jpg)';
   const h=$('hImg');h.style.backgroundImage=img+','+t.pv;h.style.animation='none';void h.offsetWidth;h.style.animation='';
