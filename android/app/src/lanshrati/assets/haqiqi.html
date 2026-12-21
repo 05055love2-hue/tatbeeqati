@@ -82,6 +82,7 @@ svg.ic{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-
 #cClock{position:absolute;right:36px;top:22px;display:flex;flex-direction:column;align-items:flex-end;gap:4px;text-shadow:0 2px 18px rgba(20,10,30,.5);direction:rtl}
 #clk{font-size:112px;font-weight:300;line-height:1;letter-spacing:-3px}
 #clk em{font-style:normal;color:var(--a1)}
+#clk small{font-size:30px;font-weight:700;letter-spacing:0;margin-inline-start:10px;color:var(--t2);vertical-align:top;position:relative;top:16px}
 .dln{display:flex;align-items:center;gap:12px;font-size:19px;font-weight:700}
 .dln i{width:1px;height:18px;background:rgba(255,255,255,.55)}
 .dln .w{display:flex;align-items:center;gap:6px}
@@ -308,7 +309,7 @@ const MN=['يناير','فبراير','مارس','أبريل','مايو','يون
 const T0=Date.now();let lastMin=-1;
 function clock(){const n=new Date(),m=n.getMinutes();
   if(m===lastMin)return;lastMin=m;
-  $('clk').innerHTML=String(n.getHours()).padStart(2,'0')+'<em>:</em>'+String(m).padStart(2,'0');
+  const H=n.getHours(),h12=H%12||12;$('clk').innerHTML=h12+'<em>:</em>'+String(m).padStart(2,'0')+'<small>'+(EN?(H<12?'AM':'PM'):(H<12?'ص':'م'))+'</small>';
   $('dateN').textContent=EN?n.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'}):DN[n.getDay()]+' '+n.getDate()+' '+MN[n.getMonth()];
   try{$('hij').textContent=n.toLocaleDateString((EN?'en':'ar-SA')+'-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric'})}catch(e){}
   const h=n.getHours();$('greet').textContent=tx(h>=4&&h<12?'صباح الخير':'مساء الخير');
