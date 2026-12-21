@@ -167,11 +167,19 @@ final class FytBt implements ServiceConnection {
     /** هل وصلنا شي من الشاشة؟ */
     boolean live() { return mod != null && got > 0; }
 
-    /** فيه أغنية من الجوال على بلوتوث الشاشة؟ */
-    boolean hasSong() { return mod != null && title != null && title.trim().length() > 0 && a2dp != 0; }
+    /** فيه أغنية من الجوال على بلوتوث الشاشة؟
+     *  بعض شاشات FYT (مثل شاشة jź) ترسل معلومة صوت البلوتوث (34) = 0 دايم حتى والأغنية شغّالة، فما نعتمد عليها.
+     *  الشاشة نفسها تمسح الاسم (ترسل null) لما الجوال يفصل، فالاسم لحاله يكفي */
+    boolean hasSong() { return mod != null && title != null && title.trim().length() > 0; }
 
-    /** الجوال شابك صوت؟ (34 = 2، أو جت أغنية) */
-    boolean connected() { return mod != null && (a2dp == 2 || hasSong()); }
+    /** حالات الجوال اللي معناها شابك (2 شابك، و 3 و 4 و 5 و 7 غالبًا مكالمات) */
+    private boolean phoneOn() { return phone == 2 || phone == 3 || phone == 4 || phone == 5 || phone == 7; }
+
+    /** الجوال شابك؟ (صوت البلوتوث، أو حالة الجوال، أو جت أغنية) */
+    boolean connected() { return mod != null && (a2dp == 2 || phoneOn() || hasSong()); }
+
+    /** متصلين بخدمة الشاشة (نقدر نرسل أوامر) */
+    boolean bound() { return mod != null; }
 
     /** أوامر التشغيل: next / prev / play / pause / غيرها = تشغيل وإيقاف. يرجّع false لو ما فيه اتصال */
     boolean ctl(String cmd) {
@@ -212,7 +220,8 @@ final class FytBt implements ServiceConnection {
             case U_STATE: if (hasI) playState = v; break;
             case U_PHONE: if (hasI) phone = v; break;
             case U_A2DP:
-                if (hasI) { a2dp = v; if (v == 0) { title = artist = album = ""; posMs = durMs = -1; playState = 0; } }
+                // نمسح الاسم بس لو صوت البلوتوث كان شابك وفصل (بعض الشاشات ترسل 0 دايم)
+                if (hasI) { int was = a2dp; a2dp = v; if (v == 0 && was == 2) { title = artist = album = ""; posMs = durMs = -1; playState = 0; } }
                 break;
             default: break;
         }
@@ -230,8 +239,15 @@ final class FytBt implements ServiceConnection {
                 sh.append(k > 0 ? " | " : "").append(x == null ? "null" : open ? cut(x) : shape(x));
             }
         }
-        synchronized (seen) { seen.put(code, new java.text.SimpleDateFormat("HH:mm:ss", Locale.ROOT).format(new java.util.Date()) + " " + sh); }
+        String tm = new java.text.SimpleDateFormat("HH:mm:ss", Locale.ROOT).format(new java.util.Date());
+        synchronized (seen) { seen.put(code, tm + " " + sh); }
+        // سجل آخر التغييرات (بدون الوقت 28 اللي يتكرر كل ثانية)، عشان نشوف وش صار وقت التشغيل مو بس آخر شي
+        if (code != U_TIME) { String line = tm + " " + code + ": " + sh; synchronized (hist) { hist.add(line); while (hist.size() > 60) hist.removeFirst(); } }
+        if (code == U_TITLE && s != null && s.trim().length() > 0) lastTitle = tm + " " + cut(s.trim());
     }
+
+    private final java.util.LinkedList<String> hist = new java.util.LinkedList<>();
+    private volatile String lastTitle = "";
 
     private static String cut(String x) { return x.length() > 60 ? x.substring(0, 60) + "…" : x; }
 
@@ -262,7 +278,10 @@ final class FytBt implements ServiceConnection {
         sb.append("الأغنية: ").append(title.isEmpty() ? "—" : cut(title)).append(" · الفنان: ").append(artist.isEmpty() ? "—" : cut(artist))
           .append(" · الحالة ").append(playState).append(" · صوت البلوتوث ").append(a2dp).append(" · الجوال ").append(phone)
           .append(" · ").append(posMs / 1000).append('/').append(durMs / 1000).append(" ث\n");
+        sb.append("آخر اسم أغنية وصل: ").append(lastTitle.isEmpty() ? "ما وصل ولا اسم" : lastTitle).append('\n');
         synchronized (seen) { for (java.util.Map.Entry<Integer, String> e : seen.entrySet()) sb.append("  ").append(e.getKey()).append(": ").append(e.getValue()).append('\n'); }
+        sb.append("آخر التغييرات:\n");
+        synchronized (hist) { for (String x : hist) sb.append("  ").append(x).append('\n'); }
         synchronized (logs) { for (String x : logs) sb.append("  ").append(x).append('\n'); }
         try {
             android.content.pm.PackageInfo pi = ctx.getPackageManager().getPackageInfo(BT, android.content.pm.PackageManager.GET_ACTIVITIES);

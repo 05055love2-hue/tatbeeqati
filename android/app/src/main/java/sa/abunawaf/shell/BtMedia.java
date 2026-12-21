@@ -562,7 +562,8 @@ public class BtMedia {
         if (c != null && !playing(c) && hzActive()) c = null;
         // شاشات FYT: لو الأغنية من الجوال على بلوتوث الشاشة، الأمر يروح لبرنامج الشاشة
         FytBt f = fyt;
-        if (f != null && f.connected() && (c == null || !playing(c)) && f.ctl(cmd)) return;
+        // (لو ما فيه مشغّل ثاني، نرسل لبرنامج الشاشة حتى لو ما عرفنا إن الجوال شابك، لأن بعض شاشات FYT ما تقول)
+        if (f != null && f.bound() && (f.connected() || c == null) && (c == null || !playing(c)) && f.ctl(cmd)) return;
         if (c != null) {
             try {
                 MediaController.TransportControls tc = c.getTransportControls();
@@ -1292,7 +1293,10 @@ public class BtMedia {
     @JavascriptInterface
     public boolean openBtMusic(String pkg) {
         FytBt f = fyt;
-        if (f == null || pkg == null || !pkg.split("/")[0].equals(FytBt.BT)) return false;
+        if (f == null) return false;
+        // في شاشات FYT صفحة موسيقى البلوتوث في برنامج الشاشة، حتى لو المختار برنامج ثاني مو بلوتوث (مثل مشغّل فيديو انختار بالغلط)
+        String p = pkg == null ? "" : pkg.split("/")[0];
+        if (!p.isEmpty() && !p.equals(FytBt.BT) && isBt(p)) return false;
         return f.openMusic();
     }
 
