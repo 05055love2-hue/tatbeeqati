@@ -202,9 +202,10 @@ html.lite #pApps{background:rgba(6,5,16,.85)}
 <div class="sheet" id="setS" hidden>
   <div class="box" style="width:700px">
     <div style="display:flex;justify-content:space-between;align-items:center"><h3>اختر سيارتك أو صورتك</h3><button class="x" id="setX" aria-label="إغلاق">✕</button></div>
+    <div class="row" id="oPick" style="grid-template-columns:1fr 1fr" hidden></div>
     <div class="row" id="oCar" style="grid-template-columns:repeat(4,1fr)"></div>
     <input type="file" id="picIn" accept="image/*" multiple hidden>
-    <div class="sec">تغيير الخلفية</div><div class="row" id="oAuto" style="grid-template-columns:1fr 1fr"></div>
+    <div class="sec">تغيير الخلفية</div><div class="row" id="oAuto" style="grid-template-columns:1fr 1fr 1fr"></div>
     <div class="sec">يوتيوب والواجهة</div><div class="row" style="grid-template-columns:1fr 1fr"><button class="chip" id="ytPickB">اختر نسخة اليوتيوب</button><button class="chip" id="edB">✏️ عدّل أماكن الأشياء</button></div>
     <div class="t2" id="about" style="font-size:11px;text-align:center"></div>
   </div>
@@ -254,10 +255,16 @@ const PDEF=['#ffd08a','#ff9a6a','rgba(255,208,138,.45)','rgba(20,18,30,.8)'];
 const ALL=()=>CARS.concat(PICS.map((u,i)=>['u'+i,'صورتك '+(i+1)].concat(PDEF,[u])));
 const bgOf=c=>c[6]||('hq/'+c[0]+'.jpg');
 const nameOf=c=>c[6]?(EN?'Your photo '+c[1].split(' ')[1]:c[1]):tx(c[1]);
-let S={car:sto.get('car',0),auto:sto.get('auto',false),tab:sto.get('tab',0),yt:sto.get('ytv','')};
-if(!(S.car>=0&&S.car<ALL().length))S.car=0;
+let S={car:sto.get('car',0),night:sto.get('night',1),mode:sto.get('mode',sto.get('auto',false)?'daily':'fixed'),tab:sto.get('tab',0),yt:sto.get('ytv','')};
+if(!(S.car>=0&&S.car<ALL().length))S.car=0;if(!(S.night>=0&&S.night<ALL().length))S.night=1;
+let PICK='day';
+/* النهار والليل: شروق وغروب الشمس في مكانك */
+function isNight(){const d=new Date(),n=Math.floor((d-new Date(d.getFullYear(),0,0))/864e5),rad=Math.PI/180,g=2*Math.PI/365*(n-1+(d.getHours()-12)/24),
+  eq=229.18*(.000075+.001868*Math.cos(g)-.032077*Math.sin(g)-.014615*Math.cos(2*g)-.040849*Math.sin(2*g)),dec=.006918-.399912*Math.cos(g)+.070257*Math.sin(g)-.006758*Math.cos(2*g)+.000907*Math.sin(2*g)-.002697*Math.cos(3*g)+.00148*Math.sin(3*g),
+  c=(Math.cos(90.833*rad)/(Math.cos(LAT*rad)*Math.cos(dec))-Math.tan(LAT*rad)*Math.tan(dec)),ha=Math.acos(Math.max(-1,Math.min(1,c)))/rad,tz=-d.getTimezoneOffset(),
+  rise=720-4*(LNG+ha)-eq+tz,set=720-4*(LNG-ha)-eq+tz,m=d.getHours()*60+d.getMinutes();return m<rise||m>set}
 let front=1,shown='';
-function effCar(){const n=ALL().length;if(!S.auto)return Math.min(S.car,n-1);const d=new Date();return Math.floor((d-new Date(d.getFullYear(),0,1))/864e5)%n}
+function effCar(){const n=ALL().length;if(S.mode==='time')return Math.min(isNight()?S.night:S.car,n-1);if(S.mode!=='daily')return Math.min(S.car,n-1);const d=new Date();return Math.floor((d-new Date(d.getFullYear(),0,1))/864e5)%n}
 function paint(){
   const L=ALL(),i=effCar(),c=L[i],r=document.documentElement.style,src=bgOf(c);
   r.setProperty('--a1',c[2]);r.setProperty('--a2',c[3]);r.setProperty('--ag',c[4]);r.setProperty('--lite',c[5]);
@@ -268,27 +275,33 @@ function paint(){
   opts()}
 function chip(on,label,sw){return `<button class="chip" aria-pressed="${on}"><span class="sw" style="background:${sw}"></span>${tx(label)}</button>`}
 function opts(){const L=ALL();
-  $('oCar').innerHTML=L.map((c,i)=>`<button class="car" data-i="${i}" aria-pressed="${!S.auto&&S.car===i}" style="background-image:url('${bgOf(c)}')"><span>${nameOf(c)}</span>${c[6]?`<i class="del" data-d="${i-CARS.length}" role="button" aria-label="${tx('احذف الصورة')}">✕</i>`:''}</button>`).join('')
+  const sel=S.mode==='time'?(PICK==='day'?S.car:S.night):S.car;
+  $('oPick').hidden=S.mode!=='time';$('oPick').innerHTML=['day','night'].map(k=>`<button class="chip" data-k="${k}" aria-pressed="${PICK===k}">${tx(k==='day'?'☀️ صورة النهار':'🌙 صورة الليل')}</button>`).join('');
+  $('oCar').innerHTML=L.map((c,i)=>`<button class="car" data-i="${i}" aria-pressed="${S.mode!=='daily'&&sel===i}" style="background-image:url('${bgOf(c)}')"><span>${nameOf(c)}</span>${c[6]?`<i class="del" data-d="${i-CARS.length}" role="button" aria-label="${tx('احذف الصورة')}">✕</i>`:''}</button>`).join('')
     +(PICS.length<6?`<label class="car add" for="picIn"><b>＋</b><span>${tx('أضف صورة من عندك')}</span></label>`:'');
   const cur=L[Math.min(S.car,L.length-1)];
-  $('oAuto').innerHTML=chip(!S.auto,'ثابتة على الصورة اللي أختارها',`linear-gradient(150deg,${cur[2]},${cur[3]})`)+chip(S.auto,'تتغير كل يوم لحالها','conic-gradient('+CARS.map(c=>c[2]).join(',')+','+CARS[0][2]+')')}
+  $('oAuto').innerHTML=chip(S.mode==='fixed','ثابتة على الصورة اللي أختارها',`linear-gradient(150deg,${cur[2]},${cur[3]})`)+chip(S.mode==='time','حسب الوقت: نهار وليل','linear-gradient(90deg,#ffd27a 50%,#1c2a5a 50%)')+chip(S.mode==='daily','تتغير كل يوم لحالها','conic-gradient('+CARS.map(c=>c[2]).join(',')+','+CARS[0][2]+')')}
+$('oPick').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;PICK=b.dataset.k;opts();say(PICK==='day'?'اختر صورة النهار':'اختر صورة الليل')});
 function pickSay(){const c=ALL()[S.car];say(c[6]?(EN?'Your photo is set':'صارت الخلفية صورتك'):(EN?'Car: '+T(c[1]):'صارت السيارة '+c[1]))}
 $('oCar').addEventListener('click',e=>{const d=e.target.closest('.del');
-  if(d){e.preventDefault();const k=+d.dataset.d;PICS.splice(k,1);sto.set('pics',PICS);if(S.car>=CARS.length+k)S.car=Math.max(0,S.car-1);if(S.car>=ALL().length)S.car=0;sto.set('car',S.car);paint();say('انحذفت الصورة');return}
-  const b=e.target.closest('.car[data-i]');if(!b)return;S.car=+b.dataset.i;S.auto=false;sto.set('car',S.car);sto.set('auto',false);paint();pickSay()});
+  if(d){e.preventDefault();const k=+d.dataset.d,at=CARS.length+k;PICS.splice(k,1);sto.set('pics',PICS);const fx=v=>v===at?0:v>at?v-1:v;S.car=fx(S.car);S.night=fx(S.night);sto.set('car',S.car);sto.set('night',S.night);paint();say('انحذفت الصورة');return}
+  const b=e.target.closest('.car[data-i]');if(!b)return;const i=+b.dataset.i;
+  if(S.mode==='time'){if(PICK==='night'){S.night=i;sto.set('night',i)}else{S.car=i;sto.set('car',i)}paint();say(PICK==='night'?'صارت صورة الليل':'صارت صورة النهار');return}
+  S.car=i;S.mode='fixed';sto.set('car',S.car);sto.set('mode',S.mode);paint();pickSay()});
 /* إضافة صورة: تتصغّر لمقاس الشاشة عشان ما تثقّل */
 $('picIn').addEventListener('change',async e=>{let added=0;
   for(const f of [...e.target.files].slice(0,6)){if(PICS.length>=6){say('تقدر تحط 6 صور بس، احذف وحدة أول');break}
     try{const u=await new Promise((ok,no)=>{const im=new Image(),o=URL.createObjectURL(f);im.onload=()=>{const k=Math.min(1,1280/im.width,800/im.height),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(o);ok(c.toDataURL('image/jpeg',.8))};im.onerror=no;im.src=o});
       PICS.push(u);if(!sto.set('pics',PICS)){PICS.pop();say('الذاكرة امتلت، احذف صورة وجرّب');break}added++}catch(x){say('الصورة ما انفتحت')}}
-  e.target.value='';if(added){S.car=ALL().length-1;S.auto=false;sto.set('car',S.car);sto.set('auto',false);paint();say(added>1?(EN?added+' photos added':'انضافت '+added+' صور'):'انضافت صورتك وصارت الخلفية')}});
-$('oAuto').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;S.auto=[...b.parentNode.children].indexOf(b)===1;sto.set('auto',S.auto);paint();say(S.auto?'الخلفية تتغير كل يوم لحالها':'الخلفية ثابتة')});
-setInterval(()=>{if(S.auto)paint()},10*60e3);
+  e.target.value='';if(added){const i=ALL().length-1;if(S.mode==='time'&&PICK==='night'){S.night=i;sto.set('night',i)}else{S.car=i;if(S.mode==='daily')S.mode='fixed';sto.set('car',i);sto.set('mode',S.mode)}paint();say(added>1?(EN?added+' photos added':'انضافت '+added+' صور'):'انضافت صورتك وصارت الخلفية')}});
+$('oAuto').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;S.mode=['fixed','time','daily'][[...b.parentNode.children].indexOf(b)];sto.set('mode',S.mode);PICK='day';paint();
+  say(S.mode==='daily'?'الخلفية تتغير كل يوم لحالها':S.mode==='time'?'اختر صورة للنهار وصورة لليل':'الخلفية ثابتة')});
+setInterval(()=>{if(S.mode!=='fixed')paint()},60e3);
 $('setX').onclick=()=>$('setS').hidden=true;
 $('setS').addEventListener('click',e=>{if(e.target.id==='setS')$('setS').hidden=true});
 $('edB').onclick=()=>{$('setS').hidden=true;if(window.LSED&&LSED.start)LSED.start();else location.hash='lsedit'};
 /* ضغطة طويلة على الخلفية = اللي بعدها */
-function nextCar(){S.auto=false;sto.set('auto',false);S.car=(effCar()+1)%ALL().length;sto.set('car',S.car);paint();pickSay()}
+function nextCar(){S.mode='fixed';sto.set('mode',S.mode);S.car=(effCar()+1)%ALL().length;sto.set('car',S.car);paint();pickSay()}
 
 /* ─── الساعة والتاريخ والترحيب ─── */
 const MN=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'],DN=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
