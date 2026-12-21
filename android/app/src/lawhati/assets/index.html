@@ -159,16 +159,34 @@ const LS={get:k=>{try{return localStorage.getItem(k)}catch(x){return null}},set:
 let PASS=(LW&&LW.getPass())||LS.get('pass')||'';
 $('ver').textContent=AN&&AN.version?AN.version():'';
 
-// طلب للموقع: ينتظر 25 ثانية بالكثير، ولو الرد مو مفهوم يرجّع السبب بدل ما يعلّق
-const api=(p,o)=>{const ac=window.AbortController?new AbortController():null,tm=setTimeout(()=>ac&&ac.abort(),25000);
-  return fetch(SITE+p+(p.includes('?')?'&':'?')+'_='+Date.now(),Object.assign({cache:'no-store'},ac?{signal:ac.signal}:{},o||{}))
-    .then(r=>r.text().then(t=>{try{return JSON.parse(t)}catch(x){return{ok:false,error:'http',msg:'HTTP '+r.status}}}))
-    .catch(x=>({ok:false,error:'net',msg:String(x&&x.name==='AbortError'?'timeout':x&&x.message||x)}))
-    .finally(()=>clearTimeout(tm))};
+// طلب للموقع: ينتظر 20 ثانية بالكثير (بمؤقت ثابت حتى لو الجوال ما وقّف الطلب)، ولو الرد مو مفهوم يرجّع السبب بدل ما يعلّق
+// ولو طلب الواجهة ما وصل، نجرّب نفس الطلب من التطبيق نفسه (LW.http) • للقراءة بس، عشان ما يتكرر حفظ أو دفع
+const NET={web:'',app:'',last:''},NETW={};let NETN=0;
+window.__lwNet=(id,code,text)=>{const f=NETW[id];if(f){delete NETW[id];f(code,text)}};
+const parse=(t,st)=>{try{return JSON.parse(t)}catch(x){return{ok:false,error:'http',msg:'HTTP '+st}}};
+const viaApp=(p,o)=>new Promise(res=>{
+  if(!(LW&&LW.http))return res(null);
+  const id='n'+(++NETN),h=(o&&o.headers)||{},tm=setTimeout(()=>{delete NETW[id];res({ok:false,error:'net',msg:'app-timeout'})},36000);
+  NETW[id]=(code,text)=>{clearTimeout(tm);NET.app=code?'ok '+code:'fail '+String(text).slice(0,80);res(code?parse(text,code):{ok:false,error:'net',msg:'app: '+String(text).slice(0,120)})};
+  try{LW.http(id,(o&&o.method)||'GET',SITE+p+(p.includes('?')?'&':'?')+'_='+Date.now(),h['X-Pass']||'',(o&&o.body)||'')}catch(x){clearTimeout(tm);delete NETW[id];res(null)}});
+const viaWeb=(p,o)=>{const ac=window.AbortController?new AbortController():null;let tm;
+  const hard=new Promise(res=>{tm=setTimeout(()=>{try{ac&&ac.abort()}catch(x){}res({ok:false,error:'net',msg:'timeout'})},20000)});
+  const f=fetch(SITE+p+(p.includes('?')?'&':'?')+'_='+Date.now(),Object.assign({cache:'no-store'},ac?{signal:ac.signal}:{},o||{}))
+    .then(r=>r.text().then(t=>parse(t,r.status)))
+    .catch(x=>({ok:false,error:'net',msg:String(x&&x.name==='AbortError'?'timeout':x&&x.message||x)}));
+  return Promise.race([f,hard]).finally(()=>clearTimeout(tm))};
+const api=(p,o)=>viaWeb(p,o).then(d=>{
+  NET.web=d&&d.error==='net'?'fail '+d.msg:'ok';NET.last=p;
+  const get=!o||!o.method||o.method==='GET';
+  if(!(d&&d.error==='net'&&get))return d;
+  return viaApp(p,o).then(a=>a||d)});
 // لو قسم ما طلع: نرسل السبب للموقع عشان نصلحه، ونعرض زر «جرّب مرة ثانية»
-const report=(where,d)=>{try{fetch(SITE+'/api/diag',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({dev:'LAWHATIAPP',part:'err-'+where,text:where+' | '+(d&&d.error)+' | '+(d&&d.msg||'')+' | v'+(AN&&AN.version?AN.version():'?')+' | '+navigator.userAgent})}).catch(()=>{})}catch(x){}};
+const report=(where,d)=>{try{const body=JSON.stringify({dev:'LAWHATIAPP',part:'err-'+where,text:where+' | '+(d&&d.error)+' | '+(d&&d.msg||'')+' | v'+(AN&&AN.version?AN.version():'?')+' | web '+NET.web+' | app '+NET.app+' | '+navigator.userAgent});
+  const nat=()=>{try{LW&&LW.http&&LW.http('r'+(++NETN),'POST',SITE+'/api/diag','',body)}catch(x){}};
+  let done=false;const once=()=>{if(!done){done=true;nat()}};setTimeout(once,10000);
+  fetch(SITE+'/api/diag',{method:'POST',headers:{'Content-Type':'application/json'},body}).then(r=>{if(r.ok)done=true;else once()}).catch(once)}catch(x){}};
 const fail=(id,where,d)=>{report(where,d);const why=d&&d.error==='net'?'ما قدرت أوصل للموقع، تأكد من الإنترنت':'صار خلل بسيط في هذا القسم';
-  $(id).innerHTML='<div class="card" style="text-align:center"><div style="font-size:34px">⚠️</div><div style="margin:8px 0">'+why+'</div><button class="sm" style="background:#0a84ff" onclick="loadAll()">↻ جرّب مرة ثانية</button></div>'};
+  $(id).innerHTML='<div class="card" style="text-align:center"><div style="font-size:34px">⚠️</div><div style="margin:8px 0">'+why+'</div><div class="muted" style="font-size:12px;margin-bottom:8px" dir="ltr">'+e((AN&&AN.version?'v'+AN.version()+' · ':'')+((d&&d.msg)||''))+'</div><button class="sm" style="background:#0a84ff" onclick="loadAll()">↻ جرّب مرة ثانية</button></div>'};
 const guard=(id,where,f)=>()=>Promise.resolve().then(f).catch(x=>fail(id,where,{error:'js',msg:String(x&&x.message||x)}));
 const auth=()=>({headers:{'X-Pass':encodeURIComponent(PASS)}});
 
@@ -281,8 +299,10 @@ function loadInbox(){
 }
 const TH={mercedes:'فخم أزرق',bmw:'ملاحة',qiyadati:'قيادتي',darbi:'دربي',lanshari:'لانشري',noir:'الأسود الاحترافي',suhail:'سُهيل',madar:'مدار',pearl:'لؤلؤة',race:'سباق',ghurub:'غروب',mosaic:'فسيفساء',orbit:'مدار الأرض',qamar:'القمر',sura:'سرعة',harir:'حرير',jaw:'واجهة الجو',anbar:'عنبر',hadi:'ثيم هادي',mushaghli:'مشغّلي',fakhama:'فخامة',sayarati:'سيارتي'};
 const APPS=[['lanshrati','لانشراتي'],['tv-launcher','شاشتي'],['taqweemi','تقويمي'],['widgety','ويدجتي'],['sawti','صوتي'],['hammil','حمّل'],['monadhif','منظّف'],['fahs','فحص سيارتي'],['tatbeeqati','تطبيقاتي'],['shariti','شريطي'],['salati','صلاتي']];
+// الملخص يطلب من الموقع مع الاشتراكات بنفس الوقت، بس يرسم بعدها لأنه يستخدم قائمة الأكواد
+let SUBS_P=null;
 function loadSum(){
-  return api('/api/summary',auth()).then(d=>{
+  return Promise.all([api('/api/summary',auth()),SUBS_P||Promise.resolve()]).then(([d])=>{
     if(!d.ok){if(d.error==='pass')return logout();return fail('sum','sum',d)}
     d.expiring=d.expiring||[];d.themes=d.themes||[];const m=d.money||{total:0,month:0,count:0,monthCount:0,pending:0,cur:'USD'},t=d.trial||{inTrial:0,subbed:0,left:0,rate:0},cur=m.cur==='USD'?'$':m.cur,sar=v=>Math.round(v*3.75);
     let h='<div class="card" style="text-align:center"><div class="muted">💰 دخلك من الاشتراكات هذا الشهر</div><div class="big2">'+cur+m.month+'</div><div class="muted">تقريبًا '+sar(m.month)+' ريال · '+m.monthCount+' اشتراك</div></div>';
@@ -351,8 +371,9 @@ function loadAll(){
   if(ROLE!=='owner'){staffMode();return}
   applyRole();
   $('upd').textContent='يحدّث…';
-  // كل قسم لحاله: لو واحد خرب الباقي يطلع عادي
-  guard('subs','subs',loadSubs)().then(()=>Promise.all([guard('sum','sum',loadSum)(),guard('stats','stats',loadStats)(),guard('inbox','inbox',loadInbox)(),loadAlerts().catch(()=>{})])).then(()=>{$('upd').textContent='آخر تحديث '+new Date().toLocaleTimeString('ar-SA',{timeStyle:'short'});LW&&LW.seen()})
+  // كل قسم لحاله وكلهم مع بعض (مو واحد ورا الثاني): لو واحد خرب أو تأخر الباقي يطلع عادي
+  SUBS_P=guard('subs','subs',loadSubs)();
+  Promise.all([SUBS_P,guard('sum','sum',loadSum)(),guard('stats','stats',loadStats)(),guard('inbox','inbox',loadInbox)(),Promise.resolve().then(loadAlerts).catch(()=>{})]).then(()=>{$('upd').textContent='آخر تحديث '+new Date().toLocaleTimeString('ar-SA',{timeStyle:'short'});LW&&LW.seen()})
     .catch(()=>$('upd').textContent='تأكد من الإنترنت');
 }
 // تطليع كود يدوي
