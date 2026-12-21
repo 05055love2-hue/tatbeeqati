@@ -79,7 +79,8 @@ function check(quiet){
     drop();clearInterval(timer);
   });
 }
-if(load()){check();timer=setInterval(()=>check(true),5000)}
+// نسأل كل 15 ثانية والصفحة قدّام الزبون بس، عشان ما نضغط على رمز
+if(load()){check();timer=setInterval(()=>{if(!document.hidden)check(true)},15000)}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)check(true)});
 addEventListener('focus',()=>check(true));
 </script>

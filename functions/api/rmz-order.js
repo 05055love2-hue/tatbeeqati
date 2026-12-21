@@ -24,6 +24,8 @@ export async function onRequestPost({ request, env }) {
     }, origin);
   } catch (e) { return json({ ok: false, msg: 'ما قدرت أكلم رمز (رمز 2)' }, 502); }
   const d = (r.j && r.j.data) || r.j || {};
+  if (!d.checkout_url && (r.status === 429 || (r.j && r.j.error_code === 'RATE_LIMIT_EXCEEDED')))
+    return json({ ok: false, busy: true, msg: 'صفحة الدفع زحمة الحين، جرّب بعد شوي (رمز 8)' }, 503);
   if (!d.checkout_url) return json({ ok: false, msg: 'رمز رفض بدء الدفع (رمز 3)', detail: JSON.stringify(r.j).slice(0, 300) }, 502);
   if (parseFloat(d.amount) < PRICE_SAR) return json({ ok: false, msg: 'سعر المنتج في رمز أقل من سعر الاشتراك (رمز 4)' }, 502);
   const ms = d.payment_methods || [];
@@ -37,6 +39,8 @@ export async function onRequestPost({ request, env }) {
   catch (e) { return json({ ok: false, msg: 'ما قدرت أكلم رمز (رمز 6)' }, 502); }
   const pd = (p.j && p.j.data) || p.j || {};
   const url = pd.redirect_url || d.payment_url;
+  if (!url && (p.status === 429 || (p.j && p.j.error_code === 'RATE_LIMIT_EXCEEDED')))
+    return json({ ok: false, busy: true, msg: 'صفحة الدفع زحمة الحين، جرّب بعد شوي (رمز 8)' }, 503);
   if (!url) return json({ ok: false, msg: 'رمز ما عطاني صفحة الدفع (رمز 7)', detail: (p.j && (p.j.message || p.j.error)) || JSON.stringify(p.j).slice(0, 200) }, 502);
   const tx = await makeTicket(secret, d.checkout_url, dev, ref, today());
   // نحفظ الطلب عشان لو الزبون قفل الصفحة قبل ما يطلع كوده، لانشراتي يقدر يجيبه لحاله (api/mycode)

@@ -2,7 +2,7 @@
 // الخطوات: يتحقق من الطلب ← يحجز كود متاح ← يربطه بالعميل والطلب ← الاشتراك يبدأ من التسليم ← يرجّع الكود ← يحفظ كل شي في سجل الطلب
 // لو ما فيه كود: الطلب ما يضيع، يصير «جارٍ تجهيز الاشتراك» وينبّه المدير
 import { json, CORS, today, licSecrets } from '../../lib/lic.js';
-import { rmz, readTicket } from '../../lib/rmz.js';
+import { rmzStatus, readTicket } from '../../lib/rmz.js';
 import { claimOrder } from '../../lib/orders.js';
 import { catalogReady, deliverFromStock } from '../../lib/catalog.js';
 import { couponsReady } from '../../lib/coupons.js';
@@ -27,8 +27,9 @@ export async function onRequestPost({ request, env }) {
   if (o.status === 'refunded') return json({ ok: false, msg: 'الطلب مسترد' }, 410);
   if (o.status === 'preparing') return json({ ok: true, preparing: true, no: 'LN-' + String(o.id).padStart(5, '0'), msg: 'دفعتك وصلت ✅ والكود يتجهّز، ارجع لهالصفحة بعد شوي' });
   let r;
-  try { r = await rmz(env, '/payment/status/' + encodeURIComponent(t.ck), 'GET', null, new URL(request.url).origin); }
+  try { r = await rmzStatus(env, t.ck, new URL(request.url).origin, o.t); }
   catch (e) { return json({ ok: false, wait: true, msg: 'ما قدرت أكلم رمز، جرّب بعد شوي' }, 502); }
+  if (r.skip) return json({ ok: false, wait: true, msg: 'الدفع للحين ما اكتمل' }, 202);
   const d = (r.j && r.j.data) || {};
   if (r.status === 404) return json({ ok: false, msg: 'الطلب مو موجود في رمز' }, 404);
   if (!d.is_paid) return json({ ok: false, wait: true, msg: 'الدفع للحين ما اكتمل' }, 402);
