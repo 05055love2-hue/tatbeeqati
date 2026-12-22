@@ -949,6 +949,7 @@ function drawShared(){const box=$('shr'),d=SHR;if(!box)return;if(!d){box.innerHT
 {const _la=loadAll;loadAll=function(){const r=_la.apply(this,arguments);loadShared().catch(()=>{});return r}}
 if(PASS&&ROLE==='owner'&&LW&&!LW.getPass())LW.setPass(PASS);
 show(!!PASS);
+setTimeout(()=>{if(window.LW&&!LW.lockOn())LW.setLock(true)},3000);
 </script>
 </body>
 </html>

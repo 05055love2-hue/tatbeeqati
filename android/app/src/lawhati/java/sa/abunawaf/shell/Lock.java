@@ -47,6 +47,8 @@ class Lock implements Application.ActivityLifecycleCallbacks {
 
     void start() {
         a.getApplication().registerActivityLifecycleCallbacks(this);
+        // بدون طبقة التظليل الفاتحة اللي يحطها أندرويد فوق الصفحة مع الكيبورد الخارجي
+        if (Build.VERSION.SDK_INT >= 26) web.setDefaultFocusHighlightEnabled(false);
         if (needed()) cover();
     }
 
