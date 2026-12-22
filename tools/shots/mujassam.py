@@ -46,11 +46,12 @@ STEP="""async([la,lo,h,ph,z,pad])=>{CARP.ll=[la,lo];const m=MP.m;const o={center
 def rec(b,name,mode,size,dpr,frames,vert=False,then=None):
     import datetime
     c=b.new_context(viewport={'width':size[0],'height':size[1]},device_scale_factor=dpr,timezone_id='Asia/Riyadh',locale='ar-SA'); g=c.new_page(); g.clock.set_fixed_time(datetime.datetime(2026,12,22,{'day':7,'dusk':14,'night':17}[mode],10,tzinfo=datetime.timezone.utc))
-    g.on('pageerror',lambda e:P(name,'ERR',str(e)[:200])); f0=frames[0]
+    g.route('**/*',lambda r:r.abort() if 'open-meteo' in r.request.url else r.continue_()); g.on('pageerror',lambda e:P(name,'ERR',str(e)[:200])); f0=frames[0]
     g.add_init_script("const _s="+json.dumps({'L_homeNo':'1','MJ_q':'"2"','MJ_mode':f'"{mode}"','MJ_pos':json.dumps(f0[:2]),'L_loc':json.dumps(f0[:2]),'MJ_wx':'{"t":24,"c":0}'})+";for(const k in _s)if(localStorage.getItem(k)===null)localStorage.setItem(k,_s[k]);")
     g.goto('http://127.0.0.1:8123/mujassam.html'); g.wait_for_function('window.MP&&MP.ok',timeout=90000); g.wait_for_timeout(1500)
     g.evaluate("([la,lo,h])=>{__gps(la,lo,5,16.7,h)}",list(f0[:3])); g.wait_for_timeout(1500)
-    g.evaluate("()=>{MP.go=()=>{};MP.m.stop();document.querySelectorAll('body>*:not(.ui)').forEach(e=>e.style.display='none')}")
+    g.evaluate("()=>{MP.go=()=>{};MP.m.stop();const st=document.createElement('style');st.textContent='body>*:not(.ui):not(#rmap):not(#mcar):not(script):not(style){display:none!important}';document.head.appendChild(st);const v=$('cSpd').querySelector('b,.v,strong')||$('cSpd').firstElementChild;setInterval(()=>{v.textContent='60'},15)}")
+    g.evaluate("()=>{const h=$('cSpd').outerHTML;console.log(h)}")
     if vert: g.evaluate("""()=>{const r=$('rmap');document.body.appendChild(r);r.style.cssText='position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:99;opacity:1';MP.m.resize();const a=$('mcar');document.body.appendChild(a);a.style.cssText='position:fixed;display:block;z-index:100;left:calc(50vw - 62px);top:calc(66vh - 62px);width:124px;height:124px;transform:perspective(500px) rotateX(38deg)'}""")
     d='fr_'+name; shutil.rmtree(d,ignore_errors=True); os.makedirs(d); t=time.time()
     pad={'left':0,'right':0,'top':int(size[1]*.32),'bottom':0} if vert else None
@@ -61,13 +62,22 @@ def rec(b,name,mode,size,dpr,frames,vert=False,then=None):
     subprocess.run(['ffmpeg','-y','-loglevel','error','-framerate','30','-i',f'{d}/%04d.jpg','-c:v','libx264','-crf','15','-preset','fast','-pix_fmt','yuv420p',f'{O}/{name}.mp4'],check=True)
 def tapscene(g,d,n):
     g.wait_for_timeout(400); g.evaluate("pinAt({x:250,y:330})"); g.wait_for_timeout(500); g.screenshot(path=f'{O}/pin.jpg',type='jpeg',quality=95)
-    g.evaluate("$('goPin').click()"); g.wait_for_timeout(9000); g.screenshot(path=f'{O}/nav.jpg',type='jpeg',quality=95); P('nav',g.evaluate("JSON.stringify(LNAV.state()).slice(0,200)"))
+def navcheck(b,f0):
+    # فحص حقيقي بساعة طبيعية: هل «روح له» يرسم الطريق فعلاً؟
+    c=b.new_context(viewport={'width':1024,'height':600},device_scale_factor=1.25,timezone_id='Asia/Riyadh',locale='ar-SA',has_touch=True); g=c.new_page(); R=[]
+    g.on('pageerror',lambda e:P('nav','ERR',str(e)[:200])); g.on('response',lambda r:R.append((r.status,r.url[:110])) if '127.0.0.1' not in r.url and 'openfreemap' not in r.url else None); g.on('requestfailed',lambda r:R.append(('FAILED',r.url[:110],r.failure)))
+    g.add_init_script("const _s="+json.dumps({'L_homeNo':'1','MJ_q':'"2"','MJ_mode':'"day"','MJ_pos':json.dumps(f0[:2]),'L_loc':json.dumps(f0[:2])})+";for(const k in _s)if(localStorage.getItem(k)===null)localStorage.setItem(k,_s[k]);")
+    g.goto('http://127.0.0.1:8123/mujassam.html'); g.wait_for_function('window.MP&&MP.ok',timeout=90000)
+    g.evaluate("([la,lo,h])=>{const go=()=>__gps(la,lo,5,0,h);go();setInterval(go,1000)}",list(f0[:3])); g.wait_for_timeout(3000); R.clear()
+    g.tap('#pHome',position={'x':250,'y':330}); g.wait_for_timeout(900); g.tap('#goPin'); g.wait_for_timeout(9000); g.screenshot(path=f'{O}/nav.jpg',type='jpeg',quality=95); P('nav',g.evaluate("JSON.stringify([LNAV.state().pts.length,LNAV.state().next,LNAV.state().info,LNAV.state().nav])")); 
+    for x in R[:14]: P('  ',x)
+    g.evaluate("(document.querySelector('.lnv [data-n=start]')||{click(){}}).click();LNAV.close()"); g.wait_for_timeout(6000); g.screenshot(path=f'{O}/route.jpg',type='jpeg',quality=95); P('route',g.evaluate("JSON.stringify([LNAV.state().pts.length,LNAV.state().next,LNAV.state().info,LNAV.state().nav,$('cHead').innerText])")); c.close()
 with sync_playwright() as p:
     b=p.chromium.launch(args=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'])
-    pts=route((24.6935,46.6850),(24.7180,46.6735)); P('نقاط',len(pts),pts[0],pts[-1])
-    A=path(pts,1.1); P('طول',len(A))
-    ez=lambda t:t*t*(3-2*t)
-    s=max(0,len(A)//2-260)
-    rec(b,'vert','dusk',(540,960),2,[(*A[s+i],66-6*ez(i/134),17.6-.5*ez(i/134)) for i in range(135)],vert=True)
-    rec(b,'drive','day',(1024,600),1.25,[(*A[s+135+i],58,16.9) for i in range(150)],then=tapscene)
-    q=path(pts,1.1); rec(b,'night','night',(1024,600),1.25,[(*A[s+290+i],60,17.1) for i in range(60)])
+    pts=route((24.6935,46.6850),(24.7215,46.6905)); A=path(pts,2.0); P('طول',len(A))
+    # أحلى لفة في الطريق: أكبر تغيّر اتجاه خلال 60 لقطة
+    j=max(range(60,len(A)-150),key=lambda i:min(100,abs(A[i+60][2]-A[i][2]))); P('لفة',j,[round(A[k][2]) for k in range(j-40,j+110,15)])
+    ez=lambda t:t*t*(3-2*t); s=max(0,j-45)
+    navcheck(b,A[s])
+    v=max(0,(s-160)); rec(b,'vert','night',(540,960),2,[(*A[v+i],66-4*ez(i/134),17.7-.5*ez(i/134)) for i in range(135)],vert=True)
+    rec(b,'drive','day',(1024,600),1.25,[(*A[s+i],58,17.0) for i in range(150)],then=tapscene)
