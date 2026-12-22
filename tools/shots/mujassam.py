@@ -62,22 +62,26 @@ def rec(b,name,mode,size,dpr,frames,vert=False,then=None):
     subprocess.run(['ffmpeg','-y','-loglevel','error','-framerate','30','-i',f'{d}/%04d.jpg','-c:v','libx264','-crf','15','-preset','fast','-pix_fmt','yuv420p',f'{O}/{name}.mp4'],check=True)
 def tapscene(g,d,n):
     g.wait_for_timeout(400); g.evaluate("pinAt({x:250,y:330})"); g.wait_for_timeout(500); g.screenshot(path=f'{O}/pin.jpg',type='jpeg',quality=95)
-def navcheck(b,f0):
+def navcheck(b,f0,dst):
     # فحص حقيقي بساعة طبيعية: هل «روح له» يرسم الطريق فعلاً؟
     c=b.new_context(viewport={'width':1024,'height':600},device_scale_factor=1.25,timezone_id='Asia/Riyadh',locale='ar-SA',has_touch=True); g=c.new_page(); R=[]
+    g.add_init_script("{const O=Date,k=new O(2026,11,22,10,10,5)-O.now();window.Date=class extends O{constructor(...a){a.length?super(...a):super(O.now()+k)}static now(){return O.now()+k}}}")
+    g.route('**/*',lambda r:r.abort() if 'open-meteo' in r.request.url else r.continue_())
     g.on('pageerror',lambda e:P('nav','ERR',str(e)[:200])); g.on('response',lambda r:R.append((r.status,r.url[:110])) if '127.0.0.1' not in r.url and 'openfreemap' not in r.url else None); g.on('requestfailed',lambda r:R.append(('FAILED',r.url[:110],r.failure)))
-    g.add_init_script("const _s="+json.dumps({'L_homeNo':'1','MJ_q':'"2"','MJ_mode':'"day"','MJ_pos':json.dumps(f0[:2]),'L_loc':json.dumps(f0[:2])})+";for(const k in _s)if(localStorage.getItem(k)===null)localStorage.setItem(k,_s[k]);")
+    g.add_init_script("const _s="+json.dumps({'L_homeNo':'1','MJ_q':'"2"','MJ_mode':'"day"','MJ_wx':'{"t":24,"c":0}','MJ_pos':json.dumps(f0[:2]),'L_loc':json.dumps(f0[:2])})+";for(const k in _s)if(localStorage.getItem(k)===null)localStorage.setItem(k,_s[k]);")
     g.goto('http://127.0.0.1:8123/mujassam.html'); g.wait_for_function('window.MP&&MP.ok',timeout=90000)
     g.evaluate("([la,lo,h])=>{const go=()=>__gps(la,lo,5,0,h);go();setInterval(go,1000)}",list(f0[:3])); g.wait_for_timeout(3000); R.clear()
-    g.tap('#pHome',position={'x':250,'y':330}); g.wait_for_timeout(900); g.tap('#goPin'); g.wait_for_timeout(9000); g.screenshot(path=f'{O}/nav.jpg',type='jpeg',quality=95); P('nav',g.evaluate("JSON.stringify([LNAV.state().pts.length,LNAV.state().next,LNAV.state().info,LNAV.state().nav])")); 
+    g.evaluate("()=>{const st=document.createElement('style');st.textContent='#lnMic,.lnmic,[id*=mic i],[class*=mic i]{display:none!important}';document.head.appendChild(st);setInterval(()=>{$('spd').textContent='60'},15)}")
+    P('عناصر',g.evaluate("[...document.body.children].map(e=>e.tagName+'#'+e.id+'.'+(e.className.baseVal??e.className)).join(' ')"))
+    HB="document.querySelectorAll('body>*:not(.ui):not(script):not(style):not(.lnv)').forEach(e=>e.style.visibility='hidden')"; g.evaluate(HB)
+    q=g.evaluate("([la,lo])=>{const p=MP.m.project([lo,la]);return[p.x,p.y]}",list(dst[:2])); P('الدبوس',q); g.screenshot(path=f'{O}/pre.jpg',type='jpeg',quality=95)
+    g.touchscreen.tap(*q); g.wait_for_timeout(1200); g.screenshot(path=f'{O}/pin.jpg',type='jpeg',quality=95); g.tap('#goPin'); g.wait_for_timeout(9000); P('nav',g.evaluate("JSON.stringify([LNAV.state().pts.length,LNAV.state().next,LNAV.state().info])"))
     for x in R[:14]: P('  ',x)
-    g.evaluate("(document.querySelector('.lnv [data-n=start]')||{click(){}}).click();LNAV.close()"); g.wait_for_timeout(6000); g.screenshot(path=f'{O}/route.jpg',type='jpeg',quality=95); P('route',g.evaluate("JSON.stringify([LNAV.state().pts.length,LNAV.state().next,LNAV.state().info,LNAV.state().nav,$('cHead').innerText])")); c.close()
+    g.evaluate("(document.querySelector('.lnv [data-n=start]')||{click(){}}).click();LNAV.close()"); g.wait_for_timeout(6000); g.evaluate(HB); g.screenshot(path=f'{O}/route.jpg',type='jpeg',quality=95); P('route',g.evaluate("JSON.stringify([LNAV.state().pts.length,LNAV.state().next,LNAV.state().info,LNAV.state().nav,$('cHead').innerText])")); c.close()
 with sync_playwright() as p:
     b=p.chromium.launch(args=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'])
     pts=route((24.6935,46.6850),(24.7215,46.6905)); A=path(pts,2.0); P('طول',len(A))
     # أحلى لفة في الطريق: أكبر تغيّر اتجاه خلال 60 لقطة
     j=max(range(60,len(A)-150),key=lambda i:min(100,abs(A[i+60][2]-A[i][2]))); P('لفة',j,[round(A[k][2]) for k in range(j-40,j+110,15)])
     ez=lambda t:t*t*(3-2*t); s=max(0,j-45)
-    navcheck(b,A[s])
-    v=max(0,(s-160)); rec(b,'vert','night',(540,960),2,[(*A[v+i],66-4*ez(i/134),17.7-.5*ez(i/134)) for i in range(135)],vert=True)
-    rec(b,'drive','day',(1024,600),1.25,[(*A[s+i],58,17.0) for i in range(150)],then=tapscene)
+    navcheck(b,A[max(0,j-10)],A[j+95])
