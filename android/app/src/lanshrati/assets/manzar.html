@@ -7,6 +7,7 @@
 <meta charset="utf-8">
 <script src="gps.js"></script>
 <script src="i18n.js"></script>
+<script src="dn.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>واجهة المنظر · لانشراتي</title>
 <style>
@@ -151,6 +152,31 @@ body{background:#0b0b2e}
 .midPick{display:flex;gap:8px}.wvPick{display:grid;grid-template-columns:1fr 1fr;gap:8px}.wvPick[hidden]{display:none}.wcPick{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.wcPick[hidden]{display:none}.wcPick .stitle{width:100%;margin:0}.wcPick button{width:48px;height:48px;border-radius:50%;border:3px solid rgba(255,255,255,.25);padding:0;cursor:pointer}.wcPick .auto{width:auto;border-radius:24px;padding:0 16px;font:inherit;font-weight:700;color:#fff;background:rgba(255,255,255,.14)}.wcPick button.on{border-color:#fff;box-shadow:0 0 0 3px #34c759}.midPick .pill{flex:1}
 .logo canvas{position:static;width:100%;max-width:440px;height:190px}
 .sbox input.q{font:inherit;font-size:16px;padding:10px 14px;border-radius:12px;border:0}
+</style>
+<style>/* نهاري وليلي من إعدادات لانشراتي (dn.js) */
+html.dnD .card,html.dnD .wx{background:rgba(255,255,255,.82)!important;border-color:rgba(255,255,255,.95);color:#16324a}
+html.dnD .day{background:rgba(255,255,255,.82)!important;border-color:#fff;color:#16324a}
+html.dnD .plist div.on{color:#b45309}
+html.dnD .viz{background:rgba(22,50,74,.12)}html.dnD .viz i{background:#16324a}
+html.dnD .prog{background:rgba(22,50,74,.18)}html.dnD .prog span{background:#16324a}
+html.dnD .ctl button{color:#16324a}html.dnD .ctl .big{background:#16324a;color:#fff}
+html.dnD .pill{background:rgba(22,50,74,.1);color:#16324a}html.dnD .pill.on{background:#16324a;color:#fff}
+html.dnD .yt input{background:rgba(255,255,255,.7);border-color:rgba(22,50,74,.25);color:#16324a}html.dnD .yt input::placeholder{color:rgba(22,50,74,.6)}
+html.dnD .dock{background:rgba(255,255,255,.82)!important;border-color:rgba(255,255,255,.95)}
+html.dnD .dock .app{color:#16324a}html.dnD .dock .al{text-shadow:none}
+html.dnD .app.add .ic{background:rgba(22,50,74,.35)}
+html.dnD .bar{background:rgba(255,255,255,.92)!important}html.dnD .bar button,html.dnD .bar label{color:#16324a}html.dnD .bar button[aria-pressed=true]{background:#16324a;color:#fff}html.dnD .sep{background:rgba(22,50,74,.2)}
+html.dnD .sbox{background:rgba(250,252,255,.97);color:#16324a}html.dnD .sgrid .app,html.dnD .ver{color:#16324a}html.dnD .ver{background:rgba(22,50,74,.06)}
+html.dnD .sgrid .app[aria-pressed=true]{background:rgba(22,50,74,.1)}html.dnD .sbox .al{text-shadow:none}html.dnD .done{background:#16324a;color:#fff}
+html.dnD .toast{background:rgba(255,255,255,.95);color:#16324a}
+html.dnD .shade{background:linear-gradient(180deg,rgba(255,255,255,.3),rgba(255,255,255,.08) 30%,rgba(255,255,255,.08) 65%,rgba(255,255,255,.25))}
+html.dnD .speedo.card{background:none!important;color:#0f2438;text-shadow:0 1px 12px #fff,0 0 3px #fff}
+html.dnD .tcard .clock,html.dnD .tcard .date{text-shadow:none}
+html.dnD .plist div.on,html.dnD .pray .nm{color:#a8410a}
+html.dnD .ctl .big,html.dnD .pill.on{background:var(--ac);color:#fff}
+html.dnD .lgs button{color:#16324a;background:rgba(22,50,74,.07)}
+html.dnD .wcPick .auto{color:#16324a;background:rgba(22,50,74,.1)}
+html.dnN .shade{background:rgba(3,5,16,.38)}
 </style>
 </head>
 <body>
@@ -586,20 +612,22 @@ function accent(src){const im=new Image();im.onload=()=>{try{const c=document.cr
   const best=H.reduce((a,b)=>b[3]>a[3]?b:a);const hue=best[3]?best[0]/best[3]:28;
   document.documentElement.style.setProperty('--ac','hsl('+Math.round(hue)+' 78% 52%)')}catch(e){}};im.src=src}
 function show(src){if(src===bgCur)return;bgCur=src;front=!front;const on=$(front?'bgA':'bgB'),off_=$(front?'bgB':'bgA');on.style.backgroundImage='url("'+src+'")';on.style.opacity=1;off_.style.opacity=0;accent(src)}
-function byTime(){const d=new Date(),h=d.getHours()+d.getMinutes()/60,P=PT,n=Math.floor(d.getDate())%2;
+function dnBg(){const y=window.LNDN?LNDN.day():null;return y===null?Object.values(BGS):y?[BGS.desert,BGS.ocean,BGS.mount]:[BGS.city,BGS.aurora]}
+function byTime(){const y=window.LNDN&&LNDN.mode()!=='auto'?LNDN.day():null;if(y!==null)return dnBg()[Math.floor(new Date().getDate())%2];const d=new Date(),h=d.getHours()+d.getMinutes()/60,P=PT,n=Math.floor(d.getDate())%2;
   if(h<P.fajr||h>P.isha)return n?BGS.city:BGS.aurora;
   if(h<P.sunrise+1)return BGS.mount;
   if(h<P.sunset-1)return n?BGS.desert:BGS.ocean;
   return BGS.sunset}
-function paint(){const L=mine_.length?mine_:Object.values(BGS);
+function paint(){const L=mine_.length?mine_:dnBg();
   show(bgM==='time'&&!mine_.length?byTime():L[bgI%L.length]);
   $('bgMode').textContent=mine_.length?'ألبوم صورك':bgM==='time'?'الخلفية: حسب الوقت':'الخلفية: ألبوم';clearBtn.hidden=!mine_.length}
 $('bgMode').addEventListener('click',()=>{if(mine_.length){say('صورك تتبدّل لحالها');return}bgM=bgM==='time'?'album':'time';sto.set('bgm',bgM);paint()});
-$('bgNext').addEventListener('click',()=>{const L=mine_.length?mine_:Object.values(BGS);if(!mine_.length){bgM='album';sto.set('bgm',bgM);const k=L.indexOf(bgCur);if(k>=0)bgI=k}bgI++;paint()});
+$('bgNext').addEventListener('click',()=>{const L=mine_.length?mine_:dnBg();if(!mine_.length){bgM='album';sto.set('bgm',bgM);const k=L.indexOf(bgCur);if(k>=0)bgI=k}bgI++;paint()});
 setInterval(()=>{if(bgM==='album'||mine_.length)bgI++;paint()},3*60e3);
 $('file').addEventListener('change',async e=>{for(const f of [...e.target.files].slice(0,8)){try{const u=await new Promise((ok,no)=>{const im=new Image(),o=URL.createObjectURL(f);im.onload=()=>{const k=Math.min(1,1100/im.width),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(o);ok(c.toDataURL('image/jpeg',.78))};im.onerror=no;im.src=o});
   if(mine_.length>=8)mine_.shift();mine_.push(u);if(!sto.set('pics',mine_)){mine_.pop();say('الذاكرة امتلت، انحفظ '+mine_.length+' صور');break}}catch(x){say('صورة ما انفتحت')}}
   e.target.value='';bgI=mine_.length-1;paint()});
+if(window.LNDN)LNDN.on(()=>paint());
 clearBtn.addEventListener('click',()=>{mine_=[];try{localStorage.removeItem('M_pics')}catch(e){}bgI=0;paint()});
 paint();
 

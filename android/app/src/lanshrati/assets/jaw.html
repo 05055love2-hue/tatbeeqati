@@ -7,6 +7,7 @@
 <meta charset="utf-8">
 <script src="gps.js"></script>
 <script src="i18n.js"></script>
+<script src="dn.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>واجهة الجو · لانشراتي</title>
 <style>
@@ -114,6 +115,24 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
 </style>
 <style>/* وضوح ودقة مثل فخامة */body{filter:contrast(1.08) saturate(1.1)}</style>
 <style id="liteJaw">/* أخف: الضبابية فوق سما تتحرك تخلّي الشاشة تعيد الحساب كل لحظة، فشلناها وخلّينا الخلفية أغمق شوي */*{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}.card,.wx{background:rgba(16,26,40,.55)!important}.day{background:rgba(16,26,40,.5)!important}.dock{background:rgba(10,20,30,.62)!important}.bar{background:rgba(10,20,30,.72)!important}</style>
+<style>/* نهاري وليلي من إعدادات لانشراتي (dn.js) */
+html.dnD .card,html.dnD .wx{background:rgba(255,255,255,.82)!important;border-color:rgba(255,255,255,.95);color:#16324a}
+html.dnD .day{background:rgba(255,255,255,.82)!important;border-color:#fff;color:#16324a}
+html.dnD .plist div.on{color:#b45309}
+html.dnD .viz{background:rgba(22,50,74,.12)}html.dnD .viz i{background:#16324a}
+html.dnD .prog{background:rgba(22,50,74,.18)}html.dnD .prog span{background:#16324a}
+html.dnD .ctl button{color:#16324a}html.dnD .ctl .big{background:#16324a;color:#fff}
+html.dnD .pill{background:rgba(22,50,74,.1);color:#16324a}html.dnD .pill.on{background:#16324a;color:#fff}
+html.dnD .yt input{background:rgba(255,255,255,.7);border-color:rgba(22,50,74,.25);color:#16324a}html.dnD .yt input::placeholder{color:rgba(22,50,74,.6)}
+html.dnD .dock{background:rgba(255,255,255,.82)!important;border-color:rgba(255,255,255,.95)}
+html.dnD .dock .app{color:#16324a}html.dnD .dock .al{text-shadow:none}
+html.dnD .app.add .ic{background:rgba(22,50,74,.35)}
+html.dnD .bar{background:rgba(255,255,255,.92)!important}html.dnD .bar button,html.dnD .bar label{color:#16324a}html.dnD .bar button[aria-pressed=true]{background:#16324a;color:#fff}html.dnD .sep{background:rgba(22,50,74,.2)}
+html.dnD .sbox{background:rgba(250,252,255,.97);color:#16324a}html.dnD .sgrid .app,html.dnD .ver{color:#16324a}html.dnD .ver{background:rgba(22,50,74,.06)}
+html.dnD .sgrid .app[aria-pressed=true]{background:rgba(22,50,74,.1)}html.dnD .sbox .al{text-shadow:none}html.dnD .done{background:#16324a;color:#fff}
+html.dnD .toast{background:rgba(255,255,255,.95);color:#16324a}
+html.dnD .speedo.card{background:rgba(16,40,66,.55)!important;color:#fff}
+</style>
 </head>
 <body>
 <canvas id="sky"></canvas>
@@ -296,7 +315,7 @@ let PT=prayTimes(new Date());
 const tModes=[['auto','تلقائي'],['day','نهار'],['dusk','غروب'],['night','ليل']];let tIdx=0;
 const tc={n:0,g:0};
 function phase(){
-  const m=tModes[tIdx][0];if(m==='day')return{n:0,g:0};if(m==='dusk')return{n:.2,g:1};if(m==='night')return{n:1,g:0};
+  const g0=window.LNDN?LNDN.mode():'def',m=tIdx===0&&(g0==='day'||g0==='night')?g0:tModes[tIdx][0];if(m==='day')return{n:0,g:0};if(m==='dusk')return{n:.2,g:1};if(m==='night')return{n:1,g:0};
   const d=new Date(),h=d.getHours()+d.getMinutes()/60,P=PT;let n=0,g=0;
   if(h<P.fajr||h>P.isha)n=1;else if(h<P.sunrise)n=1-(h-P.fajr)/(P.sunrise-P.fajr);else if(h>P.sunset)n=(h-P.sunset)/(P.isha-P.sunset);
   g=Math.max(clamp(1-Math.abs(h-P.sunrise)/.7),clamp(1-Math.abs(h-(P.sunset-.15))/.9));

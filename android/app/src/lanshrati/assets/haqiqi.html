@@ -7,6 +7,7 @@
 <meta charset="utf-8">
 <script src="gps.js"></script>
 <script src="i18n.js"></script>
+<script src="dn.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>سيارتي الحقيقية</title>
 <!-- سيارتي الحقيقية: صور سيارات حقيقية (مازدا، تويوتا، كامري 2006، هيونداي، هوندا) خلف بطاقات زجاج للبوصلة والرحلة والمشغّل، وساعة كبيرة • برمجة أبو نواف -->
@@ -135,6 +136,41 @@ html.lite #pApps{background:rgba(6,5,16,.85)}
 .car[aria-pressed=true]{border-color:var(--a1);box-shadow:0 0 0 2px var(--ag)}
 .toast{position:absolute;left:50%;bottom:120px;transform:translateX(-50%) translateY(20px);background:rgba(20,14,40,.92);color:#fff;padding:10px 18px;border-radius:14px;font-size:14px;opacity:0;transition:.3s;pointer-events:none;z-index:90;direction:rtl}
 .toast.on{opacity:1;transform:translateX(-50%)}
+</style>
+<style>/* نهاري وليلي من إعدادات لانشراتي (dn.js) */
+html.dnD{--t2:rgba(20,28,50,.74)!important;--lite:rgba(255,255,255,.86)!important}
+html.dnD .ui{color:#141c32}
+html.dnD .shade{background:linear-gradient(90deg,rgba(255,255,255,.5),rgba(255,255,255,.12) 34%,rgba(255,255,255,0) 50%),radial-gradient(72% 70% at 88% 6%,rgba(255,255,255,.88),rgba(255,255,255,.55) 45%,rgba(255,255,255,0) 78%),linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.1) 70%,rgba(255,255,255,.35))}
+html.dnD .gl{background:rgba(255,255,255,.72);border-color:rgba(255,255,255,.95);box-shadow:0 12px 28px rgba(30,30,60,.2),inset 0 1px 0 #fff}
+html.lite.dnD .gl{background:var(--lite)}
+html.dnD .rail button{color:#14203d}html.dnD .rail button.on{color:#fff}
+html.dnD .box{background:rgba(250,252,255,.97);color:#14203d}
+html.dnD .chip{background:rgba(20,32,61,.06);border-color:rgba(20,32,61,.12)}
+html.dnD .chip[aria-pressed=true]{background:#fff;border-color:var(--a1)}
+html.dnD .box .x{background:rgba(20,32,61,.08)}
+html.dnD .toast{background:rgba(255,255,255,.96);color:#14203d}
+html.dnD .ah .q{color:#14203d}
+html.dnD .ap .ib{background:rgba(255,255,255,.7);border-color:#fff}
+html.dnD .ap .ph{color:#fff}
+html.dnD .pgd i{background:rgba(20,32,61,.3)}html.dnD .pgd i.on{background:#14203d}
+html.dnD .tabs{background:rgba(20,32,61,.09)}
+html.dnD .tabs button{color:#3c4a69}
+html.dnD .prog{background:rgba(20,32,61,.14)}
+html.dnD .ctl svg{fill:#14203d}
+html.dnD .ctl .go{color:#fff}html.dnD .ctl .go svg{fill:#fff}
+
+html.dnD .tabs button[aria-pressed=true]{background:#141c32;color:#fff}
+html.dnD .ctl .pp{background:#141c32}html.dnD .ctl .pp svg,html.dnD .ctl .pp svg *{fill:#fff}
+html.dnD .ctl .go{background:#141c32}
+html.dnD .dial{border-color:rgba(20,28,50,.4);background:radial-gradient(circle,rgba(20,28,50,.03) 56%,rgba(20,28,50,.1) 57%,rgba(20,28,50,.03) 72%)}
+html.dnD .ndl i+i{background:#141c32}html.dnD .dial .n{color:#c2410c}
+html.dnD #cClock{text-shadow:0 1px 10px rgba(255,255,255,.8)}
+html.dnD #clk em{color:#d9572b}
+html.dnD .dln i{background:rgba(20,28,50,.4)}html.dnD #greet{color:#141c32}
+html.dnD #dock [data-go=apps] .sq,html.dnD #dock [data-go=set] .sq,html.dnD #dock .sq[style*="rgba(255,255,255,.18)"]{background:#5b6785}
+html.dnD #pApps{background:rgba(240,244,250,.82)}
+html.dnD .car{color:#fff}html.dnD .car.add{color:#141c32;background:rgba(20,32,61,.06);border-color:rgba(20,32,61,.3)}
+html.dnN .shade{background:linear-gradient(90deg,rgba(6,5,16,.66),rgba(6,5,16,.3) 40%,rgba(6,5,16,.22)),linear-gradient(180deg,rgba(0,0,0,.2),rgba(0,0,0,.45))}
 </style>
 </head>
 <body>
@@ -265,7 +301,7 @@ function isNight(){const d=new Date(),n=Math.floor((d-new Date(d.getFullYear(),0
   c=(Math.cos(90.833*rad)/(Math.cos(LAT*rad)*Math.cos(dec))-Math.tan(LAT*rad)*Math.tan(dec)),ha=Math.acos(Math.max(-1,Math.min(1,c)))/rad,tz=-d.getTimezoneOffset(),
   rise=720-4*(LNG+ha)-eq+tz,set=720-4*(LNG-ha)-eq+tz,m=d.getHours()*60+d.getMinutes();return m<rise||m>set}
 let front=1,shown='';
-function effCar(){const n=ALL().length;if(S.mode==='time')return Math.min(isNight()?S.night:S.car,n-1);if(S.mode!=='daily')return Math.min(S.car,n-1);const d=new Date();return Math.floor((d-new Date(d.getFullYear(),0,1))/864e5)%n}
+function effCar(){const n=ALL().length;if(S.mode==='time'){const y=window.LNDN?LNDN.day():null;return Math.min((y===null?isNight():!y)?S.night:S.car,n-1)}if(S.mode!=='daily')return Math.min(S.car,n-1);const d=new Date();return Math.floor((d-new Date(d.getFullYear(),0,1))/864e5)%n}
 function paint(){
   const L=ALL(),i=effCar(),c=L[i],r=document.documentElement.style,src=bgOf(c);
   r.setProperty('--a1',c[2]);r.setProperty('--a2',c[3]);r.setProperty('--ag',c[4]);r.setProperty('--lite',c[5]);
@@ -297,7 +333,7 @@ $('picIn').addEventListener('change',async e=>{let added=0;
   e.target.value='';if(added){const i=ALL().length-1;if(S.mode==='time'&&PICK==='night'){S.night=i;sto.set('night',i)}else{S.car=i;if(S.mode==='daily')S.mode='fixed';sto.set('car',i);sto.set('mode',S.mode)}paint();say(added>1?(EN?added+' photos added':'انضافت '+added+' صور'):'انضافت صورتك وصارت الخلفية')}});
 $('oAuto').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;S.mode=['fixed','time','daily'][[...b.parentNode.children].indexOf(b)];sto.set('mode',S.mode);PICK='day';paint();
   say(S.mode==='daily'?'الخلفية تتغير كل يوم لحالها':S.mode==='time'?'اختر صورة للنهار وصورة لليل':'الخلفية ثابتة')});
-setInterval(()=>{if(S.mode!=='fixed')paint()},60e3);
+setInterval(()=>{if(S.mode!=='fixed')paint()},60e3);if(window.LNDN)LNDN.on(()=>paint());
 $('setX').onclick=()=>$('setS').hidden=true;
 $('setS').addEventListener('click',e=>{if(e.target.id==='setS')$('setS').hidden=true});
 $('edB').onclick=()=>{$('setS').hidden=true;if(window.LSED&&LSED.start)LSED.start();else location.hash='lsedit'};

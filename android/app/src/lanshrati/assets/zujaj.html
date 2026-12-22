@@ -317,7 +317,7 @@ html.day .pgd i{background:rgba(20,32,61,.3)}html.day .pgd i.on{background:#1420
 <script>
 const APP=typeof Android!=='undefined';
 const $=id=>document.getElementById(id);
-const sto={get(k,d){try{const v=localStorage.getItem('ZJ_'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('BH_'+k,JSON.stringify(v))}catch(e){}}};
+const sto={get(k,d){try{const v=localStorage.getItem('ZJ_'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('ZJ_'+k,JSON.stringify(v))}catch(e){}}};
 let tt;const say=m=>{const t=$('toast');t.textContent=window.T?T(m):m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2400)};
 window.toast=say;
 function openUrl(u){if(APP){try{if(Android.openIntent(u))return true}catch(e){}return false}window.open(u,'_blank');return true}

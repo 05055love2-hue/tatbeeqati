@@ -7,6 +7,7 @@
 <meta charset="utf-8">
 <script src="gps.js"></script>
 <script src="i18n.js"></script>
+<script src="dn.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>لانشر BYD</title>
 <!-- لانشر BYD: الأرض الحقيقية تدور (ناسا)، شاشة قيادة بالشفق القطبي، وصوت رياضي بشعارات السيارات، وشعار سيارتك • برمجة أبو نواف -->
@@ -138,6 +139,25 @@ svg.ic{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-
 .t2{font-size:11px;color:#7f93bd;text-align:center;line-height:1.6}
 .toast{position:absolute;left:50%;bottom:72px;transform:translateX(-50%) translateY(20px);opacity:0;background:rgba(10,20,40,.92);border:1px solid #284a90;padding:10px 18px;border-radius:14px;font-size:14px;z-index:60;transition:.25s;direction:rtl;pointer-events:none}
 .toast.on{opacity:1;transform:translateX(-50%)}
+</style>
+<style>/* نهاري وليلي من إعدادات لانشراتي (dn.js) */
+html.dnD body{color:#10244a}
+html.dnD .ui{background:linear-gradient(180deg,#a9cdf6 0%,#dcebfb 62%,#eef5fd)}
+html.dnD .gl{background:linear-gradient(180deg,rgba(255,255,255,.94),rgba(240,246,255,.9));border-color:rgba(120,160,225,.45);box-shadow:inset 0 1px 0 #fff,0 8px 20px rgba(40,80,150,.16)}
+html.dnD .dock{background:linear-gradient(#fff,#eef4fd);border-top-color:#c9daf3}html.dnD .dock>button{color:#33507f}html.dnD .dock>button.on{color:#fff}html.dnD .dock .tmp{color:#33507f}
+html.dnD .clk span,html.dnD .emb .e{color:#33507f}
+html.dnD .emb{background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.9),rgba(255,255,255,.5) 70%);border-color:#fff}
+html.dnD .tabs button{background:rgba(30,70,150,.09);color:#33507f}html.dnD .tabs button[aria-pressed=true]{background:#1e5bff;color:#fff}
+html.dnD .art{color:#fff}html.dnD .nt span{color:#50698f}html.dnD .pr{background:rgba(30,70,150,.16)}
+html.dnD .ctl button{background:rgba(30,70,150,.1)}html.dnD .ctl button.pp{background:#1e5bff;color:#fff}
+html.dnD .card,html.dnD .apb{color:#33507f}html.dnD .card .big{color:#10244a}html.dnD .card .big small{color:#50698f}
+html.dnD .apb i{color:#fff}
+html.dnD #pDrive,html.dnD #pSport{color:#fff}
+html.dnD #pApps{background:linear-gradient(#dcebfb,#f3f8fe)}html.dnD .ap{color:#10244a}html.dnD .ap .ph{color:#fff}html.dnD .ahd .zs{color:#33507f}html.dnD .ahd .zs button{background:rgba(30,70,150,.1)}
+html.dnD .box{background:#f7faff;border-color:#c9daf3}html.dnD .x{background:rgba(30,70,150,.1)}html.dnD .sec,html.dnD .t2{color:#50698f}
+html.dnD .chip{background:rgba(30,70,150,.07);border-color:rgba(30,70,150,.16)}html.dnD .chip[aria-pressed=true]{background:#1e5bff;color:#fff}
+html.dnD .q{background:#fff;border-color:#c9daf3;color:#10244a}html.dnD .lg{background:rgba(30,70,150,.06)}
+html.dnD .toast{background:rgba(255,255,255,.96);border-color:#c9daf3}
 </style>
 </head>
 <body>
@@ -285,7 +305,8 @@ $('ui').addEventListener('touchend',e=>{if(px===null)return;const dx=e.changedTo
 const LITE=document.documentElement.classList.contains('lite');
 /* ─── النجوم ─── */
 const sc=$('stars').getContext('2d'),ST=[];for(let i=0;i<280;i++)ST.push([Math.random()*1024,Math.random()*546,Math.random()*1.4+.2,Math.random()*6]);
-function stars(t){sc.fillStyle='#02040c';sc.fillRect(0,0,1024,546);
+function stars(t){if(window.LNDN&&LNDN.day()===true){sc.clearRect(0,0,1024,546);return}
+  sc.fillStyle='#02040c';sc.fillRect(0,0,1024,546);
   const g=sc.createRadialGradient(512,160,40,512,160,520);g.addColorStop(0,'rgba(20,40,90,.18)');g.addColorStop(1,'rgba(0,0,0,0)');sc.fillStyle=g;sc.fillRect(0,0,1024,546);
   sc.fillStyle='#fff';for(const s of ST){sc.globalAlpha=.15+.45*Math.abs(Math.sin(t/1100+s[3]));sc.beginPath();sc.arc(s[0],s[1],s[2],0,7);sc.fill()}sc.globalAlpha=1}
 

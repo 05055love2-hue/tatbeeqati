@@ -6,6 +6,7 @@
 <meta charset="UTF-8">
 <script src="gps.js"></script>
 <script src="i18n.js"></script>
+<script src="dn.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ثيم هادي</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -172,6 +173,18 @@
   @media (orientation:portrait){main{flex-direction:column}}
 </style>
 <style>/* وضوح ودقة مثل فخامة */body{filter:contrast(1.18) saturate(1.15)}</style>
+<style>/* نهاري وليلي من إعدادات لانشراتي (dn.js) */
+html.dnD body{--card:rgba(255,255,255,.6);--line:rgba(18,56,64,.16);--text:#12343b}
+html.dnD body.K-solid .card{background:rgba(255,255,255,.88);border-color:rgba(18,56,64,.12)}
+html.dnD .tabs{background:rgba(18,56,64,.09)}
+html.dnD .ytempty{color:#d5e4e2}html.dnD .ytempty svg{fill:#d5e4e2}
+html.dnD .ytform input,html.dnD .cform input,html.dnD .search{background:rgba(255,255,255,.7)}
+html.dnD .app .ic{background:rgba(255,255,255,.7)}
+html.dnD .aurora,html.dnD .stars{background:linear-gradient(180deg,var(--bg1),var(--bg2))}html.dnD .band{mix-blend-mode:normal}
+html.dnD .photo::after{background:rgba(255,255,255,.5)}
+html.dnD .opt.on,html.dnD .tab.on{color:#fff}
+html.dnN .glow{opacity:.12}
+</style>
 </head>
 <body data-bg="flow" class="L-classic C-thin K-glass">
 
@@ -386,7 +399,9 @@ if(!THEMES[S.theme]) S.theme='sea';
 function save(k,v){S[k]=v;store.set(k,v);}
 
 function applyAll(){
-  const t=THEMES[S.theme], r=document.documentElement.style;
+  let t=THEMES[S.theme];const r=document.documentElement.style,dy=window.LNDN?LNDN.day():null;
+  if(dy===true)t={bg1:LNDN.tone(t.bg1,.93,.75),bg2:LNDN.tone(t.bg2,.83,.8),accent:LNDN.tone(t.bg2,.34,1.1),soft:LNDN.tone(t.bg1,.36,.7),g1:LNDN.tone(t.g1,.7),g2:LNDN.tone(t.g2,.72)};
+  else if(dy===false)t=Object.assign({},t,{bg1:LNDN.tone(t.bg1,.1),bg2:LNDN.tone(t.bg2,.2)});
   ['bg1','bg2','accent','soft','g1','g2'].forEach(k=>r.setProperty('--'+k,t[k]));
   document.body.className='L-'+S.layout+' C-'+S.clock+' K-'+S.cards+(APP?' inapp':'');
   document.body.dataset.bg=S.bg;
@@ -637,7 +652,7 @@ $('ytPlay').onclick=()=>{ if(needVideo())return; ytCmd(ytState===1?'pauseVideo':
 
 /* ================= البداية ================= */
 if(S.bg==='photo' && !store.get('photo','')) S.bg='flow';
-applyAll(); tick(); setInterval(tick,1000); drawDock(); drawMyList(); drawCatalog(); drawRecent();
+applyAll(); if(window.LNDN)LNDN.on(()=>applyAll()); tick(); setInterval(tick,1000); drawDock(); drawMyList(); drawCatalog(); drawRecent();
 </script>
 <script src="ln-dock.js"></script>
 <script src="ls.js"></script>

@@ -9,6 +9,7 @@
 <script src="gps.js"></script>
 <script src="lmap.js"></script>
 <script src="i18n.js"></script>
+<script src="dn.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>لانشراتي</title>
 <style>
@@ -258,6 +259,15 @@ html.lite .lpTex,html.lite .lpLit{animation-duration:900s!important}
 html.lite .lpStreaks b:nth-of-type(n+5){display:none}
 html.lite .lpBlob{will-change:auto}
 </style>
+<style>/* نهاري وليلي (dn.js) لواجهات الصفحة الرئيسية: الأشياء اللي ألوانها في الكلاسات */
+html.dnP.dnD .lpTw{display:none}
+html.dnP.dnD .lpShade{background:linear-gradient(90deg,rgba(0,30,70,.4),rgba(0,30,70,0) 45%)}
+html.dnP.dnD .lpHalo{background:radial-gradient(circle,rgba(255,255,255,.9),rgba(255,255,255,.4) 45%,transparent 70%)}
+html.dnP.dnD .lpMedge{box-shadow:0 0 40px 6px rgba(255,255,255,.8)}
+html.dnP.dnD .lpCloud{background:radial-gradient(ellipse,rgba(255,255,255,.8),transparent 70%)}
+html.dnP.dnN .lpBlob{opacity:.3}
+html.dnP.dnD .lm-t{filter:none!important}html.dnP.dnD [data-lmap]{background:#dfe6ee!important}html.dnP.dnD .lm-w{color:#4b5a72!important}html.dnP.dnD .lm-w~div:last-child{color:#4b5a72!important}
+</style>
 </head>
 <body>
 <div id="stage"><div id="screen"></div><div id="edL"></div></div>
@@ -324,6 +334,7 @@ html.lite .lpBlob{will-change:auto}
  <!-- الصفحة الرئيسية للإعدادات -->
  <section class="sp on" data-p="home">
   <div class="sNow" id="sNow"><i id="sNowImg"></i><div><small>واجهتك الحين</small><b id="sNowName"></b><span id="sNowLic"></span></div><button id="sNowGo">غيّر الواجهة ‹</button></div>
+  <div class="it" id="dnIt"><p class="l">🌓 نهاري وليلي لكل الواجهات</p><div class="row" id="dnRow"></div><div class="sNote">«تلقائي»: نهاري من الشروق إلى المغرب وليلي بعده. و«الأصلي» يرجّع كل واجهة لألوانها.</div></div>
   <div class="it" id="langTopIt"><p class="l">🌐 اللغة · Language</p><div class="row" id="langRow2" translate="no"></div></div>
   <div class="it" id="sxBgIt"><p class="l">🎨 خلفية الإعدادات</p><div class="row" id="sxBgRow"></div></div>
   <div class="sGrid" id="sGrid"></div>
@@ -1016,6 +1027,7 @@ sayarati:{n:'سيارتي',d:'كل شي في شاشة وحدة: يوتيوب و�
 function isDay(){const h=new Date().getHours();return h>=6&&h<18}
 
 /* ========== الرسم ========== */
+if(window.LNDN)LNDN.screen($('screen'));
 let lastDayFlag=isDay();
 function render(){
   let th=THEMES[S.theme]||THEMES.mercedes;
@@ -1442,6 +1454,7 @@ function ytAppRowDraw(){const R=$('ytAppRow');if(!R)return;const L=st.get('ytApp
     ()=>{st.set('ytApps',st.get('ytApps',[]).filter(x=>x.pkg!==a.pkg));if(ytApp()===a.pkg)st.set('ytApp','');ytAppRowDraw();paintTabs();toast('انشال «'+a.n+'»')}));
   mk('＋ أضف يوتيوب',false,()=>{$('setOv').classList.remove('show');pickIdx=null;pickBt='yt';$('appsTitle').textContent='اختر تطبيق اليوتيوب اللي نزّلته';$('appsS').value='';$('appsOv').classList.add('show');loadDev(drawApps)})}
 function openSet(){ytAppRowDraw();try{window.MZ_drawSet&&MZ_drawSet(rowOpts)}catch(e){}const L=window.LS_get?LS_get():{night:'auto',nightLvl:'mid',icon:'mid',zoom:100};
+  if(window.LNDN)rowOpts('dnRow',[['def','🎨 الأصلي'],['day','☀️ نهاري'],['night','🌙 ليلي'],['auto','🌓 تلقائي']],LNDN.mode(),v=>{LNDN.set(v);toast(v==='def'?'رجعت الألوان الأصلية ✅':v==='day'?'كل الواجهات صارت نهارية ☀️':v==='night'?'كل الواجهات صارت ليلية 🌙':'كل الواجهات تتبدّل لحالها مع الشروق والمغرب 🌓')});
   rowOpts('nightRow',[['auto','تلقائي بعد المغرب'],['on','دايم'],['off','مطفي']],L.night,v=>LS_set('night',v));
   rowOpts('nightLvRow',[['low','خفيف'],['mid','وسط'],['high','قوي']],L.nightLvl,v=>LS_set('nightLvl',v));
   rowOpts('fontRow',[[90,'صغير'],[100,'وسط'],[120,'كبير']],APP?Android.getTextZoom():100,v=>{APP?Android.setTextZoom(v):toast('يشتغل في السيارة')});
