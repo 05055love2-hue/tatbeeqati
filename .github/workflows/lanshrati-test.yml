@@ -79,9 +79,9 @@ jobs:
         if: success()
         run: |
           cd out
-          git init -q -b test-apk-lanshrati
+          git init -q -b test-apk-lanshrati-blank
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
           git commit -q -m "ملفات تجربة لانشراتي من ${GITHUB_SHA::7}"
-          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" test-apk-lanshrati
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" test-apk-lanshrati-blank
