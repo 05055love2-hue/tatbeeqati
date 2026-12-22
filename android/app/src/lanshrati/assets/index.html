@@ -1653,6 +1653,7 @@ document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>$(b.dataset.c
 let ovSeen=false,ovMiss=0;window.__lnWd=1;
 function ovUp(){return [].some.call(document.querySelectorAll('.ov.show,#askOv.show,.askOv.show'),o=>{const r=o.getBoundingClientRect();return r.width>40&&r.height>40})}
 function backToPage(){const t=THEMES[S.theme];if(!(t&&t.page&&(location.hash==='#pick'||location.hash==='#set'||location.hash==='#reply')))return;if(ovUp()){ovSeen=true;ovMiss=0;return}if(ovSeen){location.replace(t.page);return}
+  if(document.readyState==='loading')return;/* الصفحة لسا تنزل: ما نحسب الانتظار */
   ovMiss++;if(ovMiss===6){try{window.lnBlankDiag&&lnBlankDiag('ما طلعت بعد ثانيتين')}catch(e){}try{location.hash==='#pick'?openThemes():location.hash==='#reply'?openAsk():openSet()}catch(e){try{window.lnBlankErr&&lnBlankErr(e)}catch(x){}}}
   if(ovMiss>=15){try{window.lnBlankDiag&&lnBlankDiag('رجّعناه للواجهة')}catch(e){}location.replace(t.page)}}
 setInterval(backToPage,400);
@@ -1727,8 +1728,10 @@ setTimeout(()=>{const r=st.get('resume',null);if(!r||!FEAT('resume'))return;
 function refreshAll(){tick();showWx();showDrive();showRadio();prayPaint();if(S.theme==='haval')hvPaint()}
 render();setInterval(tick,1000);loadWx();setInterval(loadWx,30*60000);if(!STATIONS.length)loadStations();
 if(location.hash==='#pick')openThemes();
-if(location.hash==='#set')setTimeout(()=>openSet(),300);
-if(location.hash==='#apps')setTimeout(openApps,300);
+/* الإعدادات وصفحة التطبيقات تنفتح بعد ما تجهز ملفات الصفحة كلها (قبل كانت تحاول بعد ثلث ثانية، وفي الشاشات البطيئة الملفات ما تكون نزلت فتطلع الشاشة سودا ثانيتين) */
+const afterReady=f=>{const go=()=>setTimeout(f,50);document.readyState==='loading'?document.addEventListener('DOMContentLoaded',go):go()};
+if(location.hash==='#set')afterReady(()=>{openSet();try{if(ovUp())ovSeen=true}catch(e){}});/* لو قفلتها بسرعة ترجع لواجهتك، ما تنفتح من جديد */
+if(location.hash==='#apps')afterReady(()=>openApps());
 $('subInv').onclick=()=>{$('subOv').classList.remove('show');window.MZ_invite&&MZ_invite()};
 /* الثيمات الجديدة: نقارن قائمة الثيمات بآخر مرة، واللي جديد يطلع له إشعار (أول تشغيل ما يطلع شي) */
 (()=>{try{const ks=Object.keys(THEMES),seen=st.get('seenTh',null);if(seen){const nw=ks.filter(k=>!seen.includes(k));if(nw.length)st.set('newTh',st.get('newTh',[]).concat(nw.map(k=>[k,THEMES[k].n])))}st.set('seenTh',ks)}catch(e){}})();
