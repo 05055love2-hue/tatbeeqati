@@ -24,10 +24,22 @@ def run(b,name,store,js=None,wait=9000,size=(1024,600)):
     g.wait_for_timeout(wait)
     g.screenshot(path=f'{O}/{name}.png',timeout=120000)
     P(name,g.evaluate("JSON.stringify([MP&&MP.q,MP&&!!MP.flat,MP&&MP.err,$('stat').textContent,MP&&MP.m?MP.m.queryRenderedFeatures().reduce((a,f)=>(a[f.layer.id]=(a[f.layer.id]||0)+1,a),{}):0])"),bad); c.close()
-GPS="()=>{let i=0;const go=()=>{__gps(24.7118+i*.00004,46.6744+i*.00002,5,14,HH);i++};go();setInterval(go,1000)}"
+GPS="()=>{let i=0;const go=()=>{__gps(24.7118+i*.00004,46.6744+i*.00002,5,W.v,28);i++};go();setInterval(go,1000)}"
+S="JSON.stringify({c:MP.flat?(FREE&&FREE.c||CARP.ll):MP.m.getCenter().toArray(),z:MP.flat?MP.z:+MP.m.getZoom().toFixed(2),free:!!FREE,zm:ZM,car:[$('mcar').style.left,$('mcar').style.top,$('mcar').style.visibility],home:!$('pHome').classList.contains('off')})"
+def touch(b,name,q):
+    c=b.new_context(viewport={'width':1024,'height':600},timezone_id='Asia/Riyadh',locale='ar-SA',has_touch=True); g=c.new_page(); g.on('pageerror',lambda e:P(name,'ERR',str(e)[:300]))
+    g.add_init_script("window.W={v:0};const _s="+json.dumps({'L_homeNo':'1','MJ_q':q,'MJ_mode':'"day"','MJ_pos':json.dumps(RUH),'L_loc':json.dumps(RUH)})+";for(const k in _s)if(localStorage.getItem(k)===null)localStorage.setItem(k,_s[k]);")
+    g.goto('http://127.0.0.1:8123/mujassam.html'); g.wait_for_function('window.MP&&MP.ok',timeout=60000); g.evaluate(GPS); g.wait_for_timeout(3000); P(name,'قبل',g.evaluate(S))
+    d=c.new_cdp_session(g); T=lambda t,*p:d.send('Input.dispatchTouchEvent',{'type':t,'touchPoints':[{'x':x,'y':y,'id':i} for i,(x,y) in enumerate(p)]})
+    T('touchStart',(500,400))
+    for i in range(1,13): T('touchMove',(500-i*15,400-i*8)); g.wait_for_timeout(25)
+    T('touchEnd'); g.wait_for_timeout(1500); P(name,'بعد السحب',g.evaluate(S)); g.wait_for_timeout(2500); g.screenshot(path=f'{O}/{name}-a.png')
+    T('touchStart',(380,350),(480,350))
+    for i in range(1,11): T('touchMove',(380+i*4,350),(480-i*4,350)); g.wait_for_timeout(40)
+    T('touchEnd'); g.wait_for_timeout(1500); P(name,'بعد إصبعين',g.evaluate(S))
+    g.tap('#zMe'); g.wait_for_timeout(1500); P(name,'موقعي',g.evaluate(S)); g.tap('#zIn'); g.tap('#zIn'); g.wait_for_timeout(1500); P(name,'قرّب',g.evaluate(S))
+    T('touchStart',(450,300)); g.wait_for_timeout(1000); T('touchEnd'); g.wait_for_timeout(5000); P(name,'تطويل',g.evaluate("JSON.stringify([LNAV.isOpen(),LNAV.state().dest])")); g.screenshot(path=f'{O}/{name}-b.png')
+    g.evaluate("LNAV.close();W.v=20"); T('touchStart',(500,400)); T('touchMove',(450,380)); T('touchMove',(400,380)); T('touchEnd'); P(name,'سحب وأنت ماشي',g.evaluate("!!FREE")); g.wait_for_timeout(11500); P(name,'رجعت لحالها',g.evaluate("!FREE")); c.close()
 with sync_playwright() as p:
     b=p.chromium.launch(args=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'])
-    run(b,'1-day',{'MJ_mode':'"day"'},GPS.replace('HH','28')); run(b,'2-night',{'MJ_mode':'"night"'},GPS.replace('HH','28')); run(b,'3-dusk-close',{'MJ_mode':'"dusk"','MJ_view':'1'},GPS.replace('HH','118'))
-    run(b,'4-top',{'MJ_mode':'"day"','MJ_view':'2'},GPS.replace('HH','28')); run(b,'5-q1',{'MJ_mode':'"day"','MJ_q':'"1"'},GPS.replace('HH','200')); run(b,'6-flat',{'MJ_mode':'"day"','MJ_q':'"0"'},GPS.replace('HH','28')); run(b,'7-flat-night',{'MJ_mode':'"night"','MJ_q':'"0"'},GPS.replace('HH','28'))
-    run(b,'8-route',{'MJ_mode':'"day"'},"()=>{__gps(24.7118,46.6744,5,10,28);act('nav');setTimeout(()=>LNAV.open({lat:24.7743,lng:46.7386,n:'المطار القديم'}),2500);setTimeout(()=>{document.querySelector('.lnv [data-n=start]').click();LNAV.close();__gps(24.71185,46.6744,5,10,28)},12000)}",20000)
-    run(b,'9-wide',{'MJ_mode':'"night"','L_loc':'[21.5433,39.1728]','MJ_pos':'[21.5433,39.1728]'},None,9000,(1280,720)); run(b,'10-set',{'MJ_mode':'"day"'},"()=>act('set')",2500)
+    touch(b,'t-real','"2"'); touch(b,'t-flat','"0"')

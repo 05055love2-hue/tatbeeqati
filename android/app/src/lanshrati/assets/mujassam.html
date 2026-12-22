@@ -36,6 +36,10 @@ button,input{font:inherit;color:inherit;border:0;background:none;padding:0;curso
 #mcar{position:absolute;left:calc((100% - 364px)/2 - 44px);width:88px;height:88px;display:none;z-index:1;transition:transform .5s}#mcar.on{display:block}
 .hz{position:absolute;left:0;right:0;top:0;height:190px;display:none;background:linear-gradient(rgba(var(--hzc,233,240,248),.95),rgba(var(--hzc,233,240,248),0))}.hz.on{display:block}
 #osm{position:absolute;left:28px;bottom:123px;font-size:9.5px;font-weight:500;direction:ltr;color:var(--ink);opacity:.8;display:none;text-shadow:0 0 3px var(--pn)}#osm.on{display:block}
+#mcar,.hz,#osm,#rmap{pointer-events:none}#pHome{touch-action:none}#rmap.free .fw{transition:none}
+#mapB{position:absolute;left:calc(100% - 364px - 74px);bottom:140px;display:none;flex-direction:column;gap:8px;align-items:center;direction:rtl}#mapB.on{display:flex}
+#mapB button{width:54px;height:54px;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:28px;font-weight:500;line-height:1}#zMe{display:none!important;color:var(--a1)}#mapB.free #zMe{display:flex!important;height:64px}#zMe span{font-size:11px;font-weight:700;margin-top:2px}:root.nt #zMe{color:#8fb0ff}
+.wt{flex-direction:column;padding:5px 5px 7px;gap:6px;align-items:center}.wt i{display:block;width:100%;height:0;padding-top:58%;border-radius:11px;background-size:cover;background-position:center}.wt span{font-size:12.5px;white-space:nowrap}
 .shade{position:absolute;left:-130px;top:-150px;width:640px;height:440px;background:radial-gradient(closest-side,var(--halo));pointer-events:none}
 .num{direction:ltr;unicode-bidi:isolate}.t2{color:var(--t2)}
 .pg{position:absolute;inset:0;transition:opacity .35s}.pg.off{opacity:0;pointer-events:none}
@@ -137,6 +141,7 @@ svg.ic{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-
       <div class="prog"><i id="mPr"></i></div>
     </div>
   </div>
+  <div id="mapB"><button class="gl" id="zMe" aria-label="ارجع لموقعي"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l7.500 19L12 17l-7.500 4z"/></svg><span>موقعي</span></button><button class="gl" id="zIn" aria-label="قرّب">+</button><button class="gl" id="zOut" aria-label="بعّد">−</button></div>
   <nav class="gl" id="dock" aria-label="الشريط اللي تحت"><button data-go="yt" aria-label="يوتيوب"><span class="sq" style="--g:linear-gradient(#ff7a5c,#e3202f)"><svg viewBox="0 0 64 64" ><circle cx="32" cy="32" r="18" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M27 23.500v17l14-8.500z" fill="#fff" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg></span><span>يوتيوب</span></button><button data-go="bt" aria-label="بلوتوث"><span class="sq" style="--g:linear-gradient(#56b4ff,#1557e6)"><svg viewBox="0 0 64 64" ><path d="M16 38v-5a16 16 0 0 1 32 0v5" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="12" y="34" width="10" height="15" rx="4.500" fill="#fff"/><rect x="42" y="34" width="10" height="15" rx="4.500" fill="#fff"/></svg></span><span>بلوتوث</span></button><button data-go="music" aria-label="الموسيقى"><span class="sq" style="--g:linear-gradient(#ff7ab8,#d02a86)"><svg viewBox="0 0 64 64" ><path d="M25 45V19l22-5v26" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><ellipse cx="19.500" cy="45" rx="7" ry="5.500" fill="#fff"/><ellipse cx="41.500" cy="40" rx="7" ry="5.500" fill="#fff"/></svg></span><span>الموسيقى</span></button><button data-go="nav" aria-label="خرائط"><span class="sq" style="--g:linear-gradient(#3fd6c6,#0b8f9e)"><svg viewBox="0 0 64 64" ><path d="M13 20.500l12-4.500v31l-12 4.500zM39 20.500l12-5v31l-12 5z" fill="#fff" opacity=".78"/><path d="M25 16l14 4.500v31L25 47z" fill="#fff"/><path d="M41 43s9.500-8.300 9.500-15.200a9.500 9.500 0 0 0-19 0C31.500 34.700 41 43 41 43z" fill="#ff4a3d" stroke="#fff" stroke-width="2"/><circle cx="41" cy="27.500" r="3.600" fill="#fff"/></svg></span><span>خرائط</span></button><button data-go="phone" aria-label="الهاتف"><span class="sq" style="--g:linear-gradient(#7be36a,#17a546)"><svg viewBox="0 0 64 64" ><path d="M20.500 15.500l5-1.500 5 10-4 3.800a25 25 0 0 0 9.800 9.800l3.800-4 10 5-1.500 5c-1 3.200-3.800 5-7 4.500C28 45.800 18.200 36 16 22.500c-.5-3.200 1.300-6 4.500-7z" fill="#fff"/><path d="M38 15a12 12 0 0 1 11 11M37.500 21.500a6 6 0 0 1 5 5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>الهاتف</span></button><button data-go="apps" aria-label="كل التطبيقات"><span class="sq" style="--g:linear-gradient(#6d63f2,#3a2bb0)"><svg viewBox="0 0 64 64" ><rect x="14" y="14" width="16" height="16" rx="5" fill="#fff"/><rect x="34" y="14" width="16" height="16" rx="5" fill="#ffd257"/><rect x="14" y="34" width="16" height="16" rx="5" fill="#69e3c4"/><rect x="34" y="34" width="16" height="16" rx="5" fill="#ff8f86"/></svg></span><span>كل التطبيقات</span></button><button data-go="set" aria-label="الإعدادات"><span class="sq" style="--g:linear-gradient(#9aa6ba,#566178)"><svg viewBox="0 0 64 64" ><path d="M14 23h20M46 23h4M14 41h4M30 41h20" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="40" cy="23" r="6" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="41" r="6" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>الإعدادات</span></button></nav>
 </section>
 
@@ -155,7 +160,8 @@ svg.ic{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-
 <div class="sheet" id="setS" hidden>
   <div class="box" style="width:680px">
     <div style="display:flex;justify-content:space-between;align-items:center"><h3>إعدادات مجسّم</h3><button class="x" id="setX" aria-label="إغلاق">✕</button></div>
-    <div class="sec">الخلفية</div><div class="row" id="oSrc" style="grid-template-columns:1fr 1fr"></div>
+    <div class="sec">الخلفية</div><div class="row" id="oSrc" style="grid-template-columns:repeat(3,1fr)"></div>
+    <div id="wSec" style="display:none"><div class="sec" style="margin-bottom:8px">اختر خلفيتك</div><div class="row" id="oWall" style="grid-template-columns:repeat(5,1fr)"></div><button class="chip" id="mineB" hidden style="margin-top:8px;width:100%;justify-content:center">غيّر صورتي</button><input type="file" id="mineIn" accept="image/*" hidden></div>
     <div class="sec">الإضاءة</div><div class="row" id="oMode" style="grid-template-columns:repeat(4,1fr)"></div>
     <div class="sec">زاوية المشاهدة</div><div class="row" id="oView" style="grid-template-columns:repeat(3,1fr)"></div>
     <div class="sec">الجودة (خفّفها إذا الشاشة بطيئة)</div><div class="row" id="oQ" style="grid-template-columns:repeat(4,1fr)"></div>
@@ -195,7 +201,7 @@ function fit(){const sw=innerWidth,sh=innerHeight;if(!sw||!sh)return;const ui=$(
 window.__lsOwnZoom=(z,a)=>{UZ=z||1;AUTO=!!a;fit()};addEventListener('resize',fit);fit();
 
 /* ─── الإضاءة والزاوية والجودة ─── */
-const S={src:sto.get('src','map'),mode:sto.get('mode','auto'),view:sto.get('view',0),q:sto.get('q','auto'),idle:sto.get('idle',true),tab:sto.get('tab',0),yt:sto.get('ytv','')};
+const S={src:sto.get('src','map'),wall:sto.get('wall','kuthban'),mode:sto.get('mode','auto'),view:sto.get('view',0),q:sto.get('q','auto'),idle:sto.get('idle',true),tab:sto.get('tab',0),yt:sto.get('ytv','')};
 const MODES=[['auto','تلقائي'],['day','نهار'],['dusk','غروب'],['night','ليل']],VIEWS=['من ورا','قريب','من فوق'],QS=[['auto','تلقائي'],['2','كاملة'],['1','خفيفة'],['0','أخف شي']];
 /* الشروق والغروب في مكانك: قريب المغرب تصير غروب لحالها */
 function sun(){const d=new Date(),n=Math.floor((d-new Date(d.getFullYear(),0,0))/864e5),rad=Math.PI/180,g=2*Math.PI/365*(n-1+(d.getHours()-12)/24),
@@ -203,7 +209,11 @@ function sun(){const d=new Date(),n=Math.floor((d-new Date(d.getFullYear(),0,0))
   c=Math.cos(90.833*rad)/(Math.cos(LAT*rad)*Math.cos(dec))-Math.tan(LAT*rad)*Math.tan(dec),ha=Math.acos(Math.max(-1,Math.min(1,c)))/rad,tz=-d.getTimezoneOffset(),
   rise=720-4*(LNG+ha)-eq+tz,set=720-4*(LNG-ha)-eq+tz,m=d.getHours()*60+d.getMinutes();
   return m>set-45&&m<set+12||m>rise-10&&m<rise+20?1:m<rise||m>set?2:0}
-function lightNow(){const y=window.LNDN?LNDN.day():null;if(y===true)return 0;if(y===false)return 2;return S.mode==='auto'?sun():S.mode==='day'?0:S.mode==='dusk'?1:2}
+/* خلفيات رايقة: [الاسم، العنوان، غامقة؟] وصورتك من جهازك، أو تتبدّل لحالها كل نص ساعة */
+const WALLS=[['kuthban','كثبان',1],['ghuroob','غروب البحر',1],['dhabab','ضباب الجبال',0],['shafaq','الشفق',1],['harir','حرير',0],['matar','مطر',1],['nujoom','نجوم البر',1],['amwaj','أمواج',1]];
+let mine=null;const mineGet=()=>mine||(mine=sto.get('mine',null));
+function wallNow(){if(S.wall==='mine'&&mineGet())return['mine','صورتي',mineGet().d];if(S.wall==='auto')return WALLS[Math.floor(Date.now()/18e5)%WALLS.length];return WALLS.find(w=>w[0]===S.wall)||WALLS[0]}
+function lightNow(){if(S.src==='wall')return wallNow()[2]?2:0;const y=window.LNDN?LNDN.day():null;if(y===true)return 0;if(y===false)return 2;return S.mode==='auto'?sun():S.mode==='day'?0:S.mode==='dusk'?1:2}
 /* ─── خريطتي: شوارعك الحقيقية (OpenStreetMap عن طريق OpenFreeMap) بمباني مرتفعة وتلف مع اتجاهك ───
    q: 2 بالمباني، 1 بدون مباني (أخف). ولو الشاشة ما تدعم ترجع FlatMap (صور خريطة عادية مايلة) */
 const PALS=[
@@ -233,6 +243,9 @@ function mapStyle(m,q){const c=PALS[m],w=(a,b,d)=>['interpolate',['exponential',
 function RT(){let p=[];try{const s=window.LNAV&&LNAV.state&&LNAV.state();p=s&&s.pts||[]}catch(e){}return{type:'Feature',properties:{},geometry:{type:'LineString',coordinates:p.length>1?p.map(q=>[q[1],q[0]]):[]}}}
 function where(){for(const k of ['MJ_pos','lmapPos','L_navLast','L_loc'])try{const l=JSON.parse(localStorage.getItem(k)||'null');if(l&&isFinite(+l[0])&&isFinite(+l[1])&&(+l[0]||+l[1]))return[+l[0],+l[1]]}catch(e){}return[24.7136,46.6753]}
 const CARP={ll:where(),h:0};
+/* FREE: السايق سحب الخريطة بإصبعه، فما ترجع لسيارته لين يضغط «موقعي» أو يعدّي وقت. ZM: التقريب اللي اختاره */
+let FREE=null,ZM=sto.get('zm',0);
+function carXY(x,y,deg,show){const c=$('mcar'),u=$('ui');c.style.left=(x-44)+'px';c.style.top=(y-44)+'px';c.style.transform='rotate('+deg+'deg)';c.style.visibility=show!==false&&x>-60&&y>-60&&x<u.offsetWidth+60&&y<u.offsetHeight+60?'':'hidden'}
 class RealMap{
   constructor(q,done,fail){const M=window.maplibregl;this.q=q;this.ok=false;this.n=0;this.sl=0;
     if(!M.supported())throw new Error('webgl');
@@ -241,12 +254,18 @@ class RealMap{
     this.m=new M.Map({container:b,style:mapStyle(this.md,q),center:[CARP.ll[1],CARP.ll[0]],bearing:CARP.h,...this.cam(),interactive:false,attributionControl:false,fadeDuration:0,antialias:q>1,pixelRatio:q>1?1:.75,maxTileCacheSize:60,trackResize:false,renderWorldCopies:false,refreshExpiredTiles:false});
     this.m.setPadding(this.pad());
     this.m.once('load',()=>{this.ok=true;done()});this.m.on('error',e=>{const s=e&&e.error&&(e.error.message||e.error)||'';this.err=String(s).slice(0,90)});
-    this.m.on('webglcontextlost',()=>fail('gl'));
+    this.m.on('move',()=>this.place());this.m.on('webglcontextlost',()=>fail('gl'));
     let t=0;this.m.on('render',()=>{const a=performance.now(),g=a-t;t=a;if(!this.ok||g>400||!this.m.isMoving())return;this.sl=this.n?this.sl*.95+g*.05:g;if(++this.n>150&&this.sl>(this.q>1?85:140)){this.n=0;fail('slow')}})}
-  cam(){const v=ST.view,f=ST.kmh>75?-.7:0;return v===2?{pitch:0,zoom:16.1+f}:v===1?{pitch:60,zoom:17.5+f}:{pitch:58,zoom:16.7+f}}
+  cam(){const v=ST.view,f=(ST.kmh>75?-.7:0)+ZM;return v===2?{pitch:0,zoom:16.1+f}:v===1?{pitch:60,zoom:17.5+f}:{pitch:58,zoom:16.7+f}}
   pad(){const u=$('ui');return{left:0,right:364,top:Math.round(u.offsetHeight*.42),bottom:128}}
-  go(ms){if(!this.m||document.hidden)return;this.m.easeTo({center:[CARP.ll[1],CARP.ll[0]],bearing:CARP.h,...this.cam(),padding:this.pad(),duration:ms,easing:t=>t})}
-  look(){if(ST.mode!==this.md){this.md=ST.mode;this.m.setStyle(mapStyle(this.md,this.q))}this.go(500)}
+  go(ms){if(!this.m||document.hidden)return;if(FREE){this.place();return}this.m.easeTo({center:[CARP.ll[1],CARP.ll[0]],bearing:CARP.h,...this.cam(),padding:this.pad(),duration:ms,easing:t=>t})}
+  look(){if(ST.mode!==this.md){this.md=ST.mode;this.m.setStyle(mapStyle(this.md,this.q))}if(FREE)this.m.easeTo({...this.cam(),duration:300});else this.go(500)}
+  place(){if(!FREE||!this.m)return;const p=this.m.project([CARP.ll[1],CARP.ll[0]]);carXY(p.x,p.y,CARP.h-this.m.getBearing())}
+  free(){this.m.stop();this.place()}
+  pan(dx,dy){this.m.panBy([-dx,-dy],{duration:0})}
+  zoom(ms){if(FREE)this.m.easeTo({zoom:this.cam().zoom,duration:ms});else this.go(ms)}
+  spin(d){this.m.setBearing(this.m.getBearing()-d)}
+  at(x,y){const p=this.m.unproject([x,y]);return[p.lat,p.lng]}
   route(){try{const s=this.m.getSource('rt');if(s)s.setData(RT())}catch(e){}}
   size(){try{this.m.resize();this.m.setPadding(this.pad())}catch(e){}}
   kill(){try{this.m.remove()}catch(e){}this.m=null;$('rmap').innerHTML=''}
@@ -255,11 +274,19 @@ class RealMap{
 class FlatMap{
   constructor(done){this.flat=true;this.ok=true;const b=$('rmap');b.innerHTML='<div class="fw"><div class="ft"></div><svg class="fr"><path fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path fill="none" stroke="#1f5bff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>';this.look();done()}
   px(la,lo){const n=256*Math.pow(2,this.z),s=Math.sin(la*Math.PI/180);return[(lo+180)/360*n,(.5-Math.log((1+s)/(1-s))/(4*Math.PI))*n]}
-  go(){const b=$('rmap');if(!b.firstChild||document.hidden)return;const R=1.35,t=b.querySelector('.ft'),c=this.px(CARP.ll[0],CARP.ll[1]);if(!this.o||Math.abs(c[0]-this.o[0])+Math.abs(c[1]-this.o[1])>4e4)this.o=[Math.floor(c[0]/256)*256,Math.floor(c[1]/256)*256];
+  go(){const b=$('rmap');if(!b.firstChild||document.hidden)return;const R=1.35,t=b.querySelector('.ft'),M=FREE&&FREE.c||CARP.ll,c=this.px(M[0],M[1]);b.classList.toggle('free',!!FREE);if(!this.o||Math.abs(c[0]-this.o[0])+Math.abs(c[1]-this.o[1])>4e4)this.o=[Math.floor(c[0]/256)*256,Math.floor(c[1]/256)*256];
     const o=this.o,X=Math.floor(c[0]/256),Y=Math.floor(c[1]/256),keep={};for(let x=X-3;x<=X+3;x++)for(let y=Y-4;y<=Y+2;y++){const k=this.z+'_'+x+'_'+y;keep[k]=1;if(!t.querySelector('[data-k="'+k+'"]')){const i=new Image();i.alt='';i.dataset.k=k;i.style.cssText='left:'+(x*256-o[0])+'px;top:'+(y*256-o[1])+'px';i.onerror=()=>i.remove();i.src='https://tile.openstreetmap.org/'+this.z+'/'+x+'/'+y+'.png';t.appendChild(i)}}
-    [...t.children].forEach(i=>{if(!keep[i.dataset.k])i.remove()});b.querySelector('.fw').style.transform='scale('+R+') translate('+(o[0]-c[0]).toFixed(1)+'px,'+(o[1]-c[1]).toFixed(1)+'px)';this.route()}
+    [...t.children].forEach(i=>{if(!keep[i.dataset.k])i.remove()});b.querySelector('.fw').style.transform='scale('+R+') translate('+(o[0]-c[0]).toFixed(1)+'px,'+(o[1]-c[1]).toFixed(1)+'px)';this.route();this.place()}
   route(){const p=$('rmap').querySelectorAll('.fr path');if(!p.length||!this.o)return;let d='',lx=1e9,ly=0;RT().geometry.coordinates.forEach(q=>{const a=this.px(q[1],q[0]),x=a[0]-this.o[0],y=a[1]-this.o[1];if(Math.abs(x)>4000||Math.abs(y)>4000){lx=1e9;return}if(Math.abs(x-lx)+Math.abs(y-ly)<3)return;d+=(lx===1e9?'M':'L')+x.toFixed(1)+' '+y.toFixed(1);lx=x;ly=y});p.forEach(e=>e.setAttribute('d',d))}
-  look(){this.z=ST.view===1?18:ST.view===2?16:17;const b=$('rmap');b.classList.toggle('top',ST.view===2);b.classList.toggle('drk',ST.mode===2);b.classList.toggle('dsk',ST.mode===1);const t=b.querySelector('.ft');if(t)t.innerHTML='';this.o=null;this.go()}
+  anc(){const u=$('ui');return[(u.offsetWidth-364)/2,u.offsetHeight*.64]}
+  inv(x,y){const n=256*Math.pow(2,this.z);return[Math.atan(Math.sinh(Math.PI*(1-2*y/n)))*180/Math.PI,x/n*360-180]}
+  place(){if(!FREE)return;const a=this.anc(),c=this.px(...FREE.c),p=this.px(...CARP.ll);carXY(a[0]+(p[0]-c[0])*1.35,a[1]+(p[1]-c[1])*1.35,CARP.h)}
+  free(){FREE.c=CARP.ll.slice();this.go()}
+  pan(dx,dy){const c=this.px(...FREE.c);FREE.c=this.inv(c[0]-dx/1.35,c[1]-dy/1.35);this.go()}
+  zoom(){if(this.zz()!==this.z)this.look()} spin(){}
+  at(x,y){const a=this.anc(),M=FREE&&FREE.c||CARP.ll,c=this.px(M[0],M[1]);return this.inv(c[0]+(x-a[0])/1.35,c[1]+(y-a[1])/1.35)}
+  zz(){return Math.max(12,Math.min(19,(ST.view===1?18:ST.view===2?16:17)+Math.round(ZM)))}
+  look(){this.z=this.zz();const b=$('rmap');b.classList.toggle('top',ST.view===2);b.classList.toggle('drk',ST.mode===2);b.classList.toggle('dsk',ST.mode===1);const t=b.querySelector('.ft');if(t)t.innerHTML='';this.o=null;this.go()}
   size(){this.go()} kill(){$('rmap').innerHTML=''}
 }
 
@@ -267,17 +294,26 @@ class FlatMap{
 const ST={mode:0,view:S.view,kmh:0,idle:S.idle};
 let front=1,shown='';
 function paint(){const m=lightNow(),H=document.documentElement.classList;ST.mode=m;ST.view=S.view;ST.idle=S.idle;H.toggle('nt',m===2);H.toggle('dusk',m===1);document.documentElement.style.setProperty('--hzc',PALS[m].hz);if(MP)try{MP.look()}catch(e){}
-  const src='mj/bg'+m+'.jpg';if(src!==shown){const u='url("'+src+'")';if(!shown)$('bg1').style.backgroundImage=u;else{const a=$(front===1?'bg2':'bg1'),b=$(front===1?'bg1':'bg2');a.style.backgroundImage=u;a.style.opacity=1;b.style.opacity=0;front=front===1?2:1}shown=src}
-  $('mTx').textContent=tx(MODES.find(x=>x[0]===S.mode)[1]);$('vTx').textContent=tx(VIEWS[S.view]);$('vBtn').style.display=CT||MP?'':'none';dirty=1;opts()}
+  const wl=S.src==='wall'?wallNow():null,src=wl?(wl[0]==='mine'?mineGet().u:'mj/w/'+wl[0]+'.jpg'):'mj/bg'+m+'.jpg';if(src!==shown){const u='url("'+src+'")';if(!shown)$('bg1').style.backgroundImage=u;else{const a=$(front===1?'bg2':'bg1'),b=$(front===1?'bg1':'bg2');a.style.backgroundImage=u;a.style.opacity=1;b.style.opacity=0;front=front===1?2:1}shown=src}
+  $('mTx').textContent=tx(MODES.find(x=>x[0]===S.mode)[1]);$('vTx').textContent=tx(wl?wl[1]:VIEWS[S.view]);$('vBtn').style.display=CT||MP||wl?'':'none';$('mBtn').style.display=wl?'none':'';dirty=1;opts()}
 const ch=(on,l,k)=>`<button class="chip" data-k="${k}" aria-pressed="${on}" style="justify-content:center">${tx(l)}</button>`;
 const WHY={slow:'نزّلنا الجودة لأن الشاشة كانت بطيئة',webgl:'شاشتك ما تدعم الرسم ثلاثي الأبعاد',gl:'كرت الشاشة وقف، فخففناها',crash:'الشاشة طاحت المرة اللي فاتت، فخففناها'};
-function opts(){const w=sto.get('why','');$('stat').textContent=tx('الشغّال الحين: '+(MP?(MP.flat?'خريطة خفيفة':MP.q>1?'خريطة بمباني':'خريطة بدون مباني'):CT?(CT.q>1?'مدينة كاملة':'مدينة خفيفة'):'صورة ثابتة'))+(w&&S.q==='auto'?' · '+tx(WHY[w]||''):'');$('oSrc').innerHTML=ch(S.src==='map','خريطتي الحقيقية','map')+ch(S.src!=='map','مدينة مجسّم','city');$('oMode').innerHTML=MODES.map(m=>ch(S.mode===m[0],m[1],m[0])).join('');$('oView').innerHTML=VIEWS.map((v,i)=>ch(S.view===i,v,i)).join('');
-  $('oQ').innerHTML=QS.map(q=>ch(S.q===q[0],q[1],q[0])).join('');$('oIdle').innerHTML=ch(S.idle,'المدينة تمشي بهدوء','1')+ch(!S.idle,'المدينة توقف معك','0');const im=S.src==='map';$('oIdle').style.display=im?'none':'';const pv=$('oIdle').previousElementSibling;if(pv&&pv.className==='sec')pv.style.display=im?'none':''}
+function opts(){const w=sto.get('why','');$('stat').textContent=tx('الشغّال الحين: '+(MP?(MP.flat?'خريطة خفيفة':MP.q>1?'خريطة بمباني':'خريطة بدون مباني'):CT?(CT.q>1?'مدينة كاملة':'مدينة خفيفة'):S.src==='wall'?'خلفية رايقة':'صورة ثابتة'))+(w&&S.q==='auto'&&S.src!=='wall'?' · '+tx(WHY[w]||''):'');$('oSrc').innerHTML=ch(S.src==='map','خريطتي الحقيقية','map')+ch(S.src==='wall','خلفية رايقة','wall')+ch(S.src==='city','مدينة مجسّم','city');$('oMode').innerHTML=MODES.map(m=>ch(S.mode===m[0],m[1],m[0])).join('');$('oView').innerHTML=VIEWS.map((v,i)=>ch(S.view===i,v,i)).join('');
+  $('oQ').innerHTML=QS.map(q=>ch(S.q===q[0],q[1],q[0])).join('');$('oIdle').innerHTML=ch(S.idle,'المدينة تمشي بهدوء','1')+ch(!S.idle,'المدينة توقف معك','0');const W=S.src==='wall';$('wSec').style.display=W?'':'none';for(const i of ['oMode','oView','oQ']){$(i).style.display=W?'none':'';$(i).previousElementSibling.style.display=W?'none':''}
+  if(W){const t=(k,n,bg)=>`<button class="chip wt" data-k="${k}" aria-pressed="${S.wall===k}"><i style="${bg}"></i><span>${tx(n)}</span></button>`,M=mineGet();$('oWall').innerHTML=WALLS.map(w=>t(w[0],w[1],"background-image:url('mj/w/"+w[0]+"_t.jpg')")).join('')+t('mine',M?'صورتي':'حط صورتك',M?"background-image:url('"+M.u+"')":'background:linear-gradient(135deg,#1f5bff,#0d2f9f)')+t('auto','تتبدّل لحالها',"background-image:linear-gradient(90deg,transparent 50%,rgba(0,0,0,.25) 50%),url('mj/w/shafaq_t.jpg')");$('mineB').hidden=!M}
+  const im=S.src!=='city';$('oIdle').style.display=im?'none':'';const pv=$('oIdle').previousElementSibling;if(pv&&pv.className==='sec')pv.style.display=im?'none':''}
 function setMode(k){S.mode=k;sto.set('mode',k);paint();if(window.LNDN&&LNDN.day()!==null)say('النهاري والليلي مضبوط من إعدادات لانشراتي');else say('الإضاءة: '+MODES.find(x=>x[0]===k)[1])}
-function nextCar(){if(!CT&&!MP)return;S.view=(S.view+1)%3;sto.set('view',S.view);paint()}
+function setWall(k){S.wall=k;sto.set('wall',k);paint()}
+function nextCar(){if(S.src==='wall'){setWall(WALLS[(WALLS.findIndex(w=>w[0]===wallNow()[0])+1)%WALLS.length][0]);return}if(!CT&&!MP)return;S.view=(S.view+1)%3;sto.set('view',S.view);paint()}
 $('mBtn').onclick=()=>setMode(MODES[(MODES.findIndex(x=>x[0]===S.mode)+1)%4][0]);$('vBtn').onclick=nextCar;
 const pick=(id,f)=>$(id).addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)f(b.dataset.k)});
 pick('oMode',setMode);pick('oView',k=>{S.view=+k;sto.set('view',S.view);paint()});pick('oIdle',k=>{S.idle=k==='1';sto.set('idle',S.idle);paint()});
+pick('oWall',k=>{if(k==='mine'&&!mineGet()){$('mineIn').click();return}setWall(k)});
+$('mineB').onclick=()=>$('mineIn').click();
+$('mineIn').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const im=new Image(),o=URL.createObjectURL(f);im.onerror=()=>say('ما قدرت أفتح الصورة');
+  im.onload=()=>{const k=Math.min(1,1280/im.width),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);const x=c.getContext('2d');x.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(o);
+    const t=document.createElement('canvas');t.width=t.height=8;const y=t.getContext('2d');y.drawImage(c,0,0,8,8);const p=y.getImageData(0,0,8,8).data;let l=0;for(let i=0;i<256;i+=4)l+=p[i]*.3+p[i+1]*.59+p[i+2]*.11;
+    mine={u:c.toDataURL('image/jpeg',.82),d:l/64<140?1:0};if(!sto.set('mine',mine))say('الصورة كبيرة، بتبقى لين تقفل الواجهة');setWall('mine')};im.src=o};
 pick('oSrc',k=>{S.src=k;sto.set('src',k);sto.set('boot',0);startCity();opts();if(k==='map'&&!navigator.onLine)say('الخريطة تحتاج إنترنت')});
 pick('oQ',k=>{S.q=k;sto.set('q',k);if(k==='auto'){sto.set('why','');sto.set('lvl2',2);sto.set('lvlM',2)}sto.set('boot',0);startCity();opts()});
 $('setX').onclick=()=>$('setS').hidden=true;
@@ -292,14 +328,34 @@ addEventListener('pagehide',()=>sto.set('boot',0)); /* طلع من الواجه�
 let dirty=1,raf=0;window.CT=null;var CT=null,MP=null;
 const LK=()=>S.src==='map'?'lvlM':'lvl2';
 function level(){if(S.q!=='auto')return +S.q;const l=sto.get(LK(),2);return document.documentElement.classList.contains('lite')?Math.min(l,1):l}
-function drop(why){sto.set('why',why);sto.set('boot',0);const q=(CT||MP||{}).q||level();if(S.q==='auto')sto.set(LK(),Math.max(0,q-1));if(S.q==='auto'&&S.src==='map'||S.q==='auto'&&q>1)startCity();else if(S.src==='map')flat();else toStill()}
-function stopCity(){cancelAnimationFrame(raf);raf=0;if(CT)CT.kill();CT=window.CT=null;if(MP)MP.kill();MP=window.MP=null;clearTimeout(netT);const o=$('city'),n=o.cloneNode();n.className='';o.replaceWith(n);$('rmap').className='';mapUi(false)}
+function drop(why){recen(true);sto.set('why',why);sto.set('boot',0);const q=(CT||MP||{}).q||level();if(S.q==='auto')sto.set(LK(),Math.max(0,q-1));if(S.q==='auto'&&S.src==='map'||S.q==='auto'&&q>1)startCity();else if(S.src==='map')flat();else toStill()}
+function stopCity(){recen(true);cancelAnimationFrame(raf);raf=0;if(CT)CT.kill();CT=window.CT=null;if(MP)MP.kill();MP=window.MP=null;clearTimeout(netT);const o=$('city'),n=o.cloneNode();n.className='';o.replaceWith(n);$('rmap').className='';mapUi(false)}
 function toStill(){stopCity();paint()}
 const LD={};function need(src,has,cb){if(has())return cb();if(LD[src]){LD[src].push(cb);return}LD[src]=[cb];const e=document.createElement('script');e.src=src;e.onload=()=>{const l=LD[src];LD[src]=null;l.forEach(f=>f())};e.onerror=()=>{LD[src]=null};document.head.appendChild(e)}
 /* الخريطة: السهم ثابت في مكانه والشارع يمشي تحته */
-function mapUi(on){for(const i of ['mcar','osm'])$(i).classList.toggle('on',on);document.querySelector('.hz').classList.toggle('on',on);if(!on)return;
-  const H=$('ui').offsetHeight,y=MP&&MP.flat?H*.64:(Math.round(H*.42)+H-128)/2;$('mcar').style.top=(y-44)+'px';turn()}
-function turn(){const top=S.view===2;$('mcar').style.transform=MP&&MP.flat?'rotate('+CARP.h+'deg)':top?'':'perspective(500px) rotateX(38deg)'}
+function mapUi(on){for(const i of ['mcar','osm','mapB'])$(i).classList.toggle('on',on);document.querySelector('.hz').classList.toggle('on',on);if(!on||FREE)return;
+  const H=$('ui').offsetHeight,y=MP&&MP.flat?H*.64:(Math.round(H*.42)+H-128)/2;const c=$('mcar').style;c.left=c.visibility='';c.top=(y-44)+'px';turn()}
+function turn(){if(FREE)return;const top=S.view===2;$('mcar').style.transform=MP&&MP.flat?'rotate('+CARP.h+'deg)':top?'':'perspective(500px) rotateX(38deg)'}
+/* ─── اللمس: اسحب بإصبع، قرّب بإصبعين أو بضغطتين، وطوّل على مكان وتروح له ─── */
+let freeT=0;
+function recen(quiet){clearTimeout(freeT);if(!FREE)return;FREE=null;$('mapB').classList.remove('free');if(!quiet&&MP){MP.go(500);mapUi(true)}}
+function later(){clearTimeout(freeT);freeT=setTimeout(recen,ST.kmh>8?10e3:40e3)}
+function goFree(){if(!FREE){FREE={};MP.free();$('mapB').classList.add('free')}later()}
+function setZoom(z,ms){ZM=Math.max(-5,Math.min(2,z));sto.set('zm',Math.round(ZM*10)/10);if(MP)MP.zoom(ms);if(FREE)later()}
+const onMap=t=>!!(MP&&MP.ok)&&t.id==='pHome';
+{const P=new Map(),home=$('pHome');let g=null,tapT=0,hold=0;
+ const xy=e=>{const r=$('ui').getBoundingClientRect(),k=r.width/$('ui').offsetWidth||1;return{x:(e.clientX-r.left)/k,y:(e.clientY-r.top)/k}};
+ const two=()=>{const[a,b]=[...P.values()];return{x:(a.x+b.x)/2,y:(a.y+b.y)/2,d:Math.hypot(a.x-b.x,a.y-b.y)||1,r:Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI}};
+ home.addEventListener('pointerdown',e=>{if(!onMap(e.target)||document.documentElement.classList.contains('lsedOn'))return;const p=xy(e);P.set(e.pointerId,p);try{home.setPointerCapture(e.pointerId)}catch(x){}clearTimeout(hold);
+  if(P.size===1){g={s:p,mv:false};hold=setTimeout(()=>{if(g&&!g.mv&&P.size===1&&MP){g.mv=true;const q=MP.at(p.x,p.y);P.clear();if(window.LNAV&&LNAV.open)LNAV.open({lat:q[0],lng:q[1],n:tx('المكان اللي اخترته')})}},750)}
+  else if(P.size===2){g=g||{};g.mv=true;goFree();g.t=two();g.z=ZM}});
+ home.addEventListener('pointermove',e=>{const o=P.get(e.pointerId);if(!o||!MP||!g)return;const p=xy(e);
+  if(P.size===1){if(!g.mv&&Math.hypot(p.x-g.s.x,p.y-g.s.y)<9)return;if(!g.mv){g.mv=true;clearTimeout(hold);goFree()}P.set(e.pointerId,p);if(!FREE)goFree();MP.pan(p.x-o.x,p.y-o.y);later()}
+  else if(P.size===2&&g.t){P.set(e.pointerId,p);const n=two(),l=g.l||g.t;if(!FREE)goFree();MP.pan(n.x-l.x,n.y-l.y);let dr=n.r-l.r;dr=((dr+540)%360)-180;MP.spin(dr);g.l=n;setZoom(g.z+Math.log2(n.d/g.t.d),0)}});
+ const up=e=>{if(!P.delete(e.pointerId))return;clearTimeout(hold);if(P.size===1&&g){g.t=g.l=null}if(P.size)return;
+  if(e.type==='pointerup'&&g&&!g.mv){const t=Date.now();if(t-tapT<330){tapT=0;setZoom(ZM+1,250)}else tapT=t}g=null};
+ home.addEventListener('pointerup',up);home.addEventListener('pointercancel',up);
+ $('zIn').onclick=()=>setZoom(Math.round(ZM)+1,250);$('zOut').onclick=()=>setZoom(Math.round(ZM)-1,250);$('zMe').onclick=()=>recen()}
 let netT=0;
 function flat(){stopCity();MP=window.MP=new FlatMap(()=>{});$('rmap').classList.add('on');mapUi(true);paint()}
 function startMap(){const q=level();
@@ -318,9 +374,9 @@ setInterval(navCard,2000);
 function carAt(c){const p=[c.latitude,c.longitude],o=CARP.ll,sp=c.speed||0,r=Math.PI/180,dx=(p[1]-o[1])*r*Math.cos(p[0]*r)*6371e3,dy=(p[0]-o[0])*r*6371e3,d=Math.hypot(dx,dy);
   if(sp>1.4&&c.heading!=null&&!isNaN(c.heading))CARP.h=c.heading;else if(d>7&&d<400&&sp>1.4)CARP.h=(Math.atan2(dx,dy)/r+360)%360;
   if(d<3&&sp<1)return;CARP.ll=p;const t=Date.now();if(t-(carAt.t||0)>20000){carAt.t=t;sto.set('pos',p)}if(MP){MP.go(d>400?0:1050);turn()}}
-function startCity(){stopCity();if(S.src==='map'){paint();startMap();return}const q=level();if(!q){paint();return}
+function startCity(){stopCity();if(S.src==='wall'){paint();return}if(S.src==='map'){paint();startMap();return}const q=level();if(!q){paint();return}
   if(sto.get('boot',0)){sto.set('boot',0);if(S.q==='auto'){sto.set('why','crash');sto.set('lvl2',q-1)}if(q-1<1){paint();return}}
-  need('mj/three.min.js',()=>window.THREE,()=>{if(CT||S.src==='map')return;try{sto.set('boot',1);paint();const c=$('city');CT=window.CT=new City(c,level()||1,ST);CT.frame(0,true);c.classList.add('on');
+  need('mj/three.min.js',()=>window.THREE,()=>{if(CT||S.src!=='city')return;try{sto.set('boot',1);paint();const c=$('city');CT=window.CT=new City(c,level()||1,ST);CT.frame(0,true);c.classList.add('on');
       c.addEventListener('webglcontextlost',e=>{e.preventDefault();if(c===$('city'))drop('gl')});
       setTimeout(()=>sto.set('boot',0),4000);paint();loop()}catch(e){console.warn('city',e&&e.message);sto.set('why','webgl');sto.set('boot',0);if(S.q==='auto')sto.set('lvl2',0);toStill()}})}
 function loop(){let last=performance.now(),slow=0,n=0,t0=last;const calm=matchMedia('(prefers-reduced-motion: reduce)');
@@ -578,8 +634,8 @@ function show(id){['pHome','pApps'].forEach(p=>$(p).classList.toggle('off',p!==i
 $('aBack').onclick=()=>show('pHome');
 $('pgd').addEventListener('click',e=>{const i=[...$('pgd').children].indexOf(e.target);if(i>=0)show(i?'pApps':'pHome')});
 let px=null,py=0,lp;
-$('ui').addEventListener('touchstart',e=>{const t=e.target;px=t.closest('.sheet,input,#lsedUI')?null:e.touches[0].clientX;py=e.touches[0].clientY;
-  clearTimeout(lp);if(t===$('pHome')||t.classList.contains('shade')||t.id==='city')lp=setTimeout(()=>{px=null;nextCar()},700)},{passive:true});
+$('ui').addEventListener('touchstart',e=>{const t=e.target;px=onMap(t)||t.closest('.sheet,input,#lsedUI')?null:e.touches[0].clientX;py=e.touches[0].clientY;
+  clearTimeout(lp);if(!onMap(t)&&(t===$('pHome')||t.classList.contains('shade')||t.id==='city'))lp=setTimeout(()=>{px=null;nextCar()},700)},{passive:true});
 $('ui').addEventListener('touchmove',()=>clearTimeout(lp),{passive:true});
 $('ui').addEventListener('touchend',e=>{clearTimeout(lp);if(px===null)return;const dx=e.changedTouches[0].clientX-px,dy=e.changedTouches[0].clientY-py;px=null;if(Math.abs(dx)<90||Math.abs(dy)>Math.abs(dx))return;
   const home=!$('pHome').classList.contains('off');if(home&&dx<0)show('pApps');else if(!home&&dx>0)show('pHome')});
