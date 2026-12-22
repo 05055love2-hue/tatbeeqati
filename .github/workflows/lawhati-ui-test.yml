@@ -1,0 +1,50 @@
+name: تجربة واجهة لوحتي
+on:
+  push:
+    branches: ['test/lawhati-ui']
+permissions:
+  contents: write
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: '17' }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.11.1' }
+      - name: مفتاح التوقيع الحالي (بدون مفتاح جديد)
+        uses: actions/cache/restore@v4
+        with: { path: ~/.abunawaf-key, key: abunawaf-signing-key-v1 }
+      - name: بناء
+        working-directory: android
+        env: { BK: '${{ secrets.KEY_BACKUP_PASS }}' }
+        run: |
+          mkdir -p ../o ~/.abunawaf-key
+          if [ ! -f ~/.abunawaf-key/release.jks ] && [ ${#BK} -ge 16 ]; then
+            W=$(mktemp -d); git -C "$W" init -q && git -C "$W" fetch -q --depth 1 "https://github.com/${{ github.repository }}.git" key-backup && git -C "$W" checkout -q FETCH_HEAD && openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -in "$W/key.enc" -out /tmp/k.tgz -pass env:BK && tar -C ~ -xzf /tmp/k.tgz; rm -f /tmp/k.tgz
+          fi
+          if [ -f ~/.abunawaf-key/release.jks ]; then P="$(cat ~/.abunawaf-key/pass)"; echo "::add-mask::$P"; export KEYSTORE_FILE=$HOME/.abunawaf-key/release.jks KEYSTORE_PASS="$P"; echo release-key > ../o/key.txt; else echo debug-key > ../o/key.txt; fi
+          echo "sdk.dir=$ANDROID_HOME" > local.properties
+          gradle assembleLawhatiRelease --no-daemon > ../o/build.log 2>&1; echo "exit $?" >> ../o/build.log
+          cp app/build/outputs/apk/lawhati/release/*.apk ../o/lawhati-test.apk || true
+      - name: محاكي
+        continue-on-error: true
+        run: |
+          test -f o/lawhati-test.apk || exit 0
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules; sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        continue-on-error: true
+        with:
+          api-level: 33
+          arch: x86_64
+          target: google_apis
+          disable-animations: true
+          script: bash test-ui/emu.sh
+      - name: حفظ النتيجة
+        if: always()
+        run: |
+          mkdir -p /tmp/r && cp -r o/. /tmp/r/
+          git config user.name build-bot; git config user.email bot@users.noreply.github.com
+          git checkout -q --orphan res && git rm -rfq . && rm -rf o && cp -r /tmp/r/. . && git add -A . ':!android' ':!.github' && git commit -qm "نتيجة ${{ github.run_number }}" && git push -f origin res:test-apk-lawhati-ui
