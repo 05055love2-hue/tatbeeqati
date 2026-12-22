@@ -55,10 +55,21 @@ export const onRequestGet = safe(async ({ request, env }) => {
   const days = []; for (let i = 29; i >= 0; i--) { const d = new Date(now - i * 864e5).toISOString().slice(0, 10); days.push({ d, n: (day[d] || {}).n || 0, v: R((day[d] || {}).v || 0) }); }
   const months = Object.values(mon).sort((a, b) => a.m < b.m ? 1 : -1).slice(0, 12).map(x => ({ ...x, v: R(x.v) }));
   const wk = days.slice(-7).reduce((a, x) => a + x.v, 0);
+  // الصافي لكل مدة، ومقارنته بالمدة اللي قبلها بنفس عدد الأيام (عشان الشهر الناقص ما ينقارن بشهر كامل)
+  const back = (d, n) => new Date(Date.parse(d) - n * 864e5).toISOString().slice(0, 10);
+  const sumOf = (a, b) => { const x = { gross: 0, refunds: 0, fees: 0, net: 0, count: 0 };
+    for (const o of rows) { if (!paidSt.includes(o.status) || !(parseFloat(o.amount) > 0)) continue;
+      const d = new Date((o.paid_t || o.t) + 3 * 36e5).toISOString().slice(0, 10); if (d < a || d > b) continue;
+      const v = sar(o); x.gross += v; x.count++; x.fees += v * (F[o.method] || 0) / 100; if (o.status === 'refunded') x.refunds += v; }
+    x.net = x.gross - x.refunds - x.fees; for (const k of ['gross', 'refunds', 'fees', 'net']) x[k] = R(x[k]); return x; };
+  const pmEnd = back(m0 + '-01', 1), pm = pmEnd.slice(0, 7), pmDay = pm + today.slice(7) < pmEnd ? pm + today.slice(7) : pmEnd, y = today.slice(0, 4);
+  const PR = { today: [today, today, back(today, 1), back(today, 1)], week: [back(today, 6), today, back(today, 13), back(today, 7)],
+    month: [m0 + '-01', today, pm + '-01', pmDay], year: [y + '-01-01', today, (y - 1) + '-01-01', (y - 1) + today.slice(4)] };
+  const periods = {}; for (const k in PR) { const [a, b, c, d] = PR[k]; periods[k] = { ...sumOf(a, b), prev: sumOf(c, d).net }; }
   let expired = 0; for (const o of rows) if (['delivered', 'completed'].includes(o.status) && subOf(o).state === 'expired') expired++;
   const stock = (await listProducts(db, true)).filter(p => p.type === 'stock').map(p => ({ name: p.name, avail: p.avail, sold: p.sold_codes, low: p.low }));
   return out({ ok: true, fees: F, usd_sar: USD_SAR, total: tot,
-    today: R((day[today] || {}).v || 0), week: R(wk), month: R((mon[m0] || {}).v || 0), days, months,
+    today: R((day[today] || {}).v || 0), week: R(wk), month: R((mon[m0] || {}).v || 0), days, months, periods,
     topProducts: Object.values(prod).sort((a, b) => b.v - a.v).slice(0, 5).map(x => ({ ...x, v: R(x.v) })),
     topCustomers: Object.values(cust).sort((a, b) => b.v - a.v).slice(0, 5).map(x => ({ ...x, v: R(x.v) })),
     orders: rows.length, expired, stock });

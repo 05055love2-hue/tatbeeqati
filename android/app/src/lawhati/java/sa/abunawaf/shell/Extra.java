@@ -12,7 +12,9 @@ import androidx.core.content.ContextCompat;
 /** جسر لوحتي: الواجهة تعطي التطبيق كلمة السر عشان يشيك بالخلفية وينبهك (window.LW) • برمجة أبو نواف */
 public class Extra {
     public static void attach(Activity a, WebView w) {
-        w.addJavascriptInterface(new Js(a), "LW");
+        final Lock lock = new Lock(a, w);
+        w.addJavascriptInterface(new Js(a, lock), "LW");
+        lock.start();
         Lw.schedule(a.getApplicationContext());
         if (Build.VERSION.SDK_INT >= 33 && ContextCompat.checkSelfPermission(a, "android.permission.POST_NOTIFICATIONS") != PackageManager.PERMISSION_GRANTED)
             ActivityCompat.requestPermissions(a, new String[]{"android.permission.POST_NOTIFICATIONS"}, 77);
@@ -20,7 +22,18 @@ public class Extra {
 
     static class Js {
         final Activity a;
-        Js(Activity a) { this.a = a; }
+        final Lock lock;
+        Js(Activity a, Lock lock) { this.a = a; this.lock = lock; }
+
+        // القفل بالبصمة
+        @JavascriptInterface
+        public boolean canLock() { return Lock.can(a); }
+
+        @JavascriptInterface
+        public boolean lockOn() { return Lock.isOn(a); }
+
+        @JavascriptInterface
+        public void setLock(boolean on) { lock.set(on); }
 
         @JavascriptInterface
         public void setPass(String p) {
