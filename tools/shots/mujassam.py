@@ -30,4 +30,4 @@ with sync_playwright() as p:
     run(b,'1-day',{'MJ_mode':'"day"'},GPS.replace('HH','28')); run(b,'2-night',{'MJ_mode':'"night"'},GPS.replace('HH','28')); run(b,'3-dusk-close',{'MJ_mode':'"dusk"','MJ_view':'1'},GPS.replace('HH','118'))
     run(b,'4-top',{'MJ_mode':'"day"','MJ_view':'2'},GPS.replace('HH','28')); run(b,'5-q1',{'MJ_mode':'"day"','MJ_q':'"1"'},GPS.replace('HH','200')); run(b,'6-flat',{'MJ_mode':'"day"','MJ_q':'"0"'},GPS.replace('HH','28')); run(b,'7-flat-night',{'MJ_mode':'"night"','MJ_q':'"0"'},GPS.replace('HH','28'))
     run(b,'8-route',{'MJ_mode':'"day"'},"()=>{__gps(24.7118,46.6744,5,10,28);act('nav');setTimeout(()=>LNAV.open({lat:24.7743,lng:46.7386,n:'المطار القديم'}),2500);setTimeout(()=>{document.querySelector('.lnv [data-n=start]').click();LNAV.close();__gps(24.71185,46.6744,5,10,28)},12000)}",20000)
-    run(b,'9-wide',{'MJ_mode':'"night"','L_loc':'[21.5433,39.1728]','MJ_pos':'[21.5433,39.1728]'},None,9000,(1280,720))
+    run(b,'9-wide',{'MJ_mode':'"night"','L_loc':'[21.5433,39.1728]','MJ_pos':'[21.5433,39.1728]'},None,9000,(1280,720)); run(b,'10-set',{'MJ_mode':'"day"'},"()=>act('set')",2500)
