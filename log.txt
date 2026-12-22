@@ -1,0 +1,20 @@
+طول 2489
+لفة 2256 [64, 64, 64, 63, 62, 60, 19, -66, -112, -116]
+عناصر DIV#ui.ui SCRIPT#. SCRIPT#. SCRIPT#. SCRIPT#. SCRIPT#. SCRIPT#. SCRIPT#. SCRIPT#. SCRIPT#. SCRIPT#. SCRIPT#. SCRIPT#. SCRIPT#. SCRIPT#. SCRIPT#. DIV#lsDim. DIV#mzSpd. DIV#mzObd. BUTTON#mzPark. DIV#mzAl. BUTTON#lnMic. DIV#lnSaid. DIV#lnSz. BUTTON#lnSzMini.
+الدبوس [400.9554456916042, 329.998011579119]
+nav [9,"بعد 130 م: ارجع (يو تيرن) على طريق العروبة","210 م · 0 دقيقة · توصل 10:10 ص"]
+   (200, 'https://tile.openstreetmap.org/14/10318/7030.png')
+   (200, 'https://tile.openstreetmap.org/14/10317/7031.png')
+   (200, 'https://tile.openstreetmap.org/14/10316/7030.png')
+   (200, 'https://tile.openstreetmap.org/14/10317/7029.png')
+   (200, 'https://tile.openstreetmap.org/14/10316/7029.png')
+   (200, 'https://tile.openstreetmap.org/14/10318/7029.png')
+   (200, 'https://tile.openstreetmap.org/14/10319/7029.png')
+   (200, 'https://tile.openstreetmap.org/14/10318/7031.png')
+   (200, 'https://tile.openstreetmap.org/14/10316/7031.png')
+   (200, 'https://tile.openstreetmap.org/14/10317/7030.png')
+   (200, 'https://tile.openstreetmap.org/14/10319/7031.png')
+   (200, 'https://tile.openstreetmap.org/14/10315/7031.png')
+   (200, 'https://tile.openstreetmap.org/14/10319/7030.png')
+   (200, 'https://tile.openstreetmap.org/14/10315/7030.png')
+route [9,"بعد 130 م: ارجع (يو تيرن) على طريق العروبة","210 م · 0 دقيقة · توصل 10:10 ص",true,"بعد 130 م: ارجع (يو تيرن) على طريق العروبة\n210 م · 0 دقيقة · توصل 10:10 ص\nالملاحة"]
