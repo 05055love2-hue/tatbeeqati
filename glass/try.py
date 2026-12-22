@@ -72,11 +72,11 @@ home(); tap('ضبط الزجاج'); tap('تحقق من التحديث'); time.sl
 # نملي الرئيسية بأيقونات كثيرة عشان نجرّب الصفحات
 F = f'/data/data/{P}/shared_prefs/glass.xml'
 subprocess.run(['adb', 'root'], capture_output=True); time.sleep(3); subprocess.run(['adb', 'wait-for-device'])
-sh(f'am force-stop {P}'); raw = sh(f'cat {F}'); m = re.search(r'(<string name="home">)(.*?)(</string>)', raw, re.S)
+time.sleep(2); raw = sh(f'cat {F}'); m = re.search(r'(<string name="home">)(.*?)(</string>)', raw, re.S)
 if m:
     i = [z for z in re.split(r'&#10;|\n', m[2]) if z]; many = (i * 6)[:44]
     open('g.xml', 'w').write(raw.replace(m[0], m[1] + '&#10;'.join(many) + m[3])); subprocess.run(['adb', 'push', 'g.xml', '/data/local/tmp/g.xml'], capture_output=True)
-    sh(f'cat /data/local/tmp/g.xml > {F}'); home(); time.sleep(3)
+    sh(f'cat /data/local/tmp/g.xml > {F}; am force-stop {P}'); time.sleep(3); home(); time.sleep(3)
     n0 = len(re.findall('content-desc', ui()))
     swipe(W*20//100, H*55//100, W*85//100, H*55//100); shot('12-page2'); ok('الصفحة الثانية', not find('المنبّه الجاي'))
     swipe(W*20//100, H*55//100, W*85//100, H*55//100); shot('12-page3'); home(); ok('الهوم يرجّع للصفحة الأولى', bool(find('المنبّه الجاي')))
