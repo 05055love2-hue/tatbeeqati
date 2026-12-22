@@ -318,6 +318,25 @@ public class Tq {
             }
             m.updateAppWidget(x, v);
         }
+        int[] tw = ids(c, TqWTwo.class);
+        if (tw != null && tw.length > 0) {
+            boolean wide = "wide".equals(shape(cfg, "two"));
+            int[] L = look(cfg, "sal", false);
+            RemoteViews v = new RemoteViews(c.getPackageName(), wide ? R.layout.tq_two_w : R.layout.tq_two);
+            v.setInt(R.id.t2Root, "setBackgroundResource", L[0]);
+            JSONArray two = d == null ? null : d.optJSONArray("two");
+            int[][] B = {{R.id.t2a, R.id.t2aT, R.id.t2aN, R.id.t2aU, R.id.t2aS}, {R.id.t2b, R.id.t2bT, R.id.t2bN, R.id.t2bU, R.id.t2bS}};
+            for (int i = 0; i < 2; i++) {
+                JSONArray q = two == null ? null : two.optJSONArray(i);
+                v.setInt(B[i][0], "setBackgroundResource", L[5]);
+                v.setTextViewText(B[i][1], q == null ? (i == 0 ? "💵 الراتب" : "🏠 حساب المواطن") : dg(c, q.optString(1))); v.setTextColor(B[i][1], L[1]);
+                v.setTextViewText(B[i][2], q == null ? "—" : dg(c, num(q))); v.setTextColor(B[i][2], L[3]);
+                v.setTextViewText(B[i][3], q != null && q.optInt(0, -1) > 0 ? "يوم" : ""); v.setTextColor(B[i][3], L[2]);
+                v.setTextViewText(B[i][4], q == null ? "افتح التطبيق مرة" : dg(c, q.optString(2))); v.setTextColor(B[i][4], L[2]);
+            }
+            v.setOnClickPendingIntent(R.id.t2Root, openApp(c, 19));
+            m.updateAppWidget(tw, v);
+        }
         int[] li = ids(c, TqWList.class);
         if (li != null && li.length > 0) {
             int[] L = look(cfg, "date", false);

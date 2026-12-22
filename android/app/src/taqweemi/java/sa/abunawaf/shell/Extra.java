@@ -79,7 +79,7 @@ public class Extra {
         @JavascriptInterface
         public boolean pinWidget(String kind) {
             if (Build.VERSION.SDK_INT < 26) return false;
-            Class<?> k = "sal".equals(kind) ? TqWSal.class : "sea".equals(kind) ? TqWSea.class : "occ".equals(kind) ? TqWOcc.class : "hol".equals(kind) ? TqWHol.class
+            Class<?> k = "sal".equals(kind) ? TqWSal.class : "sea".equals(kind) ? TqWSea.class : "occ".equals(kind) ? TqWOcc.class : "hol".equals(kind) ? TqWHol.class : "two".equals(kind) ? TqWTwo.class
                     : "rem".equals(kind) ? TqWRem.class : "all".equals(kind) ? TqWAll.class : "sea2".equals(kind) ? TqWSea2.class
                     : "list".equals(kind) ? TqWList.class : TqWidget.class;
             try {
