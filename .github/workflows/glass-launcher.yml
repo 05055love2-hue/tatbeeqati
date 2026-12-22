@@ -37,7 +37,11 @@ jobs:
         run: |
           echo "sdk.dir=$ANDROID_HOME" > local.properties
           set -o pipefail
-          gradle assembleRelease --no-daemon --stacktrace 2>&1 | tee ../build.log
+          for i in 1 2 3; do
+            gradle assembleRelease --no-daemon 2>&1 | tee ../build.log && break
+            grep -q "429\|Could not GET\|timed out" ../build.log && [ $i -lt 3 ] || exit 1
+            sleep 60
+          done
           mkdir -p ../out && cp app/build/outputs/apk/release/app-release.apk ../out/glass-launcher.apk
 
       - name: تشغيل المحاكي
