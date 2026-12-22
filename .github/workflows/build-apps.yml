@@ -125,6 +125,10 @@ jobs:
             "$BT/apksigner" verify out/$a.apk
             rm -f out/$a.apk.idsig
           done
+          # لانشر الزجاج: ينبني لحاله في فرع glass-launcher، وهنا ناخذ آخر نسخة مجرّبة منه عشان رابط الموقع يبقى شغّال مع كل إصدار
+          curl -sfL --retry 3 "https://raw.githubusercontent.com/${{ github.repository }}/test-apk-glass/glass-launcher.apk" -o out/glass-launcher.apk \
+            || curl -sfL --retry 3 "https://github.com/${{ github.repository }}/releases/latest/download/glass-launcher.apk" -o out/glass-launcher.apk \
+            || { rm -f out/glass-launcher.apk; echo "::warning::ما قدرنا ناخذ لانشر الزجاج"; }
           # بصمات التطبيقات: التطبيق يقارن فيها عشان يعرف إذا فيه تحديث
           cp android/app/build/versions.json out/
           ls -la out

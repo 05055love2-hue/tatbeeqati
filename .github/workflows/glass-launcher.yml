@@ -1,0 +1,89 @@
+# بناء وتجربة لانشر الزجاج (مستقل عن باقي التطبيقات) • برمجة أبو نواف
+# إذا نجحت التجربة ينحط الـ APK في فرع test-apk-glass، والتطبيق يتحدث منه
+name: لانشر الزجاج
+
+on:
+  push:
+    branches: ['glass-launcher']
+    paths: ['glass/**', '.github/workflows/glass-launcher.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: { group: glass, cancel-in-progress: true }
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: '17' }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.11.1' }
+
+      - name: مفتاح التوقيع (استرجاع بس، بدون مفتاح جديد)
+        uses: actions/cache/restore@v4
+        with: { path: ~/.abunawaf-key, key: abunawaf-signing-key-v1 }
+      - run: |
+          [ -f ~/.abunawaf-key/release.jks ] || { echo "::error::ما لقينا مفتاح التوقيع"; echo NOKEY > build.log; exit 1; }
+          P="$(cat ~/.abunawaf-key/pass)"; echo "::add-mask::$P"
+          echo "KEYSTORE_FILE=$HOME/.abunawaf-key/release.jks" >> $GITHUB_ENV
+          echo "KEYSTORE_PASS=$P" >> $GITHUB_ENV
+
+      - name: بناء
+        working-directory: glass
+        run: |
+          echo "sdk.dir=$ANDROID_HOME" > local.properties
+          set -o pipefail
+          for i in 1 2 3; do
+            gradle assembleRelease --no-daemon 2>&1 | tee ../build.log && break
+            grep -q "429\|Could not GET\|timed out" ../build.log && [ $i -lt 3 ] || exit 1
+            sleep 60
+          done
+          mkdir -p ../out && cp app/build/outputs/apk/release/app-release.apk ../out/glass-launcher.apk
+
+      - name: تشغيل المحاكي
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm
+
+      - name: تجربة على أندرويد 14
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_7
+          disable-animations: false
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: python3 glass/try.py 34
+
+      - name: تجربة على أندرويد 10
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 29
+          target: default
+          arch: x86_64
+          profile: pixel_4
+          disable-animations: false
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: python3 glass/try.py 29
+
+      - name: نتائج التجربة
+        if: always()
+        run: |
+          mkdir -p res && cp -r shots res/ 2>/dev/null || true
+          tail -c 60000 build.log > res/build.log 2>/dev/null || true
+          echo "${{ job.status }} ${GITHUB_SHA::7} run ${{ github.run_number }}" > res/status.txt
+          cd res && git init -q -b out && git config user.name bot && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -q -m "نتائج" && git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" out:refs/heads/test/glass-out
+
+      - name: حط النسخة للتنزيل
+        run: |
+          cd out
+          echo "{\"code\":${{ github.run_number }},\"name\":\"1.0.${{ github.run_number }}\",\"apk\":\"glass-launcher.apk\",\"size\":$(stat -c %s glass-launcher.apk)}" > version.json
+          git init -q -b out && git config user.name bot && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -q -m "لانشر الزجاج 1.0.${{ github.run_number }}"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" out:refs/heads/test-apk-glass
