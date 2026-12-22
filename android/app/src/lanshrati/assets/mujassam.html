@@ -105,6 +105,38 @@ svg.ic{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-
 .chip .sw{flex:none;width:30px;height:30px;border-radius:10px}
 .toast{position:absolute;left:50%;bottom:120px;transform:translateX(-50%) translateY(20px);background:rgba(20,14,40,.92);color:#fff;padding:10px 18px;border-radius:14px;font-size:14px;opacity:0;transition:.3s;pointer-events:none;z-index:90;direction:rtl}
 .toast.on{opacity:1;transform:translateX(-50%)}
+:root{--c:120,140,180}[data-go=yt]{--c:255,58,48}[data-go=bt]{--c:40,140,255}[data-go=music]{--c:255,60,150}[data-go=nav]{--c:20,200,180}[data-go=phone]{--c:40,205,90}[data-go=apps]{--c:130,95,255}[data-go=set]{--c:130,150,190}[data-lnbtn]{--c:70,110,255}
+:root[data-ic=gcol] #dock .sq,:root[data-ic=gclr] #dock .sq,:root[data-ic=neon] #dock .sq,:root[data-ic=gold] #dock .sq,.icv[data-ic=gcol] .sq,.icv[data-ic=gclr] .sq,.icv[data-ic=neon] .sq,.icv[data-ic=gold] .sq{position:relative;overflow:hidden}
+:root[data-ic=gcol] #dock .sq:after,:root[data-ic=gclr] #dock .sq:after,:root[data-ic=gold] #dock .sq:after,.icv[data-ic=gcol] .sq:after,.icv[data-ic=gclr] .sq:after,.icv[data-ic=gold] .sq:after{content:"";position:absolute;left:-12%;right:-12%;top:-58%;height:104%;border-radius:50%;background:linear-gradient(rgba(255,255,255,.42),rgba(255,255,255,.05));z-index:1}
+:root[data-ic=gcol] #dock .sq:before,:root[data-ic=gclr] #dock .sq:before,.icv[data-ic=gcol] .sq:before,.icv[data-ic=gclr] .sq:before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.6px;background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(255,255,255,.18) 32%,rgba(255,255,255,.06) 60%,rgba(255,255,255,.75));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;z-index:3}
+:root[data-ic=gcol] #dock .sq svg,:root[data-ic=gclr] #dock .sq svg,:root[data-ic=gold] #dock .sq svg,.icv[data-ic=gcol] .sq svg,.icv[data-ic=gclr] .sq svg,.icv[data-ic=gold] .sq svg{position:relative;z-index:2;filter:drop-shadow(0 2px 3px rgba(0,0,0,.3))}
+:root[data-ic=gcol] #dock .sq,:root[data-ic=gcol] #dock [data-lnbtn] .sq,.icv[data-ic=gcol] .sq,.icv[data-ic=gcol] [data-lnbtn] .sq{background:radial-gradient(120% 90% at 50% 115%,rgba(var(--c),.95),rgba(var(--c),.66) 60%,rgba(var(--c),.52));box-shadow:inset 0 -10px 16px rgba(255,255,255,.16),0 8px 20px rgba(var(--c),.42)}
+:root[data-ic=gclr] #dock .sq,:root[data-ic=gclr] #dock [data-lnbtn] .sq,.icv[data-ic=gclr] .sq,.icv[data-ic=gclr] [data-lnbtn] .sq{background:linear-gradient(160deg,rgba(255,255,255,.34),rgba(255,255,255,.10));box-shadow:inset 0 -8px 14px rgba(255,255,255,.14),0 8px 18px rgba(0,0,0,.28)}
+:root[data-ic=gclr] #dock .sq svg,:root[data-ic=line] #dock .sq svg,.icv[data-ic=gclr] .sq svg,.icv[data-ic=line] .sq svg{filter:grayscale(1) brightness(3) drop-shadow(0 2px 3px rgba(0,0,0,.35))}
+:root[data-ic=gclr] #dock [data-go=nav] .sq svg,:root[data-ic=gclr] #dock [data-lnbtn] .sq svg,:root[data-ic=gclr] #dock [data-lnsc] .sq svg,:root[data-ic=line] #dock [data-go=nav] .sq svg,:root[data-ic=line] #dock [data-lnbtn] .sq svg,:root[data-ic=line] #dock [data-lnsc] .sq svg,.icv[data-ic=gclr] [data-go=nav] .sq svg,.icv[data-ic=gclr] [data-lnbtn] .sq svg,.icv[data-ic=gclr] [data-lnsc] .sq svg,.icv[data-ic=line] [data-go=nav] .sq svg,.icv[data-ic=line] [data-lnbtn] .sq svg,.icv[data-ic=line] [data-lnsc] .sq svg{filter:grayscale(1) contrast(1.15) brightness(1.25) drop-shadow(0 2px 3px rgba(0,0,0,.35))}
+:root[data-ic=line] #dock .sq,:root[data-ic=line] #dock [data-lnbtn] .sq,.icv[data-ic=line] .sq,.icv[data-ic=line] [data-lnbtn] .sq{background:none;box-shadow:none}
+:root:not(.nt)[data-ic=gclr] #dock .sq svg{filter:grayscale(1) brightness(0) opacity(.82)}:root:not(.nt)[data-ic=gclr] #dock [data-go=nav] .sq svg,:root:not(.nt)[data-ic=gclr] #dock [data-lnbtn] .sq svg{filter:grayscale(1) invert(1) brightness(.55) contrast(1.3)}
+:root:not(.nt)[data-ic=line] #dock .sq svg{filter:grayscale(1) brightness(0) opacity(.82)}:root:not(.nt)[data-ic=line] #dock [data-go=nav] .sq svg,:root:not(.nt)[data-ic=line] #dock [data-lnbtn] .sq svg{filter:grayscale(1) invert(1) brightness(.55) contrast(1.3)}
+:root:not(.nt) .icv[data-ic=gclr] .sq svg{filter:grayscale(1) brightness(0) opacity(.82)}:root:not(.nt) .icv[data-ic=gclr] [data-go=nav] .sq svg,:root:not(.nt) .icv[data-ic=gclr] [data-lnbtn] .sq svg{filter:grayscale(1) invert(1) brightness(.55) contrast(1.3)}
+:root:not(.nt) .icv[data-ic=line] .sq svg{filter:grayscale(1) brightness(0) opacity(.82)}:root:not(.nt) .icv[data-ic=line] [data-go=nav] .sq svg,:root:not(.nt) .icv[data-ic=line] [data-lnbtn] .sq svg{filter:grayscale(1) invert(1) brightness(.55) contrast(1.3)}
+:root:not(.nt)[data-ic=gclr] #dock .sq,:root:not(.nt)[data-ic=gclr] #dock [data-lnbtn] .sq{background:linear-gradient(160deg,rgba(255,255,255,.85),rgba(255,255,255,.35));box-shadow:inset 0 0 0 1px rgba(255,255,255,.9),0 6px 14px rgba(20,35,70,.24)}
+:root:not(.nt) .icv[data-ic=gclr] .sq,:root:not(.nt) .icv[data-ic=gclr] [data-lnbtn] .sq{background:linear-gradient(160deg,rgba(255,255,255,.85),rgba(255,255,255,.35));box-shadow:inset 0 0 0 1px rgba(255,255,255,.9),0 6px 14px rgba(20,35,70,.24)}
+:root[data-ic=gold] #dock .sq,:root[data-ic=gold] #dock [data-lnbtn] .sq,.icv[data-ic=gold] .sq,.icv[data-ic=gold] [data-lnbtn] .sq{background:linear-gradient(150deg,#fff0c2,#d9a441 38%,#a8711c 66%,#f2cf7a);box-shadow:0 6px 14px rgba(60,35,0,.4),inset 0 0 0 1.4px rgba(255,244,205,.75)}
+:root[data-ic=gold] #dock .sq svg,.icv[data-ic=gold] .sq svg{filter:grayscale(1) brightness(.16) sepia(1) saturate(2)}
+:root[data-ic=gold] #dock [data-go=nav] .sq svg,:root[data-ic=gold] #dock [data-lnbtn] .sq svg,.icv[data-ic=gold] [data-go=nav] .sq svg,.icv[data-ic=gold] [data-lnbtn] .sq svg{filter:grayscale(1) invert(1) sepia(1) brightness(.62) saturate(1.6)}
+:root[data-ic=neon] #dock .sq,:root[data-ic=neon] #dock [data-lnbtn] .sq,.icv[data-ic=neon] .sq,.icv[data-ic=neon] [data-lnbtn] .sq{background:rgba(6,8,22,.88);box-shadow:inset 0 0 0 2px rgb(var(--c)),inset 0 0 14px rgba(var(--c),.6),0 0 14px rgba(var(--c),.65)}
+:root[data-ic=neon] #dock .sq svg,.icv[data-ic=neon] .sq svg{position:relative;z-index:2;filter:drop-shadow(0 0 5px rgb(var(--c))) drop-shadow(0 0 2px rgb(var(--c)))}
+:root[data-sh=circ] #dock .sq,.icv[data-sh=circ] .sq{border-radius:50%}
+:root[data-sh=sharp] #dock .sq,.icv[data-sh=sharp] .sq{border-radius:9px}
+:root[data-sh=leaf] #dock .sq,.icv[data-sh=leaf] .sq{border-radius:26px 8px 26px 8px}
+:root.icg .pg .gl,:root.icg #cHead{background:linear-gradient(160deg,rgba(255,255,255,.74),rgba(255,255,255,.52));box-shadow:inset 0 0 0 1px rgba(255,255,255,.7),0 10px 26px rgba(10,25,60,.2)}:root.icg #cHead{color:var(--ink)}
+:root.nt.icg .pg .gl,:root.nt.icg #cHead{background:linear-gradient(160deg,rgba(44,54,98,.72),rgba(16,22,54,.62));box-shadow:inset 0 0 0 1px rgba(255,255,255,.26),0 12px 30px rgba(0,0,0,.25)}
+:root.icg.icb .pg .gl,:root.icg.icb #cHead{-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5)}:root.nt.icg.icb .pg .gl,:root.nt.icg.icb #cHead{background:linear-gradient(160deg,rgba(255,255,255,.22),rgba(255,255,255,.08))}
+:root:not(.nt).icg #cHead .cmp svg path{fill:#1546e0}
+#dock .sq.own{background-size:cover!important;background-position:center!important}#dock .sq.own svg{visibility:hidden}#dock .sq.own:after{display:none}
+#icS{align-items:flex-start;background:rgba(4,2,14,.22);padding-top:12px}#icS .box{width:760px;max-height:452px;padding:12px 16px 14px;gap:8px}#mineI[hidden],#icS[hidden]{display:none}
+.ict{flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:7px 4px;font-size:12.5px;white-space:nowrap}.ict .icv{display:flex;gap:7px;padding:3px}.icv .sq{width:42px;height:42px;border-radius:12px}.icv .sq svg{width:42px;height:42px}.icv[data-sh=leaf] .sq{border-radius:18px 5px 18px 5px}.icv[data-sh=sharp] .sq{border-radius:6px}
+.dkr{background:linear-gradient(120deg,#6b3f86,#d5636f 55%,#f2a35c);border-radius:11px;padding:2px 5px}
 </style>
 </head>
 <body>
@@ -157,6 +189,12 @@ svg.ic{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-
 </section>
 <div class="pgd" id="pgd"><i class="on"></i><i></i></div>
 
+<div class="sheet" id="icS" hidden><div class="box">
+    <div style="display:flex;justify-content:space-between;align-items:center"><h3>شكل الأيقونات</h3><button class="x" id="icX" aria-label="إغلاق">✕</button></div>
+    <div class="sec">النوع (شف الشريط تحت يتغيّر معك)</div><div class="row" id="oIc" style="grid-template-columns:repeat(6,1fr)"></div>
+    <div class="sec">الشكل</div><div class="row" id="oSh" style="grid-template-columns:repeat(4,1fr)"></div>
+    <div class="sec">أيقونة من عندك: اختر الزر وحط له صورة</div><div class="row" id="oOwn" style="grid-template-columns:repeat(9,1fr)"></div>
+    <button class="chip" id="icR" style="justify-content:center">رجّع الأيقونات الأصلية</button><input type="file" id="icIn" accept="image/*" hidden></div></div>
 <!-- إعدادات المدينة -->
 <div class="sheet" id="setS" hidden>
   <div class="box" style="width:680px">
@@ -167,7 +205,7 @@ svg.ic{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-
     <div class="sec">زاوية المشاهدة</div><div class="row" id="oView" style="grid-template-columns:repeat(3,1fr)"></div>
     <div class="sec">الجودة (خفّفها إذا الشاشة بطيئة)</div><div class="row" id="oQ" style="grid-template-columns:repeat(4,1fr)"></div>
     <div class="sec">وأنت واقف</div><div class="row" id="oIdle" style="grid-template-columns:1fr 1fr"></div>
-    <div class="sec">يوتيوب والواجهة</div><div class="row" style="grid-template-columns:1fr 1fr"><button class="chip" id="ytPickB">اختر نسخة اليوتيوب</button><button class="chip" id="edB">✏️ عدّل أماكن الأشياء</button></div>
+    <div class="sec">يوتيوب والواجهة</div><div class="row" style="grid-template-columns:repeat(3,1fr)"><button class="chip" id="icB">🎨 شكل الأيقونات</button><button class="chip" id="ytPickB">اختر نسخة اليوتيوب</button><button class="chip" id="edB">✏️ عدّل أماكن الأشياء</button></div>
     <div class="t2" id="stat" style="font-size:12px;text-align:center"></div>
     <div class="t2" id="about" style="font-size:12px;text-align:center"></div>
   </div>
@@ -296,7 +334,7 @@ const ST={mode:0,view:S.view,kmh:0,idle:S.idle};
 let front=1,shown='';
 function paint(){const m=lightNow(),H=document.documentElement.classList;ST.mode=m;ST.view=S.view;ST.idle=S.idle;H.toggle('nt',m===2);H.toggle('dusk',m===1);document.documentElement.style.setProperty('--hzc',PALS[m].hz);if(MP)try{MP.look()}catch(e){}
   const wl=S.src==='wall'?wallNow():null,src=wl?(wl[0]==='mine'?mineGet().u:'mj/w/'+wl[0]+'.jpg'):'mj/bg'+m+'.jpg';if(src!==shown){const u='url("'+src+'")';if(!shown)$('bg1').style.backgroundImage=u;else{const a=$(front===1?'bg2':'bg1'),b=$(front===1?'bg1':'bg2');a.style.backgroundImage=u;a.style.opacity=1;b.style.opacity=0;front=front===1?2:1}shown=src}
-  $('mTx').textContent=tx(MODES.find(x=>x[0]===S.mode)[1]);$('vTx').textContent=tx(wl?wl[1]:VIEWS[S.view]);$('vBtn').style.display=CT||MP||wl?'':'none';$('mBtn').style.display=wl?'none':'';dirty=1;opts()}
+  $('mTx').textContent=tx(MODES.find(x=>x[0]===S.mode)[1]);$('vTx').textContent=tx(wl?wl[1]:VIEWS[S.view]);$('vBtn').style.display=CT||MP||wl?'':'none';$('mBtn').style.display=wl?'none':'';dirty=1;opts();icons()}
 const ch=(on,l,k)=>`<button class="chip" data-k="${k}" aria-pressed="${on}" style="justify-content:center">${tx(l)}</button>`;
 const WHY={slow:'نزّلنا الجودة لأن الشاشة كانت بطيئة',webgl:'شاشتك ما تدعم الرسم ثلاثي الأبعاد',gl:'كرت الشاشة وقف، فخففناها',crash:'الشاشة طاحت المرة اللي فاتت، فخففناها'};
 function opts(){const w=sto.get('why','');$('stat').textContent=tx('الشغّال الحين: '+(MP?(MP.flat?'خريطة خفيفة':MP.q>1?'خريطة بمباني':'خريطة بدون مباني'):CT?(CT.q>1?'مدينة كاملة':'مدينة خفيفة'):S.src==='wall'?'خلفية رايقة':'صورة ثابتة'))+(w&&S.q==='auto'&&S.src!=='wall'?' · '+tx(WHY[w]||''):'');$('oSrc').innerHTML=ch(S.src==='map','خريطتي الحقيقية','map')+ch(S.src==='wall','خلفية رايقة','wall')+ch(S.src==='city','مدينة مجسّم','city');$('oMode').innerHTML=MODES.map(m=>ch(S.mode===m[0],m[1],m[0])).join('');$('oView').innerHTML=VIEWS.map((v,i)=>ch(S.view===i,v,i)).join('');
@@ -320,6 +358,27 @@ pick('oQ',k=>{S.q=k;sto.set('q',k);if(k==='auto'){sto.set('why','');sto.set('lvl
 $('setX').onclick=()=>$('setS').hidden=true;
 $('setS').addEventListener('click',e=>{if(e.target.id==='setS')$('setS').hidden=true});
 $('edB').onclick=()=>{$('setS').hidden=true;if(window.LSED&&LSED.start)LSED.start();else location.hash='lsedit'};
+/* ─── شكل الأيقونات: نوع وشكل، وصورة من عندك لأي زر ─── */
+const ICS=[['ios','ملوّن'],['gcol','زجاج ملوّن'],['gclr','زجاج شفاف'],['gold','ذهبي'],['neon','نيون'],['line','بدون إطار']],SHS=[['sq','مربع ناعم'],['circ','دائرة'],['sharp','مربع حاد'],['leaf','ورقة']];
+let icOwn=sto.get('icOwn',{})||{},icK='';
+const dkBtns=()=>[...document.querySelectorAll('#dock>button')].filter(b=>b.querySelector('.sq')),icKey=b=>b.dataset.go||(b.hasAttribute('data-lnbtn')?'ln':'sc_'+(b.dataset.lnsc||''));
+function icons(){const r=document.documentElement,k=sto.get('ic','ios'),g=k==='gcol'||k==='gclr';r.dataset.ic=k;r.dataset.sh=sto.get('sh','sq');r.classList.toggle('icg',g);r.classList.toggle('icb',g&&S.src==='wall'&&!r.classList.contains('lite'));
+  dkBtns().forEach(b=>{const q=b.querySelector('.sq'),u=icOwn[icKey(b)];if(!!u!==q.classList.contains('own')||u&&q.dataset.u!==String(u.length)){q.classList.toggle('own',!!u);q.dataset.u=u?u.length:'';if(u)q.style.setProperty('background-image','url("'+u+'")','important');else q.style.removeProperty('background-image')}})}
+function icOpts(){const s=k=>{const b=document.querySelector('#dock [data-go='+k+'] .sq');return'<span data-go="'+k+'"><span class="sq" style="--g:'+b.style.getPropertyValue('--g')+'">'+b.querySelector('svg').outerHTML+'</span></span>'},ic=sto.get('ic','ios'),sh=sto.get('sh','sq');
+  const t=(on,k,n,v)=>`<button class="chip ict" data-k="${k}" aria-pressed="${on}">${v}<span>${tx(n)}</span></button>`;
+  $('oIc').innerHTML=ICS.map(x=>t(ic===x[0],x[0],x[1],`<span class="icv dkr" data-ic="${x[0]}" data-sh="${sh}">${s('phone')}${s('music')}</span>`)).join('');
+  $('oSh').innerHTML=SHS.map(x=>t(sh===x[0],x[0],x[1],`<span class="icv" data-ic="${ic}" data-sh="${x[0]}">${s('yt')}${s('bt')}</span>`)).join('');
+  $('oOwn').innerHTML=dkBtns().slice(0,9).map(b=>{const k=icKey(b),n=b.querySelector('span:last-child').textContent;return`<button class="chip" data-k="${k}" aria-pressed="${!!icOwn[k]}" style="justify-content:center;text-align:center;font-size:12px;padding:4px 2px;overflow:hidden">${icOwn[k]?'✓ ':''}${n}</button>`}).join('')}
+$('icB').onclick=()=>{$('setS').hidden=true;icOpts();$('icS').hidden=false};$('icX').onclick=()=>$('icS').hidden=true;$('icS').addEventListener('click',e=>{if(e.target.id==='icS')$('icS').hidden=true});
+pick('oIc',k=>{sto.set('ic',k);icons();icOpts()});pick('oSh',k=>{sto.set('sh',k);icons();icOpts()});
+/* زر عليه صورتك: الضغطة الثانية ترجّعه لأصله */
+pick('oOwn',k=>{if(icOwn[k]){delete icOwn[k];sto.set('icOwn',icOwn);icons();icOpts();say('رجعت الأيقونة لأصلها');return}icK=k;$('icIn').click()});
+$('icR').onclick=()=>{icOwn={};sto.set('icOwn',icOwn);sto.set('ic','ios');sto.set('sh','sq');icons();icOpts()};
+$('icIn').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f||!icK)return;const im=new Image(),o=URL.createObjectURL(f);im.onerror=()=>say('ما قدرت أفتح الصورة');
+  im.onload=()=>{const n=Math.min(im.width,im.height),c=document.createElement('canvas');c.width=c.height=160;c.getContext('2d').drawImage(im,(im.width-n)/2,(im.height-n)/2,n,n,0,0,160,160);URL.revokeObjectURL(o);icOwn[icK]=c.toDataURL('image/png');if(!sto.set('icOwn',icOwn))say('الصورة كبيرة، بتبقى لين تقفل الواجهة');icons();icOpts()};im.src=o};
+icons();new MutationObserver(icons).observe($('dock'),{childList:true});
+
+
 setInterval(paint,60e3);if(window.LNDN)LNDN.on(()=>paint());
 
 /* ─── تشغيل المدينة بأمان ───
