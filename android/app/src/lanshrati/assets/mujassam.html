@@ -216,6 +216,7 @@ setInterval(paint,60e3);if(window.LNDN)LNDN.on(()=>paint());
 /* ─── تشغيل المدينة بأمان ───
    • لو الشاشة طاحت وهي ترسم المدينة، المرة الجاية تفتح على صورة ثابتة (boot)
    • «تلقائي» يقيس السرعة وينزّل الجودة لحاله: كاملة ← خفيفة ← صورة ثابتة */
+addEventListener('pagehide',()=>sto.set('boot',0)); /* طلع من الواجهة عادي، مو طيحة */
 let dirty=1,raf=0,loadT=null;window.CT=null;var CT=null;
 function level(){if(S.q!=='auto')return +S.q;const l=sto.get('lvl',2);return document.documentElement.classList.contains('lite')?Math.min(l,1):l}
 function stopCity(){cancelAnimationFrame(raf);raf=0;if(CT)CT.kill();CT=window.CT=null;const o=$('city'),n=o.cloneNode();n.className='';o.replaceWith(n)}
