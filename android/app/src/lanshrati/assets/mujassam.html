@@ -339,8 +339,9 @@ function mapUi(on){for(const i of ['mcar','osm','mapB'])$(i).classList.toggle('o
 function turn(){if(FREE)return;const top=S.view===2;$('mcar').style.transform=MP&&MP.flat?'rotate('+CARP.h+'deg)':top?'':'perspective(500px) rotateX(38deg)'}
 /* ─── اللمس: اسحب بإصبع، قرّب بإصبعين أو بضغطتين، وطوّل على مكان وتروح له ─── */
 let freeT=0;
-function recen(quiet){pinOff();clearTimeout(freeT);if(!FREE)return;FREE=null;$('mapB').classList.remove('free');if(!quiet&&MP){MP.go(500);mapUi(true)}}
-function later(){clearTimeout(freeT);freeT=setTimeout(recen,ST.kmh>8?10e3:40e3)}
+function recen(quiet){pinOff();if(!FREE)return;FREE=null;$('mapB').classList.remove('free');if(!quiet&&MP){MP.go(500);mapUi(true)}}
+function later(){freeT=Date.now()}
+setInterval(()=>{if(FREE&&Date.now()-freeT>(ST.kmh>8?9e3:40e3))recen()},1000);
 function goFree(){if(!FREE){FREE={};MP.free();$('mapB').classList.add('free')}later()}
 function setZoom(z,ms){pinOff();ZM=Math.max(-5,Math.min(2,z));sto.set('zm',Math.round(ZM*10)/10);if(MP)MP.zoom(ms);if(FREE)later()}
 /* ضغطة على مكان: تطلع دبوس وزر «روح له» */
@@ -359,7 +360,7 @@ const onMap=t=>!!(MP&&MP.ok)&&t.id==='pHome';
   if(P.size===1){if(!g.mv&&Math.hypot(p.x-g.s.x,p.y-g.s.y)<9)return;if(!g.mv){g.mv=true;pinOff();goFree()}P.set(e.pointerId,p);if(!FREE)goFree();MP.pan(p.x-o.x,p.y-o.y);later()}
   else if(P.size===2&&g.t){P.set(e.pointerId,p);const n=two(),l=g.l||g.t;if(!FREE)goFree();MP.pan(n.x-l.x,n.y-l.y);let dr=n.r-l.r;dr=((dr+540)%360)-180;MP.spin(dr);g.l=n;setZoom(g.z+Math.log2(n.d/g.t.d),0)}});
  const up=e=>{if(!P.delete(e.pointerId))return;clearTimeout(hold);if(P.size===1&&g){g.t=g.l=null}if(P.size)return;
-  if(e.type==='pointerup'&&g&&!g.mv&&!g.lp){const t=Date.now(),p=g.s;clearTimeout(tapW);if(t-tapT<330){tapT=0;pinOff();setZoom(ZM+1,250)}else{tapT=t;tapW=setTimeout(()=>pinAt(p),340)}}g=null};
+  if(e.type==='pointerup'&&g&&!g.mv&&!g.lp){const t=e.timeStamp,p=g.s;clearTimeout(tapW);if(t-tapT<330){tapT=0;pinOff();setZoom(ZM+1,250)}else{tapT=t;tapW=setTimeout(()=>pinAt(p),340)}}g=null};
  home.addEventListener('pointerup',up);home.addEventListener('pointercancel',up);
  $('zIn').onclick=()=>setZoom(Math.round(ZM)+1,250);$('zOut').onclick=()=>setZoom(Math.round(ZM)-1,250);$('zMe').onclick=()=>recen()}
 let netT=0;

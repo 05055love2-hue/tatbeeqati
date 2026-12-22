@@ -41,7 +41,7 @@ def touch(b,name,q):
     g.tap('#pHome',position={'x':450,'y':300}); g.wait_for_timeout(900); g.screenshot(path=f'{O}/{name}-b.png'); g.tap('#goPin'); g.wait_for_timeout(5000); P(name,'روح له',g.evaluate("JSON.stringify([LNAV.isOpen(),LNAV.state().dest,document.documentElement.classList.contains('lsedOn')])"))
     g.evaluate("LNAV.close()"); g.wait_for_timeout(600); z=g.evaluate("ZM"); g.touchscreen.tap(450,300); g.touchscreen.tap(450,300); g.wait_for_timeout(900); P(name,'ضغطتين',z,g.evaluate("ZM"),g.evaluate("$('goPin').hidden"))
     T('touchStart',(450,300)); g.wait_for_timeout(1500); T('touchEnd'); g.wait_for_timeout(600); P(name,'تطويل = تعديل الأماكن',g.evaluate("[document.documentElement.classList.contains('lsedOn'),$('goPin').hidden]")); g.evaluate("[...document.querySelectorAll('#lsedUI button')].find(b=>/تم/.test(b.textContent)).click()"); g.wait_for_timeout(500)
-    g.evaluate("LNAV.close();W.v=20"); T('touchStart',(500,400)); T('touchMove',(450,380)); T('touchMove',(400,380)); T('touchEnd'); P(name,'سحب وأنت ماشي',g.evaluate("!!FREE")); g.wait_for_timeout(11500); P(name,'رجعت لحالها',g.evaluate("!FREE")); c.close()
+    g.evaluate("LNAV.close();W.v=20"); g.wait_for_timeout(1500); T('touchStart',(500,400)); T('touchMove',(450,380)); T('touchMove',(400,380)); T('touchEnd'); P(name,'سحب وأنت ماشي',g.evaluate("!!FREE")); g.wait_for_timeout(13000); P(name,'رجعت لحالها',g.evaluate("!FREE")); c.close()
 with sync_playwright() as p:
     b=p.chromium.launch(args=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'])
     touch(b,'t-real','"2"'); touch(b,'t-flat','"0"')
