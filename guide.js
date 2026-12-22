@@ -13,6 +13,7 @@
   var A = {
     tv:        { dev: 'tv',    apk: 'tv-launcher.apk', short: '/tv',  works: ['📺 تلفزيونات أندرويد وأجهزة Android TV (البوكس)', 'أندرويد 5 وأعلى', 'التلفزيون اللي ما هو أندرويد ما يدعمه'] },
     lanshrati: { dev: 'car',   apk: 'lanshrati.apk',   short: '/car', works: ['🚗 شاشات السيارة الأندرويد المركّبة (اللي فيها متصفح وتثبيت تطبيقات)', 'أندرويد 5 وأعلى، والواجهة تملأ أي مقاس شاشة', 'مجرّب على شاشة أندرويد 9 مقاس 1024×600', 'شاشة الوكالة اللي ما هي أندرويد ما تدعمه'] },
+    glass:     { dev: 'phone', apk: 'glass-launcher.apk', extra: 'glass', works: ['📱 جوالات أندرويد 9 وأعلى', 'ما يشتغل على الآيفون'] },
     taqweemi:  { dev: 'phone', apk: 'taqweemi.apk',  extra: 'notif',  works: ['📱 جوالات أندرويد 5 وأعلى', 'ما يشتغل على الآيفون'] },
     mawaqe:    { dev: 'phone', apk: 'barri.apk',     extra: 'loc',    works: ['📱 جوالات أندرويد 5 وأعلى', 'ما يشتغل على الآيفون'] },
     salati:    { dev: 'phone', apk: 'salati.apk',                     works: ['📱 جوالات أندرويد', 'ما يشتغل على الآيفون'] },
@@ -260,6 +261,7 @@
     var x = c.extra, ap = '<div class="g-site" style="opacity:.4"><img src="' + c.ic + '" alt=""><b>' + esc(c.n) + '</b></div>';
     if (x === 'notif') s.push({ t: 'اسمح له بالإشعارات', p: 'عشان ينبهك بالمواعيد.', s: dialog('تسمح لـ«' + esc(c.n) + '» يرسل إشعارات؟', '', [{ x: 'السماح', t: 1 }, { x: 'عدم السماح' }], sb() + ap) });
     if (x === 'loc') s.push({ t: 'وافق على الموقع', p: 'عشان يعرف المطر والربيع عندك. اختر <b>أثناء استخدام التطبيق</b>.', s: dialog('تسمح لـ«' + esc(c.n) + '» يوصل لموقع جهازك؟', '', [{ x: 'أثناء استخدام التطبيق', t: 1 }, { x: 'هذه المرة فقط' }, { x: 'عدم السماح' }], sb() + ap) });
+    if (x === 'glass') s.push({ t: 'خلّه الشاشة الرئيسية', p: 'افتحه واضغط الزر الأبيض <b>خلّه الشاشة الرئيسية لجوالك</b>، واختر <b>' + esc(c.n) + '</b>. وترجع للقديم متى ما تبي من إعدادات الجوال.', s: homePick(c) });
     if (x === 'sawti') s.push({ t: 'اضغط «شغّل»', p: 'عند <b>لوحة الصوت</b> و<b>أشكال الإشعارات</b>، واسمح لصوتي.', s: sb() + '<div class="g-set"><h5>' + esc(c.n) + '</h5><div class="g-row"><div class="x">🎚️ لوحة الصوت</div><span class="g-btn tgt">شغّل</span></div><div class="g-row"><div class="x">🔔 أشكال الإشعارات</div><span class="g-btn">شغّل</span></div></div>' });
     if (x === 'obd') s.push({ t: 'وصّل قطعة الفحص', p: 'ركّب قطعة OBD2 تحت الطبلون، شغّل السيارة، واضغط <b>وصّل القطعة</b>.', s: sb() + '<div class="g-site"><div style="font-size:3em;margin-top:.4em">🚗</div><b>' + esc(c.n) + '</b><small style="color:#64748b;font-size:.8em">القطعة تحت الطبلون جهة السواق</small><span class="dl tgt">🔌 وصّل القطعة</span></div>' });
     if (x === 'share') s.push({ t: 'شارك المقطع لـ«حمّل»', p: 'في أي تطبيق اضغط <b>مشاركة</b> على المقطع ← <b>المزيد</b> ← اختر <b>حمّل</b>.', s: sb() + '<div style="margin:.8em;height:45%;border-radius:.8em;background:linear-gradient(135deg,#334155,#0f172a);display:grid;place-items:center;color:#fff;font-size:2em">▶</div><div class="g-share"><b style="font-size:.9em">مشاركة</b><div class="apps"><div><i>🔗</i>نسخ الرابط</div><div><i>💬</i>رسائل</div><div class="tgt"><img src="' + c.ic + '" alt="">حمّل</div><div><i>⋯</i>المزيد</div></div></div>' });

@@ -17,6 +17,14 @@
       "c": "tv"
     },
     {
+      "id": "glass",
+      "pkg": "com.abunawaf.ioslauncher",
+      "apk": "glass-launcher",
+      "n": "لانشر الزجاج",
+      "d": "شاشة رئيسية زجاجية لجوالك: شريط علوي زجاجي وأيقونات تطبيقاتك مرتّبة",
+      "c": "phone"
+    },
+    {
       "id": "taqweemi",
       "pkg": "sa.abunawaf.taqweemi",
       "apk": "taqweemi",
