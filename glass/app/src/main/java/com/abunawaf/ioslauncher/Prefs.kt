@@ -16,7 +16,7 @@ object Prefs {
     var shine by mutableStateOf(60f)
     var bar by mutableStateOf("float")
     /** color الطقم الملوّن، glass زجاجية، own أيقونات التطبيقات الأصلية */
-    var iconStyle by mutableStateOf("color")
+    var iconStyle by mutableStateOf("own")
     var wall by mutableStateOf("")
     val home = mutableStateListOf<String>()
     val dock = mutableStateListOf<String>()
@@ -31,7 +31,9 @@ object Prefs {
         clear = sp.getFloat("clear", 70f)
         shine = sp.getFloat("shine", 60f)
         bar = sp.getString("bar", "float")!!
-        iconStyle = sp.getString("iconStyle", null) ?: if (sp.getBoolean("glassIcons", false)) "glass" else "color"
+        // من 1.0.8 الأيقونات الحقيقية هي الأساس: ننقل النسخ القديمة لها مرة وحدة، وبعدها يبقى اختيار المستخدم
+        if (!sp.getBoolean("ownIcons", false)) sp.edit().putBoolean("ownIcons", true).putString("iconStyle", "own").apply()
+        iconStyle = sp.getString("iconStyle", "own")!!
         wall = sp.getString("wall", "")!!
         ready = sp.getBoolean("ready", false)
         home.addAll(sp.getString("home", "")!!.split("\n").filter { it.isNotEmpty() })
