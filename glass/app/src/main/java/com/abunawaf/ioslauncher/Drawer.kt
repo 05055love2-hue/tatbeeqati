@@ -128,7 +128,7 @@ fun Tune() {
         T(stringResource(R.string.bar_shape), 13.sp)
         Segments(listOf("float" to stringResource(R.string.bar_float), "full" to stringResource(R.string.bar_full), "split" to stringResource(R.string.bar_split)), Prefs.bar, Modifier.fillMaxWidth()) { Prefs.bar = it }
         T(stringResource(R.string.icons), 13.sp)
-        Segments(listOf(false to stringResource(R.string.icons_color), true to stringResource(R.string.icons_glass)), Prefs.glassIcons, Modifier.fillMaxWidth()) { Prefs.glassIcons = it }
+        Segments(listOf("color" to stringResource(R.string.icons_color), "glass" to stringResource(R.string.icons_glass), "own" to stringResource(R.string.icons_own)), Prefs.iconStyle, Modifier.fillMaxWidth()) { Prefs.iconStyle = it; Prefs.save(); Apps.restyle() }
         T(stringResource(R.string.wallpaper), 13.sp)
         Segments(listOf(false to stringResource(R.string.wall_default), true to stringResource(R.string.wall_mine)), Prefs.wall.isNotEmpty(), Modifier.fillMaxWidth()) {
             if (it) pick.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) else Prefs.wall = ""

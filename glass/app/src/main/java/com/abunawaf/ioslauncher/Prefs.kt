@@ -15,7 +15,8 @@ object Prefs {
     var clear by mutableStateOf(70f)
     var shine by mutableStateOf(60f)
     var bar by mutableStateOf("float")
-    var glassIcons by mutableStateOf(false)
+    /** color الطقم الملوّن، glass زجاجية، own أيقونات التطبيقات الأصلية */
+    var iconStyle by mutableStateOf("color")
     var wall by mutableStateOf("")
     val home = mutableStateListOf<String>()
     val dock = mutableStateListOf<String>()
@@ -30,7 +31,7 @@ object Prefs {
         clear = sp.getFloat("clear", 70f)
         shine = sp.getFloat("shine", 60f)
         bar = sp.getString("bar", "float")!!
-        glassIcons = sp.getBoolean("glassIcons", false)
+        iconStyle = sp.getString("iconStyle", null) ?: if (sp.getBoolean("glassIcons", false)) "glass" else "color"
         wall = sp.getString("wall", "")!!
         ready = sp.getBoolean("ready", false)
         home.addAll(sp.getString("home", "")!!.split("\n").filter { it.isNotEmpty() })
@@ -43,7 +44,7 @@ object Prefs {
 
     fun save() {
         sp.edit().putFloat("blur", blur).putFloat("clear", clear).putFloat("shine", shine)
-            .putString("bar", bar).putBoolean("glassIcons", glassIcons).putString("wall", wall)
+            .putString("bar", bar).putString("iconStyle", iconStyle).putString("wall", wall)
             .putBoolean("ready", ready)
             .putString("home", home.joinToString("\n")).putString("dock", dock.joinToString("\n")).apply()
     }

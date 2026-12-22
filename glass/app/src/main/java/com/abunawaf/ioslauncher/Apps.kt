@@ -13,7 +13,6 @@ import android.graphics.Paint
 import android.graphics.Path
 import android.graphics.PorterDuff
 import android.graphics.PorterDuffXfermode
-import android.graphics.RadialGradient
 import android.graphics.Rect
 import android.graphics.Shader
 import android.graphics.drawable.AdaptiveIconDrawable
@@ -50,9 +49,8 @@ class App(val id: String, val label: String, val comp: ComponentName, val user: 
 object Apps {
     var list by mutableStateOf<List<App>>(emptyList())
     var byId by mutableStateOf<Map<String, App>>(emptyMap())
-    /** ملوّنة، وزجاجية */
-    val icons = mutableStateMapOf<String, ImageBitmap>()
-    val glassIcons = mutableStateMapOf<String, ImageBitmap>()
+    class Art(val img: ImageBitmap, val glass: Boolean, val style: String)
+    val icons = mutableStateMapOf<String, Art>()
 
     private const val S = 216
     private val main = Handler(Looper.getMainLooper())
@@ -78,8 +76,12 @@ object Apps {
         reload(null)
     }
 
+    /** تغيّر شكل الأيقونات: نعيد رسمها */
+    fun restyle() { work.removeCallbacksAndMessages(null); reload(null) }
+
     private fun reload(changed: String?) {
         work.post {
+            val style = Prefs.iconStyle
             val roles = Kinds(ctx)
             val infos = ArrayList<Pair<App, android.content.pm.LauncherActivityInfo>>()
             for (u in la.profiles) runCatching {
@@ -102,12 +104,11 @@ object Apps {
             }
             val first = Prefs.dock.toList() + Prefs.home.toList()
             for ((a, i) in infos.sortedBy { if (it.first.id in first) 0 else 1 }) {
-                if (icons.containsKey(a.id) && a.comp.packageName != changed) continue
+                if (icons[a.id]?.style == style && a.comp.packageName != changed) continue
                 runCatching {
                     val d = i.getIcon(480)
-                    val c = render(a, d, false).asImageBitmap()
-                    val g = render(a, d, true).asImageBitmap()
-                    main.post { icons[a.id] = c; glassIcons[a.id] = g }
+                    val art = Art(render(a, d, style).asImageBitmap().also { it.prepareToDraw() }, style == "glass", style)
+                    main.post { if (Prefs.iconStyle == style) icons[a.id] = art }
                 }
             }
         }
@@ -167,8 +168,9 @@ object Apps {
 
     private fun asset(n: String): Bitmap? = runCatching { ctx.assets.open("icons/$n.webp").use { BitmapFactory.decodeStream(it) } }.getOrNull()
 
-    private fun render(a: App, d: Drawable, glass: Boolean): Bitmap {
-        a.kind?.let { k -> asset(if (glass) "$k-g" else k)?.let { return it } }
+    private fun render(a: App, d: Drawable, style: String): Bitmap {
+        val glass = style == "glass"
+        if (style != "own") a.kind?.let { k -> asset(if (glass) "$k-g" else k)?.let { return it } }
         val out = Bitmap.createBitmap(S, S, Bitmap.Config.ARGB_8888)
         val cv = Canvas(out)
         if (glass) {
@@ -179,33 +181,51 @@ object Apps {
                 if (mono != null) f?.setTint(-1)
                 f?.setBounds(-e, -e, S + e, S + e)
                 f?.draw(cv)
-            } else {
-                val m = S * 17 / 100
-                d.setBounds(m, m, S - m, S - m); d.draw(cv)
-            }
+            } else place(cv, d, S * 17 / 100)
             return out
         }
         if (d is AdaptiveIconDrawable) {
+            cv.drawColor(-1)
             val e = S / 4
             listOf(d.background, d.foreground).forEach { it?.setBounds(-e, -e, S + e, S + e); it?.draw(cv) }
-        } else {
-            cv.drawPaint(Paint().apply { shader = LinearGradient(0f, 0f, 0f, S.toFloat(), 0xFFFFFFFF.toInt(), 0xFFDCE6EE.toInt(), Shader.TileMode.CLAMP) })
-            val m = S * 13 / 100
-            d.setBounds(m, m, S - m, S - m); d.draw(cv)
-        }
-        // نفس لمعة الطقم
-        val s = S.toFloat()
-        cv.drawPaint(Paint().apply { shader = RadialGradient(s * .3f, 0f, s * .9f, 0x4DFFFFFF, 0x00FFFFFF, Shader.TileMode.CLAMP) })
-        cv.drawPaint(Paint().apply { shader = LinearGradient(0f, s * .55f, 0f, s, 0x00000000, 0x26000000, Shader.TileMode.CLAMP) })
+        } else old(cv, d)
+        // قصّة وحدة لكل الأيقونات، بحافة نظيفة وبدون لمعة تغيّر ألوان التطبيق
         val mask = Bitmap.createBitmap(S, S, Bitmap.Config.ARGB_8888)
         Canvas(mask).drawPath(shape, Paint(Paint.ANTI_ALIAS_FLAG))
         cv.drawBitmap(mask, 0f, 0f, Paint().apply { xfermode = PorterDuffXfermode(PorterDuff.Mode.DST_IN) })
+        val s = S.toFloat()
         cv.drawPath(shape, Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            style = Paint.Style.STROKE; strokeWidth = 2.6f
-            shader = LinearGradient(0f, 0f, s * .8f, s, intArrayOf(0xE6FFFFFF.toInt(), 0x1FFFFFFF, 0x14FFFFFF, 0x80FFFFFF.toInt()), floatArrayOf(0f, .4f, .7f, 1f), Shader.TileMode.CLAMP)
+            this.style = Paint.Style.STROKE; strokeWidth = 2f
+            shader = LinearGradient(0f, 0f, s * .5f, s, 0x8CFFFFFF.toInt(), 0x1FFFFFFF, Shader.TileMode.CLAMP)
         })
         return out
     }
+
+    /** الأيقونات القديمة: لو هي مربّع جاهز نعبّي فيه القصّة كاملة، ولو شعار نوسّطه على أبيض بحجم ثابت */
+    private fun old(cv: Canvas, d: Drawable) {
+        val raw = Bitmap.createBitmap(S, S, Bitmap.Config.ARGB_8888)
+        d.setBounds(0, 0, S, S); d.draw(Canvas(raw))
+        val px = IntArray(S * S); raw.getPixels(px, 0, S, 0, 0, S, S)
+        var l = S; var t = S; var r = -1; var b = -1; var n = 0
+        for (y in 0 until S) for (x in 0 until S) if (px[y * S + x] ushr 24 > 200) {
+            n++; if (x < l) l = x; if (x > r) r = x; if (y < t) t = y; if (y > b) b = y
+        }
+        val w = r - l + 1; val h = b - t + 1
+        val p = Paint(Paint.FILTER_BITMAP_FLAG or Paint.ANTI_ALIAS_FLAG)
+        if (r < 0) { cv.drawColor(-1); return }
+        if (w > S * .6f && w / h.toFloat() in .92f..1.08f && n > w * h * .86f) {
+            cv.drawColor(px[(t + h / 20 + 1) * S + l + w / 2] or (255 shl 24))
+            val o = S * 3 / 100
+            cv.drawBitmap(raw, Rect(l, t, r + 1, b + 1), Rect(-o, -o, S + o, S + o), p)
+        } else {
+            cv.drawColor(-1)
+            val k = S * .7f / maxOf(w, h)
+            val x = (S - w * k) / 2; val y = (S - h * k) / 2
+            cv.drawBitmap(raw, Rect(l, t, r + 1, b + 1), android.graphics.RectF(x, y, x + w * k, y + h * k), p)
+        }
+    }
+
+    private fun place(cv: Canvas, d: Drawable, m: Int) { d.setBounds(m, m, S - m, S - m); d.draw(cv) }
 }
 
 /** وش وظيفة كل تطبيق، عشان ياخذ أيقونته من الطقم */

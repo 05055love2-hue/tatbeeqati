@@ -172,7 +172,7 @@ private fun Pages(ids: List<String>, pager: PagerState, pages: Int, spot: BarSpo
         }
         val dock = Prefs.dock.mapNotNull { Apps.byId[it] }
         Row(Modifier.padding(start = 14.dp, end = 14.dp, bottom = 12.dp).fillMaxWidth().glass(36.dp).height(88.dp).padding(horizontal = 10.dp), Arrangement.SpaceEvenly, Alignment.CenterVertically) {
-            dock.take(4).forEach { Icon(it, 64.dp, false, inDock = true) }
+            dock.take(4).forEach { Icon(it, 62.dp, false, inDock = true) }
         }
     }
 }
@@ -242,7 +242,6 @@ private fun Grid(ids: List<String>, rows: Int, m: Modifier) {
 @Composable
 fun Icon(a: App, size: Dp, label: Boolean, inDock: Boolean = false, inDrawer: Boolean = false) {
     val view = LocalView.current
-    val glass = Prefs.glassIcons
     val co = remember { arrayOfNulls<LayoutCoordinates>(1) }
     Column(
         Modifier.press(a.label, onLong = { Nav.menu = a; Nav.screen = "menu" }) {
@@ -254,7 +253,9 @@ fun Icon(a: App, size: Dp, label: Boolean, inDock: Boolean = false, inDrawer: Bo
         },
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        val img = if (glass) Apps.glassIcons[a.id] else Apps.icons[a.id]
+        val art = Apps.icons[a.id]
+        val img = art?.img
+        val glass = art?.glass == true
         Box(Modifier.size(size).onGloballyPositioned { co[0] = it }.then(if (glass || img == null) Modifier.glass(size * .33f) else Modifier)) {
             if (img != null) Image(img, null, Modifier.fillMaxSize(), filterQuality = FilterQuality.Medium)
         }
@@ -269,8 +270,9 @@ private fun AppMenu() {
     val ctx = LocalContext.current
     Box(Modifier.fillMaxSize().pointerInput(Unit) { detectTapGestures { Nav.goHome() } }, Alignment.Center) {
         Column(Modifier.width(270.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-            Box(Modifier.size(88.dp).then(if (Prefs.glassIcons) Modifier.glass(29.dp) else Modifier)) {
-                (if (Prefs.glassIcons) Apps.glassIcons[a.id] else Apps.icons[a.id])?.let { Image(it, null, Modifier.fillMaxSize(), filterQuality = FilterQuality.High) }
+            val art = Apps.icons[a.id]
+            Box(Modifier.size(88.dp).then(if (art?.glass == true) Modifier.glass(29.dp) else Modifier)) {
+                art?.let { Image(it.img, null, Modifier.fillMaxSize(), filterQuality = FilterQuality.High) }
             }
             T(a.label, 20.sp, Modifier.padding(top = 12.dp, bottom = 18.dp), w = 600)
             Column(Modifier.fillMaxWidth().glass(30.dp).padding(vertical = 6.dp)) {
