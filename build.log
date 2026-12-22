@@ -1,0 +1,60 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.11.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preTaqweemiReleaseBuild UP-TO-DATE
+> Task :app:mergeTaqweemiReleaseJniLibFolders
+> Task :app:mergeTaqweemiReleaseNativeLibs NO-SOURCE
+> Task :app:stripTaqweemiReleaseDebugSymbols NO-SOURCE
+> Task :app:extractTaqweemiReleaseNativeSymbolTables NO-SOURCE
+> Task :app:mergeTaqweemiReleaseNativeDebugMetadata NO-SOURCE
+> Task :app:generateTaqweemiReleaseBuildConfig
+> Task :app:checkTaqweemiReleaseDuplicateClasses
+> Task :app:javaPreCompileTaqweemiRelease
+> Task :app:checkTaqweemiReleaseAarMetadata
+> Task :app:generateTaqweemiReleaseResValues
+> Task :app:mapTaqweemiReleaseSourceSetPaths
+> Task :app:generateTaqweemiReleaseResources
+> Task :app:packageTaqweemiReleaseResources
+> Task :app:mergeTaqweemiReleaseResources
+> Task :app:createTaqweemiReleaseCompatibleScreenManifests
+> Task :app:extractDeepLinksTaqweemiRelease
+> Task :app:parseTaqweemiReleaseLocalResources
+> Task :app:processTaqweemiReleaseMainManifest
+> Task :app:processTaqweemiReleaseManifest
+> Task :app:desugarTaqweemiReleaseFileDependencies
+> Task :app:processTaqweemiReleaseManifestForPackage
+> Task :app:mergeTaqweemiReleaseStartupProfile
+> Task :app:processTaqweemiReleaseResources
+
+> Task :app:compileTaqweemiReleaseJavaWithJavac
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :app:mergeExtDexTaqweemiRelease
+> Task :app:dexBuilderTaqweemiRelease
+> Task :app:mergeTaqweemiReleaseArtProfile
+> Task :app:mergeTaqweemiReleaseGlobalSynthetics
+> Task :app:mergeTaqweemiReleaseShaders
+> Task :app:compileTaqweemiReleaseShaders NO-SOURCE
+> Task :app:generateTaqweemiReleaseAssets UP-TO-DATE
+> Task :app:mergeTaqweemiReleaseAssets
+> Task :app:compressTaqweemiReleaseAssets
+> Task :app:extractTaqweemiReleaseVersionControlInfo
+> Task :app:processTaqweemiReleaseJavaRes NO-SOURCE
+> Task :app:collectTaqweemiReleaseDependencies
+> Task :app:sdkTaqweemiReleaseDependencyData
+> Task :app:validateSigningTaqweemiRelease
+> Task :app:writeTaqweemiReleaseAppMetadata
+> Task :app:optimizeTaqweemiReleaseResources
+> Task :app:writeTaqweemiReleaseSigningConfigVersions
+> Task :app:mergeTaqweemiReleaseJavaResource
+> Task :app:mergeDexTaqweemiRelease
+> Task :app:compileTaqweemiReleaseArtProfile
+> Task :app:packageTaqweemiRelease
+> Task :app:createTaqweemiReleaseApkListingFileRedirect
+> Task :app:assembleTaqweemiRelease
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1797913768149.json
+[Incubating] Problems report is available at: file:///home/runner/work/tatbeeqati/tatbeeqati/android/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 24s
+39 actionable tasks: 39 executed
