@@ -19,6 +19,10 @@
             <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/tq_w_sal" />
         </receiver>
+        <receiver android:name="sa.abunawaf.shell.TqWTwo" android:exported="true" android:label="الراتب وحساب المواطن">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/tq_w_two" />
+        </receiver>
         <receiver android:name="sa.abunawaf.shell.TqWSea" android:exported="true" android:label="عداد الفصول">
             <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/tq_w_sea" />
