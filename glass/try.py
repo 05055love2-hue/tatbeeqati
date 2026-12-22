@@ -1,0 +1,86 @@
+#!/usr/bin/env python3
+"""يجرّب اللانشر على محاكي: فتح، سحب، بحث، ضبط، ضغطة طويلة، وتشغيل تطبيق."""
+import subprocess, sys, time, re, os
+api = int(sys.argv[1]); P = 'com.abunawaf.ioslauncher'; D = f'shots/{api}'; os.makedirs(D, exist_ok=True)
+bad = []; log = open(f'{D}/log.txt', 'w')
+def sh(c, b=False):
+    r = subprocess.run(['adb', 'shell', c], capture_output=True, timeout=90).stdout
+    return r if b else r.decode('utf8', 'ignore')
+def shot(n):
+    open(f'{D}/{n}.png', 'wb').write(subprocess.run(['adb', 'exec-out', 'screencap', '-p'], capture_output=True, timeout=60).stdout)
+def ok(n, c):
+    print(('OK   ' if c else 'FAIL ') + n, flush=True); log.write(('OK   ' if c else 'FAIL ') + n + '\n'); log.flush()
+    if not c: bad.append(n)
+def ui():
+    for _ in range(4):
+        sh('uiautomator dump /sdcard/u.xml'); x = sh('cat /sdcard/u.xml')
+        if '<node' in x: return x
+        time.sleep(1)
+    return ''
+def find(t, x=None):
+    x = x or ui()
+    for m in re.finditer(r'<node [^>]*>', x):
+        n = m[0]
+        if f'text="{t}"' in n or f'content-desc="{t}"' in n:
+            a = list(map(int, re.findall(r'\d+', re.search(r'bounds="([^"]+)"', n)[1]))); return (a[0]+a[2])//2, (a[1]+a[3])//2
+def tap(t):
+    p = find(t)
+    if not p: ok('زر ' + t, False); return False
+    sh(f'input tap {p[0]} {p[1]}'); time.sleep(1.3); return True
+def swipe(x, y, X, Y, ms=250): sh(f'input swipe {x} {y} {X} {Y} {ms}'); time.sleep(1.5)
+def top(): return sh('dumpsys activity activities | grep -m3 -E "ResumedActivity|mResumedActivity"')
+def home(): sh('input keyevent KEYCODE_HOME'); time.sleep(1.5)
+subprocess.run(['adb', 'root'], capture_output=True); time.sleep(3); subprocess.run(['adb', 'wait-for-device'])
+r = subprocess.run(['adb', 'install', '-r', '-g', 'out/glass-launcher.apk'], capture_output=True, text=True); ok('التركيب', 'Success' in r.stdout + r.stderr)
+if api >= 33: sh(f'cmd locale set-app-locales {P} --user 0 --locales ar')
+else: sh('setprop persist.sys.locale ar-SA; stop; start'); time.sleep(45); subprocess.run(['adb', 'wait-for-device']); time.sleep(10)
+if api >= 30: sh('cmd overlay enable-exclusive --category com.android.internal.display.cutout.emulation.hole')
+sh('settings put system time_12_24 12; input keyevent 82; wm dismiss-keyguard'); time.sleep(2)
+sh('logcat -c'); sh(f'am start -n {P}/.MainActivity'); time.sleep(9); shot('00-first')
+ok('زر الشاشة الرئيسية ظاهر', bool(find('خلّه الشاشة الرئيسية لجوالك')))
+sh(f'cmd role add-role-holder android.app.role.HOME {P}'); sh(f'cmd package set-home-activity {P}/.MainActivity'); home(); time.sleep(2)
+ok('صار الشاشة الرئيسية', P in top())
+W, H = map(int, re.findall(r'(\d+)x(\d+)', sh('wm size'))[-1])
+shot('01-home')
+x = ui(); ok('البطارية', bool(find('البطارية', x))); ok('المنبّه', bool(find('المنبّه الجاي', x)))
+swipe(W//2, H*6//10, W//2, H*2//10); shot('02-drawer'); ok('كل التطبيقات', bool(find('ابحث في التطبيقات')))
+if tap('ابحث في التطبيقات'):
+    sh('input text e'); time.sleep(1.5); shot('03-search')
+sh('input keyevent KEYCODE_BACK'); time.sleep(1); home(); ok('زر الهوم يرجّع', not find('ابحث في التطبيقات'))
+tap('ضبط الزجاج'); shot('04-tune')
+tap('مفصول'); tap('زجاجية'); shot('05-tune2')
+p = find('نعومة الضباب')
+tap('تم'); shot('06-glass-split')
+tap('ضبط الزجاج'); tap('كامل'); tap('ملوّنة'); tap('تم'); shot('07-full')
+tap('ضبط الزجاج'); tap('عائم'); tap('تم')
+swipe(W*85//100, H*30//100, W*85//100, H*60//100)
+time.sleep(1); shot('08-notif'); s = sh('dumpsys statusbar | grep -i -m5 expand; dumpsys window | grep -m3 mCurrentFocus'); ok('سحب الإشعارات', 'NotificationShade' in s or 'StatusBar' in s)
+sh('cmd statusbar collapse'); time.sleep(4)
+swipe(W*12//100, H*30//100, W*12//100, H*60//100); time.sleep(2); shot('09-quick'); s = sh('dumpsys window | grep -m3 mCurrentFocus'); ok('سحب الإعدادات السريعة', 'NotificationShade' in s or 'StatusBar' in s)
+sh('cmd statusbar collapse'); time.sleep(1); home()
+# ضغطة طويلة على أول أيقونة ثم تشغيل تطبيق
+x = ui(); names = [m for m in re.findall(r'content-desc="([^"]+)"', x)]; log.write('عناصر: ' + ' | '.join(names) + '\n')
+skip = {'ضبط الزجاج', 'بحث', 'الصفحات', 'البطارية', 'المنبّه الجاي', 'افتح الإشعارات', 'افتح الإعدادات السريعة'}
+apps = [n for n in names if n not in skip]; ok('فيه تطبيقات بالرئيسية', len(apps) > 4)
+if apps:
+    a, b = find(apps[0], x); sh(f'input swipe {a} {b} {a} {b} 900'); time.sleep(1.5); shot('10-menu'); ok('قائمة الضغطة الطويلة', bool(find('معلومات التطبيق')))
+    home(); sh(f'input tap {a} {b}'); time.sleep(4); shot('11-open'); ok('فتح تطبيق', P not in top()); home(); ok('الرجوع للانشر', P in top())
+home(); tap('ضبط الزجاج'); tap('تحقق من التحديث'); time.sleep(6); shot('12-update'); ok('فحص التحديث', bool(find('عندك آخر نسخة'))); tap('تم')
+# نملي الرئيسية بأيقونات كثيرة عشان نجرّب الصفحات
+F = f'/data/data/{P}/shared_prefs/glass.xml'
+subprocess.run(['adb', 'root'], capture_output=True); time.sleep(3); subprocess.run(['adb', 'wait-for-device'])
+sh(f'am force-stop {P}'); raw = sh(f'cat {F}'); m = re.search(r'(<string name="home">)(.*?)(</string>)', raw, re.S)
+if m:
+    i = [z for z in re.split(r'&#10;|\n', m[2]) if z]; many = (i * 6)[:44]
+    open('g.xml', 'w').write(raw.replace(m[0], m[1] + '&#10;'.join(many) + m[3])); subprocess.run(['adb', 'push', 'g.xml', '/data/local/tmp/g.xml'], capture_output=True)
+    sh(f'cat /data/local/tmp/g.xml > {F}'); home(); time.sleep(3)
+    n0 = len(re.findall('content-desc', ui()))
+    swipe(W*20//100, H*55//100, W*85//100, H*55//100); shot('12-page2'); ok('الصفحة الثانية', not find('المنبّه الجاي'))
+    swipe(W*20//100, H*55//100, W*85//100, H*55//100); shot('12-page3'); home(); ok('الهوم يرجّع للصفحة الأولى', bool(find('المنبّه الجاي')))
+else: ok('ملف الترتيب', False)
+sh('cmd battery set level 12; cmd battery unplug' if api >= 30 else 'dumpsys battery set level 12; dumpsys battery unplug'); time.sleep(1.5); shot('13-low'); sh('dumpsys battery reset')
+sh(f'am force-stop {P}'); home(); time.sleep(3); ok('يشتغل بعد الإغلاق', P in top()); shot('14-again')
+c = sh('logcat -d -b crash'); e = sh(f'logcat -d | grep -E "AndroidRuntime|{P}" | tail -60')
+ok('بدون أعطال', P not in c); open(f'{D}/crash.txt', 'w').write(c + '\n----\n' + e)
+g = sh(f'dumpsys gfxinfo {P} | head -40'); open(f'{D}/gfx.txt', 'w').write(g)
+print('النتيجة:', 'كله تمام' if not bad else 'فشل: ' + '، '.join(bad)); sys.exit(1 if bad else 0)
