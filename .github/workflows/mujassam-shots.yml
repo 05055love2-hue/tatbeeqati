@@ -8,11 +8,11 @@ permissions:
 jobs:
   shots:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v5
       - run: pip install playwright && python -m playwright install --with-deps chromium
-      - run: timeout 900 python tools/shots/mujassam.py || true
+      - run: sudo apt-get install -y ffmpeg >/dev/null; timeout 2300 python tools/shots/mujassam.py || true
       - run: |
           cd out && git init -q -b test-results/mujassam && git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A && git commit -q -m "صور ${GITHUB_SHA::7}" && git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" test-results/mujassam
