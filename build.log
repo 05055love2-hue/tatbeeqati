@@ -1,0 +1,61 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.11.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preLawhatiReleaseBuild UP-TO-DATE
+> Task :app:mergeLawhatiReleaseJniLibFolders
+> Task :app:mergeLawhatiReleaseNativeLibs NO-SOURCE
+> Task :app:stripLawhatiReleaseDebugSymbols NO-SOURCE
+> Task :app:extractLawhatiReleaseNativeSymbolTables NO-SOURCE
+> Task :app:mergeLawhatiReleaseNativeDebugMetadata NO-SOURCE
+> Task :app:checkLawhatiReleaseDuplicateClasses
+> Task :app:generateLawhatiReleaseBuildConfig
+> Task :app:javaPreCompileLawhatiRelease
+> Task :app:checkLawhatiReleaseAarMetadata
+> Task :app:generateLawhatiReleaseResValues
+> Task :app:mapLawhatiReleaseSourceSetPaths
+> Task :app:generateLawhatiReleaseResources
+> Task :app:packageLawhatiReleaseResources
+> Task :app:createLawhatiReleaseCompatibleScreenManifests
+> Task :app:extractDeepLinksLawhatiRelease
+> Task :app:mergeLawhatiReleaseResources
+> Task :app:parseLawhatiReleaseLocalResources
+> Task :app:processLawhatiReleaseMainManifest
+> Task :app:processLawhatiReleaseManifest
+> Task :app:desugarLawhatiReleaseFileDependencies
+> Task :app:mergeLawhatiReleaseStartupProfile
+> Task :app:processLawhatiReleaseManifestForPackage
+> Task :app:mergeLawhatiReleaseArtProfile
+> Task :app:mergeLawhatiReleaseShaders
+> Task :app:compileLawhatiReleaseShaders NO-SOURCE
+> Task :app:generateLawhatiReleaseAssets UP-TO-DATE
+> Task :app:mergeLawhatiReleaseAssets
+> Task :app:compressLawhatiReleaseAssets
+> Task :app:processLawhatiReleaseResources
+> Task :app:extractLawhatiReleaseVersionControlInfo
+> Task :app:mergeExtDexLawhatiRelease
+
+> Task :app:compileLawhatiReleaseJavaWithJavac
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :app:dexBuilderLawhatiRelease
+> Task :app:mergeLawhatiReleaseGlobalSynthetics
+> Task :app:processLawhatiReleaseJavaRes NO-SOURCE
+> Task :app:collectLawhatiReleaseDependencies
+> Task :app:sdkLawhatiReleaseDependencyData
+> Task :app:optimizeLawhatiReleaseResources
+> Task :app:validateSigningLawhatiRelease
+> Task :app:writeLawhatiReleaseAppMetadata
+> Task :app:mergeLawhatiReleaseJavaResource
+> Task :app:writeLawhatiReleaseSigningConfigVersions
+> Task :app:mergeDexLawhatiRelease
+> Task :app:compileLawhatiReleaseArtProfile
+> Task :app:packageLawhatiRelease
+> Task :app:createLawhatiReleaseApkListingFileRedirect
+> Task :app:assembleLawhatiRelease
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1797913583549.json
+[Incubating] Problems report is available at: file:///home/runner/work/tatbeeqati/tatbeeqati/android/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 23s
+39 actionable tasks: 39 executed
+exit 0
