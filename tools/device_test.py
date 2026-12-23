@@ -78,4 +78,6 @@ for th in ('darbi', 'zujaj', 'jabal', 'mushaghli'):
     time.sleep(6); sh('monkey -p %s --pct-touch 85 --pct-motion 15 --throttle 60 --ignore-security-exceptions -s 7 600' % P, t=180); sh('am start -n ' + ACT); time.sleep(3)
 shot('99-monkey'); lc = adb('logcat', '-d', t=120); open(OUT + '/logcat.txt', 'w').write(lc[-1500000:])
 f = re.findall(r'FATAL EXCEPTION.*|ANR in ' + re.escape(P) + '.*|Render process.*crash.*', lc); mine = [x for x in f if 'ANR' in x or P in lc[lc.index(x):lc.index(x) + 400]]
-ok('ما طاح ولا علّق بعد 2400 ضغطة عشوائية', not mine, mine[:3]); say(sum(RES), '/', len(RES)); sys.exit(0)
+ok('ما طاح ولا علّق بعد 2400 ضغطة عشوائية', not mine, mine[:3])
+for x in re.finditer(r'FATAL EXCEPTION', lc): say(lc[x.start() - 120:x.start() + 2600])
+say(re.findall(r'.*(?:has died|Killing \d+:%s|signal \d+ \(SIG).*' % re.escape(P), lc)[-6:]); say(sum(RES), '/', len(RES)); sys.exit(0)

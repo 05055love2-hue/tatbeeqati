@@ -2,6 +2,8 @@
    كثير من شاشات أندرويد 9 وتحت محرّك الصفحات فيها قديم (2018) وما يفهم أشياء في التصميم (min و clamp و gap)،
    فكانت الواجهات الجديدة تتكسّر عليها. هنا نترجمها له. على الشاشات الحديثة هذا الملف ما يسوي شي. */
 (function () {
+  // محرّكات قبل 2023 تلصق محتوى الأزرار على جنب، فكانت صور الواجهات في القائمة تختفي. نخليها مثل الحديثة
+  try { var bs = document.createElement('style'); bs.textContent = 'button{align-items:normal}'; document.head.insertBefore(bs, document.head.firstChild); } catch (e) {}
   if (!Object.fromEntries) Object.fromEntries = function (it) { var o = {}; Array.from(it).forEach(function (p) { o[p[0]] = p[1]; }); return o; };
   if (!Array.prototype.flat) Array.prototype.flat = function (d) { d = d === undefined ? 1 : d; return this.reduce(function (a, x) { return a.concat(Array.isArray(x) && d > 1 ? x.flat(d - 1) : x); }, []); };
   if (!Array.prototype.flatMap) Array.prototype.flatMap = function (f, t) { return this.map(f, t).flat(); };
