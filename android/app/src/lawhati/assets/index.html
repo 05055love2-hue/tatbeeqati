@@ -144,6 +144,7 @@
     <div id="find" class="spin">اكتب أي شي تعرفه عن العميل</div>
   </div>
   <div class="pg" id="p-apps"><div id="apps" class="spin">لحظة…</div></div>
+  <div class="pg" id="p-thm"><div id="thm" class="spin">لحظة…</div></div>
 
   <!-- المشتركين -->
   <div class="pg" id="p-sub2"><div id="sub2" class="spin">لحظة…</div></div>
@@ -256,7 +257,7 @@ const askText=(t,o)=>sheet(t,Object.assign({input:1,ok:'تم',no:'إلغاء'},o
 
 // ===== التنقل =====
 const TITLE={sum:'هلا أبو نواف',need:'يحتاجك الآن',find:'بحث',apps:'تطبيقاتي',sub2:'المشتركين',subs:'المشتركين',cust:'المشتركين',gen:'جديد',cpn:'جديد',prod:'جديد',off:'جديد',rep:'المبيعات',ord:'المبيعات',
-  stats:'الشاشات',inbox:'الرسائل',alr:'رسائل للعملاء',shr:'كود على أكثر من شاشة',stf:'الموظفين',more:'المزيد',set:'الإعدادات'};
+  stats:'الشاشات',inbox:'الرسائل',alr:'رسائل للعملاء',shr:'كود على أكثر من شاشة',thm:'واجهات لانشراتي',stf:'الموظفين',more:'المزيد',set:'الإعدادات'};
 const SEG={sub2:[['sub2','الاشتراكات'],['subs','الأكواد'],['cust','العملاء']],gen:[['gen','كود'],['cpn','كوبون'],['prod','منتج'],['off','عرض']],rep:[['rep','الأرقام'],['ord','الطلبات']]};
 const segOf=p=>Object.keys(SEG).find(k=>SEG[k].some(x=>x[0]===p));
 let CUR='sum',HIST=[],BACK=null;
@@ -270,7 +271,7 @@ function go(p,keep){
   $('seg').querySelectorAll('[data-sg]').forEach(b=>b.onclick=()=>openPage(b.dataset.sg,1));
   $('cqBox').style.display=$('oqBox').style.display='';
   $('ttl').textContent=p==='sum'||ROLE==='owner'||p!=='more'?TITLE[p]:(ROLE_NAME[ROLE]||TITLE[p]);scrollTo(0,0)}
-const LOADERS=()=>({need:drawNeed,apps:drawApps,find:()=>$('fq').focus(),sub2:loadSubs2,cust:loadCust,cpn:loadCpn,prod:loadProd,off:offerBox,rep:loadRep,ord:loadOrd,alr:loadAlerts,stf:loadStf,shr:drawShared,inbox:loadInbox,more:drawMore});
+const LOADERS=()=>({need:drawNeed,apps:drawApps,find:()=>$('fq').focus(),sub2:loadSubs2,cust:loadCust,cpn:loadCpn,prod:loadProd,off:offerBox,rep:loadRep,ord:loadOrd,alr:loadAlerts,stf:loadStf,shr:drawShared,thm:drawThemes,inbox:loadInbox,more:drawMore});
 function openPage(p,keep){if(!allowed(p))return;go(p,keep);
   if(p==='inbox'){LS.set('seenMsg',String(Date.now()));$('bIn').style.display='none'}
   if(p==='sub2'||p==='subs'){LS.set('seenSub',String(Date.now()));$('bSubs').style.display='none'}
@@ -286,7 +287,7 @@ bindGo(document.querySelector('header'));
 $('ref').onclick=()=>{loadAll();const f=CUR!=='find'&&!BACK&&LOADERS()[CUR];if(f&&CUR!=='inbox')guard(CUR==='more'?'moreT':CUR,CUR,f)()};
 const badge=(id,n)=>{const b=$(id);if(b){b.textContent=n;b.style.display=n?'block':'none'}};
 const MORE=[['البيع',[['ord','ord','الطلبات','كل طلب ومرحلته'],['prod','prod','المنتجات والأكواد','الأسعار والمخزون'],['cpn','cpn','الكوبونات','خصومات بتاريخ وحد استخدام'],['off','off','عرض للي ما اشتركوا','يطلع لهم داخل لانشراتي']]],
-  ['المتابعة',[['inbox','msg','الرسائل والدعم','ردود جاهزة وحالة كل رسالة'],['alr','bell','رسائل للعملاء','تذكير بالتجديد وتأكيد الدفع'],['cust','user','العملاء','ملف كامل لكل عميل'],['sub2','user','الاشتراكات','مين باقي له وكم'],['stats','scr','الشاشات','مين مثبت لانشراتي ومن وين'],['shr','dup','كود على أكثر من شاشة','مراقبة أو قفل'],['apps','app','تطبيقاتي','كم واحد مثبت كل تطبيق']]],
+  ['المتابعة',[['inbox','msg','الرسائل والدعم','ردود جاهزة وحالة كل رسالة'],['alr','bell','رسائل للعملاء','تذكير بالتجديد وتأكيد الدفع'],['cust','user','العملاء','ملف كامل لكل عميل'],['sub2','user','الاشتراكات','مين باقي له وكم'],['stats','scr','الشاشات','مين مثبت لانشراتي ومن وين'],['shr','dup','كود على أكثر من شاشة','مراقبة أو قفل'],['apps','app','تطبيقاتي','كم واحد مثبت كل تطبيق'],['thm','scr','واجهات لانشراتي','كم شاشة على كل واجهة، واللي محد يستخدمها']]],
   ['لوحتي',[['stf','stf','الموظفين والصلاحيات','وسجل العمليات'],['set','set','الإعدادات','البصمة والمظهر والتنبيهات والتحديث']]]];
 function drawMore(){const n={inbox:MSGS.filter(m=>(m.status||'new')==='new').length,alr:ALR?ALR.count:0,shr:SHR?SHR.count||0:0};
   $('moreT').innerHTML=MORE.map(g=>{const L=g[1].filter(x=>allowed(x[0])&&!(ROLE==='owner'&&(x[0]==='cust'||x[0]==='sub2')));return L.length?'<div class="h3">'+g[0]+'</div><div class="card list">'+L.map(x=>'<button class="li" data-go="'+x[0]+'"><svg class="i"><use href="#i-'+x[1]+'"/></svg><span><b>'+x[2]+'</b>'+x[3]+'</span>'+(n[x[0]]?'<em class="bdg" style="display:block">'+n[x[0]]+'</em>':'')+'</button>').join('')+'</div>':''}).join('');
@@ -379,7 +380,7 @@ function loadInbox(){
     if(seen&&n){$('bIn').textContent=n;$('bIn').style.display='block'}else if(!seen)LS.set('seenMsg',String(Date.now()));
   });
 }
-const TH={mercedes:'فخم أزرق',bmw:'ملاحة',qiyadati:'قيادتي',darbi:'دربي',lanshari:'لانشري',noir:'الأسود الاحترافي',suhail:'سُهيل',madar:'مدار',pearl:'لؤلؤة',race:'سباق',ghurub:'غروب',mosaic:'فسيفساء',orbit:'مدار الأرض',qamar:'القمر',sura:'سرعة',harir:'حرير',jaw:'واجهة الجو',anbar:'عنبر',hadi:'ثيم هادي',mushaghli:'مشغّلي',fakhama:'فخامة',sayarati:'سيارتي'};
+const TH={mercedes:'فخم أزرق',bmw:'ملاحة',qiyadati:'قيادتي',darbi:'دربي',lanshari:'لانشري',noir:'الأسود الاحترافي',suhail:'سُهيل',madar:'مدار',pearl:'لؤلؤة',race:'سباق',ghurub:'غروب',mosaic:'فسيفساء',orbit:'مدار الأرض',qamar:'القمر',sura:'سرعة',harir:'حرير',jaw:'واجهة الجو',anbar:'عنبر',hadi:'ثيم هادي',mushaghli:'مشغّلي',fakhama:'فخامة',sayarati:'سيارتي',byd:'لانشر BYD',safa:'لانشر الصفاء',zujaj:'لانشر الزجاج',mujassam:'مجسّم',haqiqi:'سيارتي الحقيقية',buhaira:'لانشر البحيرة',jabal:'لانشر الجبل',manzar:'المنظر'};
 const APPS=[['lanshrati','لانشراتي'],['tv-launcher','شاشتي'],['taqweemi','تقويمي'],['widgety','ويدجتي'],['sawti','صوتي'],['hammil','حمّل'],['monadhif','منظّف'],['fahs','فحص سيارتي'],['tatbeeqati','تطبيقاتي'],['shariti','شريطي'],['salati','صلاتي']];
 // ===== الرئيسية: عداد الدخل + اللي يحتاجك الآن =====
 let SUM=null,REP=null,MSGS=[],INST=null;
@@ -389,7 +390,7 @@ const dayNow=()=>new Date(Date.now()+108e5); // بتوقيت الرياض
 function loadSum(){return api('/api/summary',auth()).then(d=>{
   if(!d.ok){if(d.error==='pass')return logout();if(SUM)return;return fail('sum','sum',d)}
   d.expiring=d.expiring||[];d.themes=d.themes||[];d.money=d.money||{total:0,month:0,count:0,monthCount:0,pending:0,cur:'USD'};d.trial=d.trial||{inTrial:0,subbed:0,left:0,rate:0};
-  SUM=d;drawHome();if(CUR==='apps')drawApps();if(CUR==='need')drawNeed()})}
+  SUM=d;drawHome();if(CUR==='apps')drawApps();if(CUR==='thm')drawThemes();if(CUR==='need')drawNeed()})}
 const loadRepData=()=>api('/api/reports',auth()).then(d=>{if(d.ok){REP=d;drawHome()}else report('rep-home',d)});
 const leftOf=x=>x.left!=null?x.left:Math.ceil((new Date(x.exp+'T23:59:59Z')-Date.now())/864e5);
 const notActed=()=>CODES.filter(x=>(x.src==='paypal'||x.src==='rmz')&&!x.act_t&&!x.revoked);
@@ -441,6 +442,7 @@ function drawNeed(){if(!SUM){$('need').innerHTML='<div class="spin">لحظة…<
 const leftTx=l=>l<0?'خلص من '+cnt(-l,'يوم','يومين','أيام','يوم'):l===0?'يخلص اليوم':l===1?'يخلص بكرة':'باقي '+cnt(l,'يوم','يومين','أيام','يوم');
 function drawApps(){if(!SUM){$('apps').innerHTML='<div class="spin">لحظة…</div>';return}const d=SUM;let h='';
     h+='<div class="h3">أكثر الواجهات استخدام</div>';
+    h+='<button class="sm" data-go="thm" style="margin:0 4px 8px">كل الواجهات واللي محد يستخدمها</button>';
     const mx=Math.max(1,...d.themes.map(x=>x.n));
     h+=d.themes.length?'<div class="card">'+d.themes.map(x=>'<div style="margin:8px 0"><div class="row"><span>'+e(TH[x.th]||x.th)+'</span><b>'+x.n+'</b></div><div class="bar"><i style="width:'+Math.round(x.n*100/mx)+'%;background:var(--acc)"></i></div></div>').join('')+'</div>'
       :'<div class="card muted" style="text-align:center">تبدأ تطلع هنا أول ما تتحدث الشاشات للنسخة الجديدة من لانشراتي</div>';
@@ -455,7 +457,24 @@ function drawApps(){if(!SUM){$('apps').innerHTML='<div class="spin">لحظة…<
     h+='<div class="card">'+list.map(x=>'<div style="margin:10px 0"><div class="row"><span>'+e(x.name)+'</span><b>'+x.n+'</b></div><div class="bar"><i style="width:'+Math.round(x.n*100/amx)+'%;background:var(--acc)"></i></div><div class="muted" style="margin-top:3px">'+(x.n?'فتحوه هالأسبوع '+x.week+(x.today?' · جديد اليوم '+x.today:''):'ما فيه أحد للحين')+'</div></div>').join('')
       +'<div class="muted" style="margin-top:8px">الجهاز ينحسب مرة وحدة لكل تطبيق، وأجهزتك ما تنحسب. الأرقام تزيد أول ما تتحدث التطبيقات عند الناس للنسخة الجديدة</div></div>';
 
-  $('apps').className='';$('apps').innerHTML=h}
+  $('apps').className='';$('apps').innerHTML=h;bindGo($('apps'))}
+// 🎨 واجهات لانشراتي: كم شاشة على كل واجهة، وكم مشترك فيها، والواجهات اللي محد يستخدمها
+function drawThemes(){const box=$('thm');if(!SUM){box.className='spin';box.innerHTML='لحظة…';return}const d=SUM;
+  if(!d.themesAll){box.className='';box.innerHTML='<div class="card muted" style="text-align:center">هذي الصفحة تشتغل أول ما ينزل تحديث الموقع</div>';return}
+  const got={};d.themesAll.forEach(x=>{if(x&&x.th)got[x.th]=x});
+  const keys=Object.keys(TH);Object.keys(got).forEach(k=>{if(!keys.includes(k))keys.push(k)});
+  const used=keys.filter(k=>got[k]&&+got[k].n>0).map(k=>({k,name:TH[k]||k,n:+got[k].n||0,sub:+got[k].sub||0,week:+got[k].week||0})).sort((a,b)=>b.n-a.n||b.sub-a.sub||b.week-a.week);
+  const none=keys.filter(k=>!(got[k]&&+got[k].n>0)).map(k=>TH[k]||k);
+  const tot=used.reduce((s,x)=>s+x.n,0),subs=used.reduce((s,x)=>s+x.sub,0),mx=Math.max(1,...used.map(x=>x.n));
+  let h='<div class="tiles">'+tile(used.length,'واجهة فيها ناس','var(--acc)')+tile(none.length,'محد يستخدمها','var(--warn)')+tile(tot,'شاشة','var(--ink)')+tile(subs,'مشترك','var(--ok)')+'</div>';
+  h+='<div class="h3">كل واجهة وكم شاشة عليها</div>';
+  h+=used.length?'<div class="card">'+used.map(x=>'<div style="margin:10px 0"><div class="row"><span>'+e(x.name)+'</span><b>'+x.n+'</b></div><div class="bar"><i style="width:'+Math.round(x.n*100/mx)+'%;background:var(--acc)"></i></div><div class="muted" style="margin-top:3px">مشتركين '+x.sub+' · فتحوها هالأسبوع '+x.week+'</div></div>').join('')+'</div>'
+    :'<div class="card muted" style="text-align:center">للحين ما وصلنا من الشاشات أي واجهة</div>';
+  h+='<div class="h3">واجهات محد يستخدمها</div>';
+  h+=none.length?'<div class="card">'+none.map(n=>'<div class="row" style="margin:8px 0"><span>'+e(n)+'</span><b style="color:var(--warn)">0</b></div>').join('')+'</div>'
+    :'<div class="card muted" style="text-align:center">كل الواجهات فيها ناس 👍</div>';
+  h+='<div class="muted" style="margin:10px 4px">كل شاشة تنحسب على آخر واجهة اختارها صاحبها، وشاشتك ما تنحسب.'+(d.noTh?' وفيه '+cnt(+d.noTh,'شاشة وحدة','شاشتين','شاشات','شاشة')+' نسختها قديمة ما تقول واجهتها.':'')+'</div>';
+  box.className='';box.innerHTML=h}
 // ===== بحث واحد في كل شي =====
 let FQT=0,FQN=0;
 function doFind(){const q=$('fq').value.trim(),my=++FQN;if(q.length<2){$('find').innerHTML='<div class="spin">اكتب أي شي تعرفه عن العميل</div>';return Promise.resolve()}

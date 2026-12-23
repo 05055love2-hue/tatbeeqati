@@ -52,8 +52,13 @@ export async function onRequestPost({ request, env }) {
   try {
     for (const c of ['mobile TEXT', 'email TEXT', 'amount TEXT']) { try { await env.DB.prepare('ALTER TABLE rmz_pend ADD COLUMN ' + c).run() } catch (e) {} }
     await env.DB.prepare('UPDATE rmz_pend SET mobile=?, email=?, amount=? WHERE ck=?').bind(mob, email.toLowerCase(), String(parseFloat(d.amount) || ''), d.checkout_url).run();
-  } catch (e) {} }
+  } catch (e) { await rmzDiag(env, dev, 'rmz-order-pend', e) } }
   // سجل الطلب: «بانتظار الدفع» لين رمز يقول اندفع
-  await openOrder(env, { pay_ref: 'rmz:' + d.checkout_url, dev, method: 'rmz', amount: PRICE_SAR, cur: 'SAR', phone: mob, email: email.toLowerCase() });
+  const oid = await openOrder(env, { pay_ref: 'rmz:' + d.checkout_url, dev, method: 'rmz', amount: PRICE_SAR, cur: 'SAR', phone: mob, email: email.toLowerCase() });
+  if (!oid) await rmzDiag(env, dev, 'rmz-order-open', 'openOrder رجّع فاضي');
   return json({ ok: true, url, tx });
+}
+// لو حفظ جوال العميل أو فتح الطلب ما زبط، نكتب السبب في diag عشان نعرفه (قبل كان يضيع بصمت)
+async function rmzDiag(env, dev, part, e) {
+  try { await env.DB.prepare('INSERT INTO diag(dev,part,text,t) VALUES(?,?,?,?)').bind(dev, part, String(e && e.message || e).slice(0, 300), Date.now()).run() } catch (x) {}
 }

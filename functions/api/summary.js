@@ -50,6 +50,9 @@ export const onRequestGet = safe(async ({ request, env }) => {
   // 🎨 أكثر الواجهات استخدام
   const themes = await all("SELECT th, count(*) n FROM installs WHERE th IS NOT NULL AND th<>'' GROUP BY th ORDER BY n DESC LIMIT 15");
   const noTh = (await one("SELECT count(*) n FROM installs WHERE th IS NULL OR th=''")).n || 0;
+  // 🎨 كل الواجهات: كم شاشة على كل وحدة، وكم مشترك فيها، وكم فتحوها هالأسبوع (بدون حد، عشان نعرف الواجهات اللي محد يستخدمها)
+  const thW = new Date(Date.now() - 6 * 864e5).toISOString().slice(0, 10);
+  const themesAll = await all("SELECT th, count(*) n, sum(CASE WHEN sub=1 THEN 1 ELSE 0 END) sub, sum(CASE WHEN last>=? THEN 1 ELSE 0 END) week FROM installs WHERE th IS NOT NULL AND th<>'' GROUP BY th ORDER BY n DESC", thW);
 
   // 📱 كل التطبيقات وكم جهاز مثبتها (لانشراتي من عدّاد الشاشات، والباقي من عدّاد التثبيت)
   const w = new Date(Date.now() - 6 * 864e5).toISOString().slice(0, 10), td = day();
@@ -59,5 +62,5 @@ export const onRequestGet = safe(async ({ request, env }) => {
   apps.push({ app: 'lanshrati', n: ls.n || 0, week: ls.week || 0, today: ls.today || 0 });
   const devs = (await one("SELECT count(DISTINCT dev) n FROM (SELECT dev FROM app_installs UNION SELECT dev FROM installs)")).n || 0;
 
-  return out({ ok: true, money, subsNow, expiring, trial, themes, noTh, apps, devs });
+  return out({ ok: true, money, subsNow, expiring, trial, themes, themesAll, noTh, apps, devs });
 });
