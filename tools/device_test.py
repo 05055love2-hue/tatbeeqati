@@ -42,6 +42,7 @@ pk = lambda: json.loads(pg.js("JSON.stringify([...document.querySelectorAll('#gG
 time.sleep(5); q = pk(); shot('01-picker'); ok('قائمة الواجهات تطلع أول تشغيل', q and all(x[0] > 100 and x[1] > 80 and x[2] > .9 and x[3] > 60 for x in q), q[:3])
 hj = pg.js("new Date().toLocaleDateString('ar-SA-u-ca-islamic-umalqura-nu-latn',{day:'numeric',month:'long'})"); ok('الشهر الهجري صح', 'رجب' in hj or 'شعبان' in hj, hj)
 T.sort(key=lambda x: x[0] == 'orbit')
+if 'short' in sys.argv: T = [x for x in T if x[0] in ('darbi', 'noir', 'zujaj', 'jabal', 'haqiqi', 'mushaghli')]  # محاكي أندرويد 13 يطيح هو نفسه إذا طوّلنا
 for k, u in T:
     pg.errs.clear(); pg.js("localStorage.setItem('L_theme',%s);localStorage.setItem('L_homeNo','1');localStorage.setItem('L_cmpTip','\"1\"');location.replace('https://appassets.androidplatform.net/assets/%s')" % (json.dumps(json.dumps(k)), u or 'index.html'))
     time.sleep(7)
