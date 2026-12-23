@@ -57,10 +57,10 @@ class BtDev {
         d.ui.removeCallbacksAndMessages(null);
         try { if (d.rx != null) a.unregisterReceiver(d.rx); } catch (Throwable ignored) {}
         BluetoothAdapter ad = d.ad();
-        synchronized (d.px) {
-            if (ad != null) for (Map.Entry<Integer, BluetoothProfile> e : d.px.entrySet()) try { ad.closeProfileProxy(e.getKey(), e.getValue()); } catch (Throwable ignored) {}
-            d.px.clear();
-        }
+        // ناخذ نسخة أول: إغلاق الاتصال يشيله من القائمة بنفس اللحظة
+        Map<Integer, BluetoothProfile> all;
+        synchronized (d.px) { all = new LinkedHashMap<>(d.px); d.px.clear(); }
+        if (ad != null) for (Map.Entry<Integer, BluetoothProfile> e : all.entrySet()) try { ad.closeProfileProxy(e.getKey(), e.getValue()); } catch (Throwable ignored) {}
     }
 
     private BtDev(Activity a, WebView w) { this.a = a; this.w = w; }

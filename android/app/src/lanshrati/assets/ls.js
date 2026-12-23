@@ -201,6 +201,7 @@
   };
   /* الموضع والهوامش فوق تحجيم الواجهة نفسها: ما نمسح تحجيم الواجهة أبد، نضيف حقنا قدّامه بس */
   var bal = null, mine = null, base = '', ownO = null, ownH = null;
+  var sent = '';
   function balance() {
     var o = sbAll(), x = o.sbX, y = o.sbY, mx = o.sbMX, my = o.sbMY, b = document.body;
     if (!b) return;
@@ -215,14 +216,15 @@
     var tx = x + (w - w * sx) / 2, ty = y + (h - h * sy) / 2;
     var t = 'translate(' + tx.toFixed(1) + 'px,' + ty.toFixed(1) + 'px)' + ((mx || my) ? ' scale(' + sx.toFixed(4) + ',' + sy.toFixed(4) + ')' : '');
     var full = base ? t + ' ' + base : t;
-    if (mine === full) return;
+    if (mine !== null && full === sent) return;
     if (mine === null) { ownO = b.style.transformOrigin || ''; ownH = b.style.minHeight || ''; }
     if (!base) { b.style.transformOrigin = '0 0'; b.style.minHeight = '100vh'; }
     else {
       var og = ''; try { og = getComputedStyle(b).transformOrigin || ''; } catch (e) {}
       if (og && !/^0px 0px/.test(og)) b.style.transformOrigin = '0 0';
     }
-    b.style.transform = full; mine = full; bal = t;
+    // المتصفح يعيد كتابة القيمة بصيغته (مسافات وأصفار)، فنحفظ صيغته هو. قبل كنا نقارنها بصيغتنا فما تتطابق أبد، ويظل يعدّلها بدون نهاية وتعلّق الشاشة
+    b.style.transform = full; sent = full; mine = b.style.transform; bal = t;
   }
   /* تصليح: لو انحفظ موضع أو هامش برا الحدود نرجّعه لحدوده */
   (function fixSaved() {
