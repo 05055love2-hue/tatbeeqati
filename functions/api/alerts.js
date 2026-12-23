@@ -9,6 +9,7 @@ import { catalogReady, listProducts } from '../../lib/catalog.js';
 import { subOf } from '../../lib/subs.js';
 import { waReady, waSend } from '../../lib/wa.js';
 import { sharedList } from '../../lib/onescreen.js';
+import { sweepRmz } from '../../lib/rmz-sweep.js';
 export const onRequestOptions = opts;
 const safe = f => async c => { try { return await f(c) } catch (e) { return out({ ok: false, error: 'db', msg: String(e && e.message || e).slice(0, 200) }, 500) } };
 const ready = db => db.prepare('CREATE TABLE IF NOT EXISTS notify_log(order_id INTEGER, kind TEXT, t INTEGER, channel TEXT, PRIMARY KEY(order_id, kind))').run();
@@ -18,6 +19,8 @@ export const onRequestGet = safe(async ({ request, env }) => {
   if (!env.DB) return out({ ok: false, error: 'no-db' });
   { const g = await adminGate(request, env, out, ['orders','support']); if (g) return g; }
   const db = env.DB;
+  // قبل التنبيهات: طلبات رمز المعلّقة نسأل عنها، فاللي اندفع يطلع كوده هنا في «دفع ونجح» عشان ترسله
+  try { await sweepRmz(env, new URL(request.url).origin, null, 5) } catch (e) {}
   await codesReady(db); await catalogReady(db); await ready(db); await syncOrders(env);
   const sent = new Set(((await db.prepare('SELECT order_id, kind FROM notify_log').all()).results || []).map(r => r.order_id + ':' + r.kind));
   const rows = (await db.prepare(`SELECT o.*, c.name, c.phone, c.email, p.name pname, p.days pdays, p.type ptype, k.exp kexp, k.act_t, k.revoked krev

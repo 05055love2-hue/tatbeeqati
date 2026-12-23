@@ -4,6 +4,7 @@ import { adminGate } from '../../lib/guard.js';
 import { isRevoked, checkSub } from '../../lib/codes.js';
 import { cleanCode, cleanDev } from '../../lib/lic.js';
 import { notePing } from '../../lib/onescreen.js';
+import { sweepRmz } from '../../lib/rmz-sweep.js';
 export const onRequestOptions = opts;
 const safe = f => async c => { try { return await f(c) } catch (e) { return out({ ok: false, error: 'db', msg: String(e && e.message || e).slice(0, 200) }, 500) } };
 const OWNER = ['VETW5XPWJZ', '624VRCV7DR']; // شاشة أبو نواف ما تنحسب
@@ -13,7 +14,7 @@ async function ready(db) {
   try { await db.prepare('ALTER TABLE installs ADD COLUMN th TEXT').run() } catch (e) {} // الواجهة اللي يستخدمها
 }
 // التطبيق يقول: «أنا انفتحت على هذي الشاشة»
-export async function onRequestPost({ request, env }) {
+export async function onRequestPost({ request, env, waitUntil }) {
   if (!env.DB) return out({ ok: false, error: 'no-db' });
   const b = await body(request);
   const dev = String(b.dev || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 32);
@@ -33,6 +34,8 @@ export async function onRequestPost({ request, env }) {
     .bind(dev, 'lanshrati', d, d, ver, sub, cc(request), th).run();
   // نرجّع أول يوم ظهرت فيه الشاشة، عشان التجربة المجانية ما ترجع لو حذف التطبيق ونزّله من جديد
   const r = await env.DB.prepare('SELECT first FROM installs WHERE dev=?').bind(dev).first();
+  // دفع من رمز وما طلع له كود (صفحة الدفع انقفلت أو التطبيق قديم ما يسأل): نسأل رمز بعد الرد بدون ما نأخر التطبيق
+  if (!sub) { const job = sweepRmz(env, new URL(request.url).origin, dev, 2).catch(() => {}); if (waitUntil) waitUntil(job); else await job; }
   return out({ ok: true, first: r ? r.first : d, revoked, taken, exp, now: Date.now() }); /* وقت الموقع: يحمي التجربة لو تغيّر تاريخ الشاشة */
 }
 // الأرقام (لك بس، بكلمة السر)
