@@ -6,6 +6,8 @@ import android.provider.AlarmClock
 import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
@@ -107,8 +109,8 @@ private fun Root(w: Int, h: Int) {
     val pages = 1 + (ids.size - PAGE1).coerceAtLeast(0).let { (it + PAGE - 1) / PAGE }
     val pager = rememberPagerState { pages }
     LaunchedEffect(Nav.homeTick) { if (pager.currentPage != 0) pager.animateScrollToPage(0) }
-    val cover = Nav.screen == "drawer" || Nav.screen == "menu"
-    BackHandler(Nav.screen != "home" || Status.isHome) { if (Nav.screen != "home") Nav.goHome() else Nav.homeTick++ }
+    val cover = Nav.screen == "drawer" || Nav.screen == "menu" || Nav.screen == "packs"
+    BackHandler(Nav.screen != "home" || Status.isHome) { if (Nav.screen == "packs") Nav.screen = "tune" else if (Nav.screen != "home") Nav.goHome() else Nav.homeTick++ }
 
     CompositionLocalProvider(LocalBackdrop provides back) {
         Box(
@@ -139,6 +141,7 @@ private fun Root(w: Int, h: Int) {
             CompositionLocalProvider(LocalDim provides true) {
                 AnimatedVisibility(Nav.screen == "drawer", enter = slideInVertically(spring(.85f, Spring.StiffnessMediumLow)) { it / 5 } + fadeIn(), exit = slideOutVertically { it / 6 } + fadeOut(tween(150))) { Drawer(spot) }
                 AnimatedVisibility(Nav.screen == "menu", enter = scaleIn(spring(.7f, 500f), .85f) + fadeIn(), exit = scaleOut(targetScale = .9f) + fadeOut(tween(120))) { AppMenu() }
+                AnimatedVisibility(Nav.screen == "packs", enter = scaleIn(spring(.8f, 500f), .92f) + fadeIn(), exit = scaleOut(targetScale = .94f) + fadeOut(tween(120))) { Packs() }
                 AnimatedVisibility(Nav.screen == "tune", Modifier.align(Alignment.BottomCenter), enter = slideInVertically(spring(.85f, Spring.StiffnessMediumLow)) { it } + fadeIn(), exit = slideOutVertically { it } + fadeOut()) { Tune() }
             }
             CompositionLocalProvider(LocalDim provides cover) { GlassBar(spot) }
@@ -268,6 +271,8 @@ fun Icon(a: App, size: Dp, label: Boolean, inDock: Boolean = false, inDrawer: Bo
 private fun AppMenu() {
     val a = Nav.menu ?: return
     val ctx = LocalContext.current
+    // مستعرض الملفات بدل الصور، عشان يقدر يختار من أي مجلد نزّل فيه الأيقونات
+    val pick = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { u -> if (u != null) Apps.setCustom(a, u) }
     Box(Modifier.fillMaxSize().pointerInput(Unit) { detectTapGestures { Nav.goHome() } }, Alignment.Center) {
         Column(Modifier.width(270.dp), horizontalAlignment = Alignment.CenterHorizontally) {
             val art = Apps.icons[a.id]
@@ -281,6 +286,10 @@ private fun AppMenu() {
                     if (on) Prefs.home.remove(a.id) else { Prefs.home.add(a.id); Toast.makeText(ctx, R.string.added, Toast.LENGTH_SHORT).show() }
                     Prefs.save(); Nav.goHome()
                 }
+                Item(stringResource(R.string.change_icon), "M4 7a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3zM4.500 17l4.500-5 3.500 3.500 2.500-2.500 4.500 4.500M14.500 8.500v.1") {
+                    runCatching { pick.launch(arrayOf("image/*")) }.onFailure { Toast.makeText(ctx, R.string.cant_open, Toast.LENGTH_SHORT).show() }
+                }
+                if (Apps.hasCustom(a)) Item(stringResource(R.string.reset_icon), "M4.500 5v5h5M5 10a7.500 7.500 0 1 1-.5 4") { Apps.clearCustom(a) }
                 Item(stringResource(R.string.info), "M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0M12 11v5M12 7.800v.1") { Apps.info(a); Nav.goHome() }
                 if (!a.system) Item(stringResource(R.string.uninstall), "M5 7h14M10 7V4.500h4V7M7 7l1 13h8l1-13", Color(0xFFFFA99B)) { Apps.uninstall(ctx, a); Nav.goHome() }
             }

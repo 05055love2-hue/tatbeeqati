@@ -127,7 +127,12 @@ fun Tune() {
         Knob(stringResource(R.string.shine), Prefs.shine) { Prefs.shine = it }
         T(stringResource(R.string.bar_shape), 13.sp)
         Segments(listOf("float" to stringResource(R.string.bar_float), "full" to stringResource(R.string.bar_full), "split" to stringResource(R.string.bar_split)), Prefs.bar, Modifier.fillMaxWidth()) { Prefs.bar = it }
-        T(stringResource(R.string.icons), 13.sp)
+        Row(Modifier.fillMaxWidth(), Arrangement.SpaceBetween, Alignment.CenterVertically) {
+            T(stringResource(R.string.icons), 13.sp)
+            Row(Modifier.press(stringResource(R.string.packs)) { Prefs.save(); Nav.screen = "packs" }.glass(17.dp).height(34.dp).padding(horizontal = 14.dp), Arrangement.spacedBy(6.dp), Alignment.CenterVertically) {
+                T(if (Prefs.iconStyle == "pack") Prefs.packName else stringResource(R.string.packs), 12.5.sp, Modifier.widthIn(max = 170.dp), w = 600, c = Amber)
+            }
+        }
         Segments(listOf("own" to stringResource(R.string.icons_own), "color" to stringResource(R.string.icons_color), "glass" to stringResource(R.string.icons_glass)), Prefs.iconStyle, Modifier.fillMaxWidth()) { Prefs.iconStyle = it; Prefs.save(); Apps.restyle() }
         T(stringResource(R.string.wallpaper), 13.sp)
         Segments(listOf(false to stringResource(R.string.wall_default), true to stringResource(R.string.wall_mine)), Prefs.wall.isNotEmpty(), Modifier.fillMaxWidth()) {

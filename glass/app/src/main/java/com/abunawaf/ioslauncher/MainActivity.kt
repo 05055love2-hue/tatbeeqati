@@ -79,7 +79,7 @@ class MainActivity : ComponentActivity() {
 
 /** التنقل بين الشاشات */
 object Nav {
-    var screen by mutableStateOf("home") // home, drawer, tune, menu
+    var screen by mutableStateOf("home") // home, drawer, tune, menu, packs
     var menu by mutableStateOf<App?>(null)
     var homeTick by mutableStateOf(0)
     fun goHome() { screen = "home"; menu = null; homeTick++ }

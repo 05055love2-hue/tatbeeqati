@@ -15,8 +15,10 @@ object Prefs {
     var clear by mutableStateOf(70f)
     var shine by mutableStateOf(60f)
     var bar by mutableStateOf("float")
-    /** color الطقم الملوّن، glass زجاجية، own أيقونات التطبيقات الأصلية */
+    /** color الطقم الملوّن، glass زجاجية، own أيقونات التطبيقات الأصلية، pack حزمة من المتجر */
     var iconStyle by mutableStateOf("own")
+    var pack by mutableStateOf("")
+    var packName by mutableStateOf("")
     var wall by mutableStateOf("")
     val home = mutableStateListOf<String>()
     val dock = mutableStateListOf<String>()
@@ -34,6 +36,8 @@ object Prefs {
         // من 1.0.8 الأيقونات الحقيقية هي الأساس: ننقل النسخ القديمة لها مرة وحدة، وبعدها يبقى اختيار المستخدم
         if (!sp.getBoolean("ownIcons", false)) sp.edit().putBoolean("ownIcons", true).putString("iconStyle", "own").apply()
         iconStyle = sp.getString("iconStyle", "own")!!
+        pack = sp.getString("pack", "")!!
+        packName = sp.getString("packName", "")!!
         wall = sp.getString("wall", "")!!
         ready = sp.getBoolean("ready", false)
         home.addAll(sp.getString("home", "")!!.split("\n").filter { it.isNotEmpty() })
@@ -47,6 +51,7 @@ object Prefs {
     fun save() {
         sp.edit().putFloat("blur", blur).putFloat("clear", clear).putFloat("shine", shine)
             .putString("bar", bar).putString("iconStyle", iconStyle).putString("wall", wall)
+            .putString("pack", pack).putString("packName", packName)
             .putBoolean("ready", ready)
             .putString("home", home.joinToString("\n")).putString("dock", dock.joinToString("\n")).apply()
     }

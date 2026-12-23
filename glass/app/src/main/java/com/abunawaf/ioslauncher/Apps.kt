@@ -8,6 +8,7 @@ import android.content.pm.LauncherApps
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.Canvas
+import android.graphics.ImageDecoder
 import android.graphics.LinearGradient
 import android.graphics.Paint
 import android.graphics.Path
@@ -36,6 +37,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
+import java.io.File
 import java.text.Collator
 import kotlin.math.abs
 import kotlin.math.cos
@@ -81,7 +83,12 @@ object Apps {
 
     private fun reload(changed: String?) {
         work.post {
-            val style = Prefs.iconStyle
+            var style = Prefs.iconStyle
+            val pack = if (style == "pack") IconPack.load(ctx, Prefs.pack) else null
+            if (style == "pack" && pack == null) { // الحزمة انحذفت: نرجع للأيقونات الحقيقية
+                style = "own"
+                main.post { if (Prefs.iconStyle == "pack") { Prefs.iconStyle = "own"; Prefs.save() } }
+            }
             val roles = Kinds(ctx)
             val infos = ArrayList<Pair<App, android.content.pm.LauncherActivityInfo>>()
             for (u in la.profiles) runCatching {
@@ -104,15 +111,48 @@ object Apps {
             }
             val first = Prefs.dock.toList() + Prefs.home.toList()
             for ((a, i) in infos.sortedBy { if (it.first.id in first) 0 else 1 }) {
-                if (icons[a.id]?.style == style && a.comp.packageName != changed) continue
+                val mine = customFile(a.id).takeIf { it.exists() }
+                val key = if (mine != null) "mine:${mine.lastModified()}" else pack?.key ?: style
+                if (icons[a.id]?.style == key && a.comp.packageName != changed) continue
                 runCatching {
-                    val d = i.getIcon(480)
-                    val art = Art(render(a, d, style).asImageBitmap().also { it.prepareToDraw() }, style == "glass", style)
+                    val own = mine?.let { BitmapFactory.decodeFile(it.path) }
+                    val fromPack = if (own == null) pack?.icon(a.comp, roles.same(a.kind))?.let { packed(it) } else null
+                    val b = own ?: fromPack ?: render(a, i.getIcon(480), if (pack != null) "own" else style)
+                    val art = Art(b.asImageBitmap().also { it.prepareToDraw() }, own == null && style == "glass", key)
                     main.post { if (Prefs.iconStyle == style) icons[a.id] = art }
                 }
             }
         }
     }
+
+    // ---------- أيقونة يختارها المستخدم لتطبيق معيّن ----------
+    private fun customFile(id: String) = File(File(ctx.filesDir, "icons"), id.replace(Regex("[^A-Za-z0-9.]"), "_") + ".png")
+
+    fun hasCustom(a: App) = icons[a.id]?.style?.startsWith("mine:") == true
+
+    fun setCustom(a: App, u: Uri) {
+        work.post {
+            val ok = runCatching {
+                val raw = ImageDecoder.decodeBitmap(ImageDecoder.createSource(ctx.contentResolver, u)) { d, info, _ ->
+                    d.allocator = ImageDecoder.ALLOCATOR_SOFTWARE
+                    val k = minOf(info.size.width, info.size.height) / RAW.toFloat()
+                    if (k > 1) d.setTargetSize((info.size.width / k).toInt().coerceIn(1, 8 * RAW), (info.size.height / k).toInt().coerceIn(1, 8 * RAW))
+                }
+                // نوسّط الصورة في مربّع: الشعار الشفاف كامل، والصورة العادية نقصّها من النص
+                val sq = Bitmap.createBitmap(RAW, RAW, Bitmap.Config.ARGB_8888)
+                val k = if (raw.hasAlpha()) RAW / maxOf(raw.width, raw.height).toFloat() else RAW / minOf(raw.width, raw.height).toFloat()
+                val w = raw.width * k; val h = raw.height * k
+                Canvas(sq).drawBitmap(raw, null, android.graphics.RectF((RAW - w) / 2, (RAW - h) / 2, (RAW + w) / 2, (RAW + h) / 2), Paint(Paint.FILTER_BITMAP_FLAG))
+                val f = customFile(a.id); f.parentFile!!.mkdirs()
+                val t = File(f.path + ".tmp")
+                t.outputStream().use { fit(sq)!!.compress(Bitmap.CompressFormat.PNG, 100, it) }
+                check(t.renameTo(f))
+            }.isSuccess
+            main.post { if (ok) reload(null) else Toast.makeText(ctx, R.string.bad_image, Toast.LENGTH_LONG).show() }
+        }
+    }
+
+    fun clearCustom(a: App) { work.post { customFile(a.id).delete(); main.post { reload(null) } } }
 
     /** أول ترتيب للشاشة الرئيسية من تطبيقات الجوال نفسه */
     private fun firstLayout(l: List<App>) {
@@ -201,6 +241,39 @@ object Apps {
         return out
     }
 
+    private const val RAW = 324
+
+    private fun packed(d: Drawable): Bitmap? {
+        val raw = Bitmap.createBitmap(RAW, RAW, Bitmap.Config.ARGB_8888)
+        val e = if (d is AdaptiveIconDrawable) RAW / 4 else 0
+        val cv = Canvas(raw)
+        if (d is AdaptiveIconDrawable) listOf(d.background, d.foreground).forEach { it?.setBounds(-e, -e, RAW + e, RAW + e); it?.draw(cv) }
+        else { d.setBounds(0, 0, RAW, RAW); d.draw(cv) }
+        return fit(raw)
+    }
+
+    /** نوحّد الحجم: نشيل الفراغ الشفاف حول الأيقونة، ولو كانت مربّع كامل نقصّها بنفس قصّة باقي الأيقونات */
+    private fun fit(raw: Bitmap): Bitmap? {
+        val px = IntArray(RAW * RAW); raw.getPixels(px, 0, RAW, 0, 0, RAW, RAW)
+        var l = RAW; var t = RAW; var r = -1; var b = -1; var n = 0
+        for (y in 0 until RAW) for (x in 0 until RAW) if (px[y * RAW + x] ushr 24 > 200) {
+            n++; if (x < l) l = x; if (x > r) r = x; if (y < t) t = y; if (y > b) b = y
+        }
+        if (r < 0) return null
+        val w = r - l + 1; val h = b - t + 1
+        val box = w > RAW * .6f && w / h.toFloat() in .92f..1.08f
+        val out = Bitmap.createBitmap(S, S, Bitmap.Config.ARGB_8888)
+        val cv = Canvas(out)
+        val p = Paint(Paint.FILTER_BITMAP_FLAG or Paint.ANTI_ALIAS_FLAG)
+        cv.drawBitmap(raw, if (box) Rect(l, t, r + 1, b + 1) else null, android.graphics.RectF(1f, 1f, S - 1f, S - 1f), p)
+        if (box && n > w * h * .985f) {
+            val mask = Bitmap.createBitmap(S, S, Bitmap.Config.ARGB_8888)
+            Canvas(mask).drawPath(shape, Paint(Paint.ANTI_ALIAS_FLAG))
+            cv.drawBitmap(mask, 0f, 0f, Paint().apply { xfermode = PorterDuffXfermode(PorterDuff.Mode.DST_IN) })
+        }
+        return out
+    }
+
     /** الأيقونات القديمة: لو هي مربّع جاهز نعبّي فيه القصّة كاملة، ولو شعار نوسّطه على أبيض بحجم ثابت */
     private fun old(cv: Canvas, d: Drawable) {
         val raw = Bitmap.createBitmap(S, S, Bitmap.Config.ARGB_8888)
@@ -230,7 +303,7 @@ object Apps {
 
 /** وش وظيفة كل تطبيق، عشان ياخذ أيقونته من الطقم */
 private class Kinds(c: Context) {
-    private val m = HashMap<String, String>()
+    private val m = LinkedHashMap<String, String>()
 
     init {
         fun put(k: String, vararg p: String) = p.forEach { m[it] = k }
@@ -261,6 +334,9 @@ private class Kinds(c: Context) {
         runCatching { def("set", pm.resolveActivity(Intent(Settings.ACTION_SETTINGS), 0)?.activityInfo?.packageName) }
         if (m.values.none { it == "web" }) m["com.android.chrome"] = "web"
     }
+
+    /** تطبيقات بنفس الوظيفة، للحزم اللي ما ذكرت تطبيق جوالك بالاسم */
+    fun same(k: String?): List<String> = if (k !in listOf("phone", "msg", "cam", "cal", "clock", "set", "calc", "cont", "rec")) emptyList() else m.filterValues { it == k }.keys.toList()
 
     fun of(c: ComponentName): String? {
         val k = m[c.packageName] ?: return null

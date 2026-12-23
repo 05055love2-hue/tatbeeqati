@@ -4,7 +4,7 @@ plugins {
     id("org.jetbrains.kotlin.plugin.compose")
 }
 
-val run = (System.getenv("GITHUB_RUN_NUMBER") ?: "1").toInt()
+val run = (System.getenv("BUILD_CODE") ?: System.getenv("GITHUB_RUN_NUMBER") ?: "1").toInt()
 val ks: String? = System.getenv("KEYSTORE_FILE")
 
 android {
@@ -15,7 +15,7 @@ android {
         minSdk = 28
         targetSdk = 35
         versionCode = run
-        versionName = "1.0.$run"
+        versionName = System.getenv("BUILD_NAME") ?: "1.0.$run"
     }
     signingConfigs {
         if (ks != null) create("release") {

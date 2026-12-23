@@ -46,4 +46,11 @@
     <string name="open_quick">Open quick settings</string>
     <string name="page">Pages</string>
     <string name="icons_own">Real</string>
+    <string name="packs">Icon pack</string>
+    <string name="packs_none">No icon packs yet. Install one from the store and come back, it shows up here.</string>
+    <string name="packs_off">No pack</string>
+    <string name="packs_store">Find packs in the store</string>
+    <string name="change_icon">Change icon</string>
+    <string name="reset_icon">Restore its icon</string>
+    <string name="bad_image">Could not read this image, try another</string>
 </resources>

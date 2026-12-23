@@ -95,6 +95,45 @@ sh(f"sed -i '/name=\"ownIcons\"/d; s/name=\"iconStyle\">[a-z]*</name=\"iconStyle
 ok('الترقية تنقل للأيقونات الحقيقية', style() == 'own'); shot('15-upgraded')
 tap('ضبط الزجاج'); tap('ملوّنة'); time.sleep(1); tap('تم'); time.sleep(2); sh(f'am force-stop {P}'); time.sleep(3); home(); time.sleep(3)
 ok('اختيار المستخدم يثبت', style() == 'color')
+# ---------- حزمة الأيقونات وتغيير الأيقونة ----------
+from PIL import Image
+PINK, LIME, CYAN = (255, 0, 229), (180, 255, 0), (0, 255, 225)
+def has(name, col):
+    im = Image.open(f'{D}/{name}.png').convert('RGB'); im.thumbnail((400, 1000), Image.NEAREST)
+    return sum(1 for q in im.getdata() if all(abs(i - j) < 14 for i, j in zip(q, col)))
+home(); tap('ضبط الزجاج'); shot('20-tune'); tap('حزمة أيقونات'); time.sleep(2); shot('21-packs-none')
+ok('بدون حزم: يوضّح للمستخدم', 'ما عندك حزم أيقونات' in ui()); ok('زر المتجر', bool(find('دوّر حزم في المتجر')))
+r = subprocess.run(['adb', 'install', '-r', 'out/testpack.apk'], capture_output=True, text=True); ok('تركيب حزمة التجربة', 'Success' in r.stdout + r.stderr); time.sleep(6)
+shot('22-packs'); tap('حزمة تجربة'); time.sleep(5); home(); shot('23-pack-home')
+ok('اختيار الحزمة ينحفظ', style() == 'pack'); ok('أيقونة الإعدادات من الحزمة', has('23-pack-home', PINK) > 150)
+if has('23-pack-home', LIME) <= 150: swipe(W//2, H*6//10, W//2, H*2//10); shot('23-pack-drawer'); home(); ok('الاتصال ياخذ أيقونة نفس الوظيفة', has('23-pack-drawer', LIME) > 150)
+else: ok('الاتصال ياخذ أيقونة نفس الوظيفة', True)
+sh(f'am force-stop {P}'); time.sleep(3); home(); time.sleep(5); shot('24-pack-again'); ok('الحزمة تثبت بعد الإغلاق', has('24-pack-again', PINK) > 150)
+Image.new('RGB', (300, 300), CYAN).save('abunawaf-test.png'); sh('mkdir -p /sdcard/Pictures')
+subprocess.run(['adb', 'push', 'abunawaf-test.png', '/sdcard/Pictures/abunawaf-test.png'], capture_output=True)
+sh('am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file:///sdcard/Pictures/abunawaf-test.png'); sh('content call --method scan_volume --uri content://media --arg external_primary'); time.sleep(3)
+x = ui(); a0 = next((n for n in re.findall(r'content-desc="([^"]+)"', x) if n not in skip), None); a, b = find(a0, x)
+sh(f'input swipe {a} {b} {a} {b} 900'); time.sleep(1.5); shot('25-menu')
+if tap('غيّر الأيقونة'):
+    time.sleep(4); shot('26-picker'); x = ui()
+    if not find('abunawaf-test.png', x): # نفتح مجلد الصور من القائمة الجانبية
+        for t in ('Show roots', 'إظهار الجذور', 'عرض الجذور'):
+            if find(t, x): tap(t); break
+        time.sleep(1); shot('26-roots')
+        for t in ('Images', 'الصور'):
+            if find(t): tap(t); break
+        time.sleep(2)
+        if find('Pictures'): tap('Pictures'); time.sleep(2)
+        shot('26-picker2')
+    q = find('abunawaf-test.png')
+    ok('الصورة ظاهرة في مستعرض الملفات', bool(q))
+    if q:
+        sh(f'input tap {q[0]} {q[1] - H*3//100}'); time.sleep(4); shot('27-custom-menu')
+        ok('الأيقونة الجديدة ظاهرة', has('27-custom-menu', CYAN) > 150); home(); shot('28-custom-home'); ok('الأيقونة تغيّرت في الرئيسية', has('28-custom-home', CYAN) > 150)
+        sh(f'am force-stop {P}'); time.sleep(3); home(); time.sleep(5); shot('29-custom-again'); ok('الأيقونة تثبت بعد الإغلاق', has('29-custom-again', CYAN) > 150)
+        sh(f'input swipe {a} {b} {a} {b} 900'); time.sleep(1.5); tap('رجّع أيقونته الأصلية'); time.sleep(3); home(); shot('30-reset'); ok('ترجع الأصلية', has('30-reset', CYAN) < 20)
+home(); subprocess.run(['adb', 'uninstall', 'com.abunawaf.testpack'], capture_output=True); time.sleep(7); shot('31-pack-gone')
+ok('حذف الحزمة يرجّع الأيقونات الحقيقية', style() == 'own' and has('31-pack-gone', PINK) < 20)
 c = sh('logcat -d -b crash'); e = sh(f'logcat -d | grep -E "AndroidRuntime|{P}" | tail -60')
 ok('بدون أعطال', P not in c); ok('بدون تعليق', f'ANR in {P}' not in sh('logcat -d')); open(f'{D}/crash.txt', 'w').write(c + '\n----\n' + e)
 g = sh(f'dumpsys gfxinfo {P} | head -40'); open(f'{D}/gfx.txt', 'w').write(g)

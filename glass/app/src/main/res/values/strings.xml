@@ -46,4 +46,11 @@
     <string name="open_quick">افتح الإعدادات السريعة</string>
     <string name="page">الصفحات</string>
     <string name="icons_own">حقيقية</string>
+    <string name="packs">حزمة أيقونات</string>
+    <string name="packs_none">ما عندك حزم أيقونات. ثبّت وحدة من المتجر وارجع هنا، تطلع لك على طول.</string>
+    <string name="packs_off">بدون حزمة</string>
+    <string name="packs_store">دوّر حزم في المتجر</string>
+    <string name="change_icon">غيّر الأيقونة</string>
+    <string name="reset_icon">رجّع أيقونته الأصلية</string>
+    <string name="bad_image">ما قدرت أقرأ هالصورة، جرّب صورة ثانية</string>
 </resources>
