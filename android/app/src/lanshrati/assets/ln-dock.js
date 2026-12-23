@@ -34,6 +34,8 @@
   var setUrl = location.pathname.indexOf('/o/') >= 0 ? '../../index.html#set' : 'index.html#set';
   function go(e) { if (e) { e.preventDefault(); e.stopPropagation(); } if (location.pathname.indexOf('/o/') < 0 && /(^|\/)index\.html$/.test(location.pathname) && typeof openSet === 'function') { try { var t = document.getElementById('themeOv'); if (t) t.classList.remove('show'); } catch (x) {} openSet(); return; } location.href = setUrl; }
   function items(el) { return [].filter.call(el.children, function (c) { return c.tagName === 'BUTTON' || c.tagName === 'A' || c.getAttribute('onclick') || (c.dataset && (c.dataset.go || c.dataset.pg || c.dataset.dock !== undefined)); }); }
+  /* ننسخ الزر برسمته الأصلية، مو بالأيقونة اللي لبّسناه */
+  function copy(x) { var c = x.cloneNode(true); if (window.LNICO && LNICO.clean) LNICO.clean(c); return c; }
   function findDock() {
     var m = document.querySelector('#screen .dock'); if (m && m.offsetParent !== null && items(m).length) return m;
     var best = null, bn = 0, H = innerHeight, W = innerWidth;
@@ -54,7 +56,7 @@
     if (document.querySelector('[data-lnbtn]')) { shortcuts(); cap(); return true; }
     var d = findDock(); if (!d) return false;
     var list = items(d), real = list.filter(function (x) { return x.textContent.indexOf('أضف') < 0 && x.textContent.indexOf('Add') < 0 && +getComputedStyle(x).opacity > 0.9; });
-    var src = (real.length ? real : list)[(real.length ? real : list).length - 1], b = src.cloneNode(true);
+    var src = (real.length ? real : list)[(real.length ? real : list).length - 1], b = copy(src);
     b.style.opacity = '1';
     b.removeAttribute('id'); b.removeAttribute('onclick'); b.removeAttribute('href');
     for (var k in b.dataset) delete b.dataset[k];
@@ -362,7 +364,7 @@
     var added = false;
     SC.forEach(function (c) {
       if (d.querySelector('[data-lnsc="' + c.k + '"]') || c.re.test(txt)) return;
-      var b = ln.cloneNode(true); b.removeAttribute('data-lnbtn'); b.setAttribute('data-lnsc', c.k);
+      var b = copy(ln); b.removeAttribute('data-lnbtn'); b.setAttribute('data-lnsc', c.k);
       var sv = b.querySelector('svg'); if (sv) { var s = document.createElement('span'); s.innerHTML = c.ic; var nv = s.firstChild; var cl = sv.getAttribute('class'); if (cl) nv.setAttribute('class', cl); nv.setAttribute('width', sv.getAttribute('width') || 26); nv.setAttribute('height', sv.getAttribute('height') || 26); sv.parentNode.replaceChild(nv, sv); }
       var w = document.createTreeWalker(b, NodeFilter.SHOW_TEXT), t, last = null; while ((t = w.nextNode())) if (t.nodeValue.trim()) last = t; if (last) last.nodeValue = c.n;
       var f = function (e) { e.preventDefault(); e.stopPropagation(); run(c.k); };

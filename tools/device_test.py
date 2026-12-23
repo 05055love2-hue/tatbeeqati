@@ -122,12 +122,23 @@ if os.path.exists('dbg/testpack.apk'):
         for _ in range(4): sh('input keyevent 4'); time.sleep(1)
         sh('am start -n ' + ACT); time.sleep(3)
     pg.js("JSON.parse(ICO.sets()).forEach(s=>ICO.dropSet(s.id))"); time.sleep(8); pg.js('LNICO.open()'); time.sleep(2)
+    # أزرار الواجهات نفسها تاخذ الشكل، في كل الواجهات
+    KD = "document.querySelectorAll('img[data-icod]').length"
+    home(); ok('بدون اختيار: أزرار الواجهة مثل ما هي', pg.js(KD) == 0, pg.js('ICO.kinds()')); pg.js("ICO.setPack('in:gold')"); time.sleep(8); pg.errs.clear()
+    for k, u in T:
+        home(k, u or 'index.html'); n = pg.js(KD); shot('btn-' + k); ok('أزرار الواجهة تبدّلت ' + k, (n or 0) >= 2 and not pg.errs, (n, pg.errs[:2])); pg.errs.clear()
+    pg.js("ICO.setPack('')"); time.sleep(8); home(); ok('الأصلية ترجّع الأزرار', pg.js(KD) == 0)
+    pg.js("(async()=>{const c=document.createElement('canvas');c.width=c.height=288;const g=c.getContext('2d');g.fillStyle='#00ffe1';g.fillRect(0,0,288,288);ICO.setIcon(JSON.parse(Android.listApps()).find(a=>a.pkg.startsWith('com.google.android.apps.maps')).pkg,c.toDataURL())})()"); time.sleep(8); home(); shot('btn-one'); ok('صورة لتطبيق الخرائط تطلع على زره في الواجهة', pg.js(KD) == 1, pg.js(KD))
+    pg.js("ICO.clearIcon(JSON.parse(Android.listApps()).find(a=>a.pkg.startsWith('com.google.android.apps.maps')).pkg)"); time.sleep(8); home(); pg.js('LNICO.open()'); time.sleep(3)
     say(adb('install', '-r', 'dbg/testpack.apk').strip()); time.sleep(3); pg.js('LNICO.open()'); time.sleep(3); shot('ico-2-pack')
     pg.js("[...document.querySelectorAll('#lnIco .pk button')].find(b=>b.textContent.includes('حزمة تجربة')).click()"); t1 = time.time(); idle(); say('وقت التبديل', round(time.time() - t1, 1), 'ثانية'); shot('ico-3-on')
     ok('الحزمة تطبّقت', near(col(ST), PINK), col(ST)); d = [p for p in ('com.google.android.dialer', 'com.android.dialer') if pg.js("Android.listApps().includes('%s')" % p)]; ok('تطبيق بنفس الوظيفة ياخذ أيقونته', not d or near(col(d[0]), LIME), d)
     ok('الأيقونة المحفوظة في الشريط تتبدّل', pg.js("localStorage.getItem('L_tst')") != old)
     pg.js("[...document.querySelectorAll('#lnIco .g button')].find(b=>JSON.parse(Android.listApps()).find(a=>a.pkg.split('/')[0]!=='com.android.settings'&&a.n===b.textContent)).click()"); time.sleep(1); shot('ico-4-app'); nm = pg.js("document.querySelector('#lnIco .as strong').textContent"); ap = pg.js("JSON.parse(Android.listApps()).find(a=>a.n===%s).pkg" % json.dumps(nm))
-    xy = json.loads(pg.js("JSON.stringify((r=>[(r.left+r.width/2)*devicePixelRatio,(r.top+r.height/2)*devicePixelRatio])(document.querySelector('#lnIco .go').getBoundingClientRect()))")); sh('input tap %d %d' % (xy[0], xy[1])); time.sleep(5); ok('اختيار الصورة يفتح', P not in sh('dumpsys activity activities | grep -E "mResumedActivity|topResumedActivity"')); shot('ico-5-files'); sh('input keyevent 4'); time.sleep(3)
+    xy = json.loads(pg.js("JSON.stringify((r=>[(r.left+r.width/2)*devicePixelRatio,(r.top+r.height/2)*devicePixelRatio])(document.querySelector('#lnIco .go').getBoundingClientRect()))")); sh('input tap %d %d' % (xy[0], xy[1])); time.sleep(5); ok('اختيار الصورة يفتح', P not in sh('dumpsys activity activities | grep -E "mResumedActivity|topResumedActivity"')); shot('ico-5-files')
+    for _ in range(4):
+        sh('input keyevent 4'); time.sleep(2)
+        if P in sh('dumpsys activity activities | grep -E "mResumedActivity|topResumedActivity"'): break
     pg.js("(async()=>{const c=document.createElement('canvas');c.width=400;c.height=300;const g=c.getContext('2d');g.fillStyle='#00ffe1';g.fillRect(0,0,400,300);const b=await new Promise(r=>c.toBlob(r));const d=new DataTransfer();d.items.add(new File([b],'a.png',{type:'image/png'}));const i=document.querySelector('#lnIco input');i.files=d.files;i.dispatchEvent(new Event('change'))})()"); time.sleep(1); idle(); time.sleep(1)
     ok('صورة لتطبيق واحد', near(col(ap.split('/')[0]), CYAN), (ap, col(ap.split('/')[0]))); ok('والباقي على الحزمة', near(col(ST), PINK)); shot('ico-6-custom')
     sh('input keyevent 4'); time.sleep(9); ok('زر الرجوع يقفل الصفحة', not pg.js('LNICO.up()'))

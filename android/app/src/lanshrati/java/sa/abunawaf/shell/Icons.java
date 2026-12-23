@@ -145,7 +145,7 @@ final class Icons {
                 Pack pk = p.isEmpty() || in || my ? null : Pack.load(a, p);
                 // الحزمة انحذفت من الشاشة: نرجع للأيقونات الأصلية
                 if (!p.isEmpty() && !in && pk == null && mine == null) { sp(a).edit().remove("pack").commit(); bump(a); }
-                if (!active(a)) { saved(a).delete(); now = new HashMap<>(); cache(base); return; }
+                if (!active(a)) { saved(a).delete(); btn(a).delete(); now = new HashMap<>(); cache(base); return; }
                 JSONArray l = new JSONArray(base);
                 for (int i = 0; i < l.length(); i++) {
                     JSONObject o = l.getJSONObject(i);
@@ -162,8 +162,61 @@ final class Icons {
                 }
                 String j = l.toString();
                 remember(j); cache(j); write(saved(a), j.getBytes("UTF-8"));
+                write(btn(a), buttons(a, l, pk, mine, p).getBytes("UTF-8"));
             } catch (Throwable ignored) {}
         }
+    }
+
+    // ---------- أزرار الواجهات نفسها (خرائط، موسيقى، بلوتوث...) ----------
+    static final String[] BTN = {"maps", "phone", "music", "bt", "yt", "radio", "video", "set", "apps", "recent", "files", "cam", "photos", "web", "msg", "mail", "store", "cal", "clock", "calc"};
+    private static File btn(Context c) { return new File(c.getFilesDir(), "appbuttons.json"); }
+
+    /** صورة لكل زر بنفس الشكل المختار، ومعها مربّع فاضي للأزرار الخاصة بالواجهة */
+    private static String buttons(Context c, JSONArray apps, Pack pk, JSONArray set, String pack) throws Exception {
+        String st = pack.startsWith("in:") ? pack.substring(3) : null; JSONObject out = new JSONObject();
+        Map<String, String> has = new HashMap<>(); // التطبيق المثبت لكل وظيفة
+        PackageManager pm = c.getPackageManager();
+        for (int i = 0; i < apps.length(); i++) {
+            String key = apps.getJSONObject(i).getString("pkg"), p = key.split("/")[0], k = p.equals("com.google.android.youtube") ? "yt" : kind(c, p, apps.getJSONObject(i).optString("n"));
+            if (k != null && (!has.containsKey(k) || mine(c, key).exists())) has.put(k, key);
+        }
+        for (String k : BTN) try {
+            Bitmap b = null; String app = has.get(k);
+            File f = mine(c, "kind:" + k); if (!f.exists() && app != null) f = mine(c, app);
+            if (f.exists()) b = BitmapFactory.decodeFile(f.getPath());
+            else if (pack.isEmpty()) continue;
+            else if (set != null) {
+                int n = IconSet.match(set, k.equals("yt") ? "com.google.android.youtube" : "kind." + k, "", k);
+                if (n >= 0) b = BitmapFactory.decodeFile(new File(IconSet.dir(c, pack.substring(3)), n + ".png").getPath());
+            } else if (pk != null) {
+                Drawable d = k.equals("yt") ? pk.icon(null, "com.google.android.youtube") : null;
+                for (String[] g : KIND) if (d == null && g[0].equals(k)) for (int i = 1; i < g.length && d == null; i++) d = pk.icon(null, g[i]);
+                if (d != null) b = fit(draw(d));
+            }
+            // «ناعمة» و«دائرية» و«رمادية» وحزم المتجر: أيقونة التطبيق الحقيقي إذا مثبت
+            boolean real = st == null || st.equals("soft") || st.equals("round") || st.equals("gray");
+            if (b == null && real && app != null) b = styled(c, st == null ? "soft" : st, "-", "", pm.getApplicationIcon(app.split("/")[0]));
+            if (b == null) b = drawn(c, st == null ? "color" : st, k);
+            if (b != null) out.put(k, data(b));
+        } catch (Throwable ignored) {}
+        if (!pack.isEmpty()) out.put("_tile", data(tile(st == null ? "night" : st))).put("_tint", "gold".equals(st) ? "#ffe3a0" : "neon".equals(st) ? "#7df9ff" : "#ffffff");
+        return out.toString();
+    }
+
+    private static Bitmap drawn(Context c, String st, String k) {
+        Bitmap a = art(c, k); if (a == null) return null;
+        if (st.equals("color") || st.equals("soft")) return a;
+        if (st.equals("round")) {
+            Bitmap o = Bitmap.createBitmap(S, S, Bitmap.Config.ARGB_8888); Canvas cv = new Canvas(o); float m = S * .06f;
+            cv.drawBitmap(a, null, new RectF(-m, -m, S + m, S + m), new Paint(Paint.FILTER_BITMAP_FLAG)); Path p = new Path(); p.addCircle(S / 2f, S / 2f, S / 2f - 1.5f, Path.Direction.CW); cut(cv, p); return o;
+        }
+        if (st.equals("gray")) return grey(a);
+        Bitmap g = art(c, k + "-g"); return g == null ? a : onTile(st, g, false);
+    }
+
+    private static Bitmap tile(String st) {
+        if (st.equals("round")) { Bitmap o = Bitmap.createBitmap(S, S, Bitmap.Config.ARGB_8888); Paint p = new Paint(Paint.ANTI_ALIAS_FLAG); p.setShader(new LinearGradient(0, 0, 0, S, 0xFF3A4252, 0xFF12151C, Shader.TileMode.CLAMP)); new Canvas(o).drawCircle(S / 2f, S / 2f, S / 2f - 1.5f, p); return o; }
+        return onTile(st.equals("glass") || st.equals("gold") || st.equals("neon") ? st : "night", null, false);
     }
 
     private static Bitmap one(Context c, Pack pk, String style, String key, String label) throws Exception {
@@ -194,10 +247,7 @@ final class Icons {
         if (st.equals("soft")) return full(d, false);
         if (st.equals("round")) return full(d, true);
         if (st.equals("gray")) {
-            Bitmap f = full(d, false), o = Bitmap.createBitmap(S, S, Bitmap.Config.ARGB_8888);
-            ColorMatrix m = new ColorMatrix(); m.setSaturation(0);
-            Paint q = new Paint(Paint.FILTER_BITMAP_FLAG); q.setColorFilter(new ColorMatrixColorFilter(m));
-            new Canvas(o).drawBitmap(f, 0, 0, q); return o;
+            return grey(full(d, false));
         }
         String k = kind(c, p, label);
         if (st.equals("color")) { Bitmap b = k == null ? null : art(c, k); return b != null ? b : full(d, false); }
@@ -206,18 +256,29 @@ final class Icons {
         if (g == null) g = glyph(d);
         boolean whole = g == null; // أيقونة قديمة بدون رسمة منفصلة: نحطها كاملة ومصغّرة داخل المربّع
         if (whole) g = full(d, false);
-        if (st.equals("gold")) g = ramp(g, 0xFF8A5A12, 0xFFFFE9A8);
-        if (st.equals("neon")) g = ramp(g, 0xFF6A3DFF, 0xFF7DF9FF);
+        return onTile(st, g, whole);
+    }
+
+    private static Bitmap grey(Bitmap f) {
+        Bitmap o = Bitmap.createBitmap(S, S, Bitmap.Config.ARGB_8888);
+        ColorMatrix m = new ColorMatrix(); m.setSaturation(0);
+        Paint q = new Paint(Paint.FILTER_BITMAP_FLAG); q.setColorFilter(new ColorMatrixColorFilter(m));
+        new Canvas(o).drawBitmap(f, null, new Rect(0, 0, S, S), q); return o;
+    }
+
+    private static Bitmap onTile(String st, Bitmap g, boolean whole) {
+        if (g != null && st.equals("gold")) g = ramp(g, 0xFF8A5A12, 0xFFFFE9A8);
+        if (g != null && st.equals("neon")) g = ramp(g, 0xFF6A3DFF, 0xFF7DF9FF);
         int top, bot, r1, r2;
         if (st.equals("glass")) { top = 0x80FFFFFF; bot = 0x33FFFFFF; r1 = 0xE6FFFFFF; r2 = 0x40FFFFFF; }
         else if (st.equals("gold")) { top = 0xFF2B2418; bot = 0xFF0E0B06; r1 = 0xFFFFE3A0; r2 = 0xFF7A5012; }
         else if (st.equals("neon")) { top = 0xFF141236; bot = 0xFF070714; r1 = 0xFF7DF9FF; r2 = 0xFF8A3DFF; }
-        else { top = 0xFF3A4252; bot = 0xFF12151C; r1 = 0x66FFFFFF; r2 = 0x14FFFFFF; if (dark(g)) { top = 0xFFE9EDF4; bot = 0xFFB9C2D0; } }
+        else { top = 0xFF3A4252; bot = 0xFF12151C; r1 = 0x66FFFFFF; r2 = 0x14FFFFFF; if (g != null && dark(g)) { top = 0xFFE9EDF4; bot = 0xFFB9C2D0; } }
         Bitmap o = Bitmap.createBitmap(S, S, Bitmap.Config.ARGB_8888); Canvas cv = new Canvas(o);
         Paint t = new Paint(Paint.ANTI_ALIAS_FLAG); t.setShader(new LinearGradient(0, 0, 0, S, top, bot, Shader.TileMode.CLAMP));
         cv.drawPath(shape(), t);
         float m = whole ? S * .17f : 0;
-        cv.drawBitmap(g, null, new RectF(m, m, S - m, S - m), new Paint(Paint.FILTER_BITMAP_FLAG | Paint.ANTI_ALIAS_FLAG));
+        if (g != null) cv.drawBitmap(g, null, new RectF(m, m, S - m, S - m), new Paint(Paint.FILTER_BITMAP_FLAG | Paint.ANTI_ALIAS_FLAG));
         cut(cv, shape());
         Paint q = new Paint(Paint.ANTI_ALIAS_FLAG); q.setStyle(Paint.Style.STROKE); q.setStrokeWidth(st.equals("night") ? 2f : 3f);
         q.setShader(new LinearGradient(0, 0, S * .6f, S, r1, r2, Shader.TileMode.CLAMP)); cv.drawPath(shape(), q);
@@ -548,6 +609,8 @@ final class Icons {
         }
 
         @JavascriptInterface public String sig() { return Icons.sig(a); }
+        /** صور أزرار الواجهات بالشكل المختار */
+        @JavascriptInterface public String kinds() { try { return active(a) && btn(a).exists() ? text(btn(a)) : "{}"; } catch (Throwable e) { return "{}"; } }
         @JavascriptInterface public String pack() { return Icons.pack(a); }
 
         @JavascriptInterface public String packs() {
