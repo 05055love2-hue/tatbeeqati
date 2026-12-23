@@ -1,0 +1,8 @@
+<manifest package="com.abunawaf.testpack" xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-sdk android:minSdkVersion="21" android:targetSdkVersion="33"/>
+    <application android:label="حزمة تجربة" android:icon="@drawable/pink" android:hasCode="false">
+        <activity android:name="com.abunawaf.testpack.Main" android:exported="true">
+            <intent-filter><action android:name="org.adw.launcher.THEMES" /><category android:name="android.intent.category.DEFAULT" /></intent-filter>
+        </activity>
+    </application>
+</manifest>

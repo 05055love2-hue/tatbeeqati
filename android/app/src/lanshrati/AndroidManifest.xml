@@ -28,6 +28,9 @@
                 <data android:scheme="lanshrati" android:host="activate" />
             </intent-filter>
         </activity>
+        <!-- اختيار ملف أو مجلد أيقونات -->
+        <activity android:name="sa.abunawaf.shell.IcoPick" android:exported="false" android:theme="@android:style/Theme.Translucent.NoTitleBar"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|smallestScreenSize|uiMode|fontScale|density" />
         <!-- يسمح للانشراتي يقرأ اسم الأغنية من مشغّل البلوتوث ويتحكم فيه -->
         <service android:name="sa.abunawaf.shell.BtListener" android:label="لانشراتي - مشغّل البلوتوث"
             android:exported="true" android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">

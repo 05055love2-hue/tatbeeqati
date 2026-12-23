@@ -36,6 +36,8 @@ import java.util.Set;
 public class Extra {
     public static void attach(Activity a, final WebView w) {
         w.addJavascriptInterface(new Js(a), "RUN");
+        // حزم الأيقونات وتغيير أيقونة أي تطبيق
+        try { Icons.attach(a, w); } catch (Throwable ignored) {}
         try { Gps.attach(a, w); } catch (Throwable ignored) {}
         try { Voice.attach(a, w); } catch (Throwable ignored) {}
         // أجهزة البلوتوث الحقيقية (المقترنة والمتصلة) للوحة البلوتوث
@@ -233,7 +235,8 @@ public class Extra {
                         o.put("pkg", p);
                         o.put("n", pm.getApplicationLabel(pm.getApplicationInfo(p, 0)).toString());
                         o.put("t", en.getValue());
-                        o.put("img", icon(pm.getApplicationIcon(p)));
+                        String ci = Icons.img(p);
+                        o.put("img", ci != null && !ci.isEmpty() ? ci : icon(pm.getApplicationIcon(p)));
                         out.put(o);
                     } catch (Throwable ignored) {}
                     if (out.length() >= 24) break;

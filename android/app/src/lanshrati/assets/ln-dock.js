@@ -3,6 +3,8 @@
   if (window.__lnDock) return; window.__lnDock = 1;
   /* الأوامر الصوتية في كل الواجهات */
   var vs = document.createElement('script'); vs.src = (location.pathname.indexOf('/o/') >= 0 ? '../../' : '') + 'voice.js'; document.body.appendChild(vs);
+  /* أشكال أيقونات التطبيقات */
+  var ij = document.createElement('script'); ij.src = (location.pathname.indexOf('/o/') >= 0 ? '../../' : '') + 'ico.js'; document.body.appendChild(ij);
   /* دقة اللمس: مساحة ضغط أكبر للأزرار الصغيرة */
   /* مركز التحكم: اسحب من فوق لتحت */
   /* الجزيرة فوق الشاشة (الأغنية ووقت الأذان) */
@@ -32,6 +34,8 @@
   var setUrl = location.pathname.indexOf('/o/') >= 0 ? '../../index.html#set' : 'index.html#set';
   function go(e) { if (e) { e.preventDefault(); e.stopPropagation(); } if (location.pathname.indexOf('/o/') < 0 && /(^|\/)index\.html$/.test(location.pathname) && typeof openSet === 'function') { try { var t = document.getElementById('themeOv'); if (t) t.classList.remove('show'); } catch (x) {} openSet(); return; } location.href = setUrl; }
   function items(el) { return [].filter.call(el.children, function (c) { return c.tagName === 'BUTTON' || c.tagName === 'A' || c.getAttribute('onclick') || (c.dataset && (c.dataset.go || c.dataset.pg || c.dataset.dock !== undefined)); }); }
+  /* ننسخ الزر برسمته الأصلية، مو بالأيقونة اللي لبّسناه */
+  function copy(x) { var c = x.cloneNode(true); if (window.LNICO && LNICO.clean) LNICO.clean(c); return c; }
   function findDock() {
     var m = document.querySelector('#screen .dock'); if (m && m.offsetParent !== null && items(m).length) return m;
     var best = null, bn = 0, H = innerHeight, W = innerWidth;
@@ -52,7 +56,7 @@
     if (document.querySelector('[data-lnbtn]')) { shortcuts(); cap(); return true; }
     var d = findDock(); if (!d) return false;
     var list = items(d), real = list.filter(function (x) { return x.textContent.indexOf('أضف') < 0 && x.textContent.indexOf('Add') < 0 && +getComputedStyle(x).opacity > 0.9; });
-    var src = (real.length ? real : list)[(real.length ? real : list).length - 1], b = src.cloneNode(true);
+    var src = (real.length ? real : list)[(real.length ? real : list).length - 1], b = copy(src);
     b.style.opacity = '1';
     b.removeAttribute('id'); b.removeAttribute('onclick'); b.removeAttribute('href');
     for (var k in b.dataset) delete b.dataset[k];
@@ -167,12 +171,13 @@
       bar = document.createElement('div'); bar.id = 'lnSz';
       bar.style.cssText = 'position:fixed;left:50%;bottom:10px;transform:translateX(-50%);z-index:2147483003;display:none;align-items:center;gap:8px;direction:rtl;font:700 15px sans-serif;color:#fff;background:rgba(14,20,34,.92);border:1px solid rgba(255,255,255,.22);border-radius:26px;padding:6px 10px;box-shadow:0 6px 24px rgba(0,0,0,.45)';
       var bs = 'width:40px;height:40px;border-radius:20px;border:0;background:#2a3753;color:#fff;font:800 22px sans-serif;line-height:40px;padding:0';
-      bar.innerHTML = '<span style="white-space:nowrap;padding:0 4px">حجم الأيقونات</span><button data-z="-1" style="' + bs + '">−</button><input type="range" min="0.6" max="2" step="0.1" style="width:180px;accent-color:#0a84ff"><button data-z="1" style="' + bs + '">+</button><b style="min-width:46px;text-align:center"></b><button data-run style="height:40px;border-radius:20px;border:0;background:#0a84ff;color:#fff;font:700 15px sans-serif;padding:0 14px;white-space:nowrap">المفتوحة</button>';
+      bar.innerHTML = '<span style="white-space:nowrap;padding:0 4px">حجم الأيقونات</span><button data-z="-1" style="' + bs + '">−</button><input type="range" min="0.6" max="2" step="0.1" style="width:180px;accent-color:#0a84ff"><button data-z="1" style="' + bs + '">+</button><b style="min-width:46px;text-align:center"></b><button data-run style="height:40px;border-radius:20px;border:0;background:#0a84ff;color:#fff;font:700 15px sans-serif;padding:0 14px;white-space:nowrap">المفتوحة</button><button data-ico style="height:40px;border-radius:20px;border:0;background:#2a3753;color:#fff;font:700 15px sans-serif;padding:0 14px;white-space:nowrap">أشكال الأيقونات</button>';
       document.body.appendChild(bar);
       var rg = bar.querySelector('input');
       var set = function (v) { v = Math.round(Math.min(2, Math.max(0.6, v)) * 10) / 10; lsSet('iconScale', v); rg.value = v; bar.querySelector('b').textContent = Math.round(v * 100) + '%'; applySize(); };
       rg.oninput = function () { set(+rg.value); };
       bar.querySelectorAll('[data-z]').forEach(function (b) { b.onclick = function (e) { e.stopPropagation(); set(isz() + 0.1 * +b.dataset.z); }; });
+      bar.querySelector('[data-ico]').onclick = function (e) { e.stopPropagation(); if (window.LNICO) LNICO.open(); };
       bar.querySelector('[data-run]').onclick = function (e) { e.stopPropagation(); recents(); };
       ['click', 'pointerdown', 'pointerup', 'touchstart'].forEach(function (t) { bar.addEventListener(t, function (e) { e.stopPropagation(); }); });
       bar._set = set;
@@ -188,7 +193,7 @@
     // والشاشة مخفية لا تفحص شي
     if (document.hidden) return;
     var g = openGrid(), run = document.getElementById('lnRun');
-    var show = !!g && !(run && run.style.display !== 'none');
+    var show = !!g && !(run && run.style.display !== 'none') && !(window.LNICO && LNICO.up());
     var mini = document.getElementById('lnSzMini');
     if (!show) { bar._was = false; bar._open = false; clearTimeout(bar._t); }
     else if (!bar._was) { bar._was = true; bar._open = true; bar._set(isz()); bar._poke(); }
@@ -359,7 +364,7 @@
     var added = false;
     SC.forEach(function (c) {
       if (d.querySelector('[data-lnsc="' + c.k + '"]') || c.re.test(txt)) return;
-      var b = ln.cloneNode(true); b.removeAttribute('data-lnbtn'); b.setAttribute('data-lnsc', c.k);
+      var b = copy(ln); b.removeAttribute('data-lnbtn'); b.setAttribute('data-lnsc', c.k);
       var sv = b.querySelector('svg'); if (sv) { var s = document.createElement('span'); s.innerHTML = c.ic; var nv = s.firstChild; var cl = sv.getAttribute('class'); if (cl) nv.setAttribute('class', cl); nv.setAttribute('width', sv.getAttribute('width') || 26); nv.setAttribute('height', sv.getAttribute('height') || 26); sv.parentNode.replaceChild(nv, sv); }
       var w = document.createTreeWalker(b, NodeFilter.SHOW_TEXT), t, last = null; while ((t = w.nextNode())) if (t.nodeValue.trim()) last = t; if (last) last.nodeValue = c.n;
       var f = function (e) { e.preventDefault(); e.stopPropagation(); run(c.k); };
@@ -466,7 +471,7 @@
     var own = window.appBack;
     if (own && own.__ln) return;
     // خريطة لانشراتي ولوحة البلوتوث فوق كل شي، فزر الرجوع يقفلها أول (قبل كان أول ضغطة ما تسوي شي، والثانية ممكن تطلعك من التطبيق)
-    var f = function () { try { if (window.LNAV && LNAV.isOpen()) { LNAV.close(); return true; } if (window.LBT && LBT.isOpen()) { LBT.close(); return true; } } catch (e) { } try { if (window.LISL_close && LISL_close()) return true; } catch (e) { } try { if (own && own()) return true; } catch (e) { } try { return lnBack(); } catch (e) { return false; } };
+    var f = function () { try { if (window.LNICO && LNICO.back()) return true; } catch (e) { } try { if (window.LNAV && LNAV.isOpen()) { LNAV.close(); return true; } if (window.LBT && LBT.isOpen()) { LBT.close(); return true; } } catch (e) { } try { if (window.LISL_close && LISL_close()) return true; } catch (e) { } try { if (own && own()) return true; } catch (e) { } try { return lnBack(); } catch (e) { return false; } };
     f.__ln = 1; window.appBack = f;
   }
   hook(); addEventListener('load', function () { setTimeout(hook, 0); });
