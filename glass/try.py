@@ -101,6 +101,10 @@ PINK, LIME, CYAN = (255, 0, 229), (180, 255, 0), (0, 255, 225)
 def has(name, col):
     im = Image.open(f'{D}/{name}.png').convert('RGB'); im.thumbnail((400, 1000), Image.NEAREST)
     return sum(1 for q in im.getdata() if all(abs(i - j) < 14 for i, j in zip(q, col)))
+def spot(name, col): # وسط المربّع الملوّن في اللقطة
+    im = Image.open(f'{D}/{name}.png').convert('RGB'); w = im.width
+    p = [i for i, q in enumerate(im.getdata()) if all(abs(a - b) < 14 for a, b in zip(q, col))]
+    return (sorted(i % w for i in p)[len(p)//2], sorted(i // w for i in p)[len(p)//2]) if len(p) > 900 else None
 home(); tap('ضبط الزجاج'); shot('20-tune'); tap('حزمة أيقونات'); time.sleep(2); shot('21-packs-none')
 ok('بدون حزم: يوضّح للمستخدم', 'ما عندك حزم أيقونات' in ui()); ok('زر المتجر', bool(find('دوّر حزم في المتجر')))
 r = subprocess.run(['adb', 'install', '-r', 'out/testpack.apk'], capture_output=True, text=True); ok('تركيب حزمة التجربة', 'Success' in r.stdout + r.stderr); time.sleep(6)
@@ -115,8 +119,8 @@ sh('am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file:///sdc
 x = ui(); a0 = next((n for n in re.findall(r'content-desc="([^"]+)"', x) if n not in skip), None); a, b = find(a0, x)
 sh(f'input swipe {a} {b} {a} {b} 900'); time.sleep(1.5); shot('25-menu')
 if tap('غيّر الأيقونة'):
-    time.sleep(4); shot('26-picker'); x = ui()
-    if not find('abunawaf-test.png', x): # نفتح مجلد الصور من القائمة الجانبية
+    time.sleep(4); shot('26-picker'); x = ui(); q = spot('26-picker', CYAN)
+    if not q: # نفتح مجلد الصور من القائمة الجانبية
         for t in ('Show roots', 'إظهار الجذور', 'عرض الجذور'):
             if find(t, x): tap(t); break
         time.sleep(1); shot('26-roots')
@@ -124,11 +128,10 @@ if tap('غيّر الأيقونة'):
             if find(t): tap(t); break
         time.sleep(2)
         if find('Pictures'): tap('Pictures'); time.sleep(2)
-        shot('26-picker2')
-    q = find('abunawaf-test.png')
+        shot('26-picker2'); q = spot('26-picker2', CYAN)
     ok('الصورة ظاهرة في مستعرض الملفات', bool(q))
     if q:
-        sh(f'input tap {q[0]} {q[1] - H*3//100}'); time.sleep(4); shot('27-custom-menu')
+        sh(f'input tap {q[0]} {q[1]}'); time.sleep(4); shot('27-custom-menu')
         ok('الأيقونة الجديدة ظاهرة', has('27-custom-menu', CYAN) > 150); home(); shot('28-custom-home'); ok('الأيقونة تغيّرت في الرئيسية', has('28-custom-home', CYAN) > 150)
         sh(f'am force-stop {P}'); time.sleep(3); home(); time.sleep(5); shot('29-custom-again'); ok('الأيقونة تثبت بعد الإغلاق', has('29-custom-again', CYAN) > 150)
         sh(f'input swipe {a} {b} {a} {b} 900'); time.sleep(1.5); tap('رجّع أيقونته الأصلية'); time.sleep(3); home(); shot('30-reset'); ok('ترجع الأصلية', has('30-reset', CYAN) < 20)
