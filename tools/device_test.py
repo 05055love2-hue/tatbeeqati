@@ -78,6 +78,12 @@ if os.path.exists('dbg/testpack.apk'):
     pg.js("localStorage.setItem('L_tst',JSON.stringify({d:[{n:'x',pkg:'com.android.settings',img:JSON.parse(Android.listApps()).find(a=>a.pkg.split('/')[0]==='com.android.settings').img}]}))"); old = pg.js("localStorage.getItem('L_tst')")
     pg.js('openSet()'); time.sleep(1.5); shot('ico-0-settings'); ok('زر الأيقونات ظاهر أول ما يفتح الضبط', pg.js("(r=>r.height>20&&r.bottom<=innerHeight)(document.getElementById('icoBtn').getBoundingClientRect())"))
     pg.js("(i=>{i.value='أيقونات';i.dispatchEvent(new Event('input'))})(document.getElementById('sSearch'))"); time.sleep(1); shot('ico-0-search'); ok('البحث يلقاه', pg.js("[...document.querySelectorAll('#sRes button')].some(b=>b.textContent.includes('أشكال أيقونات'))")); pg.js("(i=>{i.value='';i.dispatchEvent(new Event('input'))})(document.getElementById('sSearch'))"); time.sleep(.5); pg.js("document.getElementById('icoBtn').click()"); time.sleep(3); shot('ico-1-none'); ok('صفحة الأيقونات تفتح من الضبط', pg.js('LNICO.up()'))
+    seen = {}
+    for st in ('soft', 'color', 'glass', 'night', 'gold', 'neon', 'round', 'gray'):
+        pg.js("document.querySelector('#lnIco .sl [data-s=%s]').click()" % st); idle(); time.sleep(.5); seen[st] = pg.js('Android.listApps()'); ok('الشكل الجاهز ' + st, pg.js('ICO.pack()') == 'in:' + st and seen[st].count('data:image') > 3)
+        pg.js("document.querySelector('#lnIco .g').scrollIntoView()"); time.sleep(.7); shot('ico-s-' + st)
+    ok('كل شكل يختلف عن الثاني', len(set(seen.values())) == 8); pg.js("document.querySelector('#lnIco .bd').scrollTop=0"); time.sleep(.7); shot('ico-s0-list'); ok('صور الأشكال تطلع', pg.js("document.querySelectorAll('#lnIco .sl img').length") == 8)
+    pg.js("document.querySelector('#lnIco .sl [data-s=\"\"]').click()"); idle(); ok('الأصلية ترجّع مثل ما كانت', col(ST) == own and pg.js('ICO.sig()') == '')
     say(adb('install', '-r', 'dbg/testpack.apk').strip()); time.sleep(3); pg.js('LNICO.open()'); time.sleep(3); shot('ico-2-pack')
     pg.js("[...document.querySelectorAll('#lnIco .pk button')].find(b=>b.textContent.includes('حزمة تجربة')).click()"); t1 = time.time(); idle(); say('وقت التبديل', round(time.time() - t1, 1), 'ثانية'); shot('ico-3-on')
     ok('الحزمة تطبّقت', near(col(ST), PINK), col(ST)); d = [p for p in ('com.google.android.dialer', 'com.android.dialer') if pg.js("Android.listApps().includes('%s')" % p)]; ok('تطبيق بنفس الوظيفة ياخذ أيقونته', not d or near(col(d[0]), LIME), d)

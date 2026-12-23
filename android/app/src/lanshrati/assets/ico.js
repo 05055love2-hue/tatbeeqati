@@ -32,6 +32,19 @@
     return h;
   }
 
+  /* الأشكال الجاهزة: تصميم خاص بلانشراتي، تنرسم على تطبيقات الشاشة نفسها */
+  var ST = [['soft', 'ناعمة', 'Soft'], ['color', 'ملوّنة', 'Colourful'], ['glass', 'زجاجية', 'Glass'], ['night', 'ليلية', 'Night'], ['gold', 'ذهبية', 'Gold'], ['neon', 'نيون', 'Neon'], ['round', 'دائرية', 'Round'], ['gray', 'رمادية', 'Grey']], PV = {};
+  window.onIcoPrev = function (o) { PV = o || {}; if (up()) looks(); };
+  function pick(p) { if (busy || p === ICO.pack()) return; wait(1); ICO.setPack(p); }
+  function looks() {
+    var E = $('.sl'), cur = ICO.pack(); E.innerHTML = '';
+    [['', 'الأصلية', 'Original']].concat(ST).forEach(function (s) {
+      var id = s[0] ? 'in:' + s[0] : '', b = document.createElement('button'); b.setAttribute('data-s', s[0]); b.className = id === cur ? 'on' : '';
+      b.innerHTML = (s[0] ? (PV[s[0]] ? '<img alt="" src="' + PV[s[0]] + '">' : '<u></u>') : '<u>' + t('بدون تغيير', 'No change') + '</u>') + '<span>' + t(s[1], s[2]) + '</span>';
+      b.onclick = function () { pick(id); }; E.appendChild(b);
+    });
+  }
+
   var box, apps = [], dirty = false, busy = false, target = null;
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function $(s) { return box.querySelector(s); }
@@ -40,6 +53,7 @@
     st.textContent = '#lnIco{position:fixed;top:0;right:0;bottom:0;left:0;z-index:2147483006;background:#0a1020;color:#fff;font-family:sans-serif;display:none;flex-direction:column;padding:14px 18px;direction:' + t('rtl', 'ltr') + '}' +
       '#lnIco *{box-sizing:border-box}#lnIco button{font:700 16px sans-serif;color:#fff;border:0}#lnIco .h{display:flex;align-items:center;margin-bottom:10px}#lnIco .h b{font-size:22px;flex:1}' +
       '#lnIco .x{width:48px;height:48px;border-radius:24px;background:#26324a;font-size:20px}#lnIco .bd{flex:1;overflow:auto;-webkit-overflow-scrolling:touch}' +
+      '#lnIco .sl{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));grid-gap:10px}#lnIco .sl button{display:flex;flex-direction:column;align-items:center;justify-content:space-between;min-height:104px;padding:12px 10px 8px;border-radius:18px;background:linear-gradient(135deg,#2c5a86,#5b3f7d);border:3px solid transparent}#lnIco .sl button.on{border-color:#fff}#lnIco .sl img{width:100%;max-width:200px;height:auto}#lnIco .sl u{text-decoration:none;font-weight:400;font-size:14px;opacity:.85;height:46px;line-height:46px}#lnIco .sl span{margin-top:8px}' +
       '#lnIco h3{font-size:16px;margin:14px 2px 8px;color:#9fc4ff}#lnIco p{font-size:15px;line-height:1.7;margin:4px 2px 10px;color:#c3d0e6}' +
       '#lnIco .pk{display:flex;flex-wrap:wrap}#lnIco .pk button{display:flex;align-items:center;min-height:56px;padding:6px 16px;margin:0 0 8px 8px;border-radius:16px;background:#16233b;border:2px solid #23375a;max-width:300px}' +
       '#lnIco .pk button.on{border-color:#2f8cff;background:#17345f}#lnIco .pk img{width:40px;height:40px;margin:0 0 0 10px}#lnIco .pk span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#lnIco .pk .icS{background:#2f8cff;border-color:#2f8cff}' +
@@ -49,7 +63,7 @@
       '#lnIco .as img{width:84px;height:84px}#lnIco .as strong{display:block;font-size:19px;margin:8px 0 12px}#lnIco .as button{display:block;width:100%;height:52px;border-radius:15px;background:#22314f;margin-top:8px}#lnIco .as .go{background:#2f8cff}#lnIco .w{font-size:19px;font-weight:700}';
     document.head.appendChild(st);
     box = document.createElement('div'); box.id = 'lnIco'; box.setAttribute('translate', 'no');
-    box.innerHTML = '<i data-m style="display:none!important"></i><div class="h"><b>' + t('أشكال الأيقونات', 'App icon styles') + '</b><button class="x">✕</button></div><div class="bd"><h3>' + t('حزمة أيقونات لكل التطبيقات', 'Icon pack for all apps') + '</h3><p class="no"></p><div class="pk"></div><h3>' +
+    box.innerHTML = '<i data-m style="display:none!important"></i><div class="h"><b>' + t('أشكال الأيقونات', 'App icon styles') + '</b><button class="x">✕</button></div><div class="bd"><h3>' + t('اختر شكل جاهز، ويتطبّق على كل الواجهات', 'Pick a ready style, it applies to every theme') + '</h3><div class="sl"></div><h3>' + t('أو حزمة أيقونات من المتجر', 'Or an icon pack from the store') + '</h3><p class="no"></p><div class="pk"></div><h3>' +
       t('أو اضغط أي تطبيق وحط له صورة من عندك', 'Or tap an app and give it your own picture') + '</h3><div class="g"></div></div><div class="as"><div><img alt=""><strong></strong><button class="go">' + t('اختر صورة من الشاشة', 'Choose a picture') + '</button><button class="rs">' +
       t('رجّع أيقونته الأصلية', 'Restore its icon') + '</button><button class="cn">' + t('إلغاء', 'Cancel') + '</button></div></div><div class="w">' + t('لحظة، أبدّل الأيقونات…', 'One moment, changing icons…') + '</div><input type="file" accept="image/*" style="display:none">';
     document.body.appendChild(box);
@@ -82,10 +96,10 @@
     var ps = [], cur = ICO.pack(), P = $('.pk'), G = $('.g');
     try { ps = JSON.parse(ICO.packs()); } catch (e) {}
     try { apps = JSON.parse(Android.listApps()).sort(function (a, b) { return a.n.localeCompare(b.n, 'ar'); }); } catch (e) { apps = []; }
-    $('.no').textContent = ps.length ? t('اختر الحزمة، وتتبدّل الأيقونات في كل الواجهات.', 'Pick a pack and the icons change in every theme.') : t('ما فيه حزم في شاشتك للحين. ثبّت وحدة من المتجر وارجع هنا، تطلع لك على طول.', 'No icon packs on this screen yet. Install one from the store and come back, it shows up here.');
+    looks(); if (!PV.soft) ICO.styles();
+    $('.no').textContent = ps.length ? t('اختر الحزمة، وتتبدّل الأيقونات في كل الواجهات.', 'Pick a pack and the icons change in every theme.') : t('لو تبي أشكال أكثر، ثبّت حزمة من المتجر وارجع هنا، تطلع لك على طول.', 'Want more? Install a pack from the store and come back, it shows up here.');
     P.innerHTML = '';
     function chip(h, cls, fn) { var b = document.createElement('button'); b.innerHTML = h; b.className = cls; b.onclick = fn; P.appendChild(b); }
-    if (ps.length) chip('<span>' + t('الأصلية', 'Original') + '</span>', cur ? '' : 'on', function () { if (cur) { wait(1); ICO.setPack(''); } });
     ps.forEach(function (p) { chip('<img alt="" src="' + p.img + '"><span>' + esc(p.n) + '</span>', p.pkg === cur ? 'on' : '', function () { if (p.pkg !== cur) { wait(1); ICO.setPack(p.pkg); } }); });
     chip('<span>' + t('دوّر حزم في المتجر', 'Find packs in the store') + '</span>', 'icS', function () {
       var q = 'ios%20icon%20pack';

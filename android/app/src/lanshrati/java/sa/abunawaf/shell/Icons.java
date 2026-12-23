@@ -14,6 +14,10 @@ import android.content.res.Resources;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.Canvas;
+import android.graphics.ColorMatrix;
+import android.graphics.ColorMatrixColorFilter;
+import android.graphics.LinearGradient;
+import android.graphics.Shader;
 import android.graphics.Paint;
 import android.graphics.Path;
 import android.graphics.PorterDuff;
@@ -106,7 +110,7 @@ final class Icons {
     private static String sig(Context c) {
         if (!active(c)) return "";
         String p = pack(c); long t = 0;
-        if (!p.isEmpty()) try { t = c.getPackageManager().getPackageInfo(p, 0).lastUpdateTime; } catch (Throwable e) { p = ""; }
+        if (!p.isEmpty() && !p.startsWith("in:")) try { t = c.getPackageManager().getPackageInfo(p, 0).lastUpdateTime; } catch (Throwable e) { p = ""; }
         return p + ":" + t + ":" + sp(c).getInt("n", 0);
     }
     private static void bump(Context c) { sp(c).edit().putInt("n", sp(c).getInt("n", 0) + 1).commit(); }
@@ -136,15 +140,16 @@ final class Icons {
                 String base = (String) m.invoke(a);
                 if (base == null || base.length() < 3) return;
                 String p = pack(a);
-                Pack pk = p.isEmpty() ? null : Pack.load(a, p);
+                boolean in = p.startsWith("in:");
+                Pack pk = p.isEmpty() || in ? null : Pack.load(a, p);
                 // الحزمة انحذفت من الشاشة: نرجع للأيقونات الأصلية
-                if (!p.isEmpty() && pk == null) { sp(a).edit().remove("pack").commit(); bump(a); }
+                if (!p.isEmpty() && !in && pk == null) { sp(a).edit().remove("pack").commit(); bump(a); }
                 if (!active(a)) { saved(a).delete(); now = new HashMap<>(); cache(base); return; }
                 JSONArray l = new JSONArray(base);
                 for (int i = 0; i < l.length(); i++) {
                     JSONObject o = l.getJSONObject(i);
                     try {
-                        Bitmap b = one(a, pk, o.getString("pkg"));
+                        Bitmap b = one(a, pk, in ? p.substring(3) : null, o.getString("pkg"), o.optString("n"));
                         if (b != null) o.put("img", data(b));
                     } catch (Throwable ignored) {}
                 }
@@ -154,10 +159,10 @@ final class Icons {
         }
     }
 
-    private static Bitmap one(Context c, Pack pk, String key) throws Exception {
+    private static Bitmap one(Context c, Pack pk, String style, String key, String label) throws Exception {
         File f = mine(c, key);
         if (f.exists()) { Bitmap b = BitmapFactory.decodeFile(f.getPath()); if (b != null) return b; }
-        if (pk == null) return null;
+        if (pk == null && style == null) return null;
         PackageManager pm = c.getPackageManager();
         String p = key.split("/")[0];
         ComponentName cn = null;
@@ -166,12 +171,164 @@ final class Icons {
             Intent i = pm.getLaunchIntentForPackage(p); if (i == null) i = pm.getLeanbackLaunchIntentForPackage(p);
             if (i != null) cn = i.getComponent();
         }
+        if (style != null) return styled(c, style, p, label, cn != null ? pm.getActivityIcon(cn) : pm.getApplicationIcon(p));
         Drawable d = pk.icon(cn, p);
         Bitmap b = d == null ? null : fit(draw(d));
         if (b != null) return b;
         // ما له أيقونة في الحزمة: أيقونته الأصلية بنفس القصّة عشان الشكل يبقى موحّد
         Drawable own = cn != null ? pm.getActivityIcon(cn) : pm.getApplicationIcon(p);
         return Build.VERSION.SDK_INT >= 26 && own instanceof AdaptiveIconDrawable ? fit(draw(own)) : null;
+    }
+
+    // ---------- الأشكال الجاهزة (تصميم خاص بلانشراتي) ----------
+    static final String[] STYLES = {"soft", "color", "glass", "night", "gold", "neon", "round", "gray"};
+
+    private static Bitmap styled(Context c, String st, String p, String label, Drawable d) {
+        if (st.equals("soft")) return full(d, false);
+        if (st.equals("round")) return full(d, true);
+        if (st.equals("gray")) {
+            Bitmap f = full(d, false), o = Bitmap.createBitmap(S, S, Bitmap.Config.ARGB_8888);
+            ColorMatrix m = new ColorMatrix(); m.setSaturation(0);
+            Paint q = new Paint(Paint.FILTER_BITMAP_FLAG); q.setColorFilter(new ColorMatrixColorFilter(m));
+            new Canvas(o).drawBitmap(f, 0, 0, q); return o;
+        }
+        String k = kind(c, p, label);
+        if (st.equals("color")) { Bitmap b = k == null ? null : art(c, k); return b != null ? b : full(d, false); }
+        // الباقي: الرسمة لحالها على مربّع موحّد
+        Bitmap g = k == null ? null : art(c, k + "-g");
+        if (g == null) g = glyph(d);
+        boolean whole = g == null; // أيقونة قديمة بدون رسمة منفصلة: نحطها كاملة ومصغّرة داخل المربّع
+        if (whole) g = full(d, false);
+        if (st.equals("gold")) g = ramp(g, 0xFF8A5A12, 0xFFFFE9A8);
+        if (st.equals("neon")) g = ramp(g, 0xFF6A3DFF, 0xFF7DF9FF);
+        int top, bot, r1, r2;
+        if (st.equals("glass")) { top = 0x80FFFFFF; bot = 0x33FFFFFF; r1 = 0xE6FFFFFF; r2 = 0x40FFFFFF; }
+        else if (st.equals("gold")) { top = 0xFF2B2418; bot = 0xFF0E0B06; r1 = 0xFFFFE3A0; r2 = 0xFF7A5012; }
+        else if (st.equals("neon")) { top = 0xFF141236; bot = 0xFF070714; r1 = 0xFF7DF9FF; r2 = 0xFF8A3DFF; }
+        else { top = 0xFF3A4252; bot = 0xFF12151C; r1 = 0x66FFFFFF; r2 = 0x14FFFFFF; if (dark(g)) { top = 0xFFE9EDF4; bot = 0xFFB9C2D0; } }
+        Bitmap o = Bitmap.createBitmap(S, S, Bitmap.Config.ARGB_8888); Canvas cv = new Canvas(o);
+        Paint t = new Paint(Paint.ANTI_ALIAS_FLAG); t.setShader(new LinearGradient(0, 0, 0, S, top, bot, Shader.TileMode.CLAMP));
+        cv.drawPath(shape(), t);
+        float m = whole ? S * .17f : 0;
+        cv.drawBitmap(g, null, new RectF(m, m, S - m, S - m), new Paint(Paint.FILTER_BITMAP_FLAG | Paint.ANTI_ALIAS_FLAG));
+        cut(cv, shape());
+        Paint q = new Paint(Paint.ANTI_ALIAS_FLAG); q.setStyle(Paint.Style.STROKE); q.setStrokeWidth(st.equals("night") ? 2f : 3f);
+        q.setShader(new LinearGradient(0, 0, S * .6f, S, r1, r2, Shader.TileMode.CLAMP)); cv.drawPath(shape(), q);
+        return o;
+    }
+
+    /** الأيقونة الأصلية كاملة بقصّة وحدة */
+    private static Bitmap full(Drawable d, boolean round) {
+        Path cutP = shape(); if (round) { cutP = new Path(); cutP.addCircle(S / 2f, S / 2f, S / 2f - 1.5f, Path.Direction.CW); }
+        Bitmap o = Bitmap.createBitmap(S, S, Bitmap.Config.ARGB_8888); Canvas cv = new Canvas(o);
+        Paint p = new Paint(Paint.FILTER_BITMAP_FLAG | Paint.ANTI_ALIAS_FLAG);
+        Bitmap raw = draw(d);
+        if (Build.VERSION.SDK_INT >= 26 && d instanceof AdaptiveIconDrawable) { cv.drawColor(-1); cv.drawBitmap(raw, null, new RectF(0, 0, S, S), p); }
+        else {
+            int[] b = box(raw); if (b == null) return raw;
+            int w = b[2] - b[0] + 1, h = b[3] - b[1] + 1; Rect src = new Rect(b[0], b[1], b[2] + 1, b[3] + 1); float q = w / (float) h;
+            if (q > .92f && q < 1.08f && b[4] > w * h * .86f) { // مربّع جاهز: يعبّي القصّة، وزواياه بلون حافته
+                cv.drawColor(raw.getPixel(b[0] + w / 2, b[1] + h / 20 + 1) | 0xFF000000); cv.drawBitmap(raw, src, new RectF(-3, -3, S + 3, S + 3), p);
+            } else { cv.drawColor(-1); float k = S * (round ? .64f : .72f) / Math.max(w, h), x = (S - w * k) / 2, y = (S - h * k) / 2; cv.drawBitmap(raw, src, new RectF(x, y, x + w * k, y + h * k), p); }
+        }
+        cut(cv, cutP);
+        Paint q = new Paint(Paint.ANTI_ALIAS_FLAG); q.setStyle(Paint.Style.STROKE); q.setStrokeWidth(1.6f);
+        q.setShader(new LinearGradient(0, 0, S * .5f, S, 0x8CFFFFFF, 0x1FFFFFFF, Shader.TileMode.CLAMP)); cv.drawPath(cutP, q);
+        return o;
+    }
+
+    /** الرسمة بدون خلفيتها (للأيقونات الحديثة)، أو null إذا ما تنفصل */
+    private static Bitmap glyph(Drawable d) {
+        if (Build.VERSION.SDK_INT < 26 || !(d instanceof AdaptiveIconDrawable)) return null;
+        Drawable f = ((AdaptiveIconDrawable) d).getForeground(); if (f == null) return null;
+        Bitmap b = Bitmap.createBitmap(R, R, Bitmap.Config.ARGB_8888); int e = R / 4;
+        f.setBounds(-e, -e, R + e, R + e); f.draw(new Canvas(b));
+        int[] x = box(b); return x == null || x[4] < R * R * .03f || x[4] > R * R * .7f ? null : b;
+    }
+
+    private static int[] box(Bitmap raw) {
+        int[] px = new int[R * R]; raw.getPixels(px, 0, R, 0, 0, R, R);
+        int l = R, t = R, r = -1, b = -1, n = 0;
+        for (int y = 0; y < R; y++) for (int x = 0; x < R; x++) if (px[y * R + x] >>> 24 > 200) {
+            n++; if (x < l) l = x; if (x > r) r = x; if (y < t) t = y; if (y > b) b = y;
+        }
+        return r < 0 ? null : new int[]{l, t, r, b, n};
+    }
+
+    private static void cut(Canvas cv, Path p) {
+        Bitmap mask = Bitmap.createBitmap(S, S, Bitmap.Config.ARGB_8888); new Canvas(mask).drawPath(p, new Paint(Paint.ANTI_ALIAS_FLAG));
+        Paint q = new Paint(); q.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_IN)); cv.drawBitmap(mask, 0, 0, q);
+    }
+
+    private static float lum(int c) { return ((c >> 16 & 255) * .3f + (c >> 8 & 255) * .59f + (c & 255) * .11f) / 255f; }
+    private static float mean(int[] px) { float s = 0; int n = 0; for (int c : px) if (c >>> 24 > 128) { s += lum(c); n++; } return n == 0 ? 1 : s / n; }
+    private static int[] pixels(Bitmap b) { int[] px = new int[b.getWidth() * b.getHeight()]; b.getPixels(px, 0, b.getWidth(), 0, 0, b.getWidth(), b.getHeight()); return px; }
+    private static boolean dark(Bitmap b) { return mean(pixels(b)) < .22f; }
+
+    /** نلوّن الرسمة كلها بتدرّج واحد، والغامق يصير فاتح عشان يبان */
+    private static Bitmap ramp(Bitmap b, int lo, int hi) {
+        int[] px = pixels(b); boolean inv = mean(px) < .35f;
+        for (int i = 0; i < px.length; i++) {
+            int c = px[i]; if (c >>> 24 == 0) continue;
+            float t = lum(c); if (inv) t = 1 - t; t = .12f + .88f * t;
+            int v = c & 0xFF000000;
+            for (int s = 0; s <= 16; s += 8) v |= Math.round((lo >> s & 255) + ((hi >> s & 255) - (lo >> s & 255)) * t) << s;
+            px[i] = v;
+        }
+        return Bitmap.createBitmap(px, b.getWidth(), b.getHeight(), Bitmap.Config.ARGB_8888);
+    }
+
+    private static Bitmap art(Context c, String n) {
+        try (InputStream i = c.getAssets().open("ic/" + n + ".webp")) { return BitmapFactory.decodeStream(i); } catch (Throwable e) { return null; }
+    }
+
+    private static final String[][] KIND = {
+        {"phone", "com.google.android.dialer", "com.samsung.android.dialer", "com.android.dialer"},
+        {"msg", "com.google.android.apps.messaging", "com.samsung.android.messaging", "com.android.mms", "com.android.messaging"},
+        {"cam", "com.google.android.GoogleCamera", "com.sec.android.app.camera", "com.android.camera", "com.android.camera2"},
+        {"cal", "com.google.android.calendar", "com.samsung.android.calendar", "com.android.calendar"},
+        {"clock", "com.google.android.deskclock", "com.sec.android.app.clockpackage", "com.android.deskclock"},
+        {"calc", "com.google.android.calculator", "com.sec.android.app.popupcalculator", "com.android.calculator2"},
+        {"cont", "com.google.android.contacts", "com.samsung.android.app.contacts", "com.android.contacts"},
+        {"photos", "com.google.android.apps.photos", "com.sec.android.gallery3d", "com.android.gallery3d"},
+        {"files", "com.google.android.apps.nbu.files", "com.google.android.documentsui", "com.android.documentsui", "com.sec.android.app.myfiles"},
+        {"set", "com.android.settings", "com.android.car.settings"}, {"maps", "com.google.android.apps.maps"}, {"mail", "com.google.android.gm", "com.android.email"},
+        {"store", "com.android.vending"}, {"music", "com.android.music", "com.google.android.music", "com.sec.android.app.music"}, {"note", "com.google.android.keep"},
+        {"web", "com.android.chrome", "com.android.browser", "org.chromium.chrome", "com.sec.android.app.sbrowser"}, {"rec", "com.android.soundrecorder"},
+        {"salati", "sa.abunawaf.salati"}, {"fahs", "sa.abunawaf.fahs"}, {"pdf", "sa.abunawaf.pdf"}, {"taq", "sa.abunawaf.taqweemi"}, {"wid", "sa.abunawaf.widgety"},
+    };
+    /** برامج الشاشة نفسها نعرفها من اسمها (عربي أو إنجليزي أو صيني) */
+    private static final String[][] NAME = {
+        {"radio", "راديو|الراديو|radio|收音"}, {"video", "فيديو|video|视频"}, {"music", "موسيق|music|音乐"},
+        {"phone", "هاتف|اتصال|phone|dial|电话"}, {"bt", "بلوتوث|bluetooth|蓝牙|\\bbt\\b"}, {"set", "إعداد|اعداد|setting|设置"},
+        {"files", "ملفات|file ?manager|\\bfiles?\\b|文件"}, {"cam", "كاميرا|camera|\\bdvr\\b"}, {"photos", "معرض|gallery|图库"},
+        {"web", "متصفح|browser|浏览器"}, {"clock", "\\bclock\\b|^الساعة"}, {"cal", "تقويم|calendar"}, {"calc", "حاسبة|calculator"},
+    };
+    private static String kind(Context c, String p, String label) {
+        for (String[] k : KIND) for (int i = 1; i < k.length; i++) if (k[i].equals(p)) return k[0];
+        try { if ((c.getPackageManager().getApplicationInfo(p, 0).flags & ApplicationInfo.FLAG_SYSTEM) == 0) return null; } catch (Throwable e) { return null; }
+        if (p.startsWith("com.google.")) return null;
+        String n = label == null ? "" : label.toLowerCase(java.util.Locale.ROOT);
+        for (String[] k : NAME) if (java.util.regex.Pattern.compile(k[1]).matcher(n).find()) return k[0];
+        return null;
+    }
+
+    private static volatile String prev = null;
+    /** صورة صغيرة لكل شكل على أربع تطبيقات من شاشتك */
+    private static String previews(Context c) {
+        if (prev != null) return prev;
+        PackageManager pm = c.getPackageManager(); List<String> l = new ArrayList<>();
+        for (String p : new String[]{"com.google.android.youtube", "com.google.android.apps.maps", "com.android.settings", "com.android.vending", "com.whatsapp", "com.android.chrome", "com.google.android.dialer", "com.android.dialer", "com.android.music", "com.android.calculator2", "com.android.documentsui"})
+            if (l.size() < 4) try { if (pm.getLaunchIntentForPackage(p) != null) l.add(p); } catch (Throwable ignored) {}
+        JSONObject out = new JSONObject();
+        for (String st : STYLES) try {
+            Bitmap b = Bitmap.createBitmap(l.size() * 104, 96, Bitmap.Config.ARGB_8888); Canvas cv = new Canvas(b);
+            for (int i = 0; i < l.size(); i++)
+                cv.drawBitmap(styled(c, st, l.get(i), "", pm.getApplicationIcon(l.get(i))), null, new Rect(i * 104 + 4, 0, i * 104 + 100, 96), new Paint(Paint.FILTER_BITMAP_FLAG | Paint.ANTI_ALIAS_FLAG));
+            ByteArrayOutputStream o = new ByteArrayOutputStream(); b.compress(Bitmap.CompressFormat.PNG, 90, o);
+            out.put(st, "data:image/png;base64," + Base64.encodeToString(o.toByteArray(), Base64.NO_WRAP));
+        } catch (Throwable ignored) {}
+        return prev = out.toString();
     }
 
     // ---------- الرسم ----------
@@ -327,6 +484,14 @@ final class Icons {
                 out.put(new JSONObject().put("pkg", p).put("n", i.loadLabel(pm).toString()).put("img", data(b)));
             } catch (Throwable ignored) {}
             return out.toString();
+        }
+
+        /** صور الأشكال الجاهزة توصل لـ onIcoPrev */
+        @JavascriptInterface public void styles() {
+            new Thread(new Runnable() { public void run() {
+                final String j; try { j = previews(a); } catch (Throwable e) { return; }
+                w.post(new Runnable() { public void run() { try { w.evaluateJavascript("window.onIcoPrev&&onIcoPrev(" + j + ")", null); } catch (Throwable ignored) {} } });
+            } }).start();
         }
 
         /** التطبيقات اللي غيّر السايق أيقونتها بصورة */
