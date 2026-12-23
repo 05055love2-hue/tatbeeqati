@@ -114,6 +114,21 @@ svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.7;stroke
 .ag.all i{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#04121f}
 /* بطاقة الهاتف */
 .call{width:clamp(80px,17vh,120px);height:clamp(80px,17vh,120px);border-radius:50%;margin:auto;border:0;background:linear-gradient(135deg,#34d399,#059669);color:#fff;font-size:44px;display:grid;place-items:center;box-shadow:0 0 0 10px rgba(52,211,153,.1),0 0 0 22px rgba(52,211,153,.05),0 20px 40px rgba(5,150,105,.35);cursor:pointer}
+/* صوت الجوال بالبلوتوث: يطلع في نفس بطاقة الهاتف، والزر الأخضر يصغر فوقه */
+.btn-w{display:none;flex-direction:column;align-items:center;text-align:center;min-width:0;width:100%}
+.btn-w .lb{display:inline-flex;align-items:center;color:var(--ac);font-size:15px;font-weight:800}
+.btn-w .lb svg{font-size:19px;margin-inline-end:6px}
+.btn-w b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;width:100%;font-size:clamp(20px,4vh,28px);font-weight:800;line-height:1.35;margin-top:8px;word-break:break-word}
+.btn-w em{font-style:normal;color:var(--soft);font-size:15px;font-weight:600;width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:4px;min-height:1.4em}
+.btn-w .ct{display:flex;align-items:center;justify-content:center;direction:ltr;margin-top:12px}
+.btn-w .ct button{width:54px;height:54px;margin:0 8px;border-radius:50%;border:1px solid var(--line);background:rgba(127,140,165,.18);color:var(--txt);display:grid;place-items:center;padding:0;cursor:pointer;touch-action:manipulation}
+.btn-w .ct button.pl{width:66px;height:66px;background:var(--ac);border-color:transparent;color:#04121f}
+.btn-w .ct button:active{transform:scale(.92)}
+.btn-w .ct svg{width:26px;height:26px;fill:currentColor}
+.cd.bton .btn-w{display:flex}
+.cd.bton .call{width:64px;height:64px;font-size:26px;margin:0 auto;box-shadow:0 0 0 6px rgba(52,211,153,.12),0 10px 22px rgba(5,150,105,.3)}
+.cd.bton .acts .pill{padding:8px 13px;font-size:14px}
+@media (max-height:520px){.cd.bton .call{display:none}}
 /* ===== نقاط الصفحات ===== */
 .dots{display:flex;justify-content:center;gap:8px;height:8px}
 .dots i{width:7px;height:7px;border-radius:5px;background:rgba(255,255,255,.2);transition:.3s}
@@ -525,6 +540,8 @@ html.ovopen .app,html.ovopen .gbg{visibility:hidden}
       <h2 data-ic="phone">الهاتف</h2>
       <div class="fill" style="display:flex;flex-direction:column;justify-content:center;gap:16px">
         <button class="call" id="callB"><svg class="i"><use href="#i-phone"/></svg></button>
+        <div class="btn-w" id="btNow"><span class="lb"><svg class="i"><use href="#i-bt"/></svg><span>بلوتوث السيارة</span></span><b id="btNT" dir="auto"></b><em id="btNA" dir="auto"></em>
+          <div class="ct"><button data-b="prev" aria-label="السابق"><svg viewBox="0 0 24 24"><path d="M6 5h2.5v14H6zM20 5v14L9.5 12z"/></svg></button><button data-b="pp" class="pl" aria-label="تشغيل أو إيقاف"><svg viewBox="0 0 24 24"><path id="btNP" d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button><button data-b="next" aria-label="التالي"><svg viewBox="0 0 24 24"><path d="M15.5 5H18v14h-2.5zM4 5l10.500 7L4 19z"/></svg></button></div></div>
         <div class="acts" style="justify-content:center"><button class="pill" id="btB"><svg class="i"><use href="#i-bt"/></svg>بلوتوث الجوال</button><button class="pill" id="waB"><svg class="i"><use href="#i-chat"/></svg>واتساب</button></div>
       </div>
     </section>
@@ -763,6 +780,21 @@ function act(a){if(a==='android.settings.BLUETOOTH_SETTINGS'&&window.LBT&&LBT.ta
 $('callB').onclick=()=>{const bt=findPkg(/com\.syu\.bt|microntek\.bt|fyt\.bt|btphone/);if(bt&&NATIVE){openApp(bt);return}if(!act('android.intent.action.DIAL'))toast('يفتح الاتصال داخل التطبيق')};
 $('btB').onclick=()=>{if(!act('android.settings.BLUETOOTH_SETTINGS'))toast('يفتح البلوتوث داخل التطبيق')};
 $('waB').onclick=()=>openApp(findPkg(/com\.whatsapp/));
+/* صوت البلوتوث: أول ما يشتغل من الجوال يطلع اسمه هنا مع أزراره. موقّف أكثر من دقيقتين؟ ترجع البطاقة مثل أول */
+let btSeen=0;
+function btNow(){let i={},pk='';try{pk=JSON.parse(localStorage.getItem('L_btPkg')||'""')||''}catch(e){}
+  if(!window.BTM||!BTM.info)return;try{if(BTM.setBtPkg)BTM.setBtPkg(pk);i=JSON.parse(BTM.info())||{}}catch(e){return}
+  /* يوتيوب ومشغّلات الشاشة الثانية مو بلوتوث، ما نكتبها هنا */
+  const mine=i.pkg?(i.bt||(pk&&i.pkg===pk&&!/tube|vanced|pipe/i.test(pk))):!!i.con;
+  let yt=false;try{yt=!!(HX&&X.ytPlaying&&X.ytPlaying())}catch(e){}
+  const play=mine&&!!i.p&&(!!i.t||!yt),now=Date.now();if(play)btSeen=now;
+  const on=mine&&(play||(!!i.t&&btSeen&&now-btSeen<12e4)),c=$('btNow').closest('.cd');
+  if(c.classList.contains('bton')!==!!on)c.classList.toggle('bton',!!on);if(!on)return;
+  const tx=s=>window.T?T(s):s,t=i.t||tx('صوت الجوال شغّال'),a=play?(i.a||''):(i.a?i.a+' · ':'')+tx('موقّف');
+  if($('btNT').textContent!==t)$('btNT').textContent=t;if($('btNA').textContent!==a)$('btNA').textContent=a;
+  $('btNP').setAttribute('d',play?'M6 5h4v14H6zM14 5h4v14h-4z':'M7 4v16l13-8z')}
+$('btNow').addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(!b)return;e.stopPropagation();try{BTM.ctl(b.dataset.b)}catch(x){}setTimeout(btNow,700)});
+setInterval(()=>{if(!document.hidden)btNow()},1500);btNow();
 
 /* ===== الطقس ===== */
 function wxI(c,d){if(c===0)return[d?'☀️':'🌙','صحو'];if(c<=2)return[d?'🌤️':'☁️','غائم جزئياً'];if(c===3)return['☁️','غائم'];if(c<=48)return['🌫️','ضباب'];if(c<=67||(c>=80&&c<=82))return['🌧️','مطر'];if(c<=77)return['❄️','ثلج'];return['⛈️','عواصف']}
