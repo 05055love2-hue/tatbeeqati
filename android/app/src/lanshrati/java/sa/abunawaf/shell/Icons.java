@@ -110,7 +110,7 @@ final class Icons {
     private static String sig(Context c) {
         if (!active(c)) return "";
         String p = pack(c); long t = 0;
-        if (!p.isEmpty() && !p.startsWith("in:")) try { t = c.getPackageManager().getPackageInfo(p, 0).lastUpdateTime; } catch (Throwable e) { p = ""; }
+        if (!p.isEmpty() && p.indexOf(':') < 0) try { t = c.getPackageManager().getPackageInfo(p, 0).lastUpdateTime; } catch (Throwable e) { p = ""; }
         return p + ":" + t + ":" + sp(c).getInt("n", 0);
     }
     private static void bump(Context c) { sp(c).edit().putInt("n", sp(c).getInt("n", 0) + 1).commit(); }
@@ -140,16 +140,23 @@ final class Icons {
                 String base = (String) m.invoke(a);
                 if (base == null || base.length() < 3) return;
                 String p = pack(a);
-                boolean in = p.startsWith("in:");
-                Pack pk = p.isEmpty() || in ? null : Pack.load(a, p);
+                boolean in = p.startsWith("in:"), my = p.startsWith("my:");
+                JSONObject set = my ? IconSet.index(a, p.substring(3)) : null; JSONArray mine = set == null ? null : set.optJSONArray("l");
+                Pack pk = p.isEmpty() || in || my ? null : Pack.load(a, p);
                 // الحزمة انحذفت من الشاشة: نرجع للأيقونات الأصلية
-                if (!p.isEmpty() && !in && pk == null) { sp(a).edit().remove("pack").commit(); bump(a); }
+                if (!p.isEmpty() && !in && pk == null && mine == null) { sp(a).edit().remove("pack").commit(); bump(a); }
                 if (!active(a)) { saved(a).delete(); now = new HashMap<>(); cache(base); return; }
                 JSONArray l = new JSONArray(base);
                 for (int i = 0; i < l.length(); i++) {
                     JSONObject o = l.getJSONObject(i);
                     try {
-                        Bitmap b = one(a, pk, in ? p.substring(3) : null, o.getString("pkg"), o.optString("n"));
+                        Bitmap b = null;
+                        String key = o.getString("pkg"), pp = key.split("/")[0];
+                        if (mine != null && !mine(a, key).exists()) {
+                            int n = IconSet.match(mine, pp, o.optString("n"), kind(a, pp, o.optString("n")));
+                            if (n >= 0) b = BitmapFactory.decodeFile(new File(IconSet.dir(a, p.substring(3)), n + ".png").getPath());
+                        }
+                        if (b == null) b = one(a, pk, mine != null ? "soft" : in ? p.substring(3) : null, o.getString("pkg"), o.optString("n"));
                         if (b != null) o.put("img", data(b));
                     } catch (Throwable ignored) {}
                 }
@@ -373,6 +380,37 @@ final class Icons {
         p.close(); return p;
     }
 
+    /** أي صورة يعطيها السايق: مربّع بنفس الحجم والقصّة */
+    static Bitmap fitAny(Bitmap m) {
+        Bitmap b = Bitmap.createBitmap(R, R, Bitmap.Config.ARGB_8888); float k = R / (float) Math.max(m.getWidth(), m.getHeight()), w = m.getWidth() * k, h = m.getHeight() * k;
+        new Canvas(b).drawBitmap(m, null, new RectF((R - w) / 2, (R - h) / 2, (R + w) / 2, (R + h) / 2), new Paint(Paint.FILTER_BITMAP_FLAG));
+        return fit(b);
+    }
+
+    private static WeakReference<Js> last = new WeakReference<>(null);
+    /** رجع من اختيار الملف أو المجلد */
+    static void picked(final String j) {
+        final Js x = last.get(); if (x == null) return;
+        new Thread(new Runnable() { public void run() {
+            String o = j;
+            try {
+                JSONObject q = new JSONObject(j);
+                if (q.has("id")) {
+                    sp(x.a).edit().putString("pack", "my:" + q.getString("id")).commit(); bump(x.a); rebuild(x.a);
+                    JSONArray l = IconSet.index(x.a, q.getString("id")).getJSONArray("l"), apps = new JSONArray(read(saved(x.a))); int m = 0;
+                    for (int i = 0; i < apps.length(); i++) { JSONObject a = apps.getJSONObject(i); String p = a.getString("pkg").split("/")[0]; if (IconSet.match(l, p, a.optString("n"), kind(x.a, p, a.optString("n"))) >= 0) m++; }
+                    o = q.put("m", m).put("t", apps.length()).toString();
+                }
+            } catch (Throwable ignored) {}
+            final String z = o;
+            x.w.post(new Runnable() { public void run() { try { x.w.evaluateJavascript("window.onIcoSet&&onIcoSet(" + z + ")", null); } catch (Throwable ignored) {} } });
+        } }).start();
+    }
+
+    static String text(File f) throws Exception {
+        try (InputStream i = new FileInputStream(f)) { byte[] b = new byte[(int) f.length()]; int n = 0, k; while (n < b.length && (k = i.read(b, n, b.length - n)) > 0) n += k; return new String(b, 0, n, "UTF-8"); }
+    }
+
     private static String data(Bitmap b) {
         Bitmap s = b.getWidth() == 96 ? b : Bitmap.createScaledBitmap(b, 96, 96, true);
         ByteArrayOutputStream o = new ByteArrayOutputStream(); s.compress(Bitmap.CompressFormat.PNG, 90, o);
@@ -470,7 +508,44 @@ final class Icons {
     // ---------- الواجهة ----------
     static final class Js {
         final Activity a; final WebView w;
-        Js(Activity a, WebView w) { this.a = a; this.w = w; }
+        Js(Activity a, WebView w) { this.a = a; this.w = w; last = new WeakReference<>(this); }
+
+        /** يفتح اختيار ملف مضغوط (أو مجلد)، والنتيجة توصل لـ onIcoSet */
+        @JavascriptInterface public void addSet(boolean tree) {
+            try { a.startActivity(new Intent(a, IcoPick.class).putExtra("tree", tree)); } catch (Throwable e) { picked("{\"err\":\"nopick\"}"); }
+        }
+
+        @JavascriptInterface public String sets() {
+            JSONArray out = new JSONArray(); String[] l = IconSet.root(a).list(); if (l == null) return "[]"; Arrays.sort(l);
+            for (String id : l) try {
+                JSONObject x = IconSet.index(a, id); JSONArray q = x.getJSONArray("l");
+                out.put(new JSONObject().put("id", id).put("n", x.getString("n")).put("c", q.length()).put("img", data(BitmapFactory.decodeFile(new File(IconSet.dir(a, id), q.getJSONObject(0).getInt("f") + ".png").getPath()))));
+            } catch (Throwable ignored) {}
+            return out.toString();
+        }
+
+        /** صور المجموعة صفحة صفحة، عشان السايق يختار منها لتطبيق معيّن */
+        @JavascriptInterface public String setPage(String id, int from, int n) {
+            JSONArray out = new JSONArray();
+            try {
+                JSONArray q = IconSet.index(a, id).getJSONArray("l");
+                for (int i = from; i < q.length() && i < from + n; i++) try {
+                    JSONObject o = q.getJSONObject(i);
+                    out.put(new JSONObject().put("f", o.getInt("f")).put("n", o.getString("n")).put("img", data(BitmapFactory.decodeFile(new File(IconSet.dir(a, id), o.getInt("f") + ".png").getPath()))));
+                } catch (Throwable ignored) {}
+            } catch (Throwable ignored) {}
+            return out.toString();
+        }
+
+        @JavascriptInterface public void setFrom(String pkg, String id, int f) {
+            boolean ok = false;
+            try { File s = new File(IconSet.dir(a, id), f + ".png"); byte[] b = new byte[(int) s.length()]; try (java.io.DataInputStream i = new java.io.DataInputStream(new FileInputStream(s))) { i.readFully(b); } write(mine(a, pkg), b); ok = true; } catch (Throwable ignored) {}
+            done(ok);
+        }
+
+        @JavascriptInterface public void dropSet(String id) {
+            IconSet.drop(IconSet.dir(a, id)); if (Icons.pack(a).equals("my:" + id)) sp(a).edit().remove("pack").commit(); done(true);
+        }
 
         @JavascriptInterface public String sig() { return Icons.sig(a); }
         @JavascriptInterface public String pack() { return Icons.pack(a); }

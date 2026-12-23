@@ -84,6 +84,44 @@ if os.path.exists('dbg/testpack.apk'):
         pg.js("document.querySelector('#lnIco .g').scrollIntoView()"); time.sleep(.7); shot('ico-s-' + st)
     ok('كل شكل يختلف عن الثاني', len(set(seen.values())) == 8); pg.js("document.querySelector('#lnIco .bd').scrollTop=0"); time.sleep(.7); shot('ico-s0-list'); ok('صور الأشكال تطلع', pg.js("document.querySelectorAll('#lnIco .sl img').length") == 8)
     pg.js("document.querySelector('#lnIco .sl [data-s=\"\"]').click()"); idle(); ok('الأصلية ترجّع مثل ما كانت', col(ST) == own and pg.js('ICO.sig()') == '')
+    # مجموعة من عند السايق: ملف مضغوط داخله ملف مضغوط، وصورة بصيغة الآيفون الخاصة
+    import zlib, struct, zipfile, io
+    def png(c, n=120, apple=False):
+        px = bytes((c[2], c[1], c[0], 255) if apple else (*c, 255)); raw = b''.join(b'\0' + px * n for _ in range(n)); z = zlib.compress(raw)
+        ck = lambda t, d: struct.pack('>I', len(d)) + t + d + struct.pack('>I', zlib.crc32(t + d))
+        return b'\x89PNG\r\n\x1a\n' + (ck(b'CgBI', b'\x50\0\x20\x02') if apple else b'') + ck(b'IHDR', struct.pack('>IIBBBBB', n, n, 8, 6, 0, 0, 0)) + ck(b'IDAT', z[2:-4] if apple else z) + ck(b'IEND', b'')
+    I = {'Preferences.app/AppIcon60x60@2x.png': png((250, 120, 10), apple=True), 'com.apple.mobilephone-large.png': png((20, 200, 90)), 'YouTube.png': png((90, 30, 200)), 'Zed/random_thing.png': png((9, 99, 200)), '__MACOSX/._YouTube.png': b'x' * 90, 'readme.txt': b'hi'}
+    inner = io.BytesIO(); Z = zipfile.ZipFile(inner, 'w', zipfile.ZIP_DEFLATED); [Z.writestr('Icons/' + k, v) for k, v in I.items()]; Z.close()
+    Z = zipfile.ZipFile('abnico.zip', 'w', zipfile.ZIP_DEFLATED); Z.writestr('iOS-18-icon-pack-main/README.md', 'x'); Z.writestr('iOS-18-icon-pack-main/icons.zip', inner.getvalue()); Z.close()
+    adb('push', 'abnico.zip', '/sdcard/Download/abnico.zip'); sh('mkdir -p /sdcard/Download/abnset')
+    for k, v in I.items():
+        if '/' not in k and k.endswith('png'): open('t.png', 'wb').write(v); adb('push', 't.png', '/sdcard/Download/abnset/' + k)
+    sh('am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file:///sdcard/Download/abnico.zip'); time.sleep(3)
+    def ui(): sh('uiautomator dump /sdcard/u.xml'); return sh('cat /sdcard/u.xml')
+    def tapt(*ts):
+        x = ui()
+        for t in ts:
+            for m in re.finditer(r'<node [^>]*>', x):
+                if re.search(r'(text|content-desc)="%s"' % t, m[0], re.I):
+                    a = list(map(int, re.findall(r'\d+', re.search(r'bounds="([^"]+)"', m[0])[1]))); sh('input tap %d %d' % ((a[0] + a[2]) // 2, (a[1] + a[3]) // 2)); time.sleep(2.5); return True
+        return False
+    ORG, GRN, VIO = (250, 120, 10), (20, 200, 90), (90, 30, 200)
+    pg.js("document.querySelector('#lnIco .zp').click()"); time.sleep(4)
+    if not tapt('abnico.zip'): tapt('Show roots'); tapt('Downloads', 'Download'); shot('ico-z-files'); tapt('abnico.zip')
+    time.sleep(3); idle(); time.sleep(1); shot('ico-z-done'); say('المجموعات', pg.js('ICO.pack()'), pg.js("JSON.stringify(JSON.parse(ICO.sets()).map(s=>[s.n,s.c]))"))
+    ok('إضافة ملف مضغوط', (pg.js('ICO.pack()') or '').startswith('my:')); ok('أيقونة بصيغة الآيفون تنقرا وتروح للإعدادات', near(col(ST), ORG), col(ST)); ok('والهاتف حسب الاسم', near(col('com.google.android.dialer'), GRN), col('com.google.android.dialer')); ok('ويوتيوب', near(col('com.google.android.youtube'), VIO))
+    pg.js("[...document.querySelectorAll('#lnIco .g button')].find(b=>/Calc|Clock/.test(b.textContent)).click()"); time.sleep(1); pg.js("document.querySelector('#lnIco .fs').click()"); time.sleep(2); shot('ico-z-gallery'); tn = pg.js("document.querySelector('#lnIco .gl b').textContent"); pg.js("[...document.querySelectorAll('#lnIco .g2 button')].find(b=>b.textContent.includes('random')).click()"); time.sleep(1); idle(); tp = pg.js("JSON.parse(Android.listApps()).find(a=>a.n===%s).pkg.split('/')[0]" % json.dumps(tn)); ok('اختيار صورة من المجموعة لتطبيق', near(col(tp), (9, 99, 200)), (tn, col(tp)))
+    pg.js("ICO.clearIcon(JSON.parse(Android.listApps()).find(a=>a.n===%s).pkg)" % json.dumps(tn)); time.sleep(8)
+    pg.js("window.confirm=()=>true;document.querySelector('#lnIco .del').click()"); time.sleep(1); idle(); ok('حذف المجموعة يرجّع الأصلية', col(ST) == own and pg.js('ICO.sets()') == '[]', col(ST))
+    pg.js("document.querySelector('#lnIco .dr').click()"); time.sleep(4); shot('ico-d-1')
+    if not tapt('abnset'):
+        tapt('Show roots'); shot('ico-d-2'); tapt('Downloads', 'Android SDK built for x86.*', 'sdk_gphone.*'); shot('ico-d-3')
+        if not tapt('abnset'): tapt('Download'); tapt('abnset')
+    shot('ico-d-4'); tapt('SELECT', 'USE THIS FOLDER', 'ALLOW ACCESS.*'); tapt('ALLOW', 'OK'); time.sleep(4); idle(); shot('ico-d-5'); ok('إضافة مجلد', near(col('com.google.android.youtube'), VIO), (pg.js('ICO.pack()'), pg.js("JSON.stringify(JSON.parse(ICO.sets()).map(s=>[s.n,s.c]))")))
+    if P not in sh('dumpsys activity activities | grep -E "mResumedActivity|topResumedActivity"') or 'IcoPick' in sh('dumpsys activity activities | grep -E "mResumedActivity|topResumedActivity"'):
+        for _ in range(4): sh('input keyevent 4'); time.sleep(1)
+        sh('am start -n ' + ACT); time.sleep(3)
+    pg.js("JSON.parse(ICO.sets()).forEach(s=>ICO.dropSet(s.id))"); time.sleep(8); pg.js('LNICO.open()'); time.sleep(2)
     say(adb('install', '-r', 'dbg/testpack.apk').strip()); time.sleep(3); pg.js('LNICO.open()'); time.sleep(3); shot('ico-2-pack')
     pg.js("[...document.querySelectorAll('#lnIco .pk button')].find(b=>b.textContent.includes('حزمة تجربة')).click()"); t1 = time.time(); idle(); say('وقت التبديل', round(time.time() - t1, 1), 'ثانية'); shot('ico-3-on')
     ok('الحزمة تطبّقت', near(col(ST), PINK), col(ST)); d = [p for p in ('com.google.android.dialer', 'com.android.dialer') if pg.js("Android.listApps().includes('%s')" % p)]; ok('تطبيق بنفس الوظيفة ياخذ أيقونته', not d or near(col(d[0]), LIME), d)
