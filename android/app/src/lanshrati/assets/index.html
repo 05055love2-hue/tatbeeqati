@@ -577,7 +577,7 @@ bmw:{n:'ملاحة',d:'خريطة أو ساعة بأربعة أشكال، مع �
   digital:`<div class="ltr" style="display:flex;align-items:baseline;gap:8px"><span style="font-size:84px;font-weight:300;line-height:1" data-time></span><span style="font-size:24px;color:#5798f1" data-sec></span></div>`,
   big:`<div class="ltr" style="display:flex;flex-direction:column;align-items:center;line-height:.95"><span style="font-size:88px;font-weight:700" data-hhs></span><span style="font-size:88px;font-weight:700;color:#5798f1" data-mms></span></div>`,
   ring:`<div style="position:relative;width:200px;height:200px"><svg width="200" height="200" viewBox="0 0 200 200" style="position:absolute;top:0;right:0;bottom:0;left:0"><circle cx="100" cy="100" r="86" fill="none" stroke="#36537e" stroke-width="10"/><circle data-ring cx="100" cy="100" r="86" fill="none" stroke="#5798f1" stroke-width="10" stroke-linecap="round" stroke-dasharray="540.35" stroke-dashoffset="540" transform="rotate(-90 100 100)"/></svg><div class="ltr" style="position:absolute;top:0;right:0;bottom:0;left:0;display:flex;flex-direction:column;align-items:center;justify-content:center"><span style="font-size:52px;font-weight:300;line-height:1" data-time></span><span style="font-size:17px;color:#e0e6ef" data-sec></span></div></div>`};
- const left=view==='map'?`<div class="tap" data-act="nav" style="position:absolute;top:0;right:0;bottom:0;left:0"><svg width="100%" height="100%" viewBox="0 0 400 384" preserveAspectRatio="xMidYMid slice" style="position:absolute;top:0;right:0;bottom:0;left:0"><rect width="400" height="384" fill="#223b64"/><g stroke="#35578a" stroke-width="10" fill="none" stroke-linecap="round"><path d="M-10 90 L410 60"/><path d="M-10 250 L410 290"/><path d="M90 -10 L120 400"/><path d="M300 -10 L270 400"/></g><g stroke="#2b4b85" stroke-width="5" fill="none"><path d="M-10 170 L410 175"/><path d="M200 -10 L195 400"/><path d="M30 330 L380 20"/></g><path d="M195 384 L195 250 Q195 175 270 175 L410 172" stroke="#5798f1" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="195" cy="300" r="13" fill="#5798f1" stroke="#ffffff" stroke-width="4"/></svg>
+ const left=view==='map'?`<div class="tap" data-act="nav" style="position:absolute;top:0;right:0;bottom:0;left:0"><div data-lmap style="position:absolute;top:0;left:0;width:100%;height:100%"></div>
    <div style="position:absolute;top:16px;right:16px;left:16px;display:flex;align-items:center;gap:12px;background:rgba(21,36,66,0.656);border-radius:14px;padding:12px 14px">${ico('M7 20V11a4 4 0 0 1 4-4h8 M15 3l4 4-4 4','#ffffff',34)}<div><div style="font-size:20px;font-weight:600">الملاحة</div><div style="font-size:17px;color:#e0e6ef">اضغط وافتح الخرائط</div></div></div>
    <span style="position:absolute;bottom:28px;right:16px;font-size:17px;color:#f0f3f8;background:rgba(21,36,66,0.656);border-radius:10px;padding:6px 10px"><span data-speed>0</span> كم/س · <span data-trip>0</span> كم</span></div>`
   :`<div style="position:absolute;top:12px;right:12px;left:12px;display:flex;gap:6px">${[['analog','عقارب'],['digital','رقمية'],['big','كبيرة'],['ring','دائرية']].map(([k,l])=>'<button class="tap" data-bclock="'+k+'" style="flex:1;height:40px;border:0;border-radius:10px;background:'+(cs===k?'#5798f1':'#36537e')+';color:#f5f7fb;font-size:15px">'+l+'</button>').join('')}</div>
@@ -707,9 +707,6 @@ noir:{n:'الأسود الاحترافي',d:'خريطة كبيرة بالاتج�
  html:()=>{const DC={nav:'#78a9ff',yt:'#ff8079',radio:'#9392f3',phone:'#70e68d',music:'#ffbf5d',apps:'#b5b5b9',bt:'#4f9dff'};
  const card='border-radius:18px;background:linear-gradient(180deg,#373e50,#2d3446);box-shadow:inset 0 1px 0 rgba(255,255,255,0.078),0 0 0 1px rgba(255,255,255,0.052)';
  const glass='background:rgba(37,46,63,0.672);border-radius:14px;box-shadow:0 10px 30px rgba(11,11,11,0.36)';
- let roads='';for(let i=-1;i<12;i++){const x=i*76+(i*37%13);roads+='<line x1="'+x+'" y1="-20" x2="'+(x+40)+'" y2="430" stroke="'+(i%4==1?'#405377':'#364461')+'" stroke-width="'+(i%4==1?8:2.5)+'"/>'}
- for(let j=-1;j<10;j++){const y=j*58+(j*29%11);roads+='<line x1="-20" y1="'+y+'" x2="700" y2="'+(y-30)+'" stroke="'+(j%4==2?'#405377':'#364461')+'" stroke-width="'+(j%4==2?8:2.5)+'"/>'}
- const rp='M287 300 L301 230 L506 210 L527 50';
  return `<div style="position:absolute;top:0;right:0;bottom:0;left:0;background:#202534;color:#f7f8f9;display:flex;flex-direction:column;padding:8px 16px 4px;gap:10px;font-family:NoirF,Tajawal,system-ui,sans-serif">
   <div data-topbar style="height:34px;flex-shrink:0;display:flex;justify-content:space-between;align-items:center;padding:0 6px">
    <div style="display:flex;align-items:center;gap:8px">
@@ -729,13 +726,7 @@ noir:{n:'الأسود الاحترافي',d:'خريطة كبيرة بالاتج�
      <div style="font-size:16px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex-shrink:0" data-yt-title>جاهز للتشغيل</div>
      ${ytCtl('#f7f8f9','#4f586d','#41495c',1)}</div></div>
    <div class="tap" data-act="nav" style="${card};position:relative;overflow:hidden">
-    <svg width="100%" height="100%" viewBox="0 0 680 410" preserveAspectRatio="xMidYMid slice" style="position:absolute;top:0;left:0">
-     <rect width="680" height="410" fill="#273249"/><path d="M370 410 Q470 300 680 290 L680 410Z" fill="#1b3d6e"/>
-     <rect x="55" y="40" width="150" height="58" rx="10" fill="#2a5a46"/><rect x="410" y="130" width="110" height="42" rx="10" fill="#2a5a46"/>
-     ${roads}<path d="${rp}" stroke="#78a9ff" stroke-opacity=".25" stroke-width="16" fill="none" stroke-linejoin="round"/>
-     <path d="${rp}" stroke="#78a9ff" stroke-width="7" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
-     <circle cx="527" cy="50" r="8" fill="#ffffff" stroke="#78a9ff" stroke-width="4"/>
-     <g transform="translate(287 300)"><circle r="22" fill="#78a9ff" opacity=".2"/><path d="M0 -12 L9 10 L0 5 L-9 10Z" fill="#ffffff" stroke="#78a9ff" stroke-width="2"/></g></svg>
+    <div data-lmap style="position:absolute;top:0;left:0;width:100%;height:100%"></div>
     <div style="position:absolute;top:14px;right:14px;display:flex;align-items:center;gap:12px;padding:12px 16px;${glass}">
      <span style="width:44px;height:44px;border-radius:12px;background:#78a9ff;display:flex;align-items:center;justify-content:center">${ico('M6 20v-6a4 4 0 0 1 4-4h9 M15 6l4 4-4 4','#ffffff',26)}</span>
      <div><div style="font-size:19px;font-weight:700">الملاحة</div><div style="font-size:14px;color:#bec2ca;margin-top:2px">اضغط وافتح الخرائط</div></div></div>
@@ -1351,7 +1342,7 @@ function focusTheme(k){FOC=k;const t=THEMES[k];if(!t)return;const img='url('+PVD
   $('gDet').classList.add('show')}
 const FREE=['darbi','lanshari'];const isLocked=k=>lic().state==='locked'&&!FREE.includes(k);
 function applyTheme(k){const t=THEMES[k];if(isLocked(k)){openSub(true);return}
-  S.theme=k;st.set('theme',k);setTimeout(pingInstall,1500);if(t.page){location.replace(t.page);return}history.replaceState(null,'','index.html');render();$('themeOv').classList.remove('show');toast('تم تطبيق واجهة '+t.n)}
+  S.theme=k;st.set('theme',k);st.set('thBack','');setTimeout(()=>pingInstall(),1500);if(t.page){location.replace(t.page);return}history.replaceState(null,'','index.html');render();$('themeOv').classList.remove('show');toast('تم تطبيق واجهة '+t.n)}
 const GT={all:'كل الواجهات',orig:'الواجهات الأصلية',new:'الواجهات الجديدة',mine:'واجهتي'};
 function drawGrid(){const list=GF==='orig'?ORIG:GF==='new'?NEW:GF==='mine'?[S.theme].filter(k=>THEMES[k]):FREE.concat(ORIG,NEW.filter(k=>!FREE.includes(k)));
   $('gTitle').textContent=GT[GF];$('gCount').textContent=list.length+(list.length>2?' واجهات':' واجهة');
@@ -1538,18 +1529,22 @@ function lic(){const L=st.get('lic',null),now=nowSafe();
 /* التجربة المجانية: 3 أيام كل الواجهات مفتوحة، تبدأ من أول ما ينزل التطبيق على الشاشة.
    ناخذ أقدم تاريخ بين تاريخ التنزيل وتاريخ الشاشة في موقع أبو نواف، عشان حذف التطبيق وتنزيله من جديد ما يرجّع التجربة */
 
+const BORN=Date.UTC(2026,10,28);/* أول يوم نزل فيه لانشراتي: أي تاريخ تنزيل قبله معناه إن ساعة الشاشة كانت غلط */
 function trialT(){let t=0;try{t=APP&&Android.trialStart?+Android.trialStart():0}catch(e){}
-  if(!t){t=st.get('tStart',0);if(!t){t=Date.now();st.set('tStart',t)}}
+  if(t<BORN)t=0;
+  if(!t){t=st.get('tStart',0);if(t<BORN){t=Date.now();if(t>=BORN)st.set('tStart',t)}}
   const f=st.get('srvFirst','');if(f){const ft=new Date(f+'T00:00:00Z').getTime();if(ft&&ft<t)t=ft}return t}
 function licSync(){const l=lic();st.set('until',l.until);return l}
 /* عدّاد الشاشات: يقول لموقع أبو نواف «فيه شاشة فيها لانشراتي» مرة باليوم (رقم الشاشة بس، بدون أي معلومات شخصية) */
 /* يرسل كمان اسم الواجهة اللي يستخدمها (عشان أبو نواف يعرف أكثر الواجهات حب)، وكوده عشان لو انوقف يتقفل */
-function pingInstall(){if(!APP||OWNER.includes(DEVID))return;const d=new Date().toISOString().slice(0,10),th=S.theme||'';const L=st.get('lic',null),lc=L&&L.code||'';if(st.get('pingDay','')===d&&st.get('pingTh','')===th&&st.get('pingCode','')===lc)return;
+function pingInstall(force){if(!APP||OWNER.includes(DEVID))return;const d=new Date().toISOString().slice(0,10),th=S.theme||'';const L=st.get('lic',null),lc=L&&L.code||'';if(force!==true&&st.get('pingDay','')===d&&st.get('pingTh','')===th&&st.get('pingCode','')===lc)return;
   fetch('https://tatbeeqati-app.pages.dev/api/installs',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({dev:DEVID,ver:VER,sub:lic().state==='sub'?1:0,th,code:L&&L.code||'',inst:INST,model:MODEL})}).then(r=>r.ok?r.json():null).then(j=>{if(!j)return;st.set('pingDay',d);st.set('pingTh',th);st.set('pingCode',lc);
     if(j.revoked&&L){st.set('lic',null);licSync();licBadge();toast(j.taken?'⛔ كود الاشتراك صار شغّال على شاشة ثانية':'⛔ كود الاشتراك انوقف');if(j.taken&&$('subOv').classList.contains('show'))openSub(false)}
     else if(L&&j.exp&&L.exp!==j.exp){L.exp=j.exp;st.set('lic',L);licSync();licBadge()}
     if(j.first)st.set('srvFirst',j.first);if(j.now){st.set('srvNow',+j.now);if((+st.get('hwm',0)||0)>+j.now+2*864e5)st.set('hwm',+j.now)}/* وقت الموقع هو الصح: لو الشاشة كانت على تاريخ غلط لقدام نرجّعها */licGuard()}).catch(()=>{})}
-setTimeout(pingInstall,8000);setInterval(pingInstall,3600e3);
+setTimeout(()=>pingInstall(),8000);setInterval(()=>pingInstall(),3600e3);
+let hwmAsk=0;function clockHeal(){const h=Math.max(+st.get('hwm',0)||0,+st.get('srvNow',0)||0);if(h>Date.now()+2*864e5&&Date.now()-hwmAsk>12e4){hwmAsk=Date.now();pingInstall(true)}}
+setTimeout(clockHeal,6000);setInterval(clockHeal,60000);
 function licBadge(){const l=licSync(),b=$('licBadge');
   if(l.state==='sub'){b.className='lic ok';b.textContent=l.owner?'👑 صاحب التطبيق · كل الواجهات مفتوحة':'✓ مشترك لين '+l.exp}
   else if(l.state==='trial'){b.className='lic ok';b.textContent='🎁 تجربة مجانية · باقي '+(l.left===1?'يوم واحد':l.left===2?'يومين':l.left+' أيام')+' وكل الواجهات مفتوحة'}
@@ -1563,7 +1558,7 @@ function openSub(lock){const l=lic();$('devId').textContent=fmtDev(DEVID);$('sub
 /* عدّاد الأيام الباقية: كم يوم باقي وإيش تاريخ النهاية (للمشترك وللتجربة المجانية) */
 function subLeft(l){const box=$('subLeft');if(!box)return;subCode(l);
   if(l.state!=='sub'&&l.state!=='trial'){box.style.display='none';return}
-  const en=window.LANG==='en',now=new Date(),MO=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+  const en=window.LANG==='en',now=new Date(nowSafe()),MO=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
   const day=d=>en?d.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}):d.getDate()+' '+MO[d.getMonth()]+' '+d.getFullYear();
   const hm=d=>{let h=d.getHours(),m=String(d.getMinutes()).padStart(2,'0'),pm=h>=12;h=h%12||12;return h+':'+m+(en?(pm?' PM':' AM'):(pm?' م':' ص'))};
   const unit=(n,last)=>last?'آخر يوم':n>=3&&n<=10?'أيام باقية':'يوم باقي';
@@ -1624,11 +1619,15 @@ $('rsGo').onclick=async()=>{const email=$('rsMail').value.trim();if(!/^\S+@\S+\.
   catch(e){$('subM').className='m';$('subM').textContent='تأكد إن النت شغّال وجرّب مرة ثانية'}
   $('rsGo').disabled=false;$('rsGo').textContent='استعد اشتراكي'};
 /* لو الواجهة الحالية مدفوعة وهو مو مشترك، ننقله لواجهة مجانية */
-function licGuard(){if(licSync().state==='locked'&&!FREE.includes(S.theme)){S.theme='darbi';st.set('theme','darbi');history.replaceState(null,'','index.html');render();if(!$('themeOv').classList.contains('show'))openSub(true)}}
+function licGuard(){const lg=licSync(),bk=st.get('thBack','');
+  /* رجع الاشتراك (تجدّد، أو كانت ساعة الشاشة غلط)؟ نرجّع له واجهته اللي كان عليها */
+  if(bk&&lg.state==='sub'){st.set('thBack','');if(THEMES[bk]&&S.theme==='darbi'&&!$('themeOv').classList.contains('show')){applyTheme(bk);return}}
+  if(lg.state==='locked'&&!FREE.includes(S.theme)){st.set('thBack',S.theme);S.theme='darbi';st.set('theme','darbi');history.replaceState(null,'','index.html');render();if(!$('themeOv').classList.contains('show'))openSub(true)}}
 setInterval(licGuard,60000);
 
 /* النسخة الاحتياطية */
-function bkData(){const ls={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);ls[k]=localStorage.getItem(k)}
+const BK_KEEP=['lic','until','hwm','srvNow','srvFirst','tStart','trial','inst','pingDay','pingTh','pingCode','pcTry'].map(k=>'L_'+k);/* الاشتراك يتأكد من الموقع، مو من ملف */
+function bkData(){const ls={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!BK_KEEP.includes(k))ls[k]=localStorage.getItem(k)}
   return JSON.stringify({app:'lanshrati',v:1,at:new Date().toISOString(),font:APP?Android.getTextZoom():100,imm:APP?Android.getImmersive():false,ls})}
 $('bkSave').onclick=()=>{const name='lanshrati-backup-'+new Date().toISOString().slice(0,10)+'.json',d=bkData();
   if(APP){if(!Android.saveAs(name,d))toast('ما قدرت أحفظ');return}
@@ -1637,7 +1636,7 @@ window.onSaved=ok=>toast(ok?'انحفظت النسخة ✅ احتفظ بالمل
 $('bkLoad').onclick=()=>$('bkFile').click();
 $('bkFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const j=JSON.parse(r.result);if(j.app!=='lanshrati'||!j.ls)throw 0;
   if(!confirm('أرجّع النسخة؟ بتنمسح إعداداتك الحالية وتصير مثل النسخة'))return;
-  localStorage.clear();Object.entries(j.ls).forEach(([k,v])=>localStorage.setItem(k,v));
+  const kp=BK_KEEP.map(k=>[k,localStorage.getItem(k)]);localStorage.clear();Object.entries(j.ls).forEach(([k,v])=>{if(!BK_KEEP.includes(k))localStorage.setItem(k,v)});kp.forEach(([k,v])=>{if(v!==null)localStorage.setItem(k,v)});
   if(APP){Android.setTextZoom(j.font||100);Android.setImmersive(!!j.imm)}
   toast('رجعت إعداداتك ✅');setTimeout(()=>location.replace('index.html'),800)}catch(x){toast('هذا الملف مو نسخة لانشراتي')}};r.readAsText(f);e.target.value=''};
 $('subBtn2').onclick=()=>openSub(false);
@@ -1653,6 +1652,7 @@ document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>$(b.dataset.c
 let ovSeen=false,ovMiss=0;window.__lnWd=1;
 function ovUp(){return [].some.call(document.querySelectorAll('.ov.show,#askOv.show,.askOv.show'),o=>{const r=o.getBoundingClientRect();return r.width>40&&r.height>40})}
 function backToPage(){const t=THEMES[S.theme];if(!(t&&t.page&&(location.hash==='#pick'||location.hash==='#set'||location.hash==='#reply')))return;if(ovUp()){ovSeen=true;ovMiss=0;return}if(ovSeen){location.replace(t.page);return}
+  if(document.readyState==='loading')return;/* الصفحة لسا تنزل: ما نحسب الانتظار */
   ovMiss++;if(ovMiss===6){try{window.lnBlankDiag&&lnBlankDiag('ما طلعت بعد ثانيتين')}catch(e){}try{location.hash==='#pick'?openThemes():location.hash==='#reply'?openAsk():openSet()}catch(e){try{window.lnBlankErr&&lnBlankErr(e)}catch(x){}}}
   if(ovMiss>=15){try{window.lnBlankDiag&&lnBlankDiag('رجّعناه للواجهة')}catch(e){}location.replace(t.page)}}
 setInterval(backToPage,400);
@@ -1682,7 +1682,7 @@ function prNext(){const l=st.get('loc',null),lat=l?+l[0]:24.71,lng=l?+l[1]:46.68
 const prFmt=d=>{let h=d.getHours();const m=String(d.getMinutes()).padStart(2,'0');if(S.fmt==='12')h=h%12||12;return h+':'+m};
 function prLine(){const n=prNext();if(!n)return'';const mins=Math.ceil((n.at-Date.now())/60000);
   const left=mins<60?'بعد '+mins+' د':'بعد '+Math.floor(mins/60)+' س'+(mins%60?' و'+(mins%60)+' د':'');
-  return'🕌 '+PR_N[n.i]+' '+prFmt(n.at)+' · '+left}
+  return'🕌 '+PR_N[n.i]+' '+prFmt(n.at)+' · '+left+(st.get('loc',null)?'':' (الرياض)')}
 function prayPaint(){const sc=$('screen');if(!sc)return;let el=sc.querySelector('[data-prayer]');
   if(!FEAT('pray')){if(el)el.remove();return}
   if(!el){const ref=sc.querySelector('[data-hijri]')||sc.querySelector('[data-date]');if(!ref)return;
@@ -1725,10 +1725,14 @@ setTimeout(()=>{const r=st.get('resume',null);if(!r||!FEAT('resume'))return;
   else if(r.k==='ytid'&&!NYT){playYt(r.id);toast('▶ كمّلت المقطع من وين وقفت')}
   else if(r.k==='radio'&&STATIONS.length){playStation(r.i);toast('📻 رجّعت آخر محطة كنت تسمعها')}},4000);
 function refreshAll(){tick();showWx();showDrive();showRadio();prayPaint();if(S.theme==='haval')hvPaint()}
+/* خلص الاشتراك أو التجربة وواجهته صفحة لحالها؟ نقلبه للمجانية قبل الرسم. قبل كان يروح لصفحة الواجهة، وهي ترجّعه هنا، وتظل الشاشة ترمش بدون نهاية وما يقدر يشترك */
+if(S.theme&&licSync().state==='locked'&&!FREE.includes(S.theme)){st.set('thBack',S.theme);S.theme='darbi';st.set('theme','darbi');setTimeout(()=>{if(!$('themeOv').classList.contains('show')&&lic().state==='locked')openSub(true)},900)}
 render();setInterval(tick,1000);loadWx();setInterval(loadWx,30*60000);if(!STATIONS.length)loadStations();
 if(location.hash==='#pick')openThemes();
-if(location.hash==='#set')setTimeout(()=>openSet(),300);
-if(location.hash==='#apps')setTimeout(openApps,300);
+/* الإعدادات وصفحة التطبيقات تنفتح بعد ما تجهز ملفات الصفحة كلها (قبل كانت تحاول بعد ثلث ثانية، وفي الشاشات البطيئة الملفات ما تكون نزلت فتطلع الشاشة سودا ثانيتين) */
+const afterReady=f=>{const go=()=>setTimeout(f,50);document.readyState==='loading'?document.addEventListener('DOMContentLoaded',go):go()};
+if(location.hash==='#set')afterReady(()=>{openSet();try{if(ovUp())ovSeen=true}catch(e){}});/* لو قفلتها بسرعة ترجع لواجهتك، ما تنفتح من جديد */
+if(location.hash==='#apps')afterReady(()=>openApps());
 $('subInv').onclick=()=>{$('subOv').classList.remove('show');window.MZ_invite&&MZ_invite()};
 /* الثيمات الجديدة: نقارن قائمة الثيمات بآخر مرة، واللي جديد يطلع له إشعار (أول تشغيل ما يطلع شي) */
 (()=>{try{const ks=Object.keys(THEMES),seen=st.get('seenTh',null);if(seen){const nw=ks.filter(k=>!seen.includes(k));if(nw.length)st.set('newTh',st.get('newTh',[]).concat(nw.map(k=>[k,THEMES[k].n])))}st.set('seenTh',ks)}catch(e){}})();

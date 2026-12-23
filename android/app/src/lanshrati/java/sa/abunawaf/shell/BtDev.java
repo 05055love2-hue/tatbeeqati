@@ -39,11 +39,28 @@ class BtDev {
     private final Handler ui = new Handler(Looper.getMainLooper());
     private final Map<Integer, BluetoothProfile> px = new LinkedHashMap<>();
     private boolean asked, proxied;
+    private BroadcastReceiver rx;
+    private static BtDev cur;
 
     static void attach(Activity a, WebView w) {
         BtDev d = new BtDev(a, w);
         w.addJavascriptInterface(d, "BTD");
+        cur = d;
         d.listen();
+    }
+
+    /** الواجهة انقفلت: نشيل المستقبِل ونقفل اتصالات البلوتوث، عشان ما تتكرر ولا تمسك الواجهة القديمة بالذاكرة */
+    static void close(Activity a) {
+        BtDev d = cur;
+        if (d == null || d.a != a) return;
+        cur = null;
+        d.ui.removeCallbacksAndMessages(null);
+        try { if (d.rx != null) a.unregisterReceiver(d.rx); } catch (Throwable ignored) {}
+        BluetoothAdapter ad = d.ad();
+        synchronized (d.px) {
+            if (ad != null) for (Map.Entry<Integer, BluetoothProfile> e : d.px.entrySet()) try { ad.closeProfileProxy(e.getKey(), e.getValue()); } catch (Throwable ignored) {}
+            d.px.clear();
+        }
     }
 
     private BtDev(Activity a, WebView w) { this.a = a; this.w = w; }
@@ -89,7 +106,7 @@ class BtDev {
             f.addAction("android.bluetooth.headset.profile.action.CONNECTION_STATE_CHANGED");
             f.addAction("android.bluetooth.a2dp-sink.profile.action.CONNECTION_STATE_CHANGED");
             f.addAction("android.bluetooth.headsetclient.profile.action.CONNECTION_STATE_CHANGED");
-            BroadcastReceiver r = new BroadcastReceiver() {
+            BroadcastReceiver r = rx = new BroadcastReceiver() {
                 @Override public void onReceive(Context c, Intent i) {
                     if (BluetoothAdapter.ACTION_STATE_CHANGED.equals(i.getAction())) {
                         int s = i.getIntExtra(BluetoothAdapter.EXTRA_STATE, -1);
@@ -188,7 +205,7 @@ class BtDev {
     public void ask() {
         if (Build.VERSION.SDK_INT < 31 || perm()) return;
         ui.post(new Runnable() { public void run() {
-            try { a.requestPermissions(new String[]{Manifest.permission.BLUETOOTH_CONNECT}, 4472); } catch (Throwable ignored) {}
+            try { a.requestPermissions(new String[]{Manifest.permission.BLUETOOTH_CONNECT, Manifest.permission.BLUETOOTH_SCAN}, 4472); } catch (Throwable ignored) {}
             asked = true;
         } });
     }

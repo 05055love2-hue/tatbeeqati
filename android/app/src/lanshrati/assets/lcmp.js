@@ -12,6 +12,7 @@
   var NAMES = [['N', 'شمال'], ['NE', 'شمال شرق'], ['E', 'شرق'], ['SE', 'جنوب شرق'], ['S', 'جنوب'], ['SW', 'جنوب غرب'], ['W', 'غرب'], ['NW', 'شمال غرب']];
   var items = []; // {g, box, pill, on}
   var head = null, shown = 0, acc = -1, sensorAt = 0, sensorDeg = null, gpsAt = 0, gpsDeg = null;
+  var sentAt = 0, held = false; // held = خريطة لانشراتي مفتوحة وتحتاج الاتجاه
   var hw = null, running = false, watchId = null, raf = 0;
 
   function key() {
@@ -210,7 +211,7 @@
 
   // الحساس و GPS يشتغلون بس لما البوصلة ظاهرة، عشان ما نتعب الجهاز
   function sync() {
-    var want = items.some(function (it) { return it.on; }) && !document.hidden;
+    var want = (held || items.some(function (it) { return it.on; })) && !document.hidden;
     if (want === running) return;
     running = want;
     if (want) {
@@ -233,6 +234,8 @@
   window.__cmp = function (deg, a) {
     if (typeof deg !== 'number' || isNaN(deg)) return;
     sensorDeg = deg; sensorAt = Date.now(); acc = typeof a === 'number' ? a : -1;
+    // نوصل الاتجاه للخريطة (سهم السيارة وأنت واقف)، 4 مرات بالثانية بالكثير
+    if (sensorAt - sentAt > 250) { sentAt = sensorAt; try { dispatchEvent(new CustomEvent('lcmp', { detail: { deg: deg } })); } catch (e) {} }
   };
 
   function target() {
@@ -295,6 +298,7 @@
   window.LCMP = {
     isOn: function () { return items.some(function (it) { return it.on; }); },
     set: function (v) { items.forEach(function (it) { toggle(it, !!v); }); },
+    hold: function (v) { held = !!v; sync(); },
     heading: function () { var t = target(); return t ? { deg: shown, by: t.by, acc: acc } : null; },
     scan: scan
   };

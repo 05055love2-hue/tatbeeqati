@@ -68,6 +68,9 @@ public class Extra {
                     if (x != a) return;
                     try { a.unregisterReceiver(r); } catch (Throwable ignored) {}
                     a.getApplication().unregisterActivityLifecycleCallbacks(this);
+                    BtDev.close(a); Voice.close(a);
+                    // يوتيوب والخريطة فوق الواجهة: بدون هذا يبقى الصوت شغّال والذاكرة محجوزة بعد ما تنقفل الواجهة
+                    try { kill(a.findViewById(android.R.id.content)); } catch (Throwable ignored) {}
                 }
                 @Override public void onActivityCreated(Activity x, android.os.Bundle b) {}
                 @Override public void onActivityStarted(Activity x) {}
@@ -77,6 +80,17 @@ public class Extra {
                 @Override public void onActivitySaveInstanceState(Activity x, android.os.Bundle b) {}
             });
         } catch (Throwable ignored) {}
+    }
+
+    private static void kill(android.view.View v) {
+        if (v instanceof WebView) {
+            android.view.ViewParent p = v.getParent();
+            if (p instanceof android.view.ViewGroup) ((android.view.ViewGroup) p).removeView(v);
+            ((WebView) v).destroy();
+        } else if (v instanceof android.view.ViewGroup) {
+            android.view.ViewGroup g = (android.view.ViewGroup) v;
+            for (int i = g.getChildCount() - 1; i >= 0; i--) kill(g.getChildAt(i));
+        }
     }
 
     static class Js {

@@ -106,7 +106,7 @@
     } catch (e) {}
   }
   addEventListener('lnav', draw);
-  addEventListener('lcmp', function (e) { cmp = e.detail && typeof e.detail.deg === 'number' ? e.detail.deg : null; });
+  addEventListener('lcmp', function (e) { if (e.detail && typeof e.detail.deg === 'number') cmp = e.detail.deg; else if (e.detail && e.detail.on === false) cmp = null; });
   addEventListener('resize', function () { setTimeout(draw, 200); });
   setTimeout(function () { selfGps(); draw(); }, 4000);
   setInterval(selfGps, 15000);

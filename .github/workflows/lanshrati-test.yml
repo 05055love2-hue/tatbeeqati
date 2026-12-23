@@ -57,16 +57,37 @@ jobs:
           sed -i 's/versionName "1.0.${runNo}"/versionName "1.0.${runNo}-test"/' app/build.gradle
           grep -n 'versionName' app/build.gradle
           set -o pipefail
-          gradle assembleLanshratiRelease bundleLanshratiRelease --no-daemon --stacktrace 2>&1 | tee ../build.log
+          gradle assembleLanshratiRelease assembleLanshratiDebug --no-daemon --stacktrace 2>&1 | tee ../build.log
+          mkdir -p ../out && cp app/build/outputs/apk/lanshrati/release/*.apk ../out/lanshrati-test.apk
+          mkdir -p ../dbg && cp app/build/outputs/apk/lanshrati/debug/*.apk ../dbg/app.apk
+
+      # نسخة قوقل بلاي: أندرويد 16 (شرط المتجر)، وبدون صلاحية تثبيت التحديثات ولا التحديث الذاتي. التعديل هنا بس، ما يمس الملفات
+      - name: بناء AAB لقوقل بلاي
+        working-directory: android
+        run: |
+          sed -i 's/compileSdk 34/compileSdk 36/; s/targetSdk 34/targetSdk 36/' app/build.gradle
+          sed -i 's/versionName "1.0.${runNo}-test"/versionName "1.0.${runNo}"/' app/build.gradle
+          sed -i 's/static final boolean STORE = false;/static final boolean STORE = true;/' app/src/lanshrati/java/sa/abunawaf/shell/Upd.java
+          sed -i '/UPDATE_PACKAGES_WITHOUT_USER_ACTION/d' app/src/lanshrati/AndroidManifest.xml
+          sed -i 's#^    <queries>#    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" tools:node="remove" />\n    <queries>#' app/src/lanshrati/AndroidManifest.xml
+          set -o pipefail
+          gradle bundleLanshratiRelease assembleLanshratiRelease --no-daemon --stacktrace 2>&1 | tee ../build-play.log
+          cp app/build/outputs/bundle/lanshratiRelease/*.aab ../out/lanshrati-play.aab
+          B=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
+          for f in ../out/lanshrati-test.apk app/build/outputs/apk/lanshrati/release/*.apk; do echo "== $f"; $B/aapt2 dump badging "$f" | grep -E "^package|targetSdk|sdkVersion|INSTALL|UPDATE_PACK"; $B/apksigner verify --print-certs "$f" | head -3; done | tee ../out/apk-info.txt
+          jarsigner -verify ../out/lanshrati-play.aab | head -2 | tee -a ../out/apk-info.txt
 
       - name: تجهيز الملفات
         if: always()
         run: |
           mkdir -p out
-          find android/app/build/outputs -name '*.apk' -exec cp {} out/ \; || true
-          find android/app/build/outputs -name '*.aab' -exec cp {} out/ \; || true
           tail -c 200000 build.log > out/build.log 2>/dev/null || true
           ls -la out
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dbg
+          path: dbg/
 
       - uses: actions/upload-artifact@v4
         if: always()
@@ -74,14 +95,46 @@ jobs:
           name: lanshrati-test
           path: out/
 
-      # نحط الملفات في فرع منفصل اسمه test-apk-lanshrati عشان نقدر ننزلها (ما يشغل أي بناء ولا ينشر للناس)
+      # نحط الملفات في فرع منفصل اسمه test-apk-full-check عشان نقدر ننزلها (ما يشغل أي بناء ولا ينشر للناس)
       - name: حفظ ملفات التجربة في فرع منفصل
         if: success()
         run: |
           cd out
-          git init -q -b test-apk-lanshrati
+          git init -q -b test-apk-full-check
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
           git commit -q -m "ملفات تجربة لانشراتي من ${GITHUB_SHA::7}"
-          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" test-apk-lanshrati
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" test-apk-full-check
+
+  # تشغيل فعلي على أندرويد: 9 (مثل شاشات السيارة) و 14
+  device:
+    needs: build
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [28, 34]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with: { name: dbg, path: dbg }
+      - name: تسريع المحاكي
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          pip install websocket-client
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api }}
+          target: google_apis
+          arch: x86_64
+          ram-size: 3072M
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
+          script: python3 tools/device_test.py dbg/app.apk dev-${{ matrix.api }}
+      - name: حفظ نتائج الجهاز
+        if: always()
+        run: |
+          cd dev-${{ matrix.api }} && git init -q -b test-results/device-${{ matrix.api }}
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -q -m "نتائج ${GITHUB_SHA::7}" && git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" test-results/device-${{ matrix.api }}

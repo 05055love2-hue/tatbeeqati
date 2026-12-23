@@ -38,19 +38,22 @@ import java.io.OutputStream;
 final class Upd {
     static final String BASE = "https://github.com/05055love2-hue/tatbeeqati/releases/latest/download/";
     static final long EVERY = 15 * 60_000L, ASK_GAP = 2 * 3600_000L;
+    /** نسخة قوقل بلاي: المتجر يحدّثها، وما يسمح للتطبيق يحدّث نفسه (البناء يقلبها true لملف AAB بس) */
+    static final boolean STORE = false;
     static Activity A;
     static WebView W;
     static Handler H;
     static volatile boolean busy = false;
-    static int session = -1;
-    static Intent confirm = null;
-    static String readyVer = "", readyHash = "";
+    static volatile int session = -1;
+    static volatile Intent confirm = null;
+    static volatile String readyVer = "", readyHash = "";
 
     static boolean inited = false;
 
     static void attach(Activity a, WebView w) {
         A = a; W = w;
-        if (inited) return;
+        oldOff();
+        if (inited || STORE) { if (STORE && !inited) { inited = true; storeWatch(a); } return; }
         inited = true;
         H = new Handler(Looper.getMainLooper());
         Context app = a.getApplicationContext();
@@ -64,7 +67,7 @@ final class Upd {
         } catch (Throwable ignored) {}
         try {
             a.getApplication().registerActivityLifecycleCallbacks(new Application.ActivityLifecycleCallbacks() {
-                public void onActivityResumed(Activity x) { if (x == A) H.postDelayed(new Runnable() { public void run() { check(false); } }, 4000); }
+                public void onActivityResumed(Activity x) { if (x == A) oldOff(); if (x == A) H.postDelayed(new Runnable() { public void run() { check(false); } }, 4000); }
                 public void onActivityCreated(Activity x, Bundle b) {}
                 public void onActivityStarted(Activity x) {}
                 public void onActivityPaused(Activity x) {}
@@ -76,6 +79,27 @@ final class Upd {
         H.postDelayed(new Runnable() { public void run() { check(false); H.postDelayed(this, EVERY); } }, 20000);
     }
 
+    /**
+     * الطريقة القديمة (المشتركة مع باقي التطبيقات) كانت تسبق هذي أول ما تشتغل السيارة، فينزل التحديث مرتين
+     * وتطلع شاشة «تثبيت» والسيارة ماشية. نقول لها إنها تحققت الحين قبل ما تبدأ.
+     */
+    static void oldOff() {
+        try { A.getSharedPreferences("shell", Context.MODE_PRIVATE).edit().putLong("updLast", System.currentTimeMillis()).apply(); } catch (Throwable ignored) {}
+    }
+
+    /** نسخة المتجر: نوقف الطريقة القديمة كل ما رجعت الواجهة، وما نحمّل ولا نركّب شي */
+    static void storeWatch(Activity a) {
+        a.getApplication().registerActivityLifecycleCallbacks(new Application.ActivityLifecycleCallbacks() {
+            public void onActivityResumed(Activity x) { if (x == A) oldOff(); }
+            public void onActivityCreated(Activity x, Bundle b) {}
+            public void onActivityStarted(Activity x) {}
+            public void onActivityPaused(Activity x) {}
+            public void onActivityStopped(Activity x) {}
+            public void onActivitySaveInstanceState(Activity x, Bundle b) {}
+            public void onActivityDestroyed(Activity x) {}
+        });
+    }
+
     static String act() { return A.getPackageName() + ".UPD_STATUS"; }
     static SharedPreferences sp() { return A.getSharedPreferences("lsupd", Context.MODE_PRIVATE); }
     static void toast(final String t) { A.runOnUiThread(new Runnable() { public void run() { try { Toast.makeText(A, t, Toast.LENGTH_LONG).show(); } catch (Throwable ignored) {} } }); }
@@ -84,6 +108,7 @@ final class Upd {
 
     /** manual = المستخدم ضغط «حدّث» بنفسه */
     static void check(final boolean manual) {
+        if (STORE) { if (manual) toast("التحديث من قوقل بلاي"); return; }
         if (A == null || busy) return;
         long now = System.currentTimeMillis();
         if (!manual && now - sp().getLong("chk", 0) < 10 * 60_000L) return;
@@ -121,7 +146,7 @@ final class Upd {
                 }
                 clean(f);
                 final File ff = f; final String v = ver, h = hash;
-                A.runOnUiThread(new Runnable() { public void run() { install(ff, v, h, manual); } });
+                install(ff, v, h, manual); // إحنا في خيط بالخلفية: النسخ ما يعلّق الشاشة
             } catch (Throwable e) {
                 if (manual) toast("ما قدرت أكمّل التحديث");
             } finally { busy = false; }
@@ -184,7 +209,7 @@ final class Upd {
     }
 
     /** نركّب بطريقة الأندرويد الرسمية: بدون ضغطة لو يسمح، وإلا تطلع شاشة «تثبيت» */
-    static void install(File f, String ver, String hash, boolean manual) {
+    static void install(final File f, String ver, String hash, boolean manual) {
         readyVer = ver; readyHash = hash;
         if (session != -1) { if (manual) ask(true); return; }
         try {
@@ -195,11 +220,11 @@ final class Upd {
             if (Build.VERSION.SDK_INT >= 31) p.setRequireUserAction(PackageInstaller.SessionParams.USER_ACTION_NOT_REQUIRED);
             int id = pi.createSession(p);
             PackageInstaller.Session s = pi.openSession(id);
-            InputStream in = new FileInputStream(f);
-            OutputStream o = s.openWrite("lanshrati.apk", 0, f.length());
-            byte[] b = new byte[65536]; int n;
-            while ((n = in.read(b)) > 0) o.write(b, 0, n);
-            s.fsync(o); o.close(); in.close();
+            try (InputStream in = new FileInputStream(f); OutputStream o = s.openWrite("lanshrati.apk", 0, f.length())) {
+                byte[] b = new byte[65536]; int n;
+                while ((n = in.read(b)) > 0) o.write(b, 0, n);
+                s.fsync(o);
+            } catch (Throwable e) { try { s.abandon(); } catch (Throwable ignored) {} throw e; }
             Intent i = new Intent(act()).setPackage(A.getPackageName());
             int fl = PendingIntent.FLAG_UPDATE_CURRENT | (Build.VERSION.SDK_INT >= 31 ? PendingIntent.FLAG_MUTABLE : 0);
             session = id; sp().edit().putBoolean("manual", manual).apply();
@@ -208,7 +233,7 @@ final class Upd {
         } catch (Throwable e) {
             session = -1;
             long now = System.currentTimeMillis();
-            if (manual || now - sp().getLong("ask_" + hash, 0) > ASK_GAP) { sp().edit().putLong("ask_" + hash, now).apply(); viewInstall(f); }
+            if (manual || now - sp().getLong("ask_" + hash, 0) > ASK_GAP) { sp().edit().putLong("ask_" + hash, now).apply(); A.runOnUiThread(new Runnable() { public void run() { viewInstall(f); } }); }
         }
     }
 

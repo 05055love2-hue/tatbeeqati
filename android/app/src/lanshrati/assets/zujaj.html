@@ -5,7 +5,7 @@
 <script>/* الوضع الخفيف لشاشات السيارات الضعيفة (من الإعدادات: تلقائي / شغّال / مطفي) */(function(){try{var v=localStorage.getItem('lite'),a=localStorage.getItem('L_liteAuto');if(v==='1'||(v===null&&a==='1'))document.documentElement.classList.add('lite')}catch(e){}})()</script>
 <style>html.lite *,html.lite *:before,html.lite *:after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}</style>
 <meta charset="utf-8">
-<script src="gps.js"></script>
+<script src="gps.js"></script><script src="lmap.js"></script>
 <script src="i18n.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>لانشر الزجاج</title>
@@ -67,7 +67,6 @@ html.lite #cClock,html.lite #cSpeed{transform:none}
 .art .sun,.art .mt{display:none}
 .art:not(.has):after{content:'';position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:linear-gradient(150deg,var(--a1),var(--a2));box-shadow:0 10px 30px var(--ag);clip-path:none}
 .art:not(.has):before{content:'';position:absolute;left:50%;top:50%;margin:-11px 0 0 -6px;border-style:solid;border-width:11px 0 11px 18px;border-color:transparent transparent transparent #fff;z-index:1}
-.art iframe{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0;transition:opacity .6s}
 .art .ico{position:absolute;inset:0;display:none;align-items:center;justify-content:center}
 .mt1{direction:rtl;text-align:center;font-size:17px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mt2{direction:rtl;text-align:center;font-size:12px;color:var(--t2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
@@ -260,7 +259,7 @@ html.day .pgd i{background:rgba(20,32,61,.3)}html.day .pgd i.on{background:#1420
       <div class="ct"><span id="mHd">يُشغَّل الآن</span></div>
       <div class="tabs" id="tabs"><button data-t="0">يوتيوب</button><button data-t="1">بلوتوث</button><button data-t="2">خرائط</button></div>
     </div>
-    <button class="art" id="art" aria-label="افتح"><i class="sun"></i><i class="mt"></i><iframe id="mapF" title="الخريطة" loading="lazy"></iframe><span class="ico" id="artIco"></span></button>
+    <button class="art" id="art" aria-label="افتح"><i class="sun"></i><i class="mt"></i><div id="mapF" data-lmap style="position:absolute;top:0;left:0;width:100%;height:100%"></div><span class="ico" id="artIco"></span></button>
     <div class="mt1" id="mT">يوتيوب</div>
     <div class="mt2" id="mS">اضغط الصورة وشغّل أي مقطع</div>
     <div class="prog"><i id="mPr"></i></div>
@@ -451,9 +450,8 @@ document.querySelectorAll('[data-c]').forEach(b=>b.addEventListener('click',e=>{
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.tab=+b.dataset.t;sto.set('tab',S.tab);paintNow();ytSync();if(S.tab===2)mapLoad()});
 $('art').onclick=()=>{if(S.tab===0&&YIN()){if(window.lnMoving)say('السيارة ماشية: الصوت شغّال، والصورة ترجع لما توقف');ytSync();return}act(S.tab===0?'yt':S.tab===1?'music':'nav')};
 $('navGo').onclick=()=>act('nav');
-function mapNet(f,u){fetch('https://www.google.com/generate_204',{mode:'no-cors',cache:'no-store'}).then(()=>{f.onload=()=>{f.style.opacity=1};f.src=u}).catch(()=>{mapAt=0;delete f.dataset.at;f.style.opacity=0})}
-addEventListener('offline',()=>document.querySelectorAll('iframe[src*="maps.google"]').forEach(f=>f.style.opacity=0));
-let mapAt=0;function mapLoad(){if(!navigator.onLine||Date.now()-mapAt<5*60e3)return;mapAt=Date.now();const f=$('mapF');mapNet(f,'https://maps.google.com/maps?q='+LAT+','+LNG+'&z=15&output=embed')}
+/* الخريطة حية وتتبع السيارة (lmap.js) */
+function mapLoad(){window.LMap&&LMap.draw()}
 const BTI='<svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7l10 10-5 5V2l5 5L7 17"/></svg>';
 function paintNow(){
   const tab=S.tab,tx=s=>window.T?T(s):s;

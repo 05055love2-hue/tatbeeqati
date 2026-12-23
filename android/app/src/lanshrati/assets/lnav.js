@@ -15,7 +15,7 @@
   var ROUTERS = ['https://router.project-osrm.org/route/v1/driving/', 'https://routing.openstreetmap.de/routed-car/route/v1/driving/'];
 
   var box, map, me1, meIco, destM, line, fix = null, head = null, follow = true, watchId = null, dest = null, route = null, navOn = false;
-  var tileFail = 0, tileOk = 0, lastRoute = 0, busy = false, loading = null, cmpHead = null;
+  var tileFail = 0, tileOk = 0, lastRoute = 0, busy = false, loading = null, cmpHead = null, slow = true; // slow = السيارة واقفة، فالاتجاه من البوصلة
 
   function esc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function $(id) { return box && box.querySelector('[data-n="' + id + '"]'); }
@@ -75,7 +75,11 @@
       ' <div class="lv-k"><button class="lv-b lv-g" data-n="start">▶ ابدأ</button><button class="lv-b" data-n="gm">قوقل ماب</button><button class="lv-b" data-n="wz">ويز</button><button class="lv-b" data-n="cl">إلغاء</button></div></div>';
     document.body.appendChild(box);
     ['touchstart', 'touchmove', 'touchend', 'mousedown', 'mousemove', 'mouseup', 'click', 'wheel', 'contextmenu', 'keydown'].forEach(function (ev) {
-      box.addEventListener(ev, function (e) { e.stopPropagation(); }, { passive: ev !== 'contextmenu' && ev !== 'wheel' });
+      box.addEventListener(ev, function (e) {
+        // السحب والتكبير بإصبعين: مكتبة الخريطة تسمع حركة الإصبع من الصفحة كلها، فلو وقّفناها هنا ما تتحرك الخريطة
+        if (/move|up|end/.test(ev) && $('map').contains(e.target)) return;
+        e.stopPropagation();
+      }, { passive: ev !== 'contextmenu' && ev !== 'wheel' });
     });
     $('x').onclick = close;
     $('go').onclick = function () { search($('q').value); };
@@ -128,6 +132,7 @@
   }
   function onPos(p) {
     var c = p.coords, ll = L.latLng(c.latitude, c.longitude), sp = c.speed || 0;
+    slow = sp <= 1.5;
     status('');
     if (typeof c.heading === 'number' && !isNaN(c.heading) && sp > 1.5) head = c.heading;
     else if (fix && sp > 1.5 && fix.distanceTo(ll) > 4) head = bearing(fix, ll);
@@ -148,7 +153,7 @@
     ar.style.display = ''; dot.style.display = 'none'; sv.style.transform = 'rotate(' + head + 'deg)';
   }
   // البوصلة (lcmp.js) تعطينا الاتجاه وأنت واقف
-  addEventListener('lcmp', function (e) { cmpHead = e.detail && typeof e.detail.deg === 'number' ? e.detail.deg : null; if (on() && fix && head === null && cmpHead !== null) { head = cmpHead; paintHead(); } });
+  addEventListener('lcmp', function (e) { if (!e.detail || typeof e.detail.deg !== 'number') return; cmpHead = e.detail.deg; if (on() && fix && slow) { head = cmpHead; paintHead(); } });
 
   function search(q) {
     q = (q || '').trim(); var rs = $('rs');
@@ -217,9 +222,17 @@
   }
   function progress(sp) {
     if (!route || !fix) return;
-    var best = 1e12, bi = 0, pts = route.pts;
-    for (var k = 0; k < pts.length; k++) { var dd = fix.distanceTo(pts[k]); if (dd < best) { best = dd; bi = k; } }
-    var gone = route.cum[bi], f = route.len ? Math.max(0, 1 - gone / route.len) : 1;
+    var best = 1e12, pts = route.pts;
+    var R = 111320, cs = Math.cos(fix.lat * Math.PI / 180), gone = 0;
+    function xy(q) { return [(q.lng - fix.lng) * R * cs, (q.lat - fix.lat) * R]; }
+    var a = xy(pts[0]); best = Math.sqrt(a[0] * a[0] + a[1] * a[1]);
+    for (var k = 1; k < pts.length; k++) {
+      var b = xy(pts[k]), dx = b[0] - a[0], dy = b[1] - a[1], l2 = dx * dx + dy * dy;
+      var t = l2 ? Math.max(0, Math.min(1, -(a[0] * dx + a[1] * dy) / l2)) : 0, px = a[0] + t * dx, py = a[1] + t * dy, dd = Math.sqrt(px * px + py * py);
+      if (dd < best) { best = dd; gone = route.cum[k - 1] + t * (route.cum[k] - route.cum[k - 1]); }
+      a = b;
+    }
+    var f = route.len ? Math.max(0, 1 - gone / route.len) : 1;
     route.left = route.dist * f + Math.min(best, 400); route.tleft = route.dur * f;
     route.at = gone;
     if (fix.distanceTo([dest.lat, dest.lng]) < 40) { paintPanel('وصلت 🎉'); navOn = false; return; }
@@ -273,6 +286,7 @@
 
   function open(q) {
     build();
+    try { window.LCMP && LCMP.hold(true); } catch (e) {}
     box.classList.add('lv-on'); box.querySelector('[data-lnav-mark]').className = 'ov show';
     load(function () {
       try { initMap(); } catch (e) { status('الخريطة ما اشتغلت: ' + (e && e.message || e)); return; }
@@ -290,6 +304,7 @@
   }
   function close() {
     if (!box) return;
+    try { window.LCMP && LCMP.hold(false); } catch (e) {}
     box.classList.remove('lv-on'); box.querySelector('[data-lnav-mark]').className = ''; $('rs').style.display = 'none'; $('set').style.display = 'none';
     // فيه وجهة؟ نخلي الموقع شغّال عشان الخريطة الصغيرة في الشاشة الرئيسية تتابع المسار
     if (!navOn && !dest) stopGps();

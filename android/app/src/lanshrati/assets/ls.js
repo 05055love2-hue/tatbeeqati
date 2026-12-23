@@ -145,9 +145,10 @@
     var lc = L && L.code || ''; if (g('pingDay', '') === d && g('pingTh', '') === th && g('pingCode', '') === lc) return;
     var sub = L && L.dev === dev && new Date(L.exp + 'T23:59:59').getTime() >= Date.now() ? 1 : 0;
     fetch('https://tatbeeqati-app.pages.dev/api/installs', { method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ dev: dev, ver: A.version ? A.version() : '', sub: sub, th: th, code: L && L.code || '' }) })
+      body: JSON.stringify({ dev: dev, ver: A.version ? A.version() : '', sub: sub, th: th, code: L && L.code || '', inst: g('inst', ''), model: (/Android [^;)]*;\s*([^;)]*?)(?:\s+Build\/|\))/.exec(navigator.userAgent || '') || ['', ''])[1].trim().slice(0, 40) }) }) /* inst: بدونها حماية «كود واحد = شاشة وحدة» ما كانت تشتغل في الواجهات اللي لها صفحة خاصة */
       .then(function (r) { return r.ok ? r.json() : null }).then(function (j) {
         if (!j) return; s('pingDay', d); s('pingTh', th); s('pingCode', lc); if (j.first) s('srvFirst', j.first);
+        if (j.now) { s('srvNow', +j.now); if ((+g('hwm', 0) || 0) > +j.now + 2 * 864e5) s('hwm', +j.now); } // وقت الموقع هو الصح
         if (!j.revoked && L && j.exp && L.exp !== j.exp) { L.exp = j.exp; s('lic', L); var nu = new Date(j.exp + 'T23:59:59').getTime(); s('until', nu); }
         if (j.revoked && L) { s('lic', null); s('until', 1); location.replace(location.pathname.indexOf('/o/') >= 0 ? '../../index.html#pick' : 'index.html#pick') }
       }).catch(function () {});

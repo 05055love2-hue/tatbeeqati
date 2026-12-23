@@ -1646,7 +1646,7 @@ function obdList(){const c=$('obdDevs');c.innerHTML='';if(!HX){c.innerHTML='<spa
   if(!L.length){c.innerHTML='<span class="hint2">ما لقيت شي للحين — اضغط «دوّر على القطعة» والسيارة شغالة</span>';return}
   L.forEach(d=>{const b=document.createElement('button');b.className='opt'+(d.a===OBD.addr?' on':'');b.textContent=(OBDRX.test(d.n)?'🔧 ':'')+(d.n||d.a)+(d.ble?' 📶':'');
     b.onclick=()=>{OBD.addr=d.a;store.set('obdA',d.a);store.set('obdOff','0');obdList();toast('اخترت '+d.n+' — أتصل…');obdGo()};c.appendChild(b)})}
-function obdScan(){if(!HX){toast('تشتغل داخل التطبيق');return}if(X.obdScan&&X.obdScan()){obdSt('🔍 أدوّر على القطعة… (٨ ثواني)');$('obdRef').disabled=true}else obdSt('اسمح للتطبيق باستخدام البلوتوث، وبعدها اضغط «دوّر» مرة ثانية')}
+function obdScan(){try{if(window.BTD&&BTD.ask&&!JSON.parse(BTD.state()).perm){BTD.ask()}}catch(e){}if(!HX){toast('تشتغل داخل التطبيق');return}if(X.obdScan&&X.obdScan()){obdSt('🔍 أدوّر على القطعة… (٨ ثواني)');$('obdRef').disabled=true}else obdSt('اسمح للتطبيق باستخدام البلوتوث، وبعدها اضغط «دوّر» مرة ثانية')}
 window.obdScanAgain=()=>obdScan();
 window.onObdScan=(list,err)=>{$('obdRef').disabled=false;if(!list){obdSt('⚠️ '+(err||'ما قدرت أدوّر'));return}
   OSCAN=list;obdList();const k=list.filter(d=>OBDRX.test(d.n));

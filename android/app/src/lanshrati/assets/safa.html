@@ -4,9 +4,10 @@
 <script>/* مهلة للطقس: ما ينتظر النت للأبد — برمجة أبو نواف */(function(){var f=window.fetch;if(!f)return;window.fetch=function(u,o){try{if(typeof u==='string'&&/open-meteo|bigdatacloud/.test(u)&&!(o&&o.signal)){var c=new AbortController(),t=setTimeout(function(){c.abort()},8000);return f.call(this,u,Object.assign({},o,{signal:c.signal})).finally(function(){clearTimeout(t)})}}catch(e){}return f.apply(this,arguments)}})()</script>
 <script>/* الوضع الخفيف لشاشات السيارات الضعيفة (من الإعدادات: تلقائي / شغّال / مطفي) */(function(){try{var v=localStorage.getItem('lite'),a=localStorage.getItem('L_liteAuto');if(v==='1'||(v===null&&a==='1'))document.documentElement.classList.add('lite')}catch(e){}})()</script>
 <script>/* الوضع الليلي يتحط قبل ما تنرسم الصفحة عشان ما تومض أبيض */(function(){try{var m=JSON.parse(localStorage.getItem('SF_mode')||'0'),h=new Date().getHours();if(m===2||(m===0&&(h<6||h>=18)))document.documentElement.classList.add('dk')}catch(e){}})()</script>
-<style>html.lite *,html.lite *:before,html.lite *:after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}</style>
+<style>html.lite *,html.lite *:before,html.lite *:after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}.lm-t{filter:none!important}[data-lmap]{background:#dfe6ee!important}.lm-w,.lm-w~div:last-child{color:#4b5a72!important}
+</style>
 <meta charset="utf-8">
-<script src="gps.js"></script>
+<script src="gps.js"></script><script src="lmap.js"></script>
 <script src="i18n.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>لانشر الصفاء</title>
@@ -61,8 +62,6 @@ svg.ic{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-
 #cNav h3{margin:0;font-size:19px}
 .map{position:relative;flex:1;min-height:80px;margin:10px 0;border-radius:20px;overflow:hidden;background:var(--soft);display:block;width:100%}
 .map svg.art{position:absolute;inset:0;width:100%;height:100%}
-.map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0;transition:opacity .6s;pointer-events:none}
-html.dk .map iframe{filter:invert(.9) hue-rotate(180deg) brightness(.95)}
 .dest{display:flex;gap:8px;direction:rtl}
 .dest button{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:6px;height:40px;border-radius:14px;background:var(--soft);font-size:13px;white-space:nowrap}
 .dest svg{width:16px;height:16px;color:var(--a1)}
@@ -75,8 +74,6 @@ html.dk .map iframe{filter:invert(.9) hue-rotate(180deg) brightness(.95)}
 .art .note{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
 .art .note svg{width:62px;height:62px;filter:drop-shadow(0 4px 10px rgba(0,0,0,.2))}
 .art.has .note{display:none}
-.art iframe{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0;transition:opacity .6s}
-html.dk .art iframe{filter:invert(.9) hue-rotate(180deg) brightness(.95)}
 .art .ico{position:absolute;inset:0;display:none;align-items:center;justify-content:center}
 .mt1{direction:rtl;text-align:center;font-size:16px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mt2{direction:rtl;text-align:center;font-size:12px;color:var(--t2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
@@ -187,15 +184,7 @@ html.dk .sheet{background:rgba(0,0,0,.5)}
   <div class="cd card" id="cNav">
     <div class="hd"><div style="flex:1;min-width:0"><div class="ct" style="margin-bottom:3px"><svg class="ic" viewBox="0 0 24 24"><path d="M3 11l18-8-8 18-2-8z"/></svg>الملاحة</div><h3>وين رايح اليوم؟</h3></div></div>
     <button class="map" id="map" aria-label="افتح الخريطة">
-      <svg class="art" viewBox="0 0 220 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <rect width="220" height="150" style="fill:var(--soft)"/>
-        <g style="stroke:var(--card)" stroke-width="9" fill="none" stroke-linecap="round"><path d="M-10 40 C60 50 90 20 230 30"/><path d="M-10 110 C50 100 120 130 230 105"/><path d="M60 -10 C70 60 50 100 70 160"/><path d="M160 -10 C150 50 175 90 160 160"/></g>
-        <path d="M40 120 C70 95 95 92 115 75 C135 58 150 55 175 38" fill="none" style="stroke:var(--a1)" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 9"/>
-        <g transform="translate(175 38)"><path d="M0 0c-7-8-11-13-11-18a11 11 0 0 1 22 0c0 5-4 10-11 18z" fill="#ef4444" transform="translate(0 -2)"/><circle cy="-20" r="4" fill="#fff"/></g>
-        <circle cx="40" cy="120" r="7" style="fill:var(--a1)" stroke="#fff" stroke-width="3"/>
-        <g transform="translate(118 112)"><rect x="-13" y="-8" width="26" height="16" rx="5" fill="#fbbf24"/><circle cx="-7" cy="9" r="3" fill="#334155"/><circle cx="7" cy="9" r="3" fill="#334155"/></g>
-      </svg>
-      <iframe id="mapF" title="الخريطة" loading="lazy" tabindex="-1"></iframe>
+      <div id="mapF" data-lmap style="position:absolute;top:0;left:0;width:100%;height:100%"></div>
     </button>
     <div class="dest">
       <button data-dest="home"><svg class="ic" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v8a2 2 0 0 1-2 2h-4v-6H9v6H5a2 2 0 0 1-2-2z"/></svg>البيت</button>
@@ -208,7 +197,7 @@ html.dk .sheet{background:rgba(0,0,0,.5)}
   <!-- المشغّل: يوتيوب | بلوتوث | خرائط -->
   <div class="cd card" id="cMedia">
     <div class="tabs" id="tabs"><button data-t="0">يوتيوب</button><button data-t="1">بلوتوث</button><button data-t="2">خرائط</button></div>
-    <button class="art" id="art" aria-label="افتح"><span class="note"><svg viewBox="0 0 24 24" fill="#fff"><path d="M9 17.5V6.2l10-2.2v11.2"/><circle cx="6.5" cy="17.5" r="3" /><circle cx="16.5" cy="15.2" r="3"/><path d="M9 6.2l10-2.2v3L9 9.2z"/></svg></span><iframe id="mapF2" title="الخريطة" loading="lazy"></iframe><span class="ico" id="artIco"></span></button>
+    <button class="art" id="art" aria-label="افتح"><span class="note"><svg viewBox="0 0 24 24" fill="#fff"><path d="M9 17.5V6.2l10-2.2v11.2"/><circle cx="6.5" cy="17.5" r="3" /><circle cx="16.5" cy="15.2" r="3"/><path d="M9 6.2l10-2.2v3L9 9.2z"/></svg></span><div id="mapF2" data-lmap style="position:absolute;top:0;left:0;width:100%;height:100%"></div><span class="ico" id="artIco"></span></button>
     <div class="mt1" id="mT">يوتيوب</div>
     <div class="mt2" id="mS">اضغط الصورة وشغّل أي مقطع</div>
     <div class="prog"><i id="mPr"></i></div>
@@ -384,9 +373,8 @@ try{navigator.geolocation.watchPosition(p=>{const c=p.coords;
 },()=>{},{enableHighAccuracy:true,maximumAge:1000,timeout:20000})}catch(e){}
 
 /* ─── الملاحة ─── */
-function mapNet(f,u){fetch('https://www.google.com/generate_204',{mode:'no-cors',cache:'no-store'}).then(()=>{f.onload=()=>{f.style.opacity=1};f.src=u}).catch(()=>{mapAt=0;delete f.dataset.at;f.style.opacity=0})}
-addEventListener('offline',()=>document.querySelectorAll('iframe[src*="maps.google"]').forEach(f=>f.style.opacity=0));
-let mapAt=0;function mapLoad(f){f=f||$('mapF');if(!navigator.onLine)return;if(f.dataset.at&&Date.now()-f.dataset.at<5*60e3)return;f.dataset.at=Date.now();mapNet(f,'https://maps.google.com/maps?q='+LAT+','+LNG+'&z=15&output=embed')}
+/* الخريطة حية وتتبع السيارة (lmap.js) */
+function mapLoad(){window.LMap&&LMap.draw()}
 function navTo(q){const u='google.navigation:q='+encodeURIComponent(q);if(APP){try{if(Android.openIntent(u))return}catch(e){}try{if(Android.openIntent('geo:0,0?q='+encodeURIComponent(q)))return}catch(e){}}act('nav')}
 const DEST={home:['البيت','home'],work:['الدوام','work'],gas:['بنزين','gas station']};
 document.querySelectorAll('[data-dest]').forEach(b=>b.addEventListener('click',()=>{const d=DEST[b.dataset.dest];

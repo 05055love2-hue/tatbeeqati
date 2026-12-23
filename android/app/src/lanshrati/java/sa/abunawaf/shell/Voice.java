@@ -26,7 +26,17 @@ public class Voice {
     private static final String TAG = "lnVoice";
 
     public static void attach(Activity a, WebView w) {
-        w.addJavascriptInterface(new Js(a, w), "VOICE");
+        w.addJavascriptInterface(cur = new Js(a, w), "VOICE");
+    }
+
+    private static Js cur;
+
+    /** الواجهة انقفلت: نقفل الصوت الناطق (كان يبقى شغّال بالذاكرة) */
+    static void close(Activity a) {
+        Js j = cur;
+        if (j == null || j.a != a) return;
+        cur = null; j.ttsOk = false;
+        try { if (j.tts != null) j.tts.shutdown(); } catch (Throwable ignored) {}
     }
 
     static void send(final WebView w, final String fn, final String arg) {

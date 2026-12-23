@@ -1186,7 +1186,7 @@ function oDevs(){const c=$('oDev');c.innerHTML='';if(!HX)return;let P=[];try{P=J
   L.filter(d=>OBDRX.test(d.n)||OSCAN.length).sort((x,y)=>(OBDRX.test(y.n)?1:0)-(OBDRX.test(x.n)?1:0)).slice(0,5).forEach(d=>{const b=document.createElement('button');b.className='pill'+(d.a===OBD.addr?' on':'');b.textContent=(OBDRX.test(d.n)?'🔧 ':'')+d.n;
     b.onclick=e=>{e.stopPropagation();OBD.addr=d.a;store.set('obdA',d.a);store.set('obdOff','0');oGo()};c.appendChild(b)})}
 function oGo(){if(!HX){toast('يشتغل داخل التطبيق');return}if(!OBD.addr){oScan();return}$('oSt').textContent='🔄 أتصل بالقطعة…';X.obdConnect(OBD.addr)}
-function oScan(){if(!HX){toast('يشتغل داخل التطبيق');return}if(X.obdScan&&X.obdScan())$('oSt').textContent='🔍 أدوّر… (٨ ثواني) — خل السيارة شغالة';else $('oSt').textContent='اسمح بالبلوتوث واضغط «دوّر» مرة ثانية'}
+function oScan(){try{if(window.BTD&&BTD.ask&&!JSON.parse(BTD.state()).perm){BTD.ask()}}catch(e){}if(!HX){toast('يشتغل داخل التطبيق');return}if(X.obdScan&&X.obdScan())$('oSt').textContent='🔍 أدوّر… (٨ ثواني) — خل السيارة شغالة';else $('oSt').textContent='اسمح بالبلوتوث واضغط «دوّر» مرة ثانية'}
 window.obdScanAgain=oScan;
 window.onObdScan=(list,err)=>{if(!list){$('oSt').textContent='⚠️ '+(err||'ما قدرت أدوّر');return}OSCAN=list;oDevs();const k=list.find(d=>OBDRX.test(d.n));$('oSt').textContent=k?'✅ لقيت '+k.n+' — اضغط عليه':'ما لقيت القطعة، تأكد إن السيارة شغالة'};
 window.onObdConn=async(ok,msg)=>{if(!ok){OBD.on=false;$('oSt').textContent='❌ '+msg;return}$('oSt').textContent='🔄 متصل بـ '+msg+'…';
