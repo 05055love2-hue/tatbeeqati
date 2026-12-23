@@ -1,0 +1,131 @@
+# بناء تجريبي للانشراتي من فروع التطوير فقط (lanshrati-*)
+# ما ينشر إصدار وما يوصل للناس: يحط ملفات APK و AAB للتجربة بس
+# مفتاح التوقيع يسترجعه بس، وإذا ما لقاه يوقف (ما يسوي مفتاح جديد)
+name: لانشراتي تجريبي - الأيقونات
+
+on:
+  push:
+    branches: ['icons-lanshrati']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.11.1'
+
+      - name: استرجاع مفتاح التوقيع (بدون إنشاء مفتاح جديد)
+        id: key
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/.abunawaf-key
+          key: abunawaf-signing-key-v1
+
+      - name: تجهيز المفتاح
+        run: |
+          if [ ! -f ~/.abunawaf-key/release.jks ]; then
+            echo "::error::ما لقينا مفتاح التوقيع، وقفنا عشان ما نسوي مفتاح جديد"
+            exit 1
+          fi
+          P="$(cat ~/.abunawaf-key/pass)"
+          echo "::add-mask::$P"
+          echo "KEYSTORE_FILE=$HOME/.abunawaf-key/release.jks" >> $GITHUB_ENV
+          echo "KEYSTORE_PASS=$P" >> $GITHUB_ENV
+
+      - name: بناء لانشراتي
+        working-directory: android
+        run: |
+          echo "sdk.dir=$ANDROID_HOME" > local.properties
+          # رقم النسخة = نفس آخر إصدار منشور (يقراه بنفسه)، عشان نسخة التجربة تركب فوقه وما توقف التحديث الرسمي الجاي
+          N=$(curl -fsSL -H "Authorization: Bearer ${{ github.token }}" "https://api.github.com/repos/${{ github.repository }}/releases/latest" | python3 -c "import sys,json;print(json.load(sys.stdin)['tag_name'].split('.')[-1])")
+          echo "آخر إصدار منشور: $N"; [ -n "$N" ] || exit 1
+          sed -i "s/^def runNo = .*/def runNo = $N/" app/build.gradle
+          grep -n '^def runNo' app/build.gradle
+          # اسم الإصدار يبين إنها تجربة (التغيير هنا بس، ملف البناء نفسه ما يتغير)
+          sed -i 's/versionName "1.0.${runNo}"/versionName "1.0.${runNo}-test"/' app/build.gradle
+          grep -n 'versionName' app/build.gradle
+          set -o pipefail
+          gradle assembleLanshratiRelease assembleLanshratiDebug --no-daemon --stacktrace 2>&1 | tee ../build.log
+          mkdir -p ../out && cp app/build/outputs/apk/lanshrati/release/*.apk ../out/lanshrati-test.apk
+          mkdir -p ../dbg && cp app/build/outputs/apk/lanshrati/debug/*.apk ../dbg/app.apk
+          # حزمة أيقونات وهمية للفحص بس
+          B=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1); J=$(ls -d $ANDROID_HOME/platforms/android-3* | sort -V | tail -1)/android.jar
+          cd ../tools/testpack && $B/aapt2 compile --dir res -o /tmp/r.zip && $B/aapt2 link -I $J --manifest AndroidManifest.xml -o /tmp/u.apk /tmp/r.zip
+          keytool -genkeypair -keystore /tmp/k.jks -storepass android -keypass android -alias a -keyalg RSA -validity 100 -dname CN=t
+          $B/zipalign -f 4 /tmp/u.apk ../../dbg/testpack.apk && $B/apksigner sign --ks /tmp/k.jks --ks-pass pass:android ../../dbg/testpack.apk
+
+      - name: تجهيز الملفات
+        if: always()
+        run: |
+          mkdir -p out
+          tail -c 200000 build.log > out/build.log 2>/dev/null || true
+          ls -la out
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dbg
+          path: dbg/
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lanshrati-test
+          path: out/
+
+      # نحط الملفات في فرع منفصل اسمه test-apk-lanshrati-icons عشان نقدر ننزلها (ما يشغل أي بناء ولا ينشر للناس)
+      - name: حفظ ملفات التجربة في فرع منفصل
+        if: success()
+        run: |
+          cd out
+          git init -q -b test-apk-lanshrati-icons
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "ملفات تجربة لانشراتي من ${GITHUB_SHA::7}"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" test-apk-lanshrati-icons
+
+  # تشغيل فعلي على أندرويد: 9 (مثل شاشات السيارة) و 14
+  device:
+    needs: build
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [28, 33]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with: { name: dbg, path: dbg }
+      - name: تسريع المحاكي
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          pip install websocket-client
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api }}
+          target: google_apis
+          arch: x86_64
+          ram-size: 4096M
+          cores: 3
+          disable-animations: true
+          emulator-options: -no-window -skin 1024x600 -dpi-device 160 -gpu swiftshader_indirect -noaudio -no-boot-anim
+          script: python3 tools/device_test.py dbg/app.apk dev-${{ matrix.api }} ${{ matrix.api == 33 && 'short' || 'full' }}
+      - name: حفظ نتائج الجهاز
+        if: always()
+        run: |
+          cd dev-${{ matrix.api }} && git init -q -b test-results/icons-${{ matrix.api }}
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -q -m "نتائج ${GITHUB_SHA::7}" && git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" test-results/icons-${{ matrix.api }}

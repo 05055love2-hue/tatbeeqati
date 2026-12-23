@@ -62,6 +62,36 @@ M = "(document.querySelector('.lnv .leaflet-map-pane')||{style:{}}).style.transf
 sh('input keyevent 4'); time.sleep(1.5); ok('زر الرجوع يقفل الخريطة وما يقفل التطبيق', not pg.js('LNAV.isOpen()') and sh('pidof ' + P).strip())
 ok('حالة البلوتوث تنقرا', (pg.js('BTD.state()') or '').startswith('{'), pg.js('BTD.state()')); ok('قائمة التطبيقات', len(json.loads(pg.js('Android.listApps()') or '[]')) > 3)
 pg.js('openSet()'); time.sleep(1.5); shot('settings'); sh('input keyevent 4'); time.sleep(1); ok('الرجوع يقفل الإعدادات', not pg.js("!!document.querySelector('.ov.show')"))
+# ---------- أشكال الأيقونات: حزمة وهمية وصورة لتطبيق ----------
+if os.path.exists('dbg/testpack.apk'):
+    IM = """(p,x,y)=>new Promise(r=>{const a=JSON.parse(Android.listApps()).find(a=>a.pkg.split('/')[0]===p);if(!a)return r('مو موجود');const i=new Image();i.onload=()=>{const c=document.createElement('canvas');c.width=c.height=96;const g=c.getContext('2d');g.drawImage(i,0,0,96,96);r([...g.getImageData(48,48,1,1).data].join())};i.src=a.img})"""
+    def ajs(e): r = pg.cmd('Runtime.evaluate', expression=e, returnByValue=True, awaitPromise=True); return r.get('result', {}).get('value')
+    col = lambda p: ajs('(%s)(%s)' % (IM, json.dumps(p)))
+    near = lambda v, c: bool(v) and re.match(r'^[\d,]+$', v) and all(abs(int(a) - b) < 12 for a, b in zip(v.split(','), c))
+    PINK, LIME, CYAN = (255, 0, 229), (180, 255, 0), (0, 255, 225); ST = 'com.android.settings'
+    def home(k='darbi', u='index.html'): pg.js("localStorage.setItem('L_theme',%s);location.replace('https://appassets.androidplatform.net/assets/%s')" % (json.dumps(json.dumps(k)), u)); time.sleep(8)
+    def idle():
+        for _ in range(60):
+            time.sleep(1)
+            if pg.js("getComputedStyle(document.querySelector('#lnIco .w')).display") == 'none': return
+    home(); pg.errs.clear(); own = col(ST); ok('بدون اختيار: ما تغيّر شي', pg.js('ICO.sig()') == '' and pg.js("!document.getElementById('lnIco')"), own)
+    pg.js("localStorage.setItem('L_tst',JSON.stringify({d:[{n:'x',pkg:'com.android.settings',img:JSON.parse(Android.listApps()).find(a=>a.pkg.split('/')[0]==='com.android.settings').img}]}))"); old = pg.js("localStorage.getItem('L_tst')")
+    pg.js('openSet()'); time.sleep(1); pg.js("document.getElementById('icoBtn').click()"); time.sleep(3); shot('ico-1-none'); ok('صفحة الأيقونات تفتح من الضبط', pg.js('LNICO.up()'))
+    say(adb('install', '-r', 'dbg/testpack.apk').strip()); time.sleep(3); pg.js('LNICO.open()'); time.sleep(3); shot('ico-2-pack')
+    pg.js("[...document.querySelectorAll('#lnIco .pk button')].find(b=>b.textContent.includes('حزمة تجربة')).click()"); t1 = time.time(); idle(); say('وقت التبديل', round(time.time() - t1, 1), 'ثانية'); shot('ico-3-on')
+    ok('الحزمة تطبّقت', near(col(ST), PINK), col(ST)); d = [p for p in ('com.google.android.dialer', 'com.android.dialer') if pg.js("Android.listApps().includes('%s')" % p)]; ok('تطبيق بنفس الوظيفة ياخذ أيقونته', not d or near(col(d[0]), LIME), d)
+    ok('الأيقونة المحفوظة في الشريط تتبدّل', pg.js("localStorage.getItem('L_tst')") != old)
+    pg.js("[...document.querySelectorAll('#lnIco .g button')].find(b=>JSON.parse(Android.listApps()).find(a=>a.pkg.split('/')[0]!=='com.android.settings'&&a.n===b.textContent)).click()"); time.sleep(1); shot('ico-4-app'); nm = pg.js("document.querySelector('#lnIco .as strong').textContent"); ap = pg.js("JSON.parse(Android.listApps()).find(a=>a.n===%s).pkg" % json.dumps(nm))
+    xy = json.loads(pg.js("JSON.stringify((r=>[(r.left+r.width/2)*devicePixelRatio,(r.top+r.height/2)*devicePixelRatio])(document.querySelector('#lnIco .go').getBoundingClientRect()))")); sh('input tap %d %d' % (xy[0], xy[1])); time.sleep(5); ok('اختيار الصورة يفتح', P not in sh('dumpsys activity activities | grep -E "mResumedActivity|topResumedActivity"')); shot('ico-5-files'); sh('input keyevent 4'); time.sleep(3)
+    pg.js("(async()=>{const c=document.createElement('canvas');c.width=400;c.height=300;const g=c.getContext('2d');g.fillStyle='#00ffe1';g.fillRect(0,0,400,300);const b=await new Promise(r=>c.toBlob(r));const d=new DataTransfer();d.items.add(new File([b],'a.png',{type:'image/png'}));const i=document.querySelector('#lnIco input');i.files=d.files;i.dispatchEvent(new Event('change'))})()"); time.sleep(1); idle(); time.sleep(1)
+    ok('صورة لتطبيق واحد', near(col(ap.split('/')[0]), CYAN), (ap, col(ap.split('/')[0]))); ok('والباقي على الحزمة', near(col(ST), PINK)); shot('ico-6-custom')
+    sh('input keyevent 4'); time.sleep(9); ok('زر الرجوع يقفل الصفحة', not pg.js('LNICO.up()'))
+    pg.js('localStorage.removeItem("L_tst")')
+    for k, u in [x for x in T if x[0] in ('fakhama', 'zujaj', 'manzar', 'sayarati', 'mushaghli', 'hadi')]:
+        home(k, u or 'index.html'); pg.js("window.lnDrawer&&lnDrawer()"); time.sleep(3); shot('ico-t-' + k); ok('الأيقونات في واجهة ' + k, pg.js("document.querySelectorAll('#lnApps img').length") > 3)
+    sh('am force-stop ' + P); time.sleep(2); sh('am start -n ' + ACT); time.sleep(12); pg = Page(); ok('تثبت بعد إعادة التشغيل', near(col(ST), PINK) and near(col(ap.split('/')[0]), CYAN))
+    home(); pg.js('LNICO.open()'); time.sleep(3); pg.js("ICO.clearIcon(%s)" % json.dumps(ap)); time.sleep(12); ok('ترجع الأصلية لتطبيق', not near(col(ap.split('/')[0]), CYAN))
+    adb('uninstall', 'com.abunawaf.testpack'); time.sleep(12); ok('حذف الحزمة يرجّع كل الأيقونات', col(ST) == own and pg.js('ICO.sig()') == '', (own, col(ST))); ok('بدون أخطاء في الصفحة', not pg.errs, pg.errs[:3]); home()
 # إعادة بناء الواجهة: ما تتكرر المستقبِلات ولا تبقى صفحات قديمة
 def cnt(): x = sh('dumpsys activity broadcasts'); return len(re.findall(r'ReceiverList\{[^}]*' + re.escape(P), x))
 def wv(): m = re.search(r'WebViews:\s+(\d+)', sh('dumpsys meminfo ' + P)); return int(m.group(1)) if m else -1

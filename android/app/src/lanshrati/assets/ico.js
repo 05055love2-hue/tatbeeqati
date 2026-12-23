@@ -1,0 +1,120 @@
+/* لانشراتي: أشكال أيقونات التطبيقات — حزمة من المتجر، أو صورة لكل تطبيق، وتطلع في كل الواجهات • برمجة أبو نواف */
+(function () {
+  if (window.LNICO) return;
+  var EN = window.LANG === 'en', t = function (a, e) { return EN ? e : a; };
+  var ok = typeof ICO !== 'undefined';
+  function msg(m) { try { if (typeof toast === 'function') return toast(m); Android.toast(m); } catch (e) {} }
+
+  /* بعض الواجهات تحفظ صورة الأيقونة مع التطبيق اللي تختاره للشريط: نبدّلها بالجديدة */
+  function refresh() {
+    var L = {}, base = {}, hit = false;
+    try { JSON.parse(Android.listApps()).forEach(function (a) { if (!a.img) return; L[a.pkg] = a.img; var b = a.pkg.split('/')[0]; if (!base[b]) base[b] = a.img; }); } catch (e) { return false; }
+    function walk(o) {
+      var ch = false, k;
+      if (!o || typeof o !== 'object') return false;
+      if (typeof o.pkg === 'string' && typeof o.img === 'string' && o.img.indexOf('data:image') === 0) {
+        var n = L[o.pkg] || base[o.pkg.split('/')[0]]; if (n && n !== o.img) { o.img = n; ch = true; }
+      }
+      for (k in o) if (o[k] && typeof o[k] === 'object' && walk(o[k])) ch = true;
+      return ch;
+    }
+    var keys = [], i; for (i = 0; i < localStorage.length; i++) keys.push(localStorage.key(i));
+    keys.forEach(function (k) {
+      try { var v = localStorage.getItem(k); if (!v || v.indexOf('data:image') < 0 || v.indexOf('"pkg"') < 0) return; var o = JSON.parse(v); if (walk(o)) { localStorage.setItem(k, JSON.stringify(o)); hit = true; } } catch (e) {}
+    });
+    return hit;
+  }
+  function sync() { /* يرجع true إذا تغيّر شي محفوظ */
+    var s = ''; try { s = ICO.sig(); } catch (e) { return false; }
+    var o = ''; try { o = localStorage.getItem('L_icoSig') || ''; } catch (e) {}
+    if (s === o) return false;
+    var h = refresh(); try { localStorage.setItem('L_icoSig', s); } catch (e) {}
+    return h;
+  }
+
+  var box, apps = [], dirty = false, busy = false, target = null;
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function $(s) { return box.querySelector(s); }
+  function build() {
+    var st = document.createElement('style');
+    st.textContent = '#lnIco{position:fixed;top:0;right:0;bottom:0;left:0;z-index:2147483006;background:#0a1020;color:#fff;font-family:sans-serif;display:none;flex-direction:column;padding:14px 18px;direction:' + t('rtl', 'ltr') + '}' +
+      '#lnIco *{box-sizing:border-box}#lnIco button{font:700 16px sans-serif;color:#fff;border:0}#lnIco .h{display:flex;align-items:center;margin-bottom:10px}#lnIco .h b{font-size:22px;flex:1}' +
+      '#lnIco .x{width:48px;height:48px;border-radius:24px;background:#26324a;font-size:20px}#lnIco .bd{flex:1;overflow:auto;-webkit-overflow-scrolling:touch}' +
+      '#lnIco h3{font-size:16px;margin:14px 2px 8px;color:#9fc4ff}#lnIco p{font-size:15px;line-height:1.7;margin:4px 2px 10px;color:#c3d0e6}' +
+      '#lnIco .pk{display:flex;flex-wrap:wrap}#lnIco .pk button{display:flex;align-items:center;min-height:56px;padding:6px 16px;margin:0 0 8px 8px;border-radius:16px;background:#16233b;border:2px solid #23375a;max-width:300px}' +
+      '#lnIco .pk button.on{border-color:#2f8cff;background:#17345f}#lnIco .pk img{width:40px;height:40px;margin:0 0 0 10px}#lnIco .pk span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#lnIco .pk .st{background:#2f8cff;border-color:#2f8cff}' +
+      '#lnIco .g{display:grid;grid-template-columns:repeat(auto-fill,minmax(108px,1fr));grid-gap:10px}#lnIco .g button{background:transparent;display:flex;flex-direction:column;align-items:center;padding:8px 4px;border-radius:14px;font-size:14px;font-weight:400;min-width:0}' +
+      '#lnIco .g img{width:56px;height:56px;margin-bottom:6px}#lnIco .g span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}' +
+      '#lnIco .as,#lnIco .w{position:absolute;top:0;right:0;bottom:0;left:0;background:rgba(4,8,18,.82);display:none;align-items:center;justify-content:center}#lnIco .as>div{width:380px;max-width:92%;background:#121d33;border:1px solid #2a3e60;border-radius:22px;padding:18px;text-align:center}' +
+      '#lnIco .as img{width:84px;height:84px}#lnIco .as strong{display:block;font-size:19px;margin:8px 0 12px}#lnIco .as button{display:block;width:100%;height:52px;border-radius:15px;background:#22314f;margin-top:8px}#lnIco .as .go{background:#2f8cff}#lnIco .w{font-size:19px;font-weight:700}';
+    document.head.appendChild(st);
+    box = document.createElement('div'); box.id = 'lnIco'; box.setAttribute('translate', 'no');
+    box.innerHTML = '<div class="h"><b>' + t('أشكال الأيقونات', 'App icon styles') + '</b><button class="x">✕</button></div><div class="bd"><h3>' + t('حزمة أيقونات لكل التطبيقات', 'Icon pack for all apps') + '</h3><p class="no"></p><div class="pk"></div><h3>' +
+      t('أو اضغط أي تطبيق وحط له صورة من عندك', 'Or tap an app and give it your own picture') + '</h3><div class="g"></div></div><div class="as"><div><img alt=""><strong></strong><button class="go">' + t('اختر صورة من الشاشة', 'Choose a picture') + '</button><button class="rs">' +
+      t('رجّع أيقونته الأصلية', 'Restore its icon') + '</button><button class="cn">' + t('إلغاء', 'Cancel') + '</button></div></div><div class="w">' + t('لحظة، أبدّل الأيقونات…', 'One moment, changing icons…') + '</div><input type="file" accept="image/*" style="display:none">';
+    document.body.appendChild(box);
+    ['click', 'pointerdown', 'pointerup', 'touchstart', 'touchmove', 'touchend'].forEach(function (n) { box.addEventListener(n, function (e) { e.stopPropagation(); }, { passive: true }); });
+    $('.x').onclick = close; $('.cn').onclick = function () { $('.as').style.display = 'none'; };
+    $('.go').onclick = function () { $('input').value = ''; $('input').click(); };
+    $('.rs').onclick = function () { wait(1); ICO.clearIcon(target.pkg); };
+    $('input').onchange = function () { if (this.files && this.files[0]) picture(this.files[0]); };
+  }
+  function wait(on) { busy = !!on; $('.w').style.display = on ? 'flex' : 'none'; if (on) $('.as').style.display = 'none'; }
+  function picture(f) {
+    wait(1);
+    var im = new Image(), u = URL.createObjectURL(f);
+    var bad = function () { URL.revokeObjectURL(u); wait(0); msg(t('ما قدرت أقرأ هالصورة، جرّب صورة ثانية', 'Could not read this picture, try another')); };
+    im.onerror = bad;
+    im.onload = function () {
+      try {
+        var S = 288, c = document.createElement('canvas'), x = c.getContext('2d'), W = im.naturalWidth, H = im.naturalHeight; c.width = c.height = S;
+        var put = function (k) { x.clearRect(0, 0, S, S); x.drawImage(im, (S - W * k) / 2, (S - H * k) / 2, W * k, H * k); };
+        /* شعار شفاف: يطلع كامل. صورة عادية: نقصّها مربّع من النص */
+        put(S / Math.min(W, H));
+        var d = x.getImageData(0, 0, S, S).data, clear = 0; for (var i = 3; i < d.length; i += 64) if (d[i] < 40) clear++;
+        if (clear > 20) put(S / Math.max(W, H));
+        URL.revokeObjectURL(u); ICO.setIcon(target.pkg, c.toDataURL('image/png'));
+      } catch (e) { bad(); }
+    };
+    im.src = u;
+  }
+  function paint() {
+    var ps = [], cur = ICO.pack(), P = $('.pk'), G = $('.g');
+    try { ps = JSON.parse(ICO.packs()); } catch (e) {}
+    try { apps = JSON.parse(Android.listApps()).sort(function (a, b) { return a.n.localeCompare(b.n, 'ar'); }); } catch (e) { apps = []; }
+    $('.no').textContent = ps.length ? t('اختر الحزمة، وتتبدّل الأيقونات في كل الواجهات.', 'Pick a pack and the icons change in every theme.') : t('ما فيه حزم في شاشتك للحين. ثبّت وحدة من المتجر وارجع هنا، تطلع لك على طول.', 'No icon packs on this screen yet. Install one from the store and come back, it shows up here.');
+    P.innerHTML = '';
+    function chip(h, cls, fn) { var b = document.createElement('button'); b.innerHTML = h; b.className = cls; b.onclick = fn; P.appendChild(b); }
+    if (ps.length) chip('<span>' + t('الأصلية', 'Original') + '</span>', cur ? '' : 'on', function () { if (cur) { wait(1); ICO.setPack(''); } });
+    ps.forEach(function (p) { chip('<img alt="" src="' + p.img + '"><span>' + esc(p.n) + '</span>', p.pkg === cur ? 'on' : '', function () { if (p.pkg !== cur) { wait(1); ICO.setPack(p.pkg); } }); });
+    chip('<span>' + t('دوّر حزم في المتجر', 'Find packs in the store') + '</span>', 'st', function () {
+      var q = 'ios%20icon%20pack';
+      Android.openIntent('market://search?q=' + q + '&c=apps') || Android.openIntent('https://play.google.com/store/search?q=' + q + '&c=apps') || msg(t('ما لقيت متجر في شاشتك', 'No store on this screen'));
+    });
+    G.innerHTML = '';
+    apps.forEach(function (a) {
+      var b = document.createElement('button'); b.innerHTML = (a.img ? '<img alt="" src="' + a.img + '">' : '') + '<span></span>'; b.lastChild.textContent = a.n;
+      b.onclick = function () { target = a; $('.as img').src = a.img || ''; $('.as strong').textContent = a.n; $('.rs').style.display = ICO.has(a.pkg) ? 'block' : 'none'; $('.as').style.display = 'flex'; };
+      G.appendChild(b);
+    });
+  }
+  window.onIcons = function (good) {
+    if (!box) return;
+    if (good) { dirty = true; sync(); }
+    wait(0); if (box.style.display !== 'none') paint();
+    msg(good ? t('تم ✅ تبدّلت الأيقونات', 'Done ✅ icons changed') : t('ما قدرت أقرأ هالصورة، جرّب صورة ثانية', 'Could not read this picture, try another'));
+  };
+  function open() {
+    if (!ok) { msg(t('يشتغل في شاشة السيارة', 'Works on the car screen')); return; }
+    if (!box) build();
+    box.style.display = 'flex'; $('.g').innerHTML = '<p>' + t('لحظة…', 'One moment…') + '</p>'; setTimeout(paint, 60);
+  }
+  function up() { return !!box && box.style.display !== 'none'; }
+  /* نقفل: ولو تبدّل شي نعيد فتح الواجهة عشان تاخذ الأيقونات الجديدة */
+  function close() { if (busy) return; box.style.display = 'none'; if (dirty) { dirty = false; location.reload(); } }
+  function back() { if (!up()) return false; if ($('.as').style.display === 'flex') $('.as').style.display = 'none'; else close(); return true; }
+  /* رجع من المتجر بعد ما ثبّت حزمة: نجدد القائمة */
+  document.addEventListener('visibilitychange', function () { if (!document.hidden && up() && !busy && $('.as').style.display !== 'flex') setTimeout(function () { if (up() && !busy) paint(); }, 1500); });
+  window.LNICO = { open: open, back: back, up: up };
+  if (ok) setTimeout(function () { if (!up() && sync()) location.reload(); }, 1200);
+})();

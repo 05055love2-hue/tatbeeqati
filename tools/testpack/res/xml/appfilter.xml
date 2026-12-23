@@ -1,0 +1,8 @@
+<resources>
+    <iconback img1="pink" />
+    <item component="ComponentInfo{com.android.settings/com.android.settings.Settings}" drawable="pink" />
+    <item component="ComponentInfo{com.android.settings/com.android.settings.homepage.SettingsHomepageActivity}" drawable="pink" />
+    <item component="ComponentInfo{com.example.missing/com.example.missing.Main}" drawable="not_there" />
+    <item component=":BROWSER" drawable="pink" />
+    <item component="ComponentInfo{com.samsung.android.dialer/com.samsung.android.dialer.DialtactsActivity}" drawable="lime" />
+</resources>
