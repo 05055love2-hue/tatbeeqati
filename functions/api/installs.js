@@ -5,6 +5,7 @@ import { isRevoked, checkSub } from '../../lib/codes.js';
 import { cleanCode, cleanDev } from '../../lib/lic.js';
 import { notePing } from '../../lib/onescreen.js';
 import { sweepRmz } from '../../lib/rmz-sweep.js';
+import { ensureIndexes } from '../../lib/indexes.js';
 export const onRequestOptions = opts;
 const safe = f => async c => { try { return await f(c) } catch (e) { return out({ ok: false, error: 'db', msg: String(e && e.message || e).slice(0, 200) }, 500) } };
 const OWNER = ['VETW5XPWJZ', '624VRCV7DR']; // شاشة أبو نواف ما تنحسب
@@ -19,7 +20,7 @@ export async function onRequestPost({ request, env, waitUntil }) {
   const b = await body(request);
   const dev = String(b.dev || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 32);
   if (dev.length < 8 || OWNER.includes(dev)) return out({ ok: true });
-  await ready(env.DB);
+  await ready(env.DB); await ensureIndexes(env.DB);
   const d = day(), ver = clip(b.ver, 20), th = clip(b.th, 24).replace(/[^\w-]/g, '') || null;
   // لو كوده موقوف نقول للتطبيق يقفل الاشتراك
   // نتأكد من الكود نفسه (مو بس إنه موقوف): لازم يكون صحيح لهذي الشاشة وما خلص، ولو دفعته كانت معلّقة نسأل باي بال وش صار فيها

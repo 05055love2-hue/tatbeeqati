@@ -1,11 +1,13 @@
 import { out, opts, who, cc, clip, body } from '../../lib/db.js';
 import { adminGate } from '../../lib/guard.js';
+import { ensureIndexes } from '../../lib/indexes.js';
 export const onRequestOptions = opts;
 const pw = v => { v = String(v || ''); try { v = decodeURIComponent(v) } catch (e) {} return v.trim() };
 // ينشئ جدول الرسائل لو ما كان موجود (القاعدة الجديدة بعد نقل الموقع كانت بدونه)
 const ready = db => db.prepare('CREATE TABLE IF NOT EXISTS messages(id INTEGER PRIMARY KEY AUTOINCREMENT, kind TEXT, app TEXT, name TEXT, reach TEXT, body TEXT, cc TEXT, ip TEXT, t INTEGER)').run();
 // أعمدة الرد تنضاف للجدول مرة وحدة
-const replyCols = async db => { for (const c of ['reply TEXT', 'rt INTEGER', 'dev TEXT', "status TEXT DEFAULT 'new'", 'st_t INTEGER']) { try { await db.prepare('ALTER TABLE messages ADD COLUMN ' + c).run() } catch (e) {} } };
+let COLS = false; // أعمدة الرد انضافت؟ (عشان سؤال الشاشات كل 3 دقايق ما يعيد الإضافة كل مرة)
+const replyCols = async db => { if (COLS) return; for (const c of ['reply TEXT', 'rt INTEGER', 'dev TEXT', "status TEXT DEFAULT 'new'", 'st_t INTEGER']) { try { await db.prepare('ALTER TABLE messages ADD COLUMN ' + c).run() } catch (e) {} } COLS = true; };
 // رقم الشاشة (XXXX-XXXX-XX) من خانة التواصل أو من نص الرسالة
 const screenOf = t => { const m = String(t || '').toUpperCase().match(/(?<![A-Z0-9])([A-Z0-9]{4})-([A-Z0-9]{4})-([A-Z0-9]{2})(?![A-Z0-9])/); return m ? m[1] + m[2] + m[3] : '' };
 const safe = f => async c => { try { return await f(c) } catch (e) { return out({ ok: false, error: 'db', msg: String(e && e.message || e).slice(0, 200) }, 500) } };
@@ -60,7 +62,7 @@ export const onRequestGet = safe(async ({ request, env }) => {
   if (q !== null) {
     const dev = q.toUpperCase().replace(/[^A-Z0-9]/g, '');
     if (dev.length !== 10) return out({ ok: false, error: 'dev' });
-    await ready(env.DB); await replyCols(env.DB);
+    await ready(env.DB); await replyCols(env.DB); await ensureIndexes(env.DB);
     const r = await env.DB.prepare('SELECT id, substr(body,1,200) body, reply, rt FROM messages WHERE dev=? AND reply IS NOT NULL ORDER BY rt DESC LIMIT 10').bind(dev).all();
     return out({ ok: true, items: r.results });
   }

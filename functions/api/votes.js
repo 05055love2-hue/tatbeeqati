@@ -1,6 +1,8 @@
 import { out, opts, who, clip, body } from '../../lib/db.js';
+import { ensureIndexes } from '../../lib/indexes.js';
 export const onRequestOptions = opts;
 async function counts(db, w) {
+  await ensureIndexes(db); // فهرس: «وش صوّتت؟» يقرا أصوات هالزائر بس
   const r = await db.prepare('SELECT item, count(*) n FROM votes GROUP BY item').all();
   const c = {}; r.results.forEach(x => c[x.item] = x.n);
   const m = w ? (await db.prepare('SELECT item FROM votes WHERE who=?').bind(w).all()).results.map(x => x.item) : [];
