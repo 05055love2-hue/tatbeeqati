@@ -8,7 +8,7 @@ window.__vr=function(r){var v=window.visualViewport,ox=v?v.offsetLeft:0,oy=v?v.o
 </script>
 
 <meta charset="utf-8">
-<script src="../../gps.js"></script>
+<script src="../../old.js"></script><script src="../../gps.js"></script>
 <script src="../../i18n.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <script>
@@ -63,14 +63,14 @@ body.T-day .card{box-shadow:0 6px 24px rgba(15,23,42,.08)}
 .handle i{display:block;width:44px;height:5px;border-radius:5px;background:var(--soft);opacity:.6}
 .splitOnly{display:none!important}body.split .splitOnly{display:flex!important}
 .box{flex:1;min-height:0;border-radius:20px;overflow:hidden;position:relative;background:#000;box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 70%,transparent),0 0 40px color-mix(in srgb,var(--ac) 35%,transparent)}
-.ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;color:#fff;background:linear-gradient(135deg,#1a1a2e,#3a0d1f 60%,#160b2e)}
+.ph{position:absolute;top:0;right:0;bottom:0;left:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;color:#fff;background:linear-gradient(135deg,#1a1a2e,#3a0d1f 60%,#160b2e)}
 .ph .big{width:96px;height:96px;border-radius:50%;background:linear-gradient(135deg,var(--ac),var(--ac2));display:grid;place-items:center;box-shadow:0 10px 40px color-mix(in srgb,var(--ac) 45%,transparent)}
 .ph .big:after{content:'';border-left:30px solid #fff;border-top:19px solid transparent;border-bottom:19px solid transparent;margin-left:8px}
 .ph b{font-size:24px}
 .ph span{font-size:15px;opacity:.75}
 /* اليوتيوب المعدّل داخل المربع */
 .ym{z-index:2;cursor:pointer}
-.ym .ymArt{position:absolute;inset:0;background:center/cover no-repeat;display:none}
+.ym .ymArt{position:absolute;top:0;right:0;bottom:0;left:0;background:center/cover no-repeat;display:none}
 .ym.art .ymArt{display:block}.ym.art .big{display:none}
 .ym .ymTxt{display:flex;flex-direction:column;align-items:center;gap:6px;max-width:94%;min-width:0}
 .ym .ymTxt b,.ym .ymTxt span{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -126,7 +126,7 @@ body.full .side,body.full .dock{display:none}
 body.full .app{grid-template-columns:1fr;grid-template-rows:1fr;padding:8px}
 body.full .player{grid-column:1}
 /* ===== نوافذ ===== */
-.ov{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;z-index:9;padding:20px}
+.ov{position:fixed;top:0;right:0;bottom:0;left:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;z-index:9;padding:20px}
 .ov.show{display:flex}
 .panel{width:min(760px,100%);max-height:100%;overflow:auto;background:linear-gradient(135deg,var(--bg1),var(--bg2));border:1px solid var(--line);border-radius:26px;padding:20px}
 .panel h3{margin:0 0 12px;font-size:22px;display:flex;justify-content:space-between;align-items:center}
@@ -1036,7 +1036,7 @@ dnApply(true);
 
 <!--MT-START صيانتي — برمجة أبو نواف -->
 <style>
-#mtP{--mA:var(--ac,#38bdf8);position:fixed;inset:0;z-index:2147483000;background:linear-gradient(160deg,#0b0f17,#111827 55%,#0b0f17);color:#e8edf5;display:none;flex-direction:column;direction:rtl;font-family:inherit}
+#mtP{--mA:var(--ac,#38bdf8);position:fixed;top:0;right:0;bottom:0;left:0;z-index:2147483000;background:linear-gradient(160deg,#0b0f17,#111827 55%,#0b0f17);color:#e8edf5;display:none;flex-direction:column;direction:rtl;font-family:inherit}
 #mtP.show{display:flex;animation:mtIn .28s ease}
 #mtP *,#mtEd *,#mtAl *{box-sizing:border-box}
 #mtP svg,#mtEd svg,#mtAl svg{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
@@ -1053,7 +1053,7 @@ dnApply(true);
 #mtP .hl{display:flex;align-items:center;gap:14px}
 #mtP .rg{position:relative;width:96px;height:96px;flex:none}
 #mtP .rg svg{width:96px;height:96px;transform:rotate(-90deg)}
-#mtP .rg b{position:absolute;inset:0;display:grid;place-items:center;font-size:24px;font-weight:900;direction:ltr}
+#mtP .rg b{position:absolute;top:0;right:0;bottom:0;left:0;display:grid;place-items:center;font-size:24px;font-weight:900;direction:ltr}
 #mtP .hl h3{margin:0 0 4px;font-size:17px}
 #mtP .hl p{margin:0;color:#8b95a8;font-size:13px;line-height:1.5}
 #mtP .cn{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
@@ -1100,7 +1100,7 @@ dnApply(true);
 .mt-due{position:relative}
 .mt-due:after{content:'';position:absolute;top:4px;left:4px;width:9px;height:9px;border-radius:50%;background:#f59e0b;box-shadow:0 0 0 2px #000}
 /* نافذة التعديل */
-#mtEd{--mA:var(--ac,#38bdf8);position:fixed;inset:0;z-index:2147483001;background:rgba(0,0,0,.6);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;direction:rtl;font-family:inherit;color:#e8edf5}
+#mtEd{--mA:var(--ac,#38bdf8);position:fixed;top:0;right:0;bottom:0;left:0;z-index:2147483001;background:rgba(0,0,0,.6);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;direction:rtl;font-family:inherit;color:#e8edf5}
 #mtEd.show{display:flex}
 #mtEd .bx{width:min(560px,94vw);max-height:92vh;overflow:auto;background:#151b26;border:1px solid rgba(255,255,255,.1);border-radius:22px;padding:18px 20px;animation:mtPop .25s ease}
 #mtEd h3{margin:0 0 14px;font-size:18px;display:flex;align-items:center;gap:10px}
@@ -1121,7 +1121,7 @@ dnApply(true);
 #mtAl .bx:before{content:'';position:absolute;top:0;right:0;left:0;height:3px;background:linear-gradient(90deg,transparent,var(--c),transparent)}
 #mtAl .hd{display:flex;align-items:center;gap:14px;padding:16px 18px 10px}
 #mtAl .pi{position:relative;width:48px;height:48px;border-radius:15px;display:grid;place-items:center;font-size:24px;color:var(--c);background:color-mix(in srgb,var(--c) 16%,transparent);flex:none}
-#mtAl .pi:after{content:'';position:absolute;inset:-4px;border-radius:18px;border:2px solid var(--c);opacity:0;animation:mtPulse 1.8s ease-out infinite}
+#mtAl .pi:after{content:'';position:absolute;top:-4px;right:-4px;bottom:-4px;left:-4px;border-radius:18px;border:2px solid var(--c);opacity:0;animation:mtPulse 1.8s ease-out infinite}
 #mtAl .tx{flex:1;min-width:0}
 #mtAl .tx small{display:block;font-size:12px;color:#8b95a8;font-weight:700;letter-spacing:.3px}
 #mtAl .tx b{display:block;font-size:18px;margin-top:2px}
@@ -1313,8 +1313,8 @@ dnApply(true);
 <!--MT-END-->
 <!--NEW-START مميزات ١.٢٣ — برمجة أبو نواف -->
 <style>
-#wp{position:fixed;inset:0;z-index:-1;background-size:cover;background-position:center;display:none}
-#wp:after{content:'';position:absolute;inset:0;background:rgba(0,0,0,var(--wpd,.45))}
+#wp{position:fixed;top:0;right:0;bottom:0;left:0;z-index:-1;background-size:cover;background-position:center;display:none}
+#wp:after{content:'';position:absolute;top:0;right:0;bottom:0;left:0;background:rgba(0,0,0,var(--wpd,.45))}
 body.hasWp #wp{display:block}
 body.hasWp{background:#000}
 .cuh{font-size:14px;font-weight:800;color:var(--soft);margin:8px 0 6px}

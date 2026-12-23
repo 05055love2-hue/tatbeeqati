@@ -4,7 +4,7 @@
 <script>/* الوضع الخفيف لشاشات السيارات الضعيفة (من الإعدادات: تلقائي / شغّال / مطفي) */(function(){try{var v=localStorage.getItem('lite'),a=localStorage.getItem('L_liteAuto');if(v==='1'||(v===null&&a==='1'))document.documentElement.classList.add('lite')}catch(e){}})()</script>
 <style>html.lite *,html.lite *:before,html.lite *:after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}</style>
 <meta charset="UTF-8">
-<script src="gps.js"></script>
+<script src="old.js"></script><script src="gps.js"></script>
 <script src="i18n.js"></script>
 <script src="dn.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -23,7 +23,7 @@
   button{font-family:inherit}
 
   /* ================= الخلفيات ================= */
-  .bgl{position:fixed;inset:0;display:none;z-index:0;overflow:hidden;direction:ltr;pointer-events:none}
+  .bgl{position:fixed;top:0;right:0;bottom:0;left:0;display:none;z-index:0;overflow:hidden;direction:ltr;pointer-events:none}
   body[data-bg=flow] .bgl.flow, body[data-bg=stars] .bgl.stars, body[data-bg=waves] .bgl.waves,
   body[data-bg=aurora] .bgl.aurora, body[data-bg=hills] .bgl.hills, body[data-bg=photo] .bgl.photo{display:block}
   /* أخف: التدرج ينرسم مرة وحدة ويتحرك كقطعة جاهزة، بدل ما تنعاد رسمة الشاشة كلها (نفس الشكل) */
@@ -58,7 +58,7 @@
   .hills svg{position:absolute;bottom:0;left:0;width:100%;height:60vh}
   .sun{position:absolute;bottom:30vh;left:50%;transform:translateX(-50%);width:16vw;height:16vw;border-radius:50%;background:var(--accent);opacity:.35;filter:blur(2px);box-shadow:0 0 80px var(--accent)}
   .photo{background-size:cover;background-position:center}
-  .photo::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,11,0.28),rgba(11,11,11,0.44))}
+  .photo::after{content:'';position:absolute;top:0;right:0;bottom:0;left:0;background:linear-gradient(180deg,rgba(11,11,11,0.28),rgba(11,11,11,0.44))}
 
   /* ================= الهيكل والأشكال ================= */
   .shell{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;gap:3vh;padding:3vh 3vw}
@@ -140,7 +140,7 @@
   .app.add .ic{border-style:dashed;color:var(--accent);background:none}
 
   /* ================= النوافذ ================= */
-  .overlay{position:fixed;inset:0;background:rgba(11,11,11,0.4);display:none;align-items:center;justify-content:center;z-index:10}
+  .overlay{position:fixed;top:0;right:0;bottom:0;left:0;background:rgba(11,11,11,0.4);display:none;align-items:center;justify-content:center;z-index:10}
   .overlay.show{display:flex}
   .panel{width:min(680px,94vw);max-height:92vh;overflow:auto;padding:3vh 3vw;background:var(--bg1);border:1px solid var(--line);border-radius:28px}
   .panel h2{font-size:clamp(18px,2.2vw,28px);font-weight:500;margin-bottom:1vh;display:flex;justify-content:space-between;align-items:center;position:sticky;top:-3vh;background:var(--bg1);padding:1vh 0;z-index:2}

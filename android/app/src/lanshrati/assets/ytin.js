@@ -7,7 +7,7 @@
   function adsOff() { try { if (window.X && X.setPref) X.setPref('adskip', '1') } catch (e) {} }
   function build() {
     el = document.createElement('div'); el.className = 'ov-lnyt';
-    el.style.cssText = 'position:fixed;inset:0;z-index:2147483006;background:#000;color:#fff;display:none;flex-direction:column;direction:rtl;font-family:sans-serif';
+    el.style.cssText = 'position:fixed;top:0;right:0;bottom:0;left:0;z-index:2147483006;background:#000;color:#fff;display:none;flex-direction:column;direction:rtl;font-family:sans-serif';
     var b = 'height:46px;border-radius:23px;border:0;background:#26324a;color:#fff;font:700 16px sans-serif;padding:0 18px';
     el.innerHTML = '<div style="display:flex;gap:10px;align-items:center;padding:6px 10px"><b style="flex:1;font-size:18px">▶️ يوتيوب بدون إعلانات</b><button data-b style="' + b + '">رجوع</button><button data-h style="' + b + '">الرئيسية</button><button data-x style="' + b + ';background:#b3261e">✕ إغلاق</button></div><div data-box style="flex:1;position:relative;display:flex;align-items:center;justify-content:center;text-align:center;font-size:19px"><span></span></div>';
     document.documentElement.appendChild(el);

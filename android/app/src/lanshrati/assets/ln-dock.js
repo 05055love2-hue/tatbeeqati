@@ -111,7 +111,7 @@
     var o = document.getElementById('lnApps');
     if (!o) {
       o = document.createElement('div'); o.id = 'lnApps';
-      o.style.cssText = 'position:fixed;inset:0;z-index:2147483002;background:rgba(6,10,20,.94);color:#fff;font-family:sans-serif;display:flex;flex-direction:column;padding:14px 18px;direction:rtl';
+      o.style.cssText = 'position:fixed;top:0;right:0;bottom:0;left:0;z-index:2147483002;background:rgba(6,10,20,.94);color:#fff;font-family:sans-serif;display:flex;flex-direction:column;padding:14px 18px;direction:rtl';
       o.innerHTML = '<div style="display:flex;align-items:center;gap:10px;margin-bottom:10px"><b style="font-size:22px;flex:1">كل التطبيقات</b><input placeholder="ابحث…" style="flex:1;max-width:340px;height:40px;border-radius:12px;border:1px solid #39465e;background:#121a2b;color:#fff;font-size:17px;padding:0 12px"><button style="width:44px;height:44px;border-radius:22px;border:0;background:#26324a;color:#fff;font-size:20px">✕</button></div><div style="flex:1;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(108px,1fr));gap:10px;align-content:start"></div>';
       document.body.appendChild(o);
       var inp = o.querySelector('input'), g = o.lastChild;
@@ -211,7 +211,7 @@
     var o = document.getElementById('lnRun');
     if (!o) {
       o = document.createElement('div'); o.id = 'lnRun';
-      o.style.cssText = 'position:fixed;inset:0;z-index:2147483004;background:rgba(6,10,20,.98);color:#fff;font-family:sans-serif;display:flex;flex-direction:column;padding:16px 20px;direction:rtl';
+      o.style.cssText = 'position:fixed;top:0;right:0;bottom:0;left:0;z-index:2147483004;background:rgba(6,10,20,.98);color:#fff;font-family:sans-serif;display:flex;flex-direction:column;padding:16px 20px;direction:rtl';
       var hb = 'height:44px;border-radius:22px;border:0;color:#fff;font:700 16px sans-serif;padding:0 16px';
       o.innerHTML = '<div style="display:flex;align-items:center;gap:10px;margin-bottom:14px"><b style="font-size:22px;flex:1">التطبيقات المفتوحة</b><button data-all style="' + hb + ';background:#b3261e">قفل الكل</button><button data-x style="width:44px;height:44px;border-radius:22px;border:0;background:#26324a;color:#fff;font-size:20px">✕</button></div><div data-l style="flex:1;overflow-x:auto;overflow-y:hidden;display:flex;gap:16px;align-items:center;padding:6px 4px"></div>';
       document.body.appendChild(o);
@@ -273,7 +273,7 @@
       if (c || v.getBoundingClientRect().width < 80) return;
       if (getComputedStyle(host).position === 'static') host.style.position = 'relative';
       c = document.createElement('div'); c.setAttribute('data-lnmv', '1');
-      c.style.cssText = 'position:absolute;inset:0;z-index:50;background:#0b1220;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;font:700 17px sans-serif;border-radius:inherit;padding:10px';
+      c.style.cssText = 'position:absolute;top:0;right:0;bottom:0;left:0;z-index:50;background:#0b1220;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;font:700 17px sans-serif;border-radius:inherit;padding:10px';
       c.innerHTML = '<span style="font-size:34px">🎵</span><span>السيارة ماشية — الصوت شغّال</span><small style="opacity:.7;font-size:13px">الصورة ترجع لما توقف</small>';
       host.appendChild(c);
     });
@@ -322,7 +322,7 @@
   function askHome() {
     try { if (typeof RUN === 'undefined' || RUN.isDefaultHome() || ls('homeNo', 0) || sessionStorage.getItem('lnHomeAsk')) return; sessionStorage.setItem('lnHomeAsk', '1'); } catch (e) { return; }
     var o = document.createElement('div');
-    o.style.cssText = 'position:fixed;inset:0;z-index:2147483005;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;direction:rtl;font-family:sans-serif';
+    o.style.cssText = 'position:fixed;top:0;right:0;bottom:0;left:0;z-index:2147483005;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;direction:rtl;font-family:sans-serif';
     var b = 'height:50px;border-radius:25px;border:0;font:700 17px sans-serif;padding:0 22px;margin:5px;color:#fff';
     o.innerHTML = '<div style="background:#141c2e;color:#fff;border:1px solid #33415f;border-radius:26px;padding:26px 30px;max-width:560px;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.5)">' + LOGO.replace('width="26" height="26"', 'width="64" height="64"') + '<div style="font-size:23px;font-weight:800;margin:10px 0 6px">تخلي لانشراتي الواجهة الأساسية؟</div><div style="opacity:.8;font-size:16px;line-height:1.7;margin-bottom:16px">كل ما تشغّل السيارة أو تضغط زر الرئيسية يطلع لك لانشراتي على طول.<br>بتطلع لك قائمة: اختر «لانشراتي» ثم «دائمًا».</div><button data-y style="' + b + ';background:#0a84ff">ثبّته أساسي</button><button data-l style="' + b + ';background:#26324a">بعدين</button><div><button data-n style="background:none;border:0;color:#8fa0bf;font-size:15px;margin-top:4px;padding:12px 22px;min-height:44px">لا تسألني مرة ثانية</button></div></div>';
     document.body.appendChild(o);
@@ -406,7 +406,7 @@
   function ask(v) {
     if (document.getElementById('lnUpd')) return;
     var o = document.createElement('div'); o.id = 'lnUpd';
-    o.style.cssText = 'position:fixed;inset:0;z-index:2147483007;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;direction:rtl;font-family:sans-serif';
+    o.style.cssText = 'position:fixed;top:0;right:0;bottom:0;left:0;z-index:2147483007;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;direction:rtl;font-family:sans-serif';
     var b = 'height:56px;border-radius:28px;border:0;font:800 19px sans-serif;padding:0 34px;margin:6px;color:#fff';
     o.innerHTML = '<div style="background:#141c2e;color:#fff;border:1px solid #33415f;border-radius:26px;padding:26px 34px;max-width:560px;text-align:center"><div style="font-size:24px;font-weight:800;margin-bottom:8px">⬆️ فيه تحديث جديد</div><div style="font-size:18px;opacity:.85;margin-bottom:18px">تبي تحدّث الحين أو لاحقًا؟</div><button data-y style="' + b + ';background:#0a84ff">حدّث الحين</button><button data-n style="' + b + ';background:#26324a">لاحقًا</button></div>';
     o.querySelector('[data-y]').onclick = function () { if (go()) o.remove(); };
@@ -465,7 +465,8 @@
   function hook() {
     var own = window.appBack;
     if (own && own.__ln) return;
-    var f = function () { try { if (window.LISL_close && LISL_close()) return true; } catch (e) { } try { if (own && own()) return true; } catch (e) { } try { return lnBack(); } catch (e) { return false; } };
+    // خريطة لانشراتي ولوحة البلوتوث فوق كل شي، فزر الرجوع يقفلها أول (قبل كان أول ضغطة ما تسوي شي، والثانية ممكن تطلعك من التطبيق)
+    var f = function () { try { if (window.LNAV && LNAV.isOpen()) { LNAV.close(); return true; } if (window.LBT && LBT.isOpen()) { LBT.close(); return true; } } catch (e) { } try { if (window.LISL_close && LISL_close()) return true; } catch (e) { } try { if (own && own()) return true; } catch (e) { } try { return lnBack(); } catch (e) { return false; } };
     f.__ln = 1; window.appBack = f;
   }
   hook(); addEventListener('load', function () { setTimeout(hook, 0); });

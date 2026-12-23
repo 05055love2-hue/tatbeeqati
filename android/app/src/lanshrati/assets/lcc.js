@@ -11,10 +11,10 @@
 
   var css = document.createElement('style');
   css.textContent =
-    '#lcc div,#lcc button,#lcc span,#lcc b,#lcc small,#lcc p,#lcc input,#lcc svg{position:static;float:none;inset:auto;transform:none;letter-spacing:normal;text-transform:none;opacity:1;visibility:visible;box-sizing:border-box}' +
-    '#lcc{position:fixed;inset:0;z-index:2147483000;display:none;direction:rtl;font-family:inherit;-webkit-tap-highlight-color:transparent}' +
+    '#lcc div,#lcc button,#lcc span,#lcc b,#lcc small,#lcc p,#lcc input,#lcc svg{position:static;float:none;top:auto;right:auto;bottom:auto;left:auto;transform:none;letter-spacing:normal;text-transform:none;opacity:1;visibility:visible;box-sizing:border-box}' +
+    '#lcc{position:fixed;top:0;right:0;bottom:0;left:0;z-index:2147483000;display:none;direction:rtl;font-family:inherit;-webkit-tap-highlight-color:transparent}' +
     '#lcc.show{display:block}' +
-    '#lcc .lcc-bk{position:absolute;inset:0;background:rgba(4,8,16,.6);opacity:0;transition:opacity .25s}' +
+    '#lcc .lcc-bk{position:absolute;top:0;right:0;bottom:0;left:0;background:rgba(4,8,16,.6);opacity:0;transition:opacity .25s}' +
     '#lcc.in .lcc-bk{opacity:1}' +
     '#lcc .lcc-pn{position:absolute;top:0;left:50%;width:min(720px,94vw);max-height:92vh;overflow:auto;transform:translate(-50%,-105%);transition:transform .32s cubic-bezier(.2,.9,.25,1);' +
     'padding:18px;box-sizing:border-box;border-radius:0 0 30px 30px;background:rgba(24,30,44,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);' +

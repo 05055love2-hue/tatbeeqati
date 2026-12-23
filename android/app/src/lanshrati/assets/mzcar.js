@@ -15,7 +15,7 @@
 
   var css = document.createElement('style');
   css.textContent =
-    '#mzCar{position:fixed;inset:0;z-index:' + Z + ';background:radial-gradient(ellipse at 30% 0%,#1b2a3d 0%,#0a0e14 60%);color:#eef2f6;font-family:inherit;direction:rtl;display:flex;flex-direction:column;padding:1.6vh 2vw;gap:1.6vh;overflow:hidden}' +
+    '#mzCar{position:fixed;top:0;right:0;bottom:0;left:0;z-index:' + Z + ';background:radial-gradient(ellipse at 30% 0%,#1b2a3d 0%,#0a0e14 60%);color:#eef2f6;font-family:inherit;direction:rtl;display:flex;flex-direction:column;padding:1.6vh 2vw;gap:1.6vh;overflow:hidden}' +
     '#mzCar .top{display:flex;align-items:center;gap:1.2vw}#mzCar .top img{height:6vh;max-width:12vw;object-fit:contain}' +
     '#mzCar .nm{font-size:3.4vh;font-weight:800;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
     '#mzCar .pill{padding:.6vh 1.4vw;border-radius:99px;font-size:2.2vh;font-weight:700;background:#26303a}#mzCar .pill.on{background:#1f6b3a;color:#bff5d2}' +
@@ -23,8 +23,8 @@
     '#mzCar .x{font-size:3vh;width:6.5vh;height:6.5vh;padding:0;border-radius:50%}' +
     '#mzCar .mid{display:flex;gap:1.6vw;flex:1;min-height:0}' +
     '#mzCar .hero{width:34%;border-radius:2.4vh;background:#121a24 center/cover no-repeat;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;border:1px solid #223244}' +
-    '#mzCar .hero .sh{position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.75),transparent 55%)}' +
-    '#mzCar .hero .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}#mzCar .hero .ph img{width:55%;max-height:55%;object-fit:contain;opacity:.9}' +
+    '#mzCar .hero .sh{position:absolute;top:0;right:0;bottom:0;left:0;background:linear-gradient(0deg,rgba(0,0,0,.75),transparent 55%)}' +
+    '#mzCar .hero .ph{position:absolute;top:0;right:0;bottom:0;left:0;display:flex;align-items:center;justify-content:center}#mzCar .hero .ph img{width:55%;max-height:55%;object-fit:contain;opacity:.9}' +
     '#mzCar .hero .hb{position:relative;display:flex;gap:.8vw;padding:1.4vh;flex-wrap:wrap}#mzCar .hero .hb button{background:rgba(255,255,255,.16);backdrop-filter:blur(6px);font-size:2vh}' +
     '#mzCar .gs{flex:1;display:flex;flex-direction:column;gap:1.4vh;min-width:0}' +
     '#mzCar .gg{display:flex;gap:1.4vw;justify-content:center;flex:1;min-height:0}#mzCar .gg svg{height:100%;width:auto;max-width:48%}' +
@@ -35,9 +35,9 @@
     '#mzCar .fl{display:flex;align-items:center;gap:1vw;background:#141c26;border-radius:1.6vh;padding:1.2vh 1.4vw;border:1px solid #223244;min-height:6vh}' +
     '#mzCar .fl.bad{border-color:#ff5252;background:#2a1416}#mzCar .fl .cd{display:flex;gap:.6vw;flex-wrap:wrap;flex:1}' +
     '#mzCar .fl .cd span{background:#ff5252;color:#fff;border-radius:1vh;padding:.4vh .8vw;font-weight:800;direction:ltr;font-size:2.2vh}' +
-    '#mzCar .off{position:absolute;inset:0;background:rgba(10,14,20,.82);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2vh;text-align:center;z-index:2;border-radius:2.4vh}' +
+    '#mzCar .off{position:absolute;top:0;right:0;bottom:0;left:0;background:rgba(10,14,20,.82);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2vh;text-align:center;z-index:2;border-radius:2.4vh}' +
     '#mzCar .off b{font-size:3.4vh}#mzCar .off p{margin:0;font-size:2.3vh;color:#a9b6c6;max-width:70%;line-height:1.6}#mzCar .off button.p{background:#2a8bf2;font-size:2.6vh;padding:1.4vh 2.4vw}' +
-    '#mzLogoPk{position:fixed;inset:0;z-index:' + (Z + 5) + ';background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;font-family:inherit;direction:rtl}' +
+    '#mzLogoPk{position:fixed;top:0;right:0;bottom:0;left:0;z-index:' + (Z + 5) + ';background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;font-family:inherit;direction:rtl}' +
     '#mzLogoPk .c{background:#121820;color:#fff;border-radius:2.4vh;width:86vw;height:86vh;display:flex;flex-direction:column;padding:2vh;gap:1.4vh}' +
     '#mzLogoPk input{flex:1;font-family:inherit;font-size:2.4vh;padding:1.2vh 1.4vw;border-radius:1.4vh;border:1px solid #33414f;background:#0b1016;color:#fff}' +
     '#mzLogoPk .gr{flex:1;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(13vh,1fr));gap:1vh}' +

@@ -10,7 +10,7 @@
 
   var css = document.createElement('style');
   css.textContent =
-    '#lisl div,#lisl button,#lisl span,#lisl b,#lisl small,#lisl svg,#lisl i{position:static;float:none;inset:auto;transform:none;letter-spacing:normal;text-transform:none;opacity:1;visibility:visible;box-sizing:border-box;margin:0}' +
+    '#lisl div,#lisl button,#lisl span,#lisl b,#lisl small,#lisl svg,#lisl i{position:static;float:none;top:auto;right:auto;bottom:auto;left:auto;transform:none;letter-spacing:normal;text-transform:none;opacity:1;visibility:visible;box-sizing:border-box;margin:0}' +
     '#lisl{position:fixed;top:6px;left:50%;transform:translateX(-50%);z-index:2147482990;direction:rtl;font-family:inherit;color:#fff;background:#000;border-radius:22px;' +
     'box-shadow:0 6px 22px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.08);overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent;' +
     'height:40px;max-width:min(360px,70vw);min-width:120px;transition:height .32s cubic-bezier(.2,.9,.25,1),max-width .32s cubic-bezier(.2,.9,.25,1),border-radius .32s,opacity .25s;opacity:0;pointer-events:none}' +

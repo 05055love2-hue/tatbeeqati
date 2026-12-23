@@ -6,7 +6,7 @@
 <script>/* لو صار خطأ في الصفحة نحفظه، عشان لو طلعت الشاشة فاضية في شاشة أبو نواف (بس) يوصلنا السبب • برمجة أبو نواف */(function(){var E=window.__lnErr=[],sent={};function add(m){try{E.push(String(m).slice(0,300));if(E.length>20)E.shift()}catch(x){}}addEventListener('error',function(e){add((e.message||e)+' @'+String(e.filename||'').split('/').pop()+':'+(e.lineno||0)+':'+(e.colno||0))});window.lnBlankErr=function(e){add('retry: '+(e&&e.stack||e))};window.lnBlankDiag=function(why){try{if(sent[why])return;sent[why]=1;var d=window.Android&&Android.deviceId?Android.deviceId():'';if(['VETW5XPWJZ','624VRCV7DR'].indexOf(d)<0)return;var ov=[].map.call(document.querySelectorAll('.ov.show'),function(o){var r=o.getBoundingClientRect();return o.id+' '+Math.round(r.width)+'x'+Math.round(r.height)}).join(',');var t='الشاشة فاضية: '+why+'\n'+navigator.userAgent+'\n'+location.href+'\ntheme '+localStorage.getItem('L_theme')+'\nov '+ov+'\nopenSet '+typeof window.openSet+'\n'+E.join('\n');fetch('https://tatbeeqati-app.pages.dev/api/diag',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({dev:d,part:'blank',text:t})}).catch(function(){})}catch(x){}}})()</script>
 <style>html.lite *,html.lite *:before,html.lite *:after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}</style>
 <meta charset="utf-8">
-<script src="gps.js"></script>
+<script src="old.js"></script><script src="gps.js"></script>
 <script src="lmap.js"></script>
 <script src="i18n.js"></script>
 <script src="dn.js"></script>
@@ -1177,7 +1177,7 @@ function btAppsDraw(e,c){const w=e.querySelector('[data-btapps]');if(!w)return;c
 /* فحص البلوتوث: يطلع ورقة فوق الواجهة فيها وش يشوف لانشراتي، عشان أبو نواف يصوّرها */
 function btShowDbg(){let t='';if(!HAS_BTM()){toast('يشتغل في شاشة السيارة');return}try{BTM.setBtPkg(st.get('btPkg',''))}catch(e){}
   try{t=BTM.debug()}catch(e){t='ما قدرت أفحص: '+e}
-  let d=$('btDbgOv');if(!d){d=document.createElement('div');d.id='btDbgOv';d.style.cssText='position:fixed;inset:0;z-index:99990;background:rgba(5,8,14,.94);color:#fff;padding:18px 22px;overflow:auto;direction:rtl;font-size:15px;line-height:1.7';
+  let d=$('btDbgOv');if(!d){d=document.createElement('div');d.id='btDbgOv';d.style.cssText='position:fixed;top:0;right:0;bottom:0;left:0;z-index:99990;background:rgba(5,8,14,.94);color:#fff;padding:18px 22px;overflow:auto;direction:rtl;font-size:15px;line-height:1.7';
     d.onclick=()=>d.remove();document.body.appendChild(d)}
   d.innerHTML='<b style="font-size:18px">🎧 فحص البلوتوث</b><div style="opacity:.75;margin:4px 0 10px">صوّر هذي الصفحة وأرسلها لأبو نواف/Claude · اضغط أي مكان عشان تقفلها</div><pre style="white-space:pre-wrap;font-family:inherit;margin:0"></pre>';
   d.querySelector('pre').textContent=t;
@@ -1706,7 +1706,7 @@ function duaPill(){if(document.getElementById('duaPill'))return;const p=document
   p.innerHTML='<button id="duaGo" style="background:none;border:0;color:#fff;font:inherit">🤲 دعاء السفر</button><button id="duaX" style="width:30px;height:30px;border-radius:15px;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:15px">✕</button>';
   document.body.appendChild(p);$('duaGo').onclick=()=>{p.remove();duaOpen()};$('duaX').onclick=()=>p.remove();setTimeout(()=>p.remove(),180000)}
 function duaOpen(){let o=document.getElementById('duaOv');if(!o){o=document.createElement('div');o.id='duaOv';
-  o.style.cssText='position:fixed;inset:0;z-index:9001;background:rgba(5,10,20,.94);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px 48px;text-align:center';
+  o.style.cssText='position:fixed;top:0;right:0;bottom:0;left:0;z-index:9001;background:rgba(5,10,20,.94);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px 48px;text-align:center';
   o.innerHTML='<div style="font-size:22px;font-weight:800;opacity:.85">🤲 دعاء السفر</div><div style="font-size:25px;line-height:1.9;max-width:900px">'+DUA+'</div><div style="display:flex;gap:12px"><button id="duaPlay" style="height:48px;padding:0 22px;border-radius:24px;border:0;background:#2f8cff;color:#fff;font-size:18px;font-weight:800">▶ شغّله بصوت</button><button id="duaClose" style="height:48px;padding:0 22px;border-radius:24px;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;font-size:18px;font-weight:800">قفل</button></div>';
   document.body.appendChild(o);$('duaClose').onclick=()=>{o.style.display='none';nyLast='';nySync&&nySync()};
   $('duaPlay').onclick=()=>{o.style.display='none';if(NYT){try{AU.pause()}catch(e){}boxSet('yt');NYT.load('https://m.youtube.com/results?search_query='+encodeURIComponent('دعاء السفر'));setTimeout(()=>nyRun("var a=document.querySelector('a[href*=\"/watch?v=\"]');if(a)location.href=a.href"),3500);toast('يشتغل دعاء السفر في مربع يوتيوب')}else ytSearch('دعاء السفر')}}

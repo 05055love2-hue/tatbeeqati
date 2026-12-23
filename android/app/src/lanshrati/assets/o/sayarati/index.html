@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <script>/* مهلة للطقس: ما ينتظر النت للأبد — برمجة أبو نواف */(function(){var f=window.fetch;if(!f)return;window.fetch=function(u,o){try{if(typeof u==='string'&&/open-meteo|bigdatacloud/.test(u)&&!(o&&o.signal)){var c=new AbortController(),t=setTimeout(function(){c.abort()},8000);return f.call(this,u,Object.assign({},o,{signal:c.signal})).finally(function(){clearTimeout(t)})}}catch(e){}return f.apply(this,arguments)}})()</script>
-<script src="../../gps.js"></script>
+<script src="../../old.js"></script><script src="../../gps.js"></script>
 <script src="../../i18n.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>سيارتي</title>
@@ -38,8 +38,8 @@ svg.f{fill:currentColor;stroke:none}
 /* لما تطلع لتطبيق ثاني: نوقف الحركة عشان ما تثقّل الشاشة */
 .bg-paused *,.bg-paused *::before,.bg-paused *::after{animation-play-state:paused!important}
 
-#bgx{position:absolute;inset:0;z-index:0;overflow:hidden}
-.bgl{position:absolute;inset:0;display:none;overflow:hidden}
+#bgx{position:absolute;top:0;right:0;bottom:0;left:0;z-index:0;overflow:hidden}
+.bgl{position:absolute;top:0;right:0;bottom:0;left:0;display:none;overflow:hidden}
 body[data-bg=plain] .b-plain,body[data-bg=earth] .b-earth,body[data-bg=earthc] .b-earth,body[data-bg=earthn] .b-earth,
 body[data-bg=stars] .b-stars,body[data-bg=aurora] .b-aurora,body[data-bg=flow] .b-flow,body[data-bg=road] .b-road{display:block}
 .b-plain{background:radial-gradient(ellipse 60% 50% at 20% 30%,color-mix(in srgb,var(--accent) 16%,transparent),transparent 70%),radial-gradient(ellipse 50% 50% at 80% 75%,rgba(123,44,191,.12),transparent 70%),var(--bg)}
@@ -54,7 +54,7 @@ body[data-bg=stars] .b-stars,body[data-bg=aurora] .b-aurora,body[data-bg=flow] .
   animation:spinE 120s linear infinite;will-change:transform}
 .globe .lights{display:none;background-image:url(lights.webp);mix-blend-mode:screen;opacity:.95}
 @keyframes spinE{from{transform:translateX(0)}to{transform:translateX(calc(var(--gs) * -2))}}
-.globe::after{content:'';position:absolute;inset:0;border-radius:50%;
+.globe::after{content:'';position:absolute;top:0;right:0;bottom:0;left:0;border-radius:50%;
   background:radial-gradient(circle at 32% 30%,rgba(255,255,255,.18) 0%,transparent 35%,rgba(0,0,0,.25) 55%,rgba(0,0,0,.88) 78%);
   box-shadow:inset 0 0 40px 10px rgba(120,190,255,.35)}
 body[data-bg=earthc] .globe{--gs:560px;left:50%;top:50%;bottom:auto;margin:-280px 0 0 -280px}
@@ -111,7 +111,7 @@ button:active{transform:scale(.94)}
 
 /* المحتوى */
 .ct{flex:1;position:relative;overflow:hidden}
-.pg{position:absolute;inset:0;padding:6px 22px 12px;opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
+.pg{position:absolute;top:0;right:0;bottom:0;left:0;padding:6px 22px 12px;opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
 .pg.act{opacity:1;visibility:visible;transition:opacity .3s,visibility 0s}
 .scroll{overflow-y:auto}
 
@@ -211,7 +211,7 @@ body[data-layout=classic] .l-classic,body[data-layout=youtube] .l-youtube,body[d
 .ytc button.pp svg{color:#fff}
 .ytc .lb{direction:rtl}
 .mapbox .ytarea{background:#0e1a24}
-.mapbox .ytarea iframe{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:14px}
+.mapbox .ytarea iframe{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;border:0;border-radius:14px}
 .mapbox .ylogo.m{background:linear-gradient(135deg,#34a853,#1a73e8)!important}
 .l-maps{grid-template-columns:330px 1fr;gap:14px}
 .l-maps .clk .t{font-size:calc(62px * var(--fs,1))}
@@ -266,7 +266,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
 .nv-s input:focus{border-color:var(--accent)}
 .nv-s .btn{height:54px;padding:0 26px;font-size:calc(17px * var(--fs,1))}
 .nv-map{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;position:relative;overflow:hidden}
-.nv-map::before{content:'';position:absolute;inset:0;opacity:.35;background:
+.nv-map::before{content:'';position:absolute;top:0;right:0;bottom:0;left:0;opacity:.35;background:
   linear-gradient(90deg,transparent 0 48%,rgba(255,255,255,.18) 48% 52%,transparent 52%) 0 0/120px 120px,
   linear-gradient(0deg,transparent 0 48%,rgba(255,255,255,.12) 48% 52%,transparent 52%) 0 0/120px 120px,
   radial-gradient(circle at 30% 40%,rgba(52,168,83,.4),transparent 30%),radial-gradient(circle at 70% 70%,rgba(26,115,232,.4),transparent 30%)}
@@ -317,7 +317,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
 /* ═════════ تنبيه ═════════ */
 .toast{position:absolute;left:50%;top:50px;z-index:50;transform:translate(-50%,-20px);background:rgba(15,18,28,.95);border:1px solid var(--accent);color:#fff;padding:12px 26px;border-radius:16px;font-size:calc(16px * var(--fs,1));opacity:0;pointer-events:none;transition:all .3s;box-shadow:0 0 20px var(--glow)}
 .toast.show{opacity:1;transform:translate(-50%,0)}
-#bri{position:absolute;inset:0;background:#000;pointer-events:none;z-index:60;opacity:0}
+#bri{position:absolute;top:0;right:0;bottom:0;left:0;background:#000;pointer-events:none;z-index:60;opacity:0}
 
 /* ═════════ الصلاة ═════════ */
 .pr{padding:12px 14px;display:flex;flex-direction:column;gap:10px}
@@ -413,7 +413,7 @@ body[data-fam=hadi] .dk-b.act{background:none;box-shadow:none}
 .l-hcalm .mu{align-self:end;max-width:460px}
 .l-hring{grid-template-columns:1fr auto 1fr;align-items:center;gap:20px}
 .l-hring .ring{position:relative;width:min(400px,62vh);aspect-ratio:1;display:grid;place-items:center}
-.l-hring .ring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.l-hring .ring svg{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;transform:rotate(-90deg)}
 .l-hring .ring .clk{padding:0}
 .l-hring .ring .clk .t{font-size:calc(92px * var(--fs,1))}
 .l-hring .ring .clk .d{font-size:calc(17px * var(--fs,1))}
@@ -491,7 +491,7 @@ body[data-fam=metro] .dk-b{border-radius:0}
 .ytc button.pp{max-width:130px}
 body:not(.edit) .lay [data-eh]{display:none!important}
 body.edit .lay [data-eh]>*{opacity:.25}
-#edLayer{position:fixed;inset:0;z-index:8000;pointer-events:none;display:none}
+#edLayer{position:fixed;top:0;right:0;bottom:0;left:0;z-index:8000;pointer-events:none;display:none}
 body.edit #edLayer{display:block}
 .eb{position:absolute;border:2px dashed rgba(255,255,255,.55);border-radius:14px;box-sizing:border-box}
 .eb.on{border:2px solid var(--accent);box-shadow:0 0 0 4px var(--glow)}
@@ -549,7 +549,7 @@ body.day .lnk input,body.day .cin,body.day .pick .hd input,body.day .nv-s input,
 .dkl .it button{width:40px;height:40px;border-radius:12px;background:var(--glass2);display:grid;place-items:center;font-size:calc(18px * var(--fs,1))}
 .dkl .it button.rm{color:#ff6b6b}
 .dkl .it button:disabled{opacity:.25}
-.pick{position:absolute;inset:0;z-index:80;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center}
+.pick{position:absolute;top:0;right:0;bottom:0;left:0;z-index:80;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center}
 .pick.show{display:flex}
 .pick .box{width:min(900px,92%);height:min(560px,86%);display:flex;flex-direction:column;gap:12px;padding:18px;background:rgba(18,22,34,.97);border-radius:24px;border:1px solid var(--line)}
 .pick .hd{display:flex;align-items:center;gap:10px}
@@ -1866,7 +1866,7 @@ function blackOn(){
 </script>
 <!--MT-START صيانتي — برمجة أبو نواف -->
 <style>
-#mtP{position:fixed;inset:0;z-index:2147483000;background:#0e1117;color:#eef1f6;display:none;flex-direction:column;direction:rtl;font-family:inherit}
+#mtP{position:fixed;top:0;right:0;bottom:0;left:0;z-index:2147483000;background:#0e1117;color:#eef1f6;display:none;flex-direction:column;direction:rtl;font-family:inherit}
 #mtP.show{display:flex}
 #mtP *{box-sizing:border-box}
 #mtP .mh{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid #222838}
@@ -1901,7 +1901,7 @@ function blackOn(){
 #mtP .add{grid-column:1/-1}
 .mt-due{position:relative}
 .mt-due:after{content:'';position:absolute;top:4px;left:4px;width:9px;height:9px;border-radius:50%;background:#f97316;box-shadow:0 0 0 2px #000}
-#mtAl{position:fixed;inset:0;z-index:2147483002;background:rgba(0,0,0,.65);display:none;align-items:center;justify-content:center;direction:rtl;font-family:inherit}
+#mtAl{position:fixed;top:0;right:0;bottom:0;left:0;z-index:2147483002;background:rgba(0,0,0,.65);display:none;align-items:center;justify-content:center;direction:rtl;font-family:inherit}
 #mtAl.show{display:flex}
 #mtAl .bx{background:#161b26;border:2px solid #f97316;border-radius:28px;padding:26px 28px;width:min(520px,92vw);color:#eef1f6;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.6);animation:mtPop .35s ease}
 #mtAl.red .bx{border-color:#ef4444}

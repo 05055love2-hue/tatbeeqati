@@ -6,7 +6,7 @@
 <style>html.lite *,html.lite *:before,html.lite *:after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}.lm-t{filter:none!important}[data-lmap]{background:#dfe6ee!important}.lm-w,.lm-w~div:last-child{color:#4b5a72!important}
 </style>
 <meta charset="utf-8">
-<script src="gps.js"></script><script src="lmap.js"></script>
+<script src="old.js"></script><script src="gps.js"></script><script src="lmap.js"></script>
 <script src="i18n.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>لانشر الجبل</title>
@@ -21,7 +21,7 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 .ui{position:fixed;left:0;top:0;width:1024px;height:600px;transform-origin:0 0;overflow:hidden;color:var(--t1);background:var(--bg);transition:background .4s}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .num{font-family:system-ui,Roboto,sans-serif;direction:ltr;unicode-bidi:isolate}
-.pg{position:absolute;inset:0;transition:opacity .35s,transform .35s}
+.pg{position:absolute;top:0;right:0;bottom:0;left:0;transition:opacity .35s,transform .35s}
 #pHome{top:calc((var(--dh,600px) - 600px)/2)}
 #pDrive{left:calc(50% - 512px);right:auto;width:1024px;top:calc(50% - 300px);bottom:auto;height:600px}
 .pg.off{opacity:0;pointer-events:none;transform:translateX(30px)}
@@ -37,7 +37,7 @@ svg.ic{fill:none;stroke:var(--t2);stroke-width:2;stroke-linecap:round;stroke-lin
 .pn.drag{transition:none}
 .pn .hd{position:absolute;left:12px;top:12px;display:flex;align-items:center;gap:8px;z-index:3;background:rgba(10,18,30,.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:4px 12px 4px 4px;border-radius:14px;color:#fff;font-weight:700;font-size:14px;text-shadow:0 1px 3px rgba(0,0,0,.4)}
 .pn .hd i{width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 8px rgba(0,0,0,.25)}
-.pn .cv{position:absolute;inset:0;z-index:2}
+.pn .cv{position:absolute;top:0;right:0;bottom:0;left:0;z-index:2}
 .pn .ctl{position:absolute;right:12px;bottom:12px;display:flex;gap:6px;z-index:4}
 .pn .ctl button{width:46px;height:46px;border-radius:23px;background:rgba(255,255,255,.18);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center}
 .pn .ctl button.big{background:#ff0033;box-shadow:0 6px 14px rgba(255,0,51,.35)}
@@ -74,7 +74,7 @@ svg.ic{fill:none;stroke:var(--t2);stroke-width:2;stroke-linecap:round;stroke-lin
 .tabs button{min-height:22px;padding:0 9px;border-radius:11px;font-size:11px;font-weight:700;background:var(--tb);color:var(--tbt)}
 .tabs button[aria-pressed=true]{background:var(--ta);color:#fff}
 /* القوائم */
-.sheet{position:absolute;inset:0;background:rgba(10,15,25,.35);display:flex;align-items:center;justify-content:center;z-index:60}
+.sheet{position:absolute;top:0;right:0;bottom:0;left:0;background:rgba(10,15,25,.35);display:flex;align-items:center;justify-content:center;z-index:60}
 .sheet[hidden]{display:none}
 .box{direction:rtl;background:var(--pnl);border-radius:22px;box-shadow:0 24px 60px rgba(20,30,50,.35);padding:18px 20px;display:flex;flex-direction:column;gap:12px;color:var(--t1)}
 .box h3{margin:0;font-size:18px}
@@ -134,8 +134,8 @@ svg.ic{fill:none;stroke:var(--t2);stroke-width:2;stroke-linecap:round;stroke-lin
       <div class="ctl"><button data-open="nav" aria-label="افتح الملاحة" class="big" style="width:auto;padding:0 18px;background:#22b07d;box-shadow:0 6px 14px rgba(34,176,125,.35);color:#fff;font-weight:700;font-size:14px;gap:6px"><svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><path d="M3 11l18-8-8 18-2-8z"/></svg>ابدأ الملاحة</button></div>
     </div>
     <div class="pn" data-i="1" aria-label="يوتيوب">
-      <div id="ytBg" style="position:absolute;inset:-20px;background:linear-gradient(135deg,#1d2b44,#3b5b8c 55%,#e08a4a);background-size:cover;background-position:center;filter:blur(0)"></div>
-      <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 30%,rgba(0,0,0,.65))"></div>
+      <div id="ytBg" style="position:absolute;top:-20px;right:-20px;bottom:-20px;left:-20px;background:linear-gradient(135deg,#1d2b44,#3b5b8c 55%,#e08a4a);background-size:cover;background-position:center;filter:blur(0)"></div>
+      <div style="position:absolute;top:0;right:0;bottom:0;left:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 30%,rgba(0,0,0,.65))"></div>
       <div class="cv" data-open="yt"></div>
       <div class="hd"><i style="background:#ff0033"><svg width="14" height="14" viewBox="0 0 24 24" fill="#fff"><path d="M7 4v16l13-8z"/></svg></i><span id="ytApp">يوتيوب</span></div>
       <div class="meta"><b id="pYtT">يوتيوب</b><span id="pYtA">اضغط وشغّل أي مقطع</span></div>
@@ -143,7 +143,7 @@ svg.ic{fill:none;stroke:var(--t2);stroke-width:2;stroke-linecap:round;stroke-lin
       <div class="bar"><i id="pYtPr" style="background:#ff0033"></i></div>
     </div>
     <div class="pn" data-i="2" aria-label="بلوتوث">
-      <div style="position:absolute;inset:0;background:radial-gradient(420px 260px at 80% 10%,#3b4fd8,transparent 60%),radial-gradient(360px 240px at 10% 100%,#1aa3c9,transparent 60%),#121a2e"></div>
+      <div style="position:absolute;top:0;right:0;bottom:0;left:0;background:radial-gradient(420px 260px at 80% 10%,#3b4fd8,transparent 60%),radial-gradient(360px 240px at 10% 100%,#1aa3c9,transparent 60%),#121a2e"></div>
       <div class="cv" data-open="music"></div>
       <div class="hd"><i style="background:#2f7bf6"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7l10 10-5 5V2l5 5L7 17"/></svg></i>بلوتوث</div>
       <div class="eq" id="eq"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>

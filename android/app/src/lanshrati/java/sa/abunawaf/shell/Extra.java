@@ -70,6 +70,13 @@ public class Extra {
                     a.getApplication().unregisterActivityLifecycleCallbacks(this);
                     BtDev.close(a); Voice.close(a);
                     // يوتيوب والخريطة فوق الواجهة: بدون هذا يبقى الصوت شغّال والذاكرة محجوزة بعد ما تنقفل الواجهة
+                    try {
+                        // فحص حالة يوتيوب كل ثانية كان يستمر للأبد ويمسك الواجهة القديمة كلها بالذاكرة
+                        java.lang.reflect.Field cf = MainActivity.class.getDeclaredField("compat");
+                        cf.setAccessible(true);
+                        final Compat cp = (Compat) cf.get(a);
+                        if (cp != null) { cp.ui.removeCallbacksAndMessages(null); cp.yt.w = null; cp.map.w = null; }
+                    } catch (Throwable ignored) {}
                     try { kill(a.findViewById(android.R.id.content)); } catch (Throwable ignored) {}
                 }
                 @Override public void onActivityCreated(Activity x, android.os.Bundle b) {}

@@ -5,7 +5,7 @@
 <script>/* الوضع الخفيف لشاشات السيارات الضعيفة (من الإعدادات: تلقائي / شغّال / مطفي) */(function(){try{var v=localStorage.getItem('lite'),a=localStorage.getItem('L_liteAuto');if(v==='1'||(v===null&&a==='1'))document.documentElement.classList.add('lite')}catch(e){}})()</script>
 <style>html.lite *,html.lite *:before,html.lite *:after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}</style>
 <meta charset="utf-8">
-<script src="gps.js"></script><script src="lmap.js"></script>
+<script src="old.js"></script><script src="gps.js"></script><script src="lmap.js"></script>
 <script src="i18n.js"></script>
 <script src="dn.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
@@ -20,16 +20,16 @@ body{font-family:Taj,system-ui,sans-serif}
 button,input{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
 :root{--a1:#ffab6b;--a2:#ff7a59;--ag:rgba(255,171,107,.45);--lite:rgba(18,14,36,.78);--t2:rgba(255,255,255,.78)}
 .ui{position:fixed;left:0;top:0;width:1024px;height:600px;transform-origin:0 0;overflow:hidden;color:#fff}
-.bg{position:absolute;inset:0;background-size:cover;background-position:70% center;transition:opacity .9s}
+.bg{position:absolute;top:0;right:0;bottom:0;left:0;background-size:cover;background-position:70% center;transition:opacity .9s}
 .bg.b2{opacity:0}
 /* ظل يوضّح الكلام فوق الصورة بدون ما يخرّبها */
-.shade{position:absolute;inset:0;pointer-events:none;background:
+.shade{position:absolute;top:0;right:0;bottom:0;left:0;pointer-events:none;background:
   linear-gradient(90deg,rgba(6,5,16,.62) 0%,rgba(6,5,16,.25) 32%,rgba(6,5,16,0) 50%),
   radial-gradient(60% 45% at 92% 14%,rgba(6,5,16,.5),rgba(6,5,16,0) 70%),
   linear-gradient(180deg,rgba(0,0,0,0) 72%,rgba(0,0,0,.55))}
 .num{font-family:system-ui,Roboto,sans-serif;direction:ltr;unicode-bidi:isolate}
 .t2{color:var(--t2)}
-.pg{position:absolute;inset:0;transition:opacity .45s,transform .5s cubic-bezier(.2,.8,.2,1)}
+.pg{position:absolute;top:0;right:0;bottom:0;left:0;transition:opacity .45s,transform .5s cubic-bezier(.2,.8,.2,1)}
 .pg.off{opacity:0;pointer-events:none}
 #pHome.off{transform:translateX(-50px) scale(.96)}
 #pApps.off{transform:translateX(50px) scale(.96)}
@@ -68,9 +68,9 @@ svg.ic{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-
 .tabs button{flex:1;height:32px;border-radius:10px;font-size:13px;color:#fff}
 .tabs button[aria-pressed=true]{background:rgba(255,255,255,.92);color:#1a1530;font-weight:700}
 .art{position:relative;flex:1;min-height:60px;width:100%;border-radius:15px;overflow:hidden;background:linear-gradient(135deg,var(--a1),var(--a2));background-size:cover;background-position:center}
-.art .pl{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.art .pl{position:absolute;top:0;right:0;bottom:0;left:0;display:flex;align-items:center;justify-content:center}
 .art.has .pl{display:none}
-.art .ico{position:absolute;inset:0;display:none;align-items:center;justify-content:center}
+.art .ico{position:absolute;top:0;right:0;bottom:0;left:0;display:none;align-items:center;justify-content:center}
 .mt1{font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mt2{font-size:12px;color:var(--t2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
 .prog{height:4px;border-radius:2px;background:rgba(255,255,255,.2);overflow:hidden;flex:none}
@@ -115,7 +115,7 @@ html.lite #pApps{background:rgba(6,5,16,.85)}
 .ap>span:last-child{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ap:active .ib{transform:scale(.93)}
 /* الأوراق */
-.sheet{position:absolute;inset:0;z-index:80;background:rgba(4,2,14,.6);display:flex;align-items:center;justify-content:center}
+.sheet{position:absolute;top:0;right:0;bottom:0;left:0;z-index:80;background:rgba(4,2,14,.6);display:flex;align-items:center;justify-content:center}
 .sheet[hidden]{display:none}
 .box{max-width:94%;max-height:94%;overflow:auto;border-radius:24px;padding:16px 18px;direction:rtl;display:flex;flex-direction:column;gap:10px;background:rgba(22,18,40,.95);border:1px solid rgba(255,255,255,.16);box-shadow:0 30px 60px rgba(0,0,0,.5)}
 .box h3{margin:0;font-size:19px}
@@ -126,7 +126,7 @@ html.lite #pApps{background:rgba(6,5,16,.85)}
 .chip[aria-pressed=true]{border-color:var(--a1);background:rgba(255,255,255,.16);box-shadow:0 0 0 2px var(--ag)}
 .chip .sw{flex:none;width:30px;height:30px;border-radius:10px}
 .car{position:relative;height:96px;border-radius:15px;overflow:hidden;background-size:cover;background-position:70% center;border:2px solid transparent;display:flex;align-items:flex-end;padding:6px 9px;font-size:13px;font-weight:700;text-shadow:0 1px 6px rgba(0,0,0,.8)}
-.car:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(0,0,0,.65))}
+.car:after{content:'';position:absolute;top:0;right:0;bottom:0;left:0;background:linear-gradient(180deg,transparent 45%,rgba(0,0,0,.65))}
 .car span{position:relative;z-index:1}
 .car.add{flex-direction:column;align-items:center;justify-content:center;gap:4px;background:rgba(255,255,255,.08);border:2px dashed rgba(255,255,255,.35);text-shadow:none;cursor:pointer}
 .car.add:after{display:none}
