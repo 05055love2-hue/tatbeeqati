@@ -44,7 +44,7 @@ jobs:
           echo "KEYSTORE_FILE=$HOME/.abunawaf-key/release.jks" >> $GITHUB_ENV
           echo "KEYSTORE_PASS=$P" >> $GITHUB_ENV
 
-      - name: بناء لانشراتي
+      - name: بناء لوحتي (تجربة)
         working-directory: android
         run: |
           echo "sdk.dir=$ANDROID_HOME" > local.properties
@@ -57,7 +57,7 @@ jobs:
           sed -i 's/versionName "1.0.${runNo}"/versionName "1.0.${runNo}-test"/' app/build.gradle
           grep -n 'versionName' app/build.gradle
           set -o pipefail
-          gradle assembleLanshratiRelease bundleLanshratiRelease --no-daemon --stacktrace 2>&1 | tee ../build.log
+          gradle assembleLawhatiRelease --no-daemon --stacktrace 2>&1 | tee ../build.log
 
       - name: تجهيز الملفات
         if: always()
@@ -71,17 +71,17 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: lanshrati-test
+          name: lawhati-themes-test
           path: out/
 
-      # نحط الملفات في فرع منفصل اسمه test-apk-lanshrati عشان نقدر ننزلها (ما يشغل أي بناء ولا ينشر للناس)
+      # نحط الملفات في فرع منفصل اسمه test-apk-lawhati-themes عشان نقدر ننزلها (ما يشغل أي بناء ولا ينشر للناس)
       - name: حفظ ملفات التجربة في فرع منفصل
         if: success()
         run: |
           cd out
-          git init -q -b test-apk-lanshrati
+          git init -q -b test-apk-lawhati-themes
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -q -m "ملفات تجربة لانشراتي من ${GITHUB_SHA::7}"
-          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" test-apk-lanshrati
+          git commit -q -m "ملفات تجربة لوحتي من ${GITHUB_SHA::7}"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" test-apk-lawhati-themes
