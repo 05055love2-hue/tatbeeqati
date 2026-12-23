@@ -1475,7 +1475,7 @@ function sysOpen(k){
 
 /* ══════ يوتيوب ══════ */
 function liveBox(cls){
-  if(document.body.classList.contains('edit'))return null;
+  if(document.body.classList.contains('edit')||(window.LNICO&&LNICO.up()))return null;
   const pg=document.querySelector('.pg.act');if(!pg)return null;
   return [...pg.querySelectorAll(cls)].find(b=>b.offsetParent!==null)||null;
 }

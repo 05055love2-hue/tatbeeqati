@@ -88,7 +88,7 @@ if os.path.exists('dbg/testpack.apk'):
     sh('input keyevent 4'); time.sleep(9); ok('زر الرجوع يقفل الصفحة', not pg.js('LNICO.up()'))
     pg.js('localStorage.removeItem("L_tst")')
     for k, u in [x for x in T if x[0] in ('fakhama', 'zujaj', 'manzar', 'sayarati', 'mushaghli', 'hadi')]:
-        home(k, u or 'index.html'); pg.js("window.lnDrawer&&lnDrawer()"); time.sleep(3); shot('ico-t-' + k); ok('الأيقونات في واجهة ' + k, pg.js("document.querySelectorAll('#lnApps img').length") > 3)
+        home(k, u or 'index.html'); pg.js("window.lnDrawer&&lnDrawer()"); time.sleep(3); shot('ico-t-' + k); ok('الأيقونات في واجهة ' + k, pg.js("document.querySelectorAll('#lnApps img').length") > 3); pg.js("document.getElementById('lnApps').style.display='none'"); time.sleep(6); pg.js('LNICO.open()'); time.sleep(3); shot('ico-y-' + k); pg.js('LNICO.back()')
     sh('am force-stop ' + P); time.sleep(2); sh('am start -n ' + ACT); time.sleep(12); pg = Page(); ok('تثبت بعد إعادة التشغيل', near(col(ST), PINK) and near(col(ap.split('/')[0]), CYAN))
     home(); pg.js('LNICO.open()'); time.sleep(3); pg.js("ICO.clearIcon(%s)" % json.dumps(ap)); time.sleep(12); ok('ترجع الأصلية لتطبيق', not near(col(ap.split('/')[0]), CYAN))
     adb('uninstall', 'com.abunawaf.testpack'); time.sleep(12); ok('حذف الحزمة يرجّع كل الأيقونات', col(ST) == own and pg.js('ICO.sig()') == '', (own, col(ST))); ok('بدون أخطاء في الصفحة', not pg.errs, pg.errs[:3]); home()

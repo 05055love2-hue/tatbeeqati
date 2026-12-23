@@ -49,7 +49,7 @@
       '#lnIco .as img{width:84px;height:84px}#lnIco .as strong{display:block;font-size:19px;margin:8px 0 12px}#lnIco .as button{display:block;width:100%;height:52px;border-radius:15px;background:#22314f;margin-top:8px}#lnIco .as .go{background:#2f8cff}#lnIco .w{font-size:19px;font-weight:700}';
     document.head.appendChild(st);
     box = document.createElement('div'); box.id = 'lnIco'; box.setAttribute('translate', 'no');
-    box.innerHTML = '<div class="h"><b>' + t('أشكال الأيقونات', 'App icon styles') + '</b><button class="x">✕</button></div><div class="bd"><h3>' + t('حزمة أيقونات لكل التطبيقات', 'Icon pack for all apps') + '</h3><p class="no"></p><div class="pk"></div><h3>' +
+    box.innerHTML = '<i data-m style="display:none!important"></i><div class="h"><b>' + t('أشكال الأيقونات', 'App icon styles') + '</b><button class="x">✕</button></div><div class="bd"><h3>' + t('حزمة أيقونات لكل التطبيقات', 'Icon pack for all apps') + '</h3><p class="no"></p><div class="pk"></div><h3>' +
       t('أو اضغط أي تطبيق وحط له صورة من عندك', 'Or tap an app and give it your own picture') + '</h3><div class="g"></div></div><div class="as"><div><img alt=""><strong></strong><button class="go">' + t('اختر صورة من الشاشة', 'Choose a picture') + '</button><button class="rs">' +
       t('رجّع أيقونته الأصلية', 'Restore its icon') + '</button><button class="cn">' + t('إلغاء', 'Cancel') + '</button></div></div><div class="w">' + t('لحظة، أبدّل الأيقونات…', 'One moment, changing icons…') + '</div><input type="file" accept="image/*" style="display:none">';
     document.body.appendChild(box);
@@ -104,14 +104,16 @@
     wait(0); if (box.style.display !== 'none') paint();
     msg(good ? t('تم ✅ تبدّلت الأيقونات', 'Done ✅ icons changed') : t('ما قدرت أقرأ هالصورة، جرّب صورة ثانية', 'Could not read this picture, try another'));
   };
+  /* اليوتيوب والخريطة فوق الصفحة: هذي العلامة تخليهم يختفون والصفحة مفتوحة */
+  function mark(on) { $('[data-m]').className = on ? 'ov show' : ''; try { if (typeof syncYT === 'function') syncYT(); } catch (e) {} }
   function open() {
     if (!ok) { msg(t('يشتغل في شاشة السيارة', 'Works on the car screen')); return; }
     if (!box) build();
-    box.style.display = 'flex'; $('.g').innerHTML = '<p>' + t('لحظة…', 'One moment…') + '</p>'; setTimeout(paint, 60);
+    box.style.display = 'flex'; mark(1); $('.g').innerHTML = '<p>' + t('لحظة…', 'One moment…') + '</p>'; setTimeout(paint, 60);
   }
   function up() { return !!box && box.style.display !== 'none'; }
   /* نقفل: ولو تبدّل شي نعيد فتح الواجهة عشان تاخذ الأيقونات الجديدة */
-  function close() { if (busy) return; box.style.display = 'none'; if (dirty) { dirty = false; location.reload(); } }
+  function close() { if (busy) return; box.style.display = 'none'; mark(0); if (dirty) { dirty = false; location.reload(); } }
   function back() { if (!up()) return false; if ($('.as').style.display === 'flex') $('.as').style.display = 'none'; else close(); return true; }
   /* رجع من المتجر بعد ما ثبّت حزمة: نجدد القائمة */
   document.addEventListener('visibilitychange', function () { if (!document.hidden && up() && !busy && $('.as').style.display !== 'flex') setTimeout(function () { if (up() && !busy) paint(); }, 1500); });
