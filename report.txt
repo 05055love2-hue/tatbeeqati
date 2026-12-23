@@ -1,0 +1,132 @@
+9 WebView []
+Performing Streamed Install
+Success
+✅ التطبيق يفتح 598 ملّي ثانية
+✅ الواجهات 31
+1024x600 Chrome/69.0.3497.100 قديم=true
+✅ ما طلعت شاشة تحديث من الطريقة القديمة 
+✅ قائمة الواجهات تطلع أول تشغيل [[249, 193, 1, 146], [249, 193, 1, 146], [249, 193, 1, 146]]
+✅ الشهر الهجري صح 14 رجب
+✅ واجهة mercedes ['assets/index.html', 262, 139, True] []
+✅ واجهة bmw ['assets/index.html', 285, 144, True] []
+✅ واجهة qiyadati ['assets/index.html', 284, 130, True] []
+✅ واجهة darbi ['assets/index.html', 275, 140, True] []
+✅ واجهة lanshari ['assets/index.html', 217, 137, True] []
+✅ واجهة noir ['assets/index.html', 256, 136, True] []
+✅ واجهة suhail ['assets/index.html', 243, 135, True] []
+✅ واجهة madar ['assets/index.html', 216, 134, False] []
+✅ واجهة pearl ['assets/index.html', 222, 134, True] []
+✅ واجهة race ['assets/index.html', 224, 134, True] []
+✅ واجهة ghurub ['assets/index.html', 239, 134, True] []
+✅ واجهة mosaic ['assets/index.html', 219, 134, True] []
+✅ واجهة qamar ['assets/index.html', 240, 134, True] []
+✅ واجهة sura ['assets/index.html', 270, 134, True] []
+✅ واجهة harir ['assets/index.html', 214, 134, True] []
+✅ واجهة byd ['assets/byd.html', 253, 92, True] []
+✅ واجهة safa ['assets/safa.html', 372, 75, True] []
+✅ واجهة zujaj ['assets/zujaj.html', 330, 62, True] []
+✅ واجهة mujassam ['assets/mujassam.html', 286, 71, True] []
+✅ واجهة haqiqi ['assets/haqiqi.html', 267, 56, True] []
+✅ واجهة buhaira ['assets/buhaira.html', 319, 59, True] []
+✅ واجهة jabal ['assets/jabal.html', 439, 81, True] []
+✅ واجهة manzar ['assets/manzar.html', 267, 71, True] []
+✅ واجهة jaw ['assets/jaw.html', 396, 54, True] []
+✅ واجهة anbar ['assets/index.html', 387, 141, True] []
+✅ واجهة hadi ['assets/hadi.html', 246, 112, True] []
+✅ واجهة mushaghli ['mushaghli/index.html', 377, 264, True] []
+✅ واجهة fakhama ['fakhama/index.html', 791, 287, True] []
+✅ واجهة haval ['assets/index.html', 405, 138, True] []
+✅ واجهة sayarati ['sayarati/index.html', 390, 431, True] []
+✅ واجهة orbit ['assets/index.html', 243, 134, True] []
+الذاكرة بعد كل الواجهات: 114 م.ب
+✅ الموقع يوصل من GPS الجهاز [[24.47,39.61]]
+حساسات: {"ok":true,"rv":true,"mag":true,"acc":true,"a":3}
+❌ البوصلة تتغير مع حساس الجهاز 4° → 4°
+✅ الخريطة تنسحب بالإصبع على الجهاز translate3d(0px, 0px, 0px) → translate3d(-182px, -81px, 0px)
+✅ زر الرجوع يقفل الخريطة وما يقفل التطبيق 
+✅ حالة البلوتوث تنقرا {"sup":false,"perm":true,"api":28}
+✅ قائمة التطبيقات 
+✅ الرجوع يقفل الإعدادات 
+✅ بدون اختيار: ما تغيّر شي 245,245,245,255
+✅ زر الأيقونات ظاهر أول ما يفتح الضبط 
+✅ البحث يلقاه 
+✅ صفحة الأيقونات تفتح من الضبط 
+✅ الشكل الجاهز soft 
+✅ الشكل الجاهز color 
+✅ الشكل الجاهز glass 
+✅ الشكل الجاهز night 
+✅ الشكل الجاهز gold 
+✅ الشكل الجاهز neon 
+✅ الشكل الجاهز round 
+✅ الشكل الجاهز gray 
+✅ كل شكل يختلف عن الثاني 
+✅ صور الأشكال تطلع 
+✅ الأصلية ترجّع مثل ما كانت 
+المجموعات my:1798054214796 [["abnico",4]]
+✅ إضافة ملف مضغوط 
+✅ أيقونة بصيغة الآيفون تنقرا وتروح للإعدادات 250,120,10,255
+✅ والهاتف حسب الاسم 20,200,90,255
+✅ ويوتيوب 
+✅ اختيار صورة من المجموعة لتطبيق ('Calculator', '9,99,200,255')
+✅ حذف المجموعة يرجّع الأصلية 245,245,245,255
+✅ إضافة مجلد ('my:1798054246594', '[["abnset",2]]')
+✅ بدون اختيار: أزرار الواجهة مثل ما هي {}
+✅ أزرار الواجهة تبدّلت mercedes (5, [])
+✅ أزرار الواجهة تبدّلت bmw (5, [])
+✅ أزرار الواجهة تبدّلت qiyadati (5, [])
+✅ أزرار الواجهة تبدّلت darbi (5, [])
+✅ أزرار الواجهة تبدّلت lanshari (5, [])
+✅ أزرار الواجهة تبدّلت noir (5, [])
+✅ أزرار الواجهة تبدّلت suhail (5, [])
+✅ أزرار الواجهة تبدّلت madar (5, [])
+✅ أزرار الواجهة تبدّلت pearl (5, [])
+✅ أزرار الواجهة تبدّلت race (5, [])
+✅ أزرار الواجهة تبدّلت ghurub (5, [])
+✅ أزرار الواجهة تبدّلت mosaic (5, [])
+✅ أزرار الواجهة تبدّلت qamar (5, [])
+✅ أزرار الواجهة تبدّلت sura (5, [])
+✅ أزرار الواجهة تبدّلت harir (5, [])
+✅ أزرار الواجهة تبدّلت byd (8, [])
+✅ أزرار الواجهة تبدّلت safa (15, [])
+✅ أزرار الواجهة تبدّلت zujaj (7, [])
+✅ أزرار الواجهة تبدّلت mujassam (8, [])
+✅ أزرار الواجهة تبدّلت haqiqi (8, [])
+✅ أزرار الواجهة تبدّلت buhaira (7, [])
+✅ أزرار الواجهة تبدّلت jabal (9, [])
+✅ أزرار الواجهة تبدّلت manzar (4, [])
+✅ أزرار الواجهة تبدّلت jaw (6, [])
+✅ أزرار الواجهة تبدّلت anbar (5, [])
+✅ أزرار الواجهة تبدّلت hadi (8, [])
+✅ أزرار الواجهة تبدّلت mushaghli (7, [])
+✅ أزرار الواجهة تبدّلت fakhama (5, [])
+✅ أزرار الواجهة تبدّلت haval (5, [])
+✅ أزرار الواجهة تبدّلت sayarati (9, [])
+✅ أزرار الواجهة تبدّلت orbit (5, [])
+✅ الأصلية ترجّع الأزرار 
+✅ صورة لتطبيق الخرائط تطلع على زره في الواجهة 1
+Performing Streamed Install
+Success
+وقت التبديل 1.0 ثانية
+✅ الحزمة تطبّقت 255,0,229,255
+✅ تطبيق بنفس الوظيفة ياخذ أيقونته ['com.google.android.dialer']
+✅ الأيقونة المحفوظة في الشريط تتبدّل 
+✅ اختيار الصورة يفتح 
+✅ صورة لتطبيق واحد ('com.android.calculator2', '0,255,225,255')
+✅ والباقي على الحزمة 
+✅ زر الرجوع يقفل الصفحة 
+✅ الأيقونات في واجهة zujaj 
+✅ الأيقونات في واجهة manzar 
+✅ الأيقونات في واجهة hadi 
+✅ الأيقونات في واجهة mushaghli 
+✅ الأيقونات في واجهة fakhama 
+✅ الأيقونات في واجهة sayarati 
+✅ تثبت بعد إعادة التشغيل 
+✅ ترجع الأصلية لتطبيق 
+✅ حذف الحزمة يرجّع كل الأيقونات ('245,245,245,255', '245,245,245,255')
+✅ بدون أخطاء في الصفحة []
+✅ إعادة فتح الواجهة 4 مرات ما تكرر المستقبِلات 95 → 95
+✅ وما تترك صفحات قديمة بالذاكرة 2 → 3
+✅ الرجوع من تطبيق ثاني 
+✅ ما طاح ولا علّق بعد 2400 ضغطة عشوائية []
+['12-23 19:39:01.416  1971  3153 I ActivityManager: Killing 4656:sa.abunawaf.lanshrati/u0a86 (adj 0): stop sa.abunawaf.lanshrati', '12-23 19:39:59.466  1971  1983 I ActivityManager: Process com.google.android.apps.nexuslauncher (pid 2868) has died: vis  IMPF', '12-23 19:40:04.470  1971  2710 I ActivityManager: Process com.google.android.apps.nexuslauncher (pid 7162) has died: vis  IMPF', '12-23 19:40:09.475  1971  5094 I ActivityManager: Process com.google.android.apps.nexuslauncher (pid 7203) has died: vis  IMPF', '12-23 19:40:14.507  1971  5324 I ActivityManager: Process com.google.android.apps.nexuslauncher (pid 7249) has died: vis  IMPF']
+119 / 120
