@@ -114,7 +114,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        api: [28, 34]
+        api: [28, 33]
     steps:
       - uses: actions/checkout@v5
       - uses: actions/download-artifact@v4
@@ -129,8 +129,10 @@ jobs:
           api-level: ${{ matrix.api }}
           target: google_apis
           arch: x86_64
-          ram-size: 3072M
-          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
+          ram-size: 4096M
+          cores: 3
+          disable-animations: true
+          emulator-options: -no-window -skin 1024x600 -dpi-device 160 -gpu swiftshader_indirect -noaudio -no-boot-anim
           script: python3 tools/device_test.py dbg/app.apk dev-${{ matrix.api }}
       - name: حفظ نتائج الجهاز
         if: always()
