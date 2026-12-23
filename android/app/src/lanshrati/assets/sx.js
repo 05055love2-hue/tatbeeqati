@@ -265,7 +265,7 @@
       var b = document.createElement('button'); b.innerHTML = '<span>' + esc(cd.querySelector('b').textContent) + '</span><small>قسم</small>';
       b.onclick = function () { go(cd.dataset.p); }; R.appendChild(b);
     });
-    [].forEach.call(ov.querySelectorAll('#sxBgIt,.sp:not([data-p="home"]) .it'), function (it) {
+    [].forEach.call(ov.querySelectorAll('#icoIt,#sxBgIt,.sp:not([data-p="home"]) .it'), function (it) {
       var name = itemName(it); if (norm(it.textContent).indexOf(q) < 0) return; n++;
       var sp = it.closest('.sp'), tb = it.closest('.sTab');
       var b = document.createElement('button');

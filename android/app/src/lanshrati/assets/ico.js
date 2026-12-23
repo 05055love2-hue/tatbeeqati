@@ -42,7 +42,7 @@
       '#lnIco .x{width:48px;height:48px;border-radius:24px;background:#26324a;font-size:20px}#lnIco .bd{flex:1;overflow:auto;-webkit-overflow-scrolling:touch}' +
       '#lnIco h3{font-size:16px;margin:14px 2px 8px;color:#9fc4ff}#lnIco p{font-size:15px;line-height:1.7;margin:4px 2px 10px;color:#c3d0e6}' +
       '#lnIco .pk{display:flex;flex-wrap:wrap}#lnIco .pk button{display:flex;align-items:center;min-height:56px;padding:6px 16px;margin:0 0 8px 8px;border-radius:16px;background:#16233b;border:2px solid #23375a;max-width:300px}' +
-      '#lnIco .pk button.on{border-color:#2f8cff;background:#17345f}#lnIco .pk img{width:40px;height:40px;margin:0 0 0 10px}#lnIco .pk span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#lnIco .pk .st{background:#2f8cff;border-color:#2f8cff}' +
+      '#lnIco .pk button.on{border-color:#2f8cff;background:#17345f}#lnIco .pk img{width:40px;height:40px;margin:0 0 0 10px}#lnIco .pk span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#lnIco .pk .icS{background:#2f8cff;border-color:#2f8cff}' +
       '#lnIco .g{display:grid;grid-template-columns:repeat(auto-fill,minmax(108px,1fr));grid-gap:10px}#lnIco .g button{background:transparent;display:flex;flex-direction:column;align-items:center;padding:8px 4px;border-radius:14px;font-size:14px;font-weight:400;min-width:0}' +
       '#lnIco .g img{width:56px;height:56px;margin-bottom:6px}#lnIco .g span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}' +
       '#lnIco .as,#lnIco .w{position:absolute;top:0;right:0;bottom:0;left:0;background:rgba(4,8,18,.82);display:none;align-items:center;justify-content:center}#lnIco .as>div{width:380px;max-width:92%;background:#121d33;border:1px solid #2a3e60;border-radius:22px;padding:18px;text-align:center}' +
@@ -87,7 +87,7 @@
     function chip(h, cls, fn) { var b = document.createElement('button'); b.innerHTML = h; b.className = cls; b.onclick = fn; P.appendChild(b); }
     if (ps.length) chip('<span>' + t('الأصلية', 'Original') + '</span>', cur ? '' : 'on', function () { if (cur) { wait(1); ICO.setPack(''); } });
     ps.forEach(function (p) { chip('<img alt="" src="' + p.img + '"><span>' + esc(p.n) + '</span>', p.pkg === cur ? 'on' : '', function () { if (p.pkg !== cur) { wait(1); ICO.setPack(p.pkg); } }); });
-    chip('<span>' + t('دوّر حزم في المتجر', 'Find packs in the store') + '</span>', 'st', function () {
+    chip('<span>' + t('دوّر حزم في المتجر', 'Find packs in the store') + '</span>', 'icS', function () {
       var q = 'ios%20icon%20pack';
       Android.openIntent('market://search?q=' + q + '&c=apps') || Android.openIntent('https://play.google.com/store/search?q=' + q + '&c=apps') || msg(t('ما لقيت متجر في شاشتك', 'No store on this screen'));
     });
