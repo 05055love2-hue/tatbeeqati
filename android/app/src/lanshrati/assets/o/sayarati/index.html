@@ -524,6 +524,8 @@ body.day #bgx .b-day{display:block!important}
 body.day .g{box-shadow:0 8px 24px rgba(30,60,100,.13)}
 body.day .clk .t{background:linear-gradient(135deg,#0f1722 30%,var(--accent));-webkit-background-clip:text;background-clip:text}
 body.day .dk-b.act{color:var(--txt)}
+/* الشاشات القديمة ما ترسم اللون المتدرّج داخل الأرقام فتختفي الساعة: لون عادي */
+html.oldwv .clk .t{background:none!important;color:var(--txt)!important;-webkit-text-fill-color:var(--txt)!important}
 body.day .credit{color:rgba(15,23,34,.5)}
 body.day .bar,body.day input[type=range],body.day .sw{background:rgba(15,25,40,.14)}
 body.day .seg,body.day .rec .it,body.day .pl .tr,body.day .dkl .it,body.day .icg button,body.day .fonts button,body.day .sec .card,body.day .ctype button,body.day .rd-now .vol{background-color:rgba(15,25,40,.05)}

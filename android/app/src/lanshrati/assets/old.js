@@ -5,6 +5,21 @@
   if (!Object.fromEntries) Object.fromEntries = function (it) { var o = {}; Array.from(it).forEach(function (p) { o[p[0]] = p[1]; }); return o; };
   if (!Array.prototype.flat) Array.prototype.flat = function (d) { d = d === undefined ? 1 : d; return this.reduce(function (a, x) { return a.concat(Array.isArray(x) && d > 1 ? x.flat(d - 1) : x); }, []); };
   if (!Array.prototype.flatMap) Array.prototype.flatMap = function (f, t) { return this.map(f, t).flat(); };
+  // التاريخ الهجري: المحرّك القديم يكتب «14 يوليو 1448» بدل «14 رجب» (يحط اسم الشهر الميلادي). نصلّح الاسم
+  try {
+    var GM = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'],
+      HM = ['محرم', 'صفر', 'ربيع الأول', 'ربيع الآخر', 'جمادى الأولى', 'جمادى الآخرة', 'رجب', 'شعبان', 'رمضان', 'شوال', 'ذو القعدة', 'ذو الحجة'];
+    var LOC = 'ar-SA-u-ca-islamic-umalqura-nu-latn', probe = new Intl.DateTimeFormat(LOC, { day: 'numeric', month: 'long' }).format(new Date());
+    if (window.__oldHijri || GM.some(function (m) { return probe.indexOf(m) >= 0; })) {
+      var fixM = function (s) { return String(s).replace(/[\u0621-\u064a]+/g, function (w) { var i = GM.indexOf(w); return i < 0 ? w : HM[i]; }); };
+      var isH = function (f) { return /^islamic/.test(f.resolvedOptions().calendar); };
+      var FP = Intl.DateTimeFormat.prototype, gd = Object.getOwnPropertyDescriptor(FP, 'format');
+      Object.defineProperty(FP, 'format', { configurable: true, get: function () { var f = gd.get.call(this), h = isH(this); return h ? function (d) { return fixM(f(d)); } : f; } });
+      if (FP.formatToParts) { var op = FP.formatToParts; FP.formatToParts = function (d) { var p = op.call(this, d); if (isH(this)) p.forEach(function (x) { if (x.type === 'month') x.value = fixM(x.value); }); return p; }; }
+      var ld = Date.prototype.toLocaleDateString;
+      Date.prototype.toLocaleDateString = function (l, o) { var s = ld.call(this, l, o); return /islamic/.test(String(l)) || (/^ar-SA/.test(String(l)) && !/ca-/.test(String(l)) && isH(new Intl.DateTimeFormat(l))) ? fixM(s) : s; };
+    }
+  } catch (e) {}
   if (!window.CSS || !CSS.supports || !Element.prototype.replaceWith) return;
   var FN = !CSS.supports('width', 'min(1px,2px)') || !!window.__oldTest, GAP = false, raw = [];
   function args(s) { var o = [], d = 0, c = ''; for (var i = 0; i < s.length; i++) { var h = s[i]; if (h === '(') d++; if (h === ')') d--; if (h === ',' && !d) { o.push(c.trim()); c = ''; } else c += h; } o.push(c.trim()); return o; }
@@ -75,12 +90,30 @@
       });
     });
   }
+  // العناصر اللي لها نسبة ثابتة (عداد دائري، شاشة الفيديو): المحرّك القديم ما يعرف aspect-ratio فتطلع مفعوصة
+  var AR = !CSS.supports('aspect-ratio', '1'), ratios = null;
+  function ratio() {
+    if (!ratios) {
+      ratios = {};
+      [].forEach.call(document.querySelectorAll('style'), function (s) {
+        var t = (s.__o || s.textContent).replace(/\/\*[\s\S]*?\*\//g, '').replace(/@supports not[^{]*\{(?:[^{}]*\{[^{}]*\})*[^{}]*\}/g, ''), m, re = /([^{}]+)\{([^{}]*aspect-ratio:\s*([^;}]+)[^{}]*)\}/g;
+        while ((m = re.exec(t))) { var r = /^([\d.]+)(?:\s*\/\s*([\d.]+))?/.exec(m[3]), k = m[1].trim(); if (/(^|;)\s*width:auto/.test(m[2]) && r) continue; ratios[k] = r ? r[1] / (r[2] || 1) : 0; }
+      });
+      if (document.querySelector('.grid3')) ratios = {}; // الصفحة الرئيسية عندها حلها
+    }
+    for (var k in ratios) try { [].forEach.call(document.querySelectorAll(k), function (e) {
+      var v = ratios[k]; if (!v) { if (e.__ar) { e.style.height = ''; e.__ar = 0; } return; }
+      var w = e.offsetWidth, h = Math.round(w / v); if (!w || Math.abs(e.offsetHeight - h) < 2) return;
+      var ph = e.parentElement ? e.parentElement.clientHeight : 0; if (k === '.ytbox' && ph > 60 && h > ph) { h = ph; e.style.width = Math.round(h * v) + 'px'; }
+      e.style.height = h + 'px'; e.style.minHeight = '0'; e.__ar = 1;
+    }); } catch (e) {}
+  }
   var t = 0, busy = false;
-  function run() { busy = true; try { if (FN) { sheets(); inline(document); } if (GAP) gaps(); } catch (e) {} setTimeout(function () { busy = false; }, 0); }
+  function run() { busy = true; try { if (FN) { sheets(); inline(document); } if (GAP) gaps(); if (AR) ratio(); } catch (e) {} setTimeout(function () { busy = false; }, 0); }
   function later() { clearTimeout(t); t = setTimeout(run, 120); }
   function start() {
     var d = document.createElement('div'); d.style.cssText = 'display:flex;flex-direction:column;row-gap:1px;position:absolute;visibility:hidden'; d.innerHTML = '<i></i><i></i>'; document.body.appendChild(d); GAP = d.scrollHeight !== 1 || !!window.__oldTest; d.remove();
-    if (!FN && !GAP) return;
+    if (!FN && !GAP && !AR) return;
     document.documentElement.classList.add('oldwv'); run(); dispatchEvent(new Event('resize'));
     new MutationObserver(function () { if (!busy) later(); }).observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
     addEventListener('resize', later);
