@@ -46,7 +46,7 @@ jobs:
     needs: build
     timeout-minutes: 45
     runs-on: ubuntu-latest
-    strategy: { fail-fast: false, matrix: { api: [28, 30, 34] } }
+    strategy: { fail-fast: false, matrix: { api: [28, 30, 34], n: [1, 2], exclude: [{ api: 28, n: 2 }, { api: 30, n: 2 }] } }
     steps:
       - uses: actions/checkout@v5
       - uses: actions/download-artifact@v4
@@ -72,6 +72,6 @@ jobs:
       - name: حفظ النتائج
         if: always()
         run: |
-          mkdir -p dev-${{ matrix.api }}; cd dev-${{ matrix.api }} && echo "${GITHUB_SHA::7} ${{ job.status }}" > sha.txt && git init -q -b test-results/monadhif-${{ matrix.api }}
+          mkdir -p dev-${{ matrix.api }}; cd dev-${{ matrix.api }} && echo "${GITHUB_SHA::7} ${{ job.status }}" > sha.txt && git init -q -b test-results/monadhif-${{ matrix.api }}-${{ matrix.n }}
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A && git commit -q -m "نتائج ${GITHUB_SHA::7}" && git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" test-results/monadhif-${{ matrix.api }}
+          git add -A && git commit -q -m "نتائج ${GITHUB_SHA::7}" && git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" test-results/monadhif-${{ matrix.api }}-${{ matrix.n }}

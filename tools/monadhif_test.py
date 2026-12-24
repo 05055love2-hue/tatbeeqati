@@ -41,9 +41,10 @@ vid('v1.mp4', '', f'{C}/V1.mp4', 20 * DAY); vid('v2.mov', '', f'{C}/V2.mov', 21 
 def push(only=None):
     for n, d, age in put:
         if only and os.path.basename(d) not in only: continue
-        sh(f'mkdir -p "{S}/{os.path.dirname(d)}"'); r = run('adb', 'push', n, f'{S}/{d}'); 
+        sh(f'mkdir -p "{S}/{os.path.dirname(d)}"'); os.utime(n, (NOW - age, NOW - age)); r = run('adb', 'push', n, f'{S}/{d}'); 
         if r.returncode: print(r.stderr)
-        sh(f'touch -m -d @{NOW - age} "{S}/{d}"')
+        if abs(mt(f'{S}/{d}') - (NOW - age)) > 2: sh('touch -m -t ' + time.strftime('%Y%m%d%H%M.%S', time.gmtime(NOW - age + TZ)) + f' "{S}/{d}"')
+TZ = int(sh('date +%z').strip()[:3] or 0) * 3600
 push(); sh(f'mkdir -p {S}/Documents/OldEmpty')
 
 # ===== التحديث فوق النسخة المنشورة =====
@@ -57,8 +58,8 @@ prefs({'freed': '<long name="freed" value="123456789" />', 'auto': '<boolean nam
 r = run('adb', 'install', '-r', '-g', f'{D}/app.apk'); ok('التحديث يركب فوق النسخة المنشورة', 'Success' in r.stdout, old.strip()[:40] + ' ' + r.stderr[-150:])
 sh(f'appops set {P} GET_USAGE_STATS allow'); 
 if api >= 30: sh(f'appops set --uid {P} MANAGE_EXTERNAL_STORAGE allow')
-sh('logcat -c')
-ws = None; N = [0]
+sh('logcat -c'); subprocess.Popen(['adb', 'logcat', '-v', 'time', '*:I'], stdout=open(out + '/full.log', 'w'), stderr=subprocess.DEVNULL)
+ws = None; PIDS = []; N = [0]
 def js(e, t=60):
     N[0] += 1; ws.settimeout(t); ws.send(json.dumps({'id': N[0], 'method': 'Runtime.evaluate', 'params': {'expression': e, 'returnByValue': True, 'userGesture': True}}))
     while True:
@@ -73,7 +74,7 @@ def openapp():
         try:
             pid = sh(f'pidof {P}').split()[0]; run('adb', 'forward', 'tcp:9333', f'localabstract:webview_devtools_remote_{pid}')
             pg = [q for q in json.load(urllib.request.urlopen('http://127.0.0.1:9333/json', timeout=5)) if q.get('type') == 'page'][0]
-            ws = websocket.create_connection(pg['webSocketDebuggerUrl'], suppress_origin=True, timeout=30)
+            PIDS.append(pid); ws = websocket.create_connection(pg['webSocketDebuggerUrl'], suppress_origin=True, timeout=30)
             if js("typeof feet==='function'&&!!window.Nx"): js("window._e=[];window.onerror=(m)=>_e.push(m)"); return
         except Exception as e: err = e
     shot('open_fail'); open(out + '/log.txt', 'w').write(sh('logcat -d')[-150000:]); ok('فتح التطبيق', False, err); os._exit(0)
@@ -88,7 +89,7 @@ def done(): upto("!!document.querySelector('#doneOv.on')", 240); t = js("$('done
 def pick(arr, sel, names, paint): js(f"{arr}.forEach(f=>{sel}[f.p]={json.dumps(names)}.includes(base(f.p)));{paint}()")
 def part(f):
     try: f()
-    except Exception as e: ok(f.__name__ + ' ' + repr(e)[:200], False); traceback.print_exc()
+    except Exception as e: ok(f.__name__ + ' ' + repr(e)[:160], False, f'pid {PIDS[-1:]} now {sh("pidof " + P).strip()!r} adb {run("adb", "get-state").stdout.strip()!r}'); traceback.print_exc()
     try: js('closeOv()')
     except Exception: openapp()
 
@@ -152,4 +153,4 @@ def t_bg():
     sh(f'rm {S}/.MonadhifTrash/index.json'); js('loadTrash()'); ok('لو ضاع سجل السلة الملفات ما تضيع', js('TR.length') == 1); sh('cmd statusbar expand-notifications'); time.sleep(2); shot('26notif'); sh('cmd statusbar collapse')
 for f in (t_home, t_wa, t_sim, t_cimg, t_cvid, t_vault, t_info, t_old, t_bg): part(f)
 sh(f'am force-stop {P}'); r = run('adb', 'install', '-r', f'{D}/release.apk'); sh(f'am start -W -n {P}/.MainActivity'); time.sleep(6); shot('27release'); ok('نسخة النشر تركب وتفتح', 'Success' in r.stdout and sh(f'pidof {P}').strip() != '', r.stderr[-200:])
-l = sh('logcat -d'); i = [x for x in l.splitlines() if 'FATAL EXCEPTION' in x or P in x and ('ANR' in x or 'has died' in x)]; open(out + '/log.txt', 'w').write('\n'.join(x for x in l.splitlines() if re.search(r'Monadhif|AndroidRuntime|FATAL|chromium|Transformer|ExportException', x))[-150000:]); ok('بدون انهيار', not any(f'Process: {P}' in x for x in l.splitlines()), i[:3]); print('\n'.join(res)); print(sum(x.startswith('FAIL') for x in res), 'FAIL of', len(res))
+open(out + '/exit.txt', 'w').write(sh(f'dumpsys activity exit-info {P}')); l = open(out + '/full.log', errors='replace').read(); i = [x for x in l.splitlines() if 'FATAL EXCEPTION' in x or P in x and ('ANR' in x or 'has died' in x)]; open(out + '/log.txt', 'w').write('\n'.join(x for x in l.splitlines() if re.search(r'Monadhif|AndroidRuntime|FATAL|chromium|Transformer|ExportException', x))[-150000:]); ok('بدون انهيار', not any(f'Process: {P}' in x or f'>>> {P} <<<' in x for x in l.splitlines()), i[:3]); s_ = open(out + '/full.log', errors='replace').read()[-400000:]; open(out + '/full.log', 'w').write(s_); print('\n'.join(res)); print(sum(x.startswith('FAIL') for x in res), 'FAIL of', len(res))
