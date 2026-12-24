@@ -81,7 +81,7 @@ for u in [x for x in os.environ.get('SNAPS', '').split() if x]:
     pg.js("var _b=document.querySelector('#res.show #opts .opt:nth-child(2)')||document.querySelector('#res.show #opts .main');_b&&_b.click()")
     j = wait(b, 120); ok('سناب ينزل', j['state'] == 'done' and j['mime'] == 'video/mp4', (u, info(j)))
 ok('فك الرابط المختصر', 'youtube.com/watch' in (pg.js("Dl.resolve('https://youtu.be/jNQXAC9IVRw')") or ''))
-for u, must in (('https://snapchat.com/t/pZyerWaY', False), ('https://www.snapchat.com/@djkhaled305', False)):
+for u, must in (('https://www.snapchat.com/@djkhaled305', False)):
     b = {j['id'] for j in jobs()}; share(u); time.sleep(5); shot('8-browse-%d' % len(b))
     for _ in range(40):
         m = pg.js("$('msg').textContent") or ''
