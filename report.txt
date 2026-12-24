@@ -1,0 +1,30 @@
+Performing Streamed Install
+Success
+SDK 28
+✅ المحرك موصول 
+✅ المحرك ينزّل فيديو ({'state': 'done', 'title': 'Big Buck Bunny', 'mime': 'video/mp4', 'size': 61878609, 'err': ''}, '')
+✅ تيك توك صوت عن طريق المحرك ({'state': 'done', 'title': 'Scramble up ur name & I’ll try to guess it😍❤️ #foryoupage #petsoftikt..', 'mime': 'audio/mpeg', 'size': 173696, 'err': ''}, '')
+✅ الإلغاء يشتغل 
+✅ بطاقة يوتيوب تطلع من المشاركة Big Buck Bunny 60fps 4K - Official Blender Foundation Short Film | اختر الجودة ووش تبي تحمّل
+⚠️ يوتيوب ينزل ({'state': 'error', 'title': 'Big Buck Bunny 60fps 4K - Official Blender Foundation Short Film', 'mime': '', 'size': 0, 'err': 'يوتيوب رفض التحميل من شبكتك الحين. جرّب بعد شوي أو غيّر الشبكة'}, 'from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n')
+⚠️ يوتيوب صوت ({'state': 'error', 'title': '', 'mime': '', 'size': 0, 'err': 'يوتيوب رفض التحميل من شبكتك الحين. جرّب بعد شوي أو غيّر الشبكة'}, 'from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n')
+سناب https://www.snapchat.com/spotlight/W7_EDlXWTBiXAEEniNoMPwAAYbnZsaGRwY3ZjAaKGYIpTAaKGYIBaAAAAAA أدوّر على السناب... | Big Buck Bunny 60fps 4K - Official Blender Foundation Short Film | 🎬 فيديوينحفظ في الصور🎵 الصوت بسMP3
+⚠️ سناب ينزل ('https://www.snapchat.com/spotlight/W7_EDlXWTBiXAEEniNoMPwAAYbnZsaGRwY3ZjAaKGYIpTAaKGYIBaAAAAAA', ({'state': 'timeout', 'title': '', 'mime': '', 'size': 0, 'err': ''}, ''))
+سناب https://www.snapchat.com/spotlight أدوّر على السناب... | Big Buck Bunny 60fps 4K - Official Blender Foundation Short Film | 🎬 فيديوينحفظ في الصور🎵 الصوت بسMP3
+⚠️ سناب ينزل ('https://www.snapchat.com/spotlight', ({'state': 'timeout', 'title': '', 'mime': '', 'size': 0, 'err': ''}, ''))
+✅ التيك توك مثل قبل لقيته ✅ اختر وش تبي تحمّل
+الملفات: /sdcard/DCIM/حمّل:
+total 60440
+drwxrwx--x 2 root sdcard_rw     4096 2026-12-24 09:15 .
+drwxrwx--x 3 root sdcard_rw     4096 2026-12-24 09:15 ..
+-rw-rw---- 1 root sdcard_rw 61878609 2026-12-24 09:15 Big Buck Bunny.mp4
+
+/sdcard/Music/حمّل:
+total 180
+drwxrwx--x 2 root sdcard_rw   4096 2026-12-24 09:15 .
+drwxrwx--x 3 root sdcard_rw   4096 2026-12-24 09:15 ..
+-rw-rw---- 1 root sdcard_rw 173696 2026-12-24 09:15 Scramble up ur name & I’ll try to guess it😍❤️ #foryoupage #petsoftikt...mp3
+
+❌ ما فيه أخطاء في الصفحة ['{"timestamp": 1798103743223.7861, "exceptionDetails": {"exceptionId": 1, "text": "Uncaught (in promise)", "lineNumber": 225, "columnNumber": 28, "url": "https://appassets.androidplatform.net/assets/index.html", "stackTrace": {"callFrames": [{"functionName": "snapLd", "scriptId": "15", "url": "https://appassets.androidplatform.net/assets/index.html", "lineNumber": 225, "columnNumber": 28}, {"functi', '{"timestamp": 1798103876590.108, "exceptionDetails": {"exceptionId": 2, "text": "Uncaught (in promise)", "lineNumber": 225, "columnNumber": 28, "url": "https://appassets.androidplatform.net/assets/index.html", "stackTrace": {"callFrames": [{"functionName": "snapLd", "scriptId": "15", "url": "https://appassets.androidplatform.net/assets/index.html", "lineNumber": 225, "columnNumber": 28}, {"functio']
+✅ التطبيق ما طاح 
+النتيجة: فشل: ما فيه أخطاء في الصفحة
