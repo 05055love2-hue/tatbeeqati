@@ -61,6 +61,13 @@ c1 = pg.js('_c.slice(-1)[0]'); adb('emu', 'sensor', 'set', 'magnetic-field', '-3
 M = "(document.querySelector('.lnv .leaflet-map-pane')||{style:{}}).style.transform"; a = pg.js(M); sh('input swipe 600 300 420 220 500'); time.sleep(1.5); b = pg.js(M); ok('الخريطة تنسحب بالإصبع على الجهاز', a != b, f'{a} → {b}')
 sh('input keyevent 4'); time.sleep(1.5); ok('زر الرجوع يقفل الخريطة وما يقفل التطبيق', not pg.js('LNAV.isOpen()') and sh('pidof ' + P).strip())
 ok('حالة البلوتوث تنقرا', (pg.js('BTD.state()') or '').startswith('{'), pg.js('BTD.state()')); ok('قائمة التطبيقات', len(json.loads(pg.js('Android.listApps()') or '[]')) > 3)
+# لانشراتي صار تطبيق داخل التطبيقات: ما له زر ظاهر، وينفتح من القائمة في واجهة أساسية وواجهة لها صفحة
+SELF = "Android.openApp(JSON.parse(Android.listApps()).find(a=>a.pkg.split('/')[0]==='%s').pkg)" % P
+VIS = "[...document.querySelectorAll('[data-lnbtn],#lnPill')].filter(e=>e.getBoundingClientRect().width>2).length"
+ok('لانشراتي مرة وحدة بين التطبيقات', pg.js("JSON.parse(Android.listApps()).filter(a=>a.pkg.split('/')[0]==='%s').length" % P) == 1)
+ok('ما فيه زر لانشراتي على الواجهة', pg.js(VIS) == 0, pg.js(VIS)); pg.js(SELF); time.sleep(3); shot('self-1'); ok('لانشراتي يفتح من التطبيقات', pg.js("!!document.querySelector('#setOv.show')")); sh('input keyevent 4'); time.sleep(2)
+pg.js("localStorage.setItem('L_theme','\"fakhama\"');location.replace('https://appassets.androidplatform.net/assets/o/fakhama/index.html')"); time.sleep(9); shot('self-2'); ok('فخامة بدون زر لانشراتي', pg.js(VIS) == 0, pg.js(VIS)); pg.js("Native.open(JSON.parse(Native.getApps()).find(a=>a.pkg.split('/')[0]==='%s').pkg)" % P); time.sleep(7); shot('self-3'); ok('لانشراتي يفتح من تطبيقات فخامة', pg.js("!!document.querySelector('#setOv.show')"))
+pg.js("localStorage.setItem('L_theme','\"darbi\"');location.replace('https://appassets.androidplatform.net/assets/index.html')"); time.sleep(7)
 pg.js('openSet()'); time.sleep(1.5); shot('settings'); sh('input keyevent 4'); time.sleep(1); ok('الرجوع يقفل الإعدادات', not pg.js("!!document.querySelector('.ov.show')"))
 # ---------- أشكال الأيقونات: حزمة وهمية وصورة لتطبيق ----------
 if os.path.exists('dbg/testpack.apk'):
