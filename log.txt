@@ -1,0 +1,48 @@
+12-24 23:51:53.835 I/ActivityManager(  508): Killing 4920:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a167i0 (adj 0): isolated not needed
+12-24 23:51:54.973 E/GoogleCertificates( 4848): 	at Lw.c(chromium-TrichromeChromeGoogle.aab-stable-410410686:29)
+12-24 23:51:54.973 E/GoogleCertificates( 4848): 	at qw.c(chromium-TrichromeChromeGoogle.aab-stable-410410686:6)
+12-24 23:51:54.973 E/GoogleCertificates( 4848): 	at qw.b(chromium-TrichromeChromeGoogle.aab-stable-410410686:2)
+12-24 23:51:54.973 E/GoogleCertificates( 4848): 	at Nr.b(chromium-TrichromeChromeGoogle.aab-stable-410410686:12)
+12-24 23:51:54.973 E/GoogleCertificates( 4848): 	at hj.g(chromium-TrichromeChromeGoogle.aab-stable-410410686:6)
+12-24 23:51:54.973 E/GoogleCertificates( 4848): 	at pX0.f(chromium-TrichromeChromeGoogle.aab-stable-410410686:3)
+12-24 23:51:54.973 E/GoogleCertificates( 4848): 	at el.c(chromium-TrichromeChromeGoogle.aab-stable-410410686:2)
+12-24 23:51:54.973 E/GoogleCertificates( 4848): 	at org.chromium.components.signin.AccountManagerFacade.d(chromium-TrichromeChromeGoogle.aab-stable-410410686:2)
+12-24 23:51:54.973 E/GoogleCertificates( 4848): 	at Cw2.c(chromium-TrichromeChromeGoogle.aab-stable-410410686:1)
+12-24 23:51:54.973 E/GoogleCertificates( 4848): 	at Jn0.call(chromium-TrichromeChromeGoogle.aab-stable-410410686:4)
+12-24 23:51:54.973 E/GoogleCertificates( 4848): 	at Yn0.run(chromium-TrichromeChromeGoogle.aab-stable-410410686:1)
+12-24 23:51:54.973 E/GoogleCertificates( 4848): 	at go0.g(chromium-TrichromeChromeGoogle.aab-stable-410410686:11)
+12-24 23:51:54.973 E/GoogleCertificates( 4848): 	at Rn0.run(chromium-TrichromeChromeGoogle.aab-stable-410410686:2)
+12-24 23:51:56.181 I/ActivityManager(  508): Start proc 5549:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i1 for  {com.monadhif.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-24 23:52:17.591 E/StorageManager( 1715): Failed to open /storage/emulated/0/.MonadhifTrash/index.json.new to set project id.: No such file or directory
+12-24 23:52:17.592 W/MediaProvider( 1715): Failed to update quota type for /storage/emulated/0/.MonadhifTrash/index.json.new
+12-24 23:52:17.592 W/MediaProvider( 1715): java.io.IOException: Failed to update quota type for /storage/emulated/0/.MonadhifTrash/index.json.new
+12-24 23:52:33.024 I/TransformerInternal( 5514): Init 3f61d24 [AndroidXMedia3/1.4.1] [generic_x86_64_arm64, sdk_gphone_x86_64, Google, 30]
+12-24 23:52:57.490 E/ActivityManager(  508):  +0% 5549/com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0: 0% user + 0% kernel
+12-24 23:53:06.147 I/TransformerInternal( 5514): Release 3f61d24 [AndroidXMedia3/1.4.1] [generic_x86_64_arm64, sdk_gphone_x86_64, Google, 30] [media3.common, media3.transformer, media3.exoplayer, media3.decoder, media3.datasource, media3.extractor, media3.effect]
+12-24 23:53:06.199 I/TransformerInternal( 5514): Init 5eefd84 [AndroidXMedia3/1.4.1] [generic_x86_64_arm64, sdk_gphone_x86_64, Google, 30]
+12-24 23:53:37.540 I/TransformerInternal( 5514): Release 5eefd84 [AndroidXMedia3/1.4.1] [generic_x86_64_arm64, sdk_gphone_x86_64, Google, 30] [media3.common, media3.transformer, media3.exoplayer, media3.decoder, media3.datasource, media3.extractor, media3.effect]
+12-24 23:54:09.552 I/TransformerInternal( 5514): Init 1ed3e05 [AndroidXMedia3/1.4.1] [generic_x86_64_arm64, sdk_gphone_x86_64, Google, 30]
+12-24 23:54:12.759 I/TransformerInternal( 5514): Release 1ed3e05 [AndroidXMedia3/1.4.1] [generic_x86_64_arm64, sdk_gphone_x86_64, Google, 30] [media3.common, media3.transformer, media3.exoplayer, media3.decoder, media3.datasource, media3.extractor, media3.effect]
+12-24 23:54:32.358 I/AndroidRuntime( 8006): Using default boot image
+12-24 23:54:32.358 I/AndroidRuntime( 8006): Leaving lock profiling enabled
+12-24 23:54:59.279 I/ActivityManager(  508): Killing 5549:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a167i1 (adj 0): isolated not needed
+12-24 23:54:59.355 I/ActivityManager(  508): Start proc 8079:com.android.chrome/u0a131 for broadcast {com.android.chrome/org.chromium.chrome.browser.browserservices.ClientAppBroadcastReceiver}
+12-24 23:55:00.221 I/ActivityManager(  508): Start proc 8237:com.google.android.webview:webview_service/u0a144 for service {com.google.android.webview/org.chromium.android_webview.services.VariationsSeedServer}
+12-24 23:55:00.312 E/chromium( 8168): [ERROR:filesystem_posix.cc(62)] mkdir /data/user/0/com.monadhif.app/cache/WebView/Crashpad: No such file or directory (2)
+12-24 23:55:00.319 I/ActivityManager(  508): Start proc 8263:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i2 for  {com.monadhif.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-24 23:55:24.651 I/ActivityManager(  508): Killing 8263:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a167i2 (adj 0): isolated not needed
+12-24 23:55:26.023 I/ActivityManager(  508): Start proc 8492:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i3 for  {com.monadhif.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-24 23:55:35.020 I/ActivityManager(  508): Killing 8492:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a167i3 (adj 0): isolated not needed
+12-24 23:55:36.402 I/ActivityManager(  508): Start proc 8606:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i4 for  {com.monadhif.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-24 23:55:45.769 I/ActivityManager(  508): Killing 8606:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a167i4 (adj 0): isolated not needed
+12-24 23:55:47.176 I/ActivityManager(  508): Start proc 8719:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i5 for  {com.monadhif.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-24 23:55:59.061 I/ActivityManager(  508): Killing 8719:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a167i5 (adj 0): isolated not needed
+12-24 23:56:00.533 I/ActivityManager(  508): Start proc 8852:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i6 for  {com.monadhif.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-24 23:56:15.085 I/ActivityManager(  508): Killing 8852:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a167i6 (adj 0): isolated not needed
+12-24 23:56:16.368 I/ActivityManager(  508): Start proc 8963:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i7 for  {com.monadhif.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-24 23:56:31.849 I/ActivityManager(  508): Killing 8963:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a167i7 (adj 0): isolated not needed
+12-24 23:56:33.135 I/ActivityManager(  508): Start proc 9092:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i8 for  {com.monadhif.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-24 23:57:06.664 I/ActivityManager(  508): Killing 9092:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a167i8 (adj 0): isolated not needed
+12-24 23:57:07.596 I/ActivityManager(  508): Start proc 9282:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i9 for  {com.monadhif.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-24 23:57:29.789 I/ActivityManager(  508): Killing 9282:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a167i9 (adj 0): isolated not needed
+12-24 23:57:31.302 I/ActivityManager(  508): Start proc 9485:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i10 for  {com.monadhif.app/org.chromium.content.app.SandboxedProcessService0:0}
