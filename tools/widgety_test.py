@@ -29,17 +29,44 @@ s = min((W - 20) / 824, 172 / 400); ox = 10 + ((W - 20) - 824 * s) / 2; oy = 28 
 for n, x in (('prev', 128), ('pause', 258), ('next', 384)): sh(f'input tap {int((ox + x * s) * D)} {int((oy + 311 * s) * D)}'); time.sleep(3)
 shot('music2'); l = sh('logcat -d -s WTEST'); [ok('زر الموسيقى ' + n, 'CMD ' + n in l) for n in ('prev', 'pause', 'next')]
 
-# التطبيق نفسه: المعرض وزر «أضف» وتغيير اللون
+# الموقع: بدون إذن، ثم مع الإذن ومكان وهمي (المدينة)، ثم نقفل الموقع ونتأكد ما يرجع للرياض
 import json, urllib.request, websocket
-sh('logcat -c'); sh(f'am force-stop {P}'); sh(f'monkey -p {P} -c android.intent.category.LAUNCHER 1'); time.sleep(15); shot('app1')
-pid = sh(f'pidof {P}').split()[0]; subprocess.run(['adb', 'forward', 'tcp:9333', f'localabstract:webview_devtools_remote_{pid}'])
-pg = [q for q in json.load(urllib.request.urlopen('http://127.0.0.1:9333/json')) if q.get('type') == 'page'][0]
-ws = websocket.create_connection(pg['webSocketDebuggerUrl'], suppress_origin=True, timeout=30); N = [0]
+def cdp():
+    pid = sh(f'pidof {P}').split()[0]; subprocess.run(['adb', 'forward', 'tcp:9333', f'localabstract:webview_devtools_remote_{pid}'])
+    pg = [q for q in json.load(urllib.request.urlopen('http://127.0.0.1:9333/json')) if q.get('type') == 'page'][0]
+    return websocket.create_connection(pg['webSocketDebuggerUrl'], suppress_origin=True, timeout=30)
+ws = None; N = [0]
 def js(e):
     N[0] += 1; ws.send(json.dumps({'id': N[0], 'method': 'Runtime.evaluate', 'params': {'expression': e, 'returnByValue': True, 'userGesture': True}}))
     while True:
         r = json.loads(ws.recv())
         if r.get('id') == N[0]: return r['result'].get('result', {}).get('value')
+def openapp(w=8):
+    global ws; sh(f'am force-stop {P}'); sh(f'monkey -p {P} -c android.intent.category.LAUNCHER 1'); time.sleep(w); ws = cdp()
+def upto(e, t=45):
+    for _ in range(t):
+        if js(e): return True
+        time.sleep(1)
+    return False
+def geo(): [subprocess.run(['adb', 'emu', 'geo', 'fix', '39.61', '24.47'], capture_output=True) for _ in range(3)]
+prefs = lambda: subprocess.run(['adb', 'shell', f'run-as {P} cat shared_prefs/wg.xml'], capture_output=True, text=True).stdout
+sh(f'pm clear {P}'); sh(f'appwidget grantbind --package {P} --user 0'); [sh(f'pm revoke {P} android.permission.ACCESS_{q}_LOCATION') for q in ('FINE', 'COARSE')]
+sh('settings put secure location_mode 3'); sh('cmd location set-location-enabled true'); geo()
+openapp(9); shot('loc_ask'); x = sh('uiautomator dump /sdcard/u.xml; cat /sdcard/u.xml')
+hit = re.search(r'<node [^>]*(?:permission_allow_foreground_only_button|permission_allow_button)[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', x); ok('يطلع طلب إذن الموقع أول مرة', hit is not None)
+if hit: a, b, c, d = map(int, hit.groups()); sh(f'input tap {(a+c)//2} {(b+d)//2}')
+for _ in range(25): geo(); time.sleep(1); 
+r = upto("document.getElementById('locB').dataset.k==='ok'"); shot('loc_ok'); nm = js("document.getElementById('locT').textContent"); print('المكان', nm); open(out + '/loc.txt', 'w').write(str(nm) + '\n' + str(js("localStorage.getItem('me')")))
+ok(f'بعد الموافقة عرف المكان مباشرة ({nm})', r and '"lat":"24.47"' in (js("localStorage.getItem('me')") or ''))
+time.sleep(3); ok('الويدجتات أخذت نفس المكان', '24.47' in prefs() and 'الرياض' not in prefs())
+sh('cmd location set-location-enabled false'); sh('settings put secure location_mode 0'); openapp(12); r = upto("document.getElementById('locB').dataset.k==='off'", 20); shot('loc_off')
+ok('الموقع مقفل: يبقى على مكانك وما يرجع للرياض', r and js("document.getElementById('locT').textContent") == nm and '24.47' in prefs() and 'الرياض' not in prefs())
+sh('cmd location set-location-enabled true'); sh('settings put secure location_mode 3')
+[sh(f'pm revoke {P} android.permission.ACCESS_{q}_LOCATION') for q in ('FINE', 'COARSE')]; openapp(10); r = upto("document.getElementById('locB').dataset.k==='perm'", 20); ok('الإذن مسحوب: يبقى على مكانك ويوضح السبب', r and js("document.getElementById('locT').textContent") == nm)
+[sh(f'pm grant {P} android.permission.ACCESS_{q}_LOCATION') for q in ('FINE', 'COARSE')]
+
+# التطبيق نفسه: المعرض وزر «أضف» وتغيير اللون
+sh('logcat -c'); geo(); openapp(15); shot('app1')
 tot = 0
 for k in ('an', 'di', 'wx', 'ca', 'al', 'ip'): tot += js(f"document.querySelector('.tabs [data-k={k}]').click();document.querySelectorAll('.ni').length") or 0
 time.sleep(1); ok(f'المعرض فيه 40 شكل ({tot})', tot == 40)

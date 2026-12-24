@@ -93,6 +93,7 @@ body.on .reel{animation:spin 2.4s linear infinite}
 .ni img{width:100%;display:block}
 .nn{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:14px}
 .nn .pinb{align-self:auto;flex-shrink:0;padding:0 13px;font-size:14px}
+.loc{flex-direction:row;align-items:center;justify-content:space-between}.loc p{margin:4px 0 0;color:#a9b0bf;font-size:13px}.loc h2{font-size:17px}.loc .pinb{align-self:center;flex-shrink:0;font-size:14px;padding:0 14px}.loc .pinb:disabled{opacity:.5}
 </style>
 </head>
 <body class="glass">
@@ -620,15 +621,57 @@ async function wxFetch(lat,lon,name){
 async function placeName(lat,lon){
   try{const r=await (await fetch('https://api.bigdatacloud.net/data/reverse-geocode-client?latitude='+lat+'&longitude='+lon+'&localityLanguage=ar')).json(); return r.city||r.locality||r.principalSubdivision||'مكانك'}catch(e){return 'مكانك'}
 }
-function wxUpdate(){
-  const byCity=()=>wxFetch(RIYADH.lat,RIYADH.lon,RIYADH.n).catch(()=>{});
-  if(!navigator.geolocation)return byCity();
-  navigator.geolocation.getCurrentPosition(async p=>{
-    const lat=p.coords.latitude.toFixed(2),lon=p.coords.longitude.toFixed(2);
-    let name=store.get('pl|'+lat+lon,''); if(!name){name=await placeName(lat,lon);store.set('pl|'+lat+lon,name)}
-    wxFetch(lat,lon,name).catch(byCity);
-  },byCity,{timeout:12000,maximumAge:1800000});
+/* آخر مكان حقيقي عرفناه: ما نرجع للرياض أبدًا إذا عندنا مكانك */
+let ME=null;try{ME=JSON.parse(store.get('me','null'))}catch(e){}
+async function wxHere(lat0,lon0){
+  const lat=(+lat0).toFixed(2),lon=(+lon0).toFixed(2);
+  let name=store.get('pl|'+lat+lon,''); if(!name){name=await placeName(lat,lon);if(name!=='مكانك')store.set('pl|'+lat+lon,name)}
+  ME={lat,lon,name};store.set('me',JSON.stringify(ME)); await wxFetch(lat,lon,name);
 }
+function wxSaved(){return (ME?wxFetch(ME.lat,ME.lon,ME.name):wxFetch(RIYADH.lat,RIYADH.lon,RIYADH.n)).catch(()=>{})}
+const nap=ms=>new Promise(r=>setTimeout(r,ms));
+let locBusy=false;
+async function locNative(tap){
+  if(locBusy)return; locBusy=true;
+  const st=()=>{try{return JSON.parse(WG.locState())}catch(e){return {}}};
+  try{
+    let s=st();
+    if(!s.ok&&(tap||store.get('locAsked','')!=='1')){
+      store.set('locAsked','1'); locSay('wait'); WG.locAsk();
+      for(let i=0;i<(tap?20:60)&&!s.ok;i++){await nap(1000);s=st()}
+    }
+    if(!s.ok){await wxSaved();return locSay('perm')}
+    if(!s.on){await wxSaved();return locSay('off')}
+    locSay('wait'); WG.locStart(); s=st();
+    for(let i=0;i<48&&(s.busy||(s.lat==null&&!s.failed));i++){await nap(500);s=st()}
+    if(s.lat!=null){try{await wxHere(s.lat,s.lon);return locSay('ok')}catch(e){return locSay('net')}}
+    await wxSaved(); locSay('fail');
+  }finally{locBusy=false}
+}
+function wxUpdate(){
+  if(window.WG&&WG.locState)return locNative(false);
+  if(!navigator.geolocation)return wxSaved();
+  navigator.geolocation.getCurrentPosition(p=>wxHere(p.coords.latitude,p.coords.longitude).catch(()=>{}),wxSaved,{timeout:12000,maximumAge:1800000});
+}
+/* بطاقة «مكان الطقس» */
+function locSay(k){
+  const n=ME?ME.name:RIYADH.n, t=$('locT'), p=$('locP'), b=$('locB'); if(!t)return;
+  t.textContent=k==='wait'?'جاري تحديد مكانك…':n;
+  p.textContent={ok:'الطقس والصلاة لمكانك الحالي',wait:'لحظات بس',perm:'اسمح للتطبيق بالموقع عشان يطلع طقس مكانك',off:'خدمة الموقع مقفلة في جوالك، شغّلها',net:'ما قدرنا نجيب الطقس، تأكد من النت',fail:'ما قدرنا نحدد مكانك الحين، جرّب مرة ثانية'}[k]||'';
+  if(!ME&&(k==='perm'||k==='off'||k==='fail'))p.textContent+=' (المعروض الحين: الرياض)';
+  b.textContent=k==='off'?'شغّل الموقع':k==='perm'?'اسمح بالموقع':'حدّث موقعي'; b.disabled=k==='wait'; b.dataset.k=k;
+}
+(function(){
+  const c=document.createElement('div');c.className='hs loc';
+  c.innerHTML='<div><h2>📍 <span id="locT"></span></h2><p id="locP"></p></div><button class="pinb" id="locB">حدّث موقعي</button>';
+  if(!(window.WG&&WG.locState))return; list.prepend(c); locSay('wait');
+  $('locB').onclick=async()=>{const k=$('locB').dataset.k;
+    if(k==='off'){WG.locSettings();return}
+    const t0=Date.now(); if(k==='perm'){WG.locAsk();await nap(1500);let ok=false;try{ok=JSON.parse(WG.locState()).ok}catch(e){}
+      if(!ok&&!document.hidden&&document.hasFocus()){hint('اختر «الأذونات» ثم «الموقع» واسمح به');WG.openAppInfo();return}
+      for(let i=0;i<40&&!ok;i++){await nap(700);try{ok=JSON.parse(WG.locState()).ok}catch(e){}}}
+    locNative(false)};
+})();
 function paintWx(){
   const code=WX?WX.code:null, day=WX?WX.day:true;
   document.querySelectorAll('.wi').forEach(el=>{el.innerHTML=wxSvg(code,day,+el.dataset.s,el.dataset.c)});
@@ -678,7 +721,7 @@ if((window.WG?(ST.hijriOn===false):store.get('hij','1')==='0'))document.querySel
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){rdState();paintExtra();paintBat()}});
 setInterval(()=>{readMedia();update()},1000);
 wxUpdate(); setInterval(wxUpdate,20*60*1000);
-document.addEventListener('visibilitychange',()=>{ if(!document.hidden){ readMedia(); if(M.access)$('guide').classList.remove('show'); if(!WX||Date.now()-WX.at>15*60*1000)wxUpdate(); readMedia(); update(); }});
+document.addEventListener('visibilitychange',()=>{ if(!document.hidden){ readMedia(); if(M.access)$('guide').classList.remove('show'); if(!WX||Date.now()-WX.at>15*60*1000||(window.WG&&WG.locState&&['perm','off','fail'].includes(($('locB')||{dataset:{}}).dataset.k)))wxUpdate(); readMedia(); update(); }});
 </script>
 <!--AB-START حول التطبيق والتحقق من التحديث — أبو نواف -->
 <style>
