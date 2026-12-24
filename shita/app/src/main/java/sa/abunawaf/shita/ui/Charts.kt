@@ -26,6 +26,7 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.rotate
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -56,9 +57,12 @@ fun HourRibbon(hours: List<Hour>, fmt: Fmt, nowSec: Long, metric: Metric = Metri
     val lo = if (pct) 0.0 else if (metric == Metric.WIND) 0.0 else good.minOrNull() ?: 0.0
     val hi = if (pct) 100.0 else maxOf(good.maxOrNull() ?: 1.0, lo + if (metric == Metric.WIND) 20.0 else 4.0)
     fun y(v: Double): Float = (1f - ((v - lo) / (hi - lo)).toFloat()).coerceIn(0f, 1f)
-    val color = when (metric) { Metric.TEMP -> p.warm; else -> p.ice }
+    val color = when (metric) { Metric.TEMP -> p.heat; else -> p.ice }
+    // الارتفاعات تكبر مع خط الجوال عشان الأرقام ما تركب على المنحنى
+    val (timeH, numH) = with(LocalDensity.current) { 18.sp.toDp() to 20.sp.toDp() }
+    val head = numH + 20.dp
     Box(modifier.horizontalScroll(rememberScrollState()).padding(vertical = 14.dp)) {
-        Canvas(Modifier.padding(top = 92.dp).width(w * hours.size).height(plot)) {
+        Canvas(Modifier.padding(top = timeH + 34.dp + head).width(w * hours.size).height(plot)) {
             val cw = w.toPx()
             fun pt(i: Int) = Offset(size.width - (i + .5f) * cw, y(vals[i]) * size.height)
             val line = Path(); val fill = Path()
@@ -82,7 +86,7 @@ fun HourRibbon(hours: List<Hour>, fmt: Fmt, nowSec: Long, metric: Metric = Metri
                     Text(if (now) "الحين" else fmt.hour(h.time), fontSize = 12.sp, lineHeight = 18.sp, color = if (now) p.ink else p.dim, fontWeight = if (now) FontWeight.SemiBold else FontWeight.Normal, maxLines = 1)
                     Box(Modifier.height(34.dp), Alignment.Center) { if (metric == Metric.WIND) WindArrow(h.windDir, 20.dp) else WxIcon(h.code, h.isDay, 27.dp) }
                     // الرقم يجلس فوق نقطته على المنحنى
-                    Box(Modifier.height(40.dp + plot)) {
+                    Box(Modifier.height(head + plot)) {
                         val v = vals[i]
                         Text(when (metric) { Metric.TEMP -> fmt.temp(v); Metric.WIND -> fmt.windNum(v); else -> fmt.pct(v) }, Modifier.offset(y = 12.dp + plot * (if (v.isNaN()) 0f else y(v))), fontSize = 14.sp, lineHeight = 20.sp, fontWeight = FontWeight.Medium, maxLines = 1)
                     }
@@ -147,7 +151,7 @@ fun RangeBar(min: Double, max: Double, lo: Double, hi: Double, modifier: Modifie
         val r = CornerRadius(size.height / 2)
         drawRoundRect(p.ink.copy(alpha = .14f), cornerRadius = r)
         val x0 = size.width * (1 - b); val x1 = size.width * (1 - a)
-        drawRoundRect(Brush.horizontalGradient(listOf(p.warm, p.ice), x0, x1), Offset(x0, 0f), Size((x1 - x0).coerceAtLeast(size.height), size.height), r)
+        drawRoundRect(Brush.horizontalGradient(listOf(p.heat, p.ice), x0, x1), Offset(x0, 0f), Size((x1 - x0).coerceAtLeast(size.height), size.height), r)
     }
 }
 

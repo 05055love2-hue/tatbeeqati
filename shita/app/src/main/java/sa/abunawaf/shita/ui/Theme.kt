@@ -32,7 +32,10 @@ data class Pal(
     val dark: Boolean, val top: Color, val mid: Color, val bottom: Color,
     val ink: Color, val dim: Color, val glass: Color, val line: Color,
     val ice: Color, val warm: Color, val ridgeFar: Color, val ridgeNear: Color, val sheet: Color, val onIce: Color,
-)
+) {
+    /** لون الحرارة في الرسوم، أفتح من لون النص في الوضع النهاري */
+    val heat: Color get() = if (dark) warm else Color(0xFFDB7D0C)
+}
 
 val LocalPal = staticCompositionLocalOf<Pal> { error("no palette") }
 

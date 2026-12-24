@@ -4,7 +4,13 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -12,9 +18,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Icon
-import androidx.compose.material3.NavigationBar
-import androidx.compose.material3.NavigationBarItem
-import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.NavigationRail
 import androidx.compose.material3.NavigationRailItem
 import androidx.compose.material3.NavigationRailItemDefaults
@@ -30,12 +33,14 @@ import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavHostController
@@ -44,6 +49,8 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.filterNotNull
 import sa.abunawaf.shita.MainViewModel
 import sa.abunawaf.shita.R
 import sa.abunawaf.shita.UiState
@@ -105,8 +112,8 @@ private fun WelcomeFlow(vm: MainViewModel, s: UiState) {
 @Composable
 private fun WithMessages(vm: MainViewModel, content: @Composable () -> Unit) {
     val host = remember { SnackbarHostState() }
-    val msg by vm.message.collectAsStateWithLifecycle()
-    LaunchedEffect(msg) { msg?.let { vm.message.value = null; host.currentSnackbarData?.dismiss(); host.showSnackbar(it, duration = SnackbarDuration.Short) } }
+    // الرسالة الجديدة تاخذ مكان القديمة، وتبقى ظاهرة وقتها كامل
+    LaunchedEffect(Unit) { vm.message.filterNotNull().collectLatest { vm.message.value = null; host.showSnackbar(it, duration = SnackbarDuration.Short) } }
     Box(Modifier.fillMaxSize()) { content(); SnackbarHost(host, Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(8.dp)) }
 }
 
@@ -117,7 +124,7 @@ private fun MainNav(vm: MainViewModel, s: UiState) {
     val entry by c.currentBackStackEntryAsState()
     val route = entry?.destination?.route
     val p = LocalPal.current
-    var last = remember { mutableLongStateOf(0L) }
+    val last = remember { mutableLongStateOf(0L) }
     val pick: (String) -> Unit = { r -> val n = android.os.SystemClock.elapsedRealtime(); if (r != route && n - last.longValue > 250) { last.longValue = n; nav.tab(r) } }
     fun on(t: Tab) = entry?.destination?.hierarchy?.any { it.route == t.route } == true
     BoxWithConstraints {
@@ -129,9 +136,14 @@ private fun MainNav(vm: MainViewModel, s: UiState) {
             }
             Column(Modifier.weight(1f)) {
                 Box(Modifier.weight(1f)) { WithMessages(vm) { Graph(c, nav, vm, s) } }
-                if (!wide) NavigationBar(containerColor = p.sheet.copy(alpha = if (p.dark) .78f else .9f), contentColor = p.ink, tonalElevation = 0.dp) {
-                    TABS.forEach { t -> NavigationBarItem(on(t), { pick(t.route) }, { Icon(painterResource(t.icon), null) }, label = { TabLabel(t.label) },
-                        colors = NavigationBarItemDefaults.colors(p.onIce, p.ink, p.ice, p.dim, p.dim)) }
+                if (!wide) Row(Modifier.fillMaxWidth().background(p.sheet.copy(alpha = if (p.dark) .78f else .9f)).navigationBarsPadding().padding(horizontal = 4.dp, vertical = 8.dp)) {
+                    TABS.forEach { t ->
+                        val sel = on(t)
+                        Column(Modifier.weight(1f).clip(RoundedCornerShape(18.dp)).selectable(sel, role = Role.Tab) { pick(t.route) }.padding(vertical = 4.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                            Box(Modifier.width(54.dp).height(32.dp).clip(RoundedCornerShape(16.dp)).background(if (sel) p.ice else Color.Transparent), Alignment.Center) { Icon(painterResource(t.icon), null, tint = if (sel) p.onIce else p.dim) }
+                            Text(t.label, Modifier.padding(top = 3.dp), color = if (sel) p.ink else p.dim, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        }
+                    }
                 }
             }
         }

@@ -1,12 +1,13 @@
 package sa.abunawaf.shita.ui
 
 import android.graphics.Bitmap
-import android.graphics.Canvas
+import android.graphics.Canvas as Cv
 import android.graphics.Paint
 import android.graphics.Path
 import android.graphics.RectF
 import android.graphics.Typeface
 import androidx.core.content.res.ResourcesCompat
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -39,7 +40,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.contentDescription
@@ -68,12 +71,8 @@ import org.maplibre.android.maps.Style
 import org.maplibre.android.style.layers.CircleLayer
 import org.maplibre.android.style.layers.PropertyFactory
 import org.maplibre.android.style.layers.RasterLayer
-import org.maplibre.android.style.layers.SymbolLayer
-import org.maplibre.android.style.expressions.Expression
 import org.maplibre.android.style.sources.GeoJsonSource
 import org.maplibre.android.style.sources.ImageSource
-import org.maplibre.geojson.Feature
-import org.maplibre.geojson.FeatureCollection
 import org.maplibre.geojson.Point
 import sa.abunawaf.shita.App
 import sa.abunawaf.shita.data.CityDb
@@ -127,6 +126,7 @@ fun MapScreen(title: String, layers: List<Layer>, back: (() -> Unit)?, vm: MainV
     var loading by remember { mutableStateOf(false) }
     var err by remember { mutableStateOf<String?>(null) }
     var reload by remember { mutableIntStateOf(0) }
+    var moves by remember { mutableIntStateOf(0) }
     var tap by remember { mutableStateOf<LatLng?>(null) }
     val locate = rememberLocate(vm)
     val online by vm.online.collectAsStateWithLifecycle()
@@ -154,7 +154,8 @@ fun MapScreen(title: String, layers: List<Layer>, back: (() -> Unit)?, vm: MainV
             map = m
             mv.contentDescription = "خريطة تفاعلية"
             m.uiSettings.isAttributionEnabled = false; m.uiSettings.isLogoEnabled = false
-            m.addOnCameraIdleListener { view = visible(m) }
+            m.addOnCameraMoveListener { moves++ }
+            m.addOnCameraIdleListener { moves++; view = visible(m) }
             m.addOnMapClickListener { tap = it; true }
         }
         onDispose { mv.removeOnDidFailLoadingMapListener(bad) }
@@ -180,13 +181,13 @@ fun MapScreen(title: String, layers: List<Layer>, back: (() -> Unit)?, vm: MainV
     // أسماء المدن من قائمتنا العربية وبخط التطبيق
     val face = remember { ResourcesCompat.getFont(c, R.font.plex_semibold) }
     val cities = (c.applicationContext as App).cities
+    var names by remember { mutableStateOf<List<Pair<LatLng, ImageBitmap>>>(emptyList()) }
     LaunchedEffect(style, view) {
-        val st = style ?: return@LaunchedEffect; val v = view ?: return@LaunchedEffect
-        delay(150)
+        if (style == null) { names = emptyList(); return@LaunchedEffect }
+        val v = view ?: return@LaunchedEffect
         val l = cities.labels(v)
         val den = c.resources.displayMetrics.density
-        val img = withContext(Dispatchers.Default) { l.map { it.ar }.distinct().associateWith { label(it, face, den, p.dark) } }
-        if (st === style) runCatching { names(st, l, img) }
+        names = withContext(Dispatchers.Default) { l.map { LatLng(it.lat, it.lon) to label(it.ar, face, den, p.dark).asImageBitmap() } }
     }
     LaunchedEffect(style, place.id) { style?.let { pin(it, place.lat, place.lon, p.dark) } }
 
@@ -228,6 +229,7 @@ fun MapScreen(title: String, layers: List<Layer>, back: (() -> Unit)?, vm: MainV
         Gap(8)
         Box(Modifier.weight(1f).fillMaxWidth().clip(RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp))) {
             AndroidView({ mv }, Modifier.fillMaxSize().semantics { contentDescription = "خريطة تفاعلية" })
+            map?.let { m -> if (style != null) Names(m, names) { moves } }
             Legend(layer, fmt, Modifier.align(Alignment.TopStart).padding(10.dp))
             Column(Modifier.align(Alignment.CenterEnd).padding(10.dp).clip(RoundedCornerShape(16.dp)).background(p.sheet.copy(alpha = .92f))) {
                 ZoomBtn(R.drawable.ic_add, "تكبير") { map?.animateCamera(CameraUpdateFactory.zoomIn(), 250) }
@@ -327,8 +329,6 @@ private fun pin(st: Style, lat: Double, lon: Double, dark: Boolean) = runCatchin
     }
 }
 
-private const val NAMES = "names"
-
 private fun label(t: String, face: Typeface?, den: Float, dark: Boolean): Bitmap {
     val f = Paint(Paint.ANTI_ALIAS_FLAG).apply { textSize = 13.5f * den; typeface = face; color = if (dark) 0xFFFFFFFF.toInt() else 0xFF0A1B38.toInt(); textAlign = Paint.Align.CENTER }
     val h = Paint(f).apply { style = Paint.Style.STROKE; strokeWidth = 3.2f * den; strokeJoin = Paint.Join.ROUND; color = if (dark) 0xE6081629.toInt() else 0xF2FFFFFF.toInt() }
@@ -336,22 +336,21 @@ private fun label(t: String, face: Typeface?, den: Float, dark: Boolean): Bitmap
     // الاسم فوق، ونقطة المدينة في منتصف الصورة بالضبط
     val half = 24 * den
     val b = Bitmap.createBitmap(w.toInt().coerceAtLeast(1), (half * 2).toInt(), Bitmap.Config.ARGB_8888)
-    b.density = (den * 160).toInt()
-    val c = Canvas(b)
+    val c = Cv(b)
     val y = half - 8 * den
     c.drawText(t, w / 2, y, h); c.drawText(t, w / 2, y, f)
     c.drawCircle(w / 2, half, 3.4f * den, Paint(h).apply { style = Paint.Style.FILL }); c.drawCircle(w / 2, half, 2.1f * den, Paint(f))
     return b
 }
 
-private fun names(st: Style, l: List<CityDb.City>, img: Map<String, Bitmap>) {
-    img.forEach { (k, v) -> if (st.getImage("n_$k") == null) st.addImage("n_$k", v) }
-    val fc = FeatureCollection.fromFeatures(l.map { x -> Feature.fromGeometry(Point.fromLngLat(x.lon, x.lat)).apply { addStringProperty("i", "n_${x.ar}") } })
-    val s = st.getSourceAs<GeoJsonSource>(NAMES)
-    if (s != null) { s.setGeoJson(fc); return }
-    st.addSource(GeoJsonSource(NAMES, fc))
-    val y = SymbolLayer(NAMES, NAMES).withProperties(PropertyFactory.iconImage(Expression.get("i")), PropertyFactory.iconAllowOverlap(true), PropertyFactory.iconIgnorePlacement(true))
-    if (st.getLayer(PIN) != null) st.addLayerBelow(y, PIN) else st.addLayer(y)
+/** الأسماء تتبع الخريطة مع كل حركة */
+@Composable
+private fun Names(m: MapLibreMap, l: List<Pair<LatLng, ImageBitmap>>, tick: () -> Int) = Canvas(Modifier.fillMaxSize()) {
+    tick()
+    l.forEach { (at, b) ->
+        val q = m.projection.toScreenLocation(at)
+        if (q.x > -200 && q.y > -100 && q.x < size.width + 200 && q.y < size.height + 100) drawImage(b, Offset(q.x - b.width / 2f, q.y - b.height / 2f))
+    }
 }
 
 private fun overlay(st: Style, b: GeoBox, bmp: Bitmap) {
@@ -376,7 +375,7 @@ private fun paint(g: Grid, l: Layer, t: Int, dark: Boolean): Bitmap {
     // أسهم الرياح فوق الألوان
     val k = 5
     val out = Bitmap.createBitmap(W * k, H * k, Bitmap.Config.ARGB_8888)
-    val c = Canvas(out)
+    val c = Cv(out)
     c.drawBitmap(small, null, RectF(0f, 0f, out.width.toFloat(), out.height.toFloat()), Paint(Paint.FILTER_BITMAP_FLAG))
     val pt = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = if (dark) 0xE6FFFFFF.toInt() else 0xD90A1B38.toInt() }
     val nx = 15; val ny = 17

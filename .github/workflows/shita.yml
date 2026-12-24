@@ -37,6 +37,8 @@ jobs:
           cp app/build/outputs/bundle/playRelease/*.aab ../out/shita-play.aab
           gradle assembleDirectRelease -Pabis=x86_64 2>&1 | tee -a ../out/build.log
           mkdir -p ../emu && cp app/build/outputs/apk/direct/release/*.apk ../emu/app.apk
+          gradle assembleDirectRelease -Pabis=x86_64 -PappCode=1 2>&1 | tee -a ../out/build.log
+          mkdir -p ../old && cp app/build/outputs/apk/direct/release/*.apk ../old/app.apk
       - name: فحص الملفات
         if: success()
         run: |
@@ -55,6 +57,8 @@ jobs:
       - uses: actions/upload-artifact@v4
         with: { name: emu, path: emu/ }
       - uses: actions/upload-artifact@v4
+        with: { name: old, path: old/ }
+      - uses: actions/upload-artifact@v4
         with: { name: out, path: out/ }
 
   device:
@@ -63,7 +67,7 @@ jobs:
     timeout-minutes: 60
     strategy:
       fail-fast: false
-      matrix: { api: [28, 34, 36] }
+      matrix: { api: [29, 34, 36] }
     steps:
       - uses: actions/checkout@v5
       - uses: actions/download-artifact@v4
@@ -107,3 +111,29 @@ jobs:
           P
           git init -q -b shita-apk && git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A && git commit -qm "الشتاء $V من ${GITHUB_SHA::7}" && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" shita-apk
+
+  # نسخة أقدم تحدّث نفسها فعليًا من فرع التنزيل
+  update:
+    needs: files
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with: { name: old, path: old }
+      - run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          sleep 320
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          ram-size: 4096M
+          cores: 4
+          emulator-options: -no-window -skin 1080x2340 -gpu swiftshader_indirect -noaudio -no-boot-anim
+          script: python3 shita/device_test.py old/app.apk dev 34 update
+      - if: always()
+        run: |
+          cd dev && git init -q -b shita-update-test && git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -qm "نتائج ${GITHUB_SHA::7}" && for i in 1 2 3; do git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" shita-update-test && break; sleep 15; done

@@ -30,7 +30,7 @@ class CityDb(private val ctx: Context) {
     }
 
     /** أكبر المدن في المنطقة الظاهرة، متباعدة عشان أسماؤها ما تتداخل على الخريطة */
-    suspend fun labels(b: Box, max: Int = 26): List<City> {
+    suspend fun labels(b: Box, max: Int = 22): List<City> {
         val l = all()
         return withContext(Dispatchers.Default) { spread(l, b, max) }
     }

@@ -69,6 +69,15 @@ try:
     tapxy((r[0] + r[2]) // 2, (r[1] + r[3]) // 2); time.sleep(1.5); sh("input text 'Madinah'"); ok('البحث يشتغل بدون نت من القائمة المحفوظة', wait('المدينة المنورة', 30)); shot('02-search')
     tap('المدينة المنورة'); ok('بدون نت وبدون بيانات محفوظة: رسالة واضحة وما فيه أرقام', wait('حاول مرة ثانية', 45) and not any('°' in x for x in texts())); shot('03-offline-empty')
     net(True); ok('يحدّث لحاله لما يرجع النت', wait('المحسوسة', 45)); time.sleep(2); shot('04-home-dark')
+    if 'update' in sys.argv: # نسخة أقدم تحدّث نفسها من فرع التنزيل
+        ver = lambda: re.search(r'versionCode=(\d+)', sh('dumpsys package ' + P)).group(1); say('قبل:', ver()); sh(f'appops set {P} REQUEST_INSTALL_PACKAGES allow'); ok('شريط التحديث يطلع لحاله في الرئيسية', wait('نزل تحديث', 40)); shot('u1'); tap('حدّث', exact=True)
+        for _ in range(40):
+            if ver() != '1': break
+            for b in ('Update', 'UPDATE', 'INSTALL', 'Install'):
+                q = find(b, True)
+                if q: shot('u2'); tapxy((q[0] + q[2]) // 2, (q[1] + q[3]) // 2); break
+            time.sleep(3)
+        ok('التطبيق حدّث نفسه', ver() == '2', ver()); time.sleep(3); launch(); ok('المدينة محفوظة بعد التحديث', wait('المدينة المنورة', 40) and wait('المحسوسة', 40)); shot('u3'); raise SystemExit
     if 'quick' in sys.argv:
         tab('الخريطة'); wait('الساعة المعروضة', 60); time.sleep(15); shot('q1'); tap('أمطار', exact=True); time.sleep(3); shot('q2'); tap('تكبير', exact=True); tap('تكبير', exact=True); time.sleep(8); shot('q3'); tab('الإعدادات'); tap('نهاري', exact=True); tab('الطقس'); time.sleep(2); shot('q4'); tab('الخريطة'); time.sleep(12); shot('q5'); raise SystemExit
     # ——— البيانات حقيقية؟ ———
@@ -119,7 +128,7 @@ try:
     tap('الرياح القوية', exact=True); ok('تعطيل تنبيه', not find('سرعة التنبيه')); tap('رجوع', exact=True)
     # ——— الإعدادات ———
     tab('الإعدادات'); ok('الإعدادات', wait('وحدة الحرارة')); shot('28-settings'); tap('نهاري', exact=True); time.sleep(1.5); shot('29-settings-light'); tap('فهرنهايت'); tap('متر/ثانية'); tab('الطقس'); time.sleep(1); v = [x for x in texts() if re.fullmatch(r'-?\d+°', x)][0]; ok('فهرنهايت يتغير فعلًا', int(v[:-1]) > 33, v); shot('30-home-light'); ok('متر/ثانية', seek('م/ث')); shot('31-home-light2')
-    tab('الإعدادات'); tap('مئوية'); tap('كم/ساعة'); stap('مؤثرات المطر'); stap('معلومات التطبيق'); ok('معلومات التطبيق', wait('برمجة أبو نواف')); shot('32-about'); tap('تحقق من التحديث'); ok('التحقق من التحديث يرد', wait('عندك آخر نسخة', 25) or find('ما قدرت أتحقق') or find('ركّب التحديث'), [x for x in texts() if 'نسخة' in x or 'أتحقق' in x or 'ركّب' in x]); back(); r = seek('مسح البيانات المحفوظة'); tapxy((r[0] + r[2]) // 2, (r[1] + r[3]) // 2); ok('مسح البيانات', find('انمسحت') or find('انمسحت')); time.sleep(5)
+    tab('الإعدادات'); tap('مئوية'); tap('كم/ساعة'); stap('مؤثرات المطر'); stap('معلومات التطبيق'); ok('معلومات التطبيق', wait('برمجة أبو نواف')); shot('32-about'); tap('تحقق من التحديث'); ok('التحقق من التحديث يرد', wait('عندك آخر نسخة', 25) or find('ما قدرت أتحقق') or find('ركّب التحديث'), [x for x in texts() if 'نسخة' in x or 'أتحقق' in x or 'ركّب' in x]); back(); r = seek('مسح البيانات المحفوظة'); tapxy((r[0] + r[2]) // 2, (r[1] + r[3]) // 2); ok('مسح البيانات', wait('انمسحت', 8)); time.sleep(5)
     # ——— قطع النت مع بيانات محفوظة ———
     tab('الطقس'); wait('المحسوسة', 30); time.sleep(2); net(False); sh('am force-stop ' + P); launch(); ok('آخر بيانات تنعرض بدون نت', wait('المحسوسة', 20))
     for _ in range(3): swipe(.3, .8)
