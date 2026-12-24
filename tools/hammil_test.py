@@ -62,8 +62,13 @@ b = {j['id'] for j in jobs()}; pg.js("Dl.start('https://www.tiktok.com/@scout201
 j = wait(b); ok('تيك توك صوت عن طريق المحرك', j['state'] == 'done', info(j), False)
 # ملف مباشر + إلغاء
 MP4 = 'https://archive.org/download/BigBuckBunny_124/Content/big_buck_bunny_720p_surround.mp4'
-b = {j['id'] for j in jobs()}; pg.js(f"Dl.start('{MP4}','file','','تجربة إلغاء')"); time.sleep(5); i = [j for j in jobs() if j['id'] not in b][0]['id']; pg.js(f"Dl.cancel('{i}')"); time.sleep(4)
-ok('الإلغاء يشتغل', next(j for j in jobs() if j['id'] == i)['state'] == 'canceled')
+b = {j['id'] for j in jobs()}; pg.js(f"Dl.start('{MP4}','file','','تجربة إلغاء')"); st = ''
+for _ in range(100):
+    N = [j for j in jobs() if j['id'] not in b]
+    if N and N[0]['state'] == 'running': st = N[0]; pg.js(f"Dl.cancel('{N[0]['id']}')"); break
+    time.sleep(.05)
+time.sleep(5); N = [j for j in jobs() if j['id'] not in b]
+ok('الإلغاء يشتغل', N and N[0]['state'] == 'canceled' and not N[0]['uri'], (st and st['progress'], N and (N[0]['state'], N[0]['progress'], N[0]['size'])))
 # يوتيوب عن طريق زر المشاركة، مثل ما يسوي المستخدم
 b = {j['id'] for j in jobs()}; share('https://youtu.be/aqz-KE-bpKQ'); time.sleep(9); shot('3-youtube')
 ok('بطاقة يوتيوب تطلع من المشاركة', pg.js("document.querySelector('#res.show')&&document.querySelectorAll('#qual button').length===4&&$('opts').innerText"), pg.js("$('au').textContent+' | '+$('msg').textContent"))
