@@ -1,18 +1,14 @@
-import http.client, urllib.parse, re
-UA='Mozilla/5.0 (Linux; Android 12) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Mobile Safari/537.36'
-def one(u):
-    p=urllib.parse.urlsplit(u);c=http.client.HTTPSConnection(p.netloc,timeout=30);c.request('GET',p.path+('?'+p.query if p.query else ''),headers={'User-Agent':UA,'Accept':'text/html,*/*'})
-    r=c.getresponse();b=r.read().decode('utf8','replace');return r.status,r.getheader('Location'),b
-for u in ('https://snapchat.com/t/pZyerWaY','https://www.snapchat.com/t/pZyerWaY'):
-    print('#####',u)
-    for _ in range(7):
-        s,l,b=one(u);print('==',s,u[:400],'->',l,len(b))
-        if s!=200: print('   BODY',repr(b[:300]))
-        if not l: break
-        u=urllib.parse.urljoin(u,l)
-    print('   LINKS',sorted(set(re.findall(r'(?:https?:)?//[\w.]*snapchat\.com/[^"\'\\<> ]{3,200}',b)))[:25])
-    print('   META',re.findall(r'<meta[^>]+(?:og:|refresh|al:)[^>]+>',b)[:14]); print('   COUNT',{w:b.count(w) for w in ('contentUrl','mediaUrl','snapUrls','videoUrl','<video','__NEXT_DATA__','application/ld+json')})
-    for w in ('mediaUrl','videoUrl','contentUrl','<video','snapMediaType','location.'):
-        k=b.find(w)
-        if k>0: print('   CTX',w,repr(b[max(0,k-300):k+600]))
-    if s==200 and len(b)<4000: print('   ALL',repr(b))
+from playwright.sync_api import sync_playwright
+import re, json
+U='https://snapchat.com/t/pZyerWaY'
+with sync_playwright() as p:
+    b=p.chromium.launch(channel='chrome',headless=False,args=['--no-sandbox']);c=b.new_context(viewport={'width':412,'height':860});g=c.new_page();med=[]
+    g.on('response',lambda r: med.append((r.status,r.headers.get('content-type',''),r.url[:300])) if ('video' in r.headers.get('content-type','') or r.request.resource_type in('media','document')) else None)
+    g.goto(U,timeout=60000,wait_until='domcontentloaded');g.wait_for_timeout(9000);h=g.content()
+    print('== URL',g.url[:200],'TITLE',g.title(),len(h));print('== TEXT',repr(g.evaluate('document.body.innerText')[:500]))
+    for m in med[:15]: print('== MED',m)
+    print('== VID',g.evaluate("JSON.stringify([...document.querySelectorAll('video')].map(v=>[v.currentSrc,v.src,v.poster,v.innerHTML.slice(0,300)]))")[:2500])
+    print('== COUNT',{w:h.count(w) for w in ('contentUrl','mediaUrl','snapUrls','videoUrl','<video','__NEXT_DATA__','application/ld+json','iNnQtrTcQ0ODwoyWGQCat')})
+    for w in ('mediaUrl','snapMediaType','iNnQtrTcQ0ODwoyWGQCat','contentUrl'):
+        for m in list(re.finditer(w,h))[:3]: print('== CTX',w,repr(h[max(0,m.start()-350):m.start()+650]))
+    g.screenshot(path='s.png')
