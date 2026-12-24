@@ -84,6 +84,15 @@ body.on .reel{animation:spin 2.4s linear infinite}
 .cus input{background:#181c27;border:1px solid #2c3345;color:#eef1f6;border-radius:14px;min-height:42px;padding:0 12px;font:inherit;font-size:15px}
 .pvp{display:flex;flex-direction:column;align-items:center;padding:4px 0;border-radius:10px;background:rgba(255,255,255,.08);font-size:11px}
 .pvp b{font-size:13px}.pvp.on{background:#a78bfa;color:#111}
+
+.n40 .nw{background:#7c5cff;border-radius:10px;padding:1px 9px;font-size:14px;margin-right:6px}
+.n40 h3{margin:0;font-size:15px;color:#c9cfdb;font-weight:600}
+.ipc{display:flex;flex-direction:column;gap:8px}.ipc p{margin:0;color:#a9b0bf;font-size:13px}
+.ng{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}
+.ni{display:flex;flex-direction:column;gap:8px}.ni.wd{grid-column:1/-1;max-width:560px;width:100%;margin:0 auto}
+.ni img{width:100%;display:block}
+.nn{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:14px}
+.nn .pinb{align-self:auto;flex-shrink:0;padding:0 13px;font-size:14px}
 </style>
 </head>
 <body class="glass">
@@ -425,6 +434,28 @@ function place(hold,wd,mode){
   const sc=hold.firstElementChild; sc.style.transform='scale('+s+')';
 }
 const list=$('list');
+/* ---------- الأشكال الأربعون الجديدة ---------- */
+(function(){
+  const box=document.createElement('div'); box.className='hs n40';
+  const G=[['ip','ستايل الآيفون',30,'الساعة|الطقس|التقويم|البطارية|طقس الساعات|التقويم والشهر|حلقات الجوال|الصلاة القادمة|المدن|الموسيقى|الطقس الكبير'],
+   ['an','ساعات عقارب',1,'الطيّار|روماني|الغوّاص|هندسي|نجدي|كرونوغراف|مخطوط|عقارب فقط'],
+   ['di','ساعات رقمية',9,'عمودي|عمودي نحيف|كثبان|لوحة قلّابة|سدو|مسار الشمس|مدن العالم'],
+   ['wx','الطقس',16,'السماء|مقياس الحرارة|ساعات اليوم|أيام الأسبوع|البوصلة والرياح|الطقس الزجاجي'],
+   ['ca','التقويم',22,'الشهر كامل|ورقة التقويم|هجري وميلادي|الأسبوع|طور القمر|اليوم زجاجي'],
+   ['al','الشامل',28,'اللوحة الكاملة|شامل عريض']];
+  const SMALL=n=>[1,2,3,4,5,6,7,8,9,10,16,17,20,21,22,23,26,27,30,31,32,33,37,38].includes(n);
+  box.innerHTML='<h2>أشكال جديدة <span class="nw">40</span></h2><p>اختر الشكل واضغط «أضف»، ويطلع على شاشتك الرئيسية</p><div class="chips tabs"></div><div class="ipc"><h3>لون مجموعة الآيفون</h3><div class="chips"></div><p>يتغيّر على طول في اللي على شاشتك</p></div><div class="ng"></div>';
+  list.appendChild(box);
+  const tabs=box.querySelector('.tabs'),ipc=box.querySelector('.ipc'),ng=box.querySelector('.ng');
+  let th='glass';try{th=window.WG&&WG.getIp?WG.getIp():store.get('ip','glass')}catch(e){}
+  [['glass','زجاجي'],['light','فاتح'],['dark','غامق']].forEach(([k,n])=>{const b=document.createElement('button');b.className='chip'+(k===th?' on':'');b.textContent=n;
+    b.onclick=()=>{store.set('ip',k);if(window.WG&&WG.setIp)WG.setIp(k);[...b.parentNode.children].forEach(x=>x.classList.toggle('on',x===b));hint('لون مجموعة الآيفون: '+n)};ipc.querySelector('.chips').appendChild(b)});
+  function show(g){store.set('ntab',g[0]);[...tabs.children].forEach(x=>x.classList.toggle('on',x.dataset.k===g[0]));ipc.style.display=g[0]==='ip'?'flex':'none';
+    ng.innerHTML=g[3].split('|').map((nm,i)=>{const n=g[2]+i;return `<div class="ni ${SMALL(n)?'':'wd'}"><img src="np/np_${String(n).padStart(2,'0')}.webp" alt="${nm}"><div class="nn"><span>${nm}</span><button class="pinb" data-n="${n}" aria-label="أضف ${nm}">＋ أضف</button></div></div>`}).join('');
+    ng.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{if(window.WG&&WG.pinN&&WG.pinN(+b.dataset.n)){hint('اضغط «إضافة» في الرسالة اللي طلعت');return}hint('اضغط مطوّل على الشاشة الرئيسية ← الأدوات ← ويدجتي')})}
+  G.forEach(g=>{const b=document.createElement('button');b.className='chip';b.dataset.k=g[0];b.textContent=g[1];b.onclick=()=>show(g);tabs.appendChild(b)});
+  show(G.find(g=>g[0]===store.get('ntab','ip'))||G[0]);
+})();
 (function(){
   const box=document.createElement('div'); box.className='hs';
   box.innerHTML=`<h2>ويدجت للشاشة الرئيسية</h2><p>اختر اللي تبيه، واضغط الزر تحته</p><div class="hsg">

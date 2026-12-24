@@ -59,5 +59,167 @@
             <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/wi_battery" />
         </receiver>
+        <!-- N40 -->
+        <receiver android:name="sa.abunawaf.shell.Nk$N01" android:label="الطيّار" android:exported="true">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/ni_01" />
+        </receiver>
+        <receiver android:name="sa.abunawaf.shell.Nk$N02" android:label="روماني" android:exported="true">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/ni_02" />
+        </receiver>
+        <receiver android:name="sa.abunawaf.shell.Nk$N03" android:label="الغوّاص" android:exported="true">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/ni_03" />
+        </receiver>
+        <receiver android:name="sa.abunawaf.shell.Nk$N04" android:label="هندسي" android:exported="true">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/ni_04" />
+        </receiver>
+        <receiver android:name="sa.abunawaf.shell.Nk$N05" android:label="نجدي" android:exported="true">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/ni_05" />
+        </receiver>
+        <receiver android:name="sa.abunawaf.shell.Nk$N06" android:label="كرونوغراف" android:exported="true">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/ni_06" />
+        </receiver>
+        <receiver android:name="sa.abunawaf.shell.Nk$N07" android:label="مخطوط" android:exported="true">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/ni_07" />
+        </receiver>
+        <receiver android:name="sa.abunawaf.shell.Nk$N08" android:label="عقارب فقط" android:exported="true">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/ni_08" />
+        </receiver>
+        <receiver android:name="sa.abunawaf.shell.Nk$N09" android:label="عمودي" android:exported="true">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/ni_09" />
+        </receiver>
+        <receiver android:name="sa.abunawaf.shell.Nk$N10" android:label="عمودي نحيف" android:exported="true">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/ni_10" />
+        </receiver>
+        <receiver android:name="sa.abunawaf.shell.Nk$N11" android:label="كثبان" android:exported="true">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/ni_11" />
+        </receiver>
+        <receiver android:name="sa.abunawaf.shell.Nk$N12" android:label="لوحة قلّابة" android:exported="true">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/ni_12" />
+        </receiver>
+        <receiver android:name="sa.abunawaf.shell.Nk$N13" android:label="سدو" android:exported="true">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/ni_13" />
+        </receiver>
+        <receiver android:name="sa.abunawaf.shell.Nk$N14" android:label="مسار الشمس" android:exported="true">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/ni_14" />
+        </receiver>
+        <receiver android:name="sa.abunawaf.shell.Nk$N15" android:label="مدن العالم" android:exported="true">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/ni_15" />
+        </receiver>
+        <receiver android:name="sa.abunawaf.shell.Nk$N16" android:label="السماء" android:exported="true">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/ni_16" />
+        </receiver>
+        <receiver android:name="sa.abunawaf.shell.Nk$N17" android:label="مقياس الحرارة" android:exported="true">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/ni_17" />
+        </receiver>
+        <receiver android:name="sa.abunawaf.shell.Nk$N18" android:label="ساعات اليوم" android:exported="true">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/ni_18" />
+        </receiver>
+        <receiver android:name="sa.abunawaf.shell.Nk$N19" android:label="أيام الأسبوع" android:exported="true">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/ni_19" />
+        </receiver>
+        <receiver android:name="sa.abunawaf.shell.Nk$N20" android:label="البوصلة والرياح" android:exported="true">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/ni_20" />
+        </receiver>
+        <receiver android:name="sa.abunawaf.shell.Nk$N21" android:label="الطقس الزجاجي" android:exported="true">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/ni_21" />
+        </receiver>
+        <receiver android:name="sa.abunawaf.shell.Nk$N22" android:label="الشهر كامل" android:exported="true">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/ni_22" />
+        </receiver>
+        <receiver android:name="sa.abunawaf.shell.Nk$N23" android:label="ورقة التقويم" android:exported="true">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/ni_23" />
+        </receiver>
+        <receiver android:name="sa.abunawaf.shell.Nk$N24" android:label="هجري وميلادي" android:exported="true">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/ni_24" />
+        </receiver>
+        <receiver android:name="sa.abunawaf.shell.Nk$N25" android:label="الأسبوع" android:exported="true">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/ni_25" />
+        </receiver>
+        <receiver android:name="sa.abunawaf.shell.Nk$N26" android:label="طور القمر" android:exported="true">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/ni_26" />
+        </receiver>
+        <receiver android:name="sa.abunawaf.shell.Nk$N27" android:label="اليوم زجاجي" android:exported="true">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/ni_27" />
+        </receiver>
+        <receiver android:name="sa.abunawaf.shell.Nk$N28" android:label="اللوحة الكاملة" android:exported="true">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/ni_28" />
+        </receiver>
+        <receiver android:name="sa.abunawaf.shell.Nk$N29" android:label="شامل عريض" android:exported="true">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/ni_29" />
+        </receiver>
+        <receiver android:name="sa.abunawaf.shell.Nk$N30" android:label="الساعة" android:exported="true">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/ni_30" />
+        </receiver>
+        <receiver android:name="sa.abunawaf.shell.Nk$N31" android:label="الطقس" android:exported="true">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/ni_31" />
+        </receiver>
+        <receiver android:name="sa.abunawaf.shell.Nk$N32" android:label="التقويم" android:exported="true">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/ni_32" />
+        </receiver>
+        <receiver android:name="sa.abunawaf.shell.Nk$N33" android:label="البطارية" android:exported="true">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/ni_33" />
+        </receiver>
+        <receiver android:name="sa.abunawaf.shell.Nk$N34" android:label="طقس الساعات" android:exported="true">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/ni_34" />
+        </receiver>
+        <receiver android:name="sa.abunawaf.shell.Nk$N35" android:label="التقويم والشهر" android:exported="true">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/ni_35" />
+        </receiver>
+        <receiver android:name="sa.abunawaf.shell.Nk$N36" android:label="حلقات الجوال" android:exported="true">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/ni_36" />
+        </receiver>
+        <receiver android:name="sa.abunawaf.shell.Nk$N37" android:label="الصلاة القادمة" android:exported="true">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/ni_37" />
+        </receiver>
+        <receiver android:name="sa.abunawaf.shell.Nk$N38" android:label="المدن" android:exported="true">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/ni_38" />
+        </receiver>
+        <receiver android:name="sa.abunawaf.shell.Nk$N39" android:label="الموسيقى" android:exported="true">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/ni_39" />
+        </receiver>
+        <receiver android:name="sa.abunawaf.shell.Nk$N40" android:label="الطقس الكبير" android:exported="true">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/ni_40" />
+        </receiver>
+        <!-- /N40 -->
     </application>
 </manifest>
