@@ -1,0 +1,1013 @@
+iling enabled
+12-24 18:51:25.212 D/AndroidRuntime(11607): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:51:28.785 D/AndroidRuntime(11607): Shutting down VM
+12-24 18:51:30.482 D/AndroidRuntime(11634): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:51:30.486 I/AndroidRuntime(11634): Using default boot image
+12-24 18:51:30.486 I/AndroidRuntime(11634): Leaving lock profiling enabled
+12-24 18:51:30.578 D/AndroidRuntime(11634): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:51:32.934 D/AndroidRuntime(11634): Shutting down VM
+12-24 18:51:34.276 I/Mbgl-EGLConfigChooser(11503): In emulator: false
+12-24 18:51:34.276 V/Mbgl-ConnectivityReceiver(11503): connected - false
+12-24 18:51:34.319 I/Mbgl    (11503): {TextureViewRend}[General]: GPU Identifier: Android Emulator OpenGL ES Translator (Google SwiftShader)
+12-24 18:51:35.493 D/AndroidRuntime(11684): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:51:35.497 I/AndroidRuntime(11684): Using default boot image
+12-24 18:51:35.498 I/AndroidRuntime(11684): Leaving lock profiling enabled
+12-24 18:51:35.630 D/AndroidRuntime(11684): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:51:36.895 D/AndroidRuntime(11684): Shutting down VM
+12-24 18:51:38.077 V/Mbgl-ConnectivityReceiver(11503): connected - true
+12-24 18:51:40.791 V/Mbgl-HttpRequest(11503): [HTTP] Request was successful (code = 200).
+12-24 18:51:40.817 V/Mbgl-HttpRequest(11503): [HTTP] Request was successful (code = 200).
+12-24 18:51:40.854 D/Mbgl-HttpRequest(11503): [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261220_080001_pt/5/20/14.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-24 18:51:40.859 D/Mbgl-HttpRequest(11503): [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261220_080001_pt/5/20/13.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-24 18:51:42.294 V/Mbgl-ConnectivityReceiver(11503): connected - true
+12-24 18:51:42.294 V/Mbgl-ConnectivityReceiver(11503): connected - true
+12-24 18:51:47.016 D/AndroidRuntime(11791): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:51:47.019 I/AndroidRuntime(11791): Using default boot image
+12-24 18:51:47.019 I/AndroidRuntime(11791): Leaving lock profiling enabled
+12-24 18:51:47.083 D/AndroidRuntime(11791): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:51:48.116 D/AndroidRuntime(11791): Shutting down VM
+12-24 18:51:49.002 D/AndroidRuntime(11812): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:51:49.004 I/AndroidRuntime(11812): Using default boot image
+12-24 18:51:49.004 I/AndroidRuntime(11812): Leaving lock profiling enabled
+12-24 18:51:49.067 D/AndroidRuntime(11812): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:51:50.792 D/AndroidRuntime(11812): Shutting down VM
+12-24 18:51:58.001 D/AndroidRuntime(11857): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:51:58.004 I/AndroidRuntime(11857): Using default boot image
+12-24 18:51:58.004 I/AndroidRuntime(11857): Leaving lock profiling enabled
+12-24 18:51:58.070 D/AndroidRuntime(11857): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:51:59.107 D/AndroidRuntime(11857): Shutting down VM
+12-24 18:52:01.311 D/AndroidRuntime(11884): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:52:01.314 I/AndroidRuntime(11884): Using default boot image
+12-24 18:52:01.314 I/AndroidRuntime(11884): Leaving lock profiling enabled
+12-24 18:52:01.379 D/AndroidRuntime(11884): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:52:02.408 D/AndroidRuntime(11884): Shutting down VM
+12-24 18:52:07.146 D/AndroidRuntime(11934): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:52:07.148 I/AndroidRuntime(11934): Using default boot image
+12-24 18:52:07.148 I/AndroidRuntime(11934): Leaving lock profiling enabled
+12-24 18:52:07.210 D/AndroidRuntime(11934): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:52:08.259 D/AndroidRuntime(11934): Shutting down VM
+12-24 18:52:09.145 D/AndroidRuntime(11958): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:52:09.148 I/AndroidRuntime(11958): Using default boot image
+12-24 18:52:09.148 I/AndroidRuntime(11958): Leaving lock profiling enabled
+12-24 18:52:09.212 D/AndroidRuntime(11958): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:52:10.248 D/AndroidRuntime(11958): Shutting down VM
+12-24 18:52:11.212 D/AndroidRuntime(11984): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:52:11.221 I/AndroidRuntime(11984): Using default boot image
+12-24 18:52:11.222 I/AndroidRuntime(11984): Leaving lock profiling enabled
+12-24 18:52:11.325 D/AndroidRuntime(11984): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:52:12.793 D/AndroidRuntime(11984): Shutting down VM
+12-24 18:52:13.719 I/Mbgl-EGLConfigChooser(11503): In emulator: false
+12-24 18:52:13.782 D/AndroidRuntime(12015): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:52:13.789 I/AndroidRuntime(12015): Using default boot image
+12-24 18:52:13.789 I/AndroidRuntime(12015): Leaving lock profiling enabled
+12-24 18:52:13.879 V/Mbgl-ConnectivityReceiver(11503): connected - true
+12-24 18:52:13.933 D/AndroidRuntime(12015): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:52:15.285 D/AndroidRuntime(12015): Shutting down VM
+12-24 18:52:16.501 D/AndroidRuntime(12046): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:52:16.505 I/AndroidRuntime(12046): Using default boot image
+12-24 18:52:16.505 I/AndroidRuntime(12046): Leaving lock profiling enabled
+12-24 18:52:16.650 D/AndroidRuntime(12046): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:52:17.903 D/AndroidRuntime(12046): Shutting down VM
+12-24 18:52:18.893 D/AndroidRuntime(12074): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:52:18.897 I/AndroidRuntime(12074): Using default boot image
+12-24 18:52:18.897 I/AndroidRuntime(12074): Leaving lock profiling enabled
+12-24 18:52:19.064 D/AndroidRuntime(12074): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:52:20.296 D/AndroidRuntime(12074): Shutting down VM
+12-24 18:52:21.230 D/AndroidRuntime(12100): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:52:21.243 I/AndroidRuntime(12100): Using default boot image
+12-24 18:52:21.243 I/AndroidRuntime(12100): Leaving lock profiling enabled
+12-24 18:52:21.370 D/AndroidRuntime(12100): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:52:22.621 D/AndroidRuntime(12100): Shutting down VM
+12-24 18:52:23.608 D/AndroidRuntime(12127): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:52:23.612 I/AndroidRuntime(12127): Using default boot image
+12-24 18:52:23.612 I/AndroidRuntime(12127): Leaving lock profiling enabled
+12-24 18:52:23.751 D/AndroidRuntime(12127): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:52:24.977 D/AndroidRuntime(12127): Shutting down VM
+12-24 18:52:25.924 I/Mbgl-EGLConfigChooser(11503): In emulator: false
+12-24 18:52:25.946 D/AndroidRuntime(12153): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:52:25.950 I/AndroidRuntime(12153): Using default boot image
+12-24 18:52:25.950 I/AndroidRuntime(12153): Leaving lock profiling enabled
+12-24 18:52:26.001 V/Mbgl-ConnectivityReceiver(11503): connected - true
+12-24 18:52:26.064 D/AndroidRuntime(12153): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:52:27.612 D/AndroidRuntime(12153): Shutting down VM
+12-24 18:52:28.585 D/AndroidRuntime(12183): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:52:28.594 I/AndroidRuntime(12183): Using default boot image
+12-24 18:52:28.594 I/AndroidRuntime(12183): Leaving lock profiling enabled
+12-24 18:52:28.715 D/AndroidRuntime(12183): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:52:29.985 D/AndroidRuntime(12183): Shutting down VM
+12-24 18:52:30.970 D/AndroidRuntime(12209): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:52:30.975 I/AndroidRuntime(12209): Using default boot image
+12-24 18:52:30.977 I/AndroidRuntime(12209): Leaving lock profiling enabled
+12-24 18:52:31.164 D/AndroidRuntime(12209): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:52:32.359 D/AndroidRuntime(12209): Shutting down VM
+12-24 18:52:33.300 D/AndroidRuntime(12235): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:52:33.304 I/AndroidRuntime(12235): Using default boot image
+12-24 18:52:33.304 I/AndroidRuntime(12235): Leaving lock profiling enabled
+12-24 18:52:33.434 D/AndroidRuntime(12235): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:52:34.653 D/AndroidRuntime(12235): Shutting down VM
+12-24 18:52:35.637 D/AndroidRuntime(12262): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:52:35.641 I/AndroidRuntime(12262): Using default boot image
+12-24 18:52:35.641 I/AndroidRuntime(12262): Leaving lock profiling enabled
+12-24 18:52:35.760 D/AndroidRuntime(12262): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:52:36.927 D/AndroidRuntime(12262): Shutting down VM
+12-24 18:52:37.849 I/Mbgl-EGLConfigChooser(11503): In emulator: false
+12-24 18:52:37.934 V/Mbgl-ConnectivityReceiver(11503): connected - true
+12-24 18:52:37.954 D/AndroidRuntime(12289): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:52:37.957 I/AndroidRuntime(12289): Using default boot image
+12-24 18:52:37.957 I/AndroidRuntime(12289): Leaving lock profiling enabled
+12-24 18:52:38.075 D/AndroidRuntime(12289): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:52:39.439 D/AndroidRuntime(12289): Shutting down VM
+12-24 18:52:40.394 D/AndroidRuntime(12320): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:52:40.398 I/AndroidRuntime(12320): Using default boot image
+12-24 18:52:40.398 I/AndroidRuntime(12320): Leaving lock profiling enabled
+12-24 18:52:40.539 D/AndroidRuntime(12320): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:52:41.825 D/AndroidRuntime(12320): Shutting down VM
+12-24 18:52:42.751 D/AndroidRuntime(12346): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:52:42.754 I/AndroidRuntime(12346): Using default boot image
+12-24 18:52:42.755 I/AndroidRuntime(12346): Leaving lock profiling enabled
+12-24 18:52:42.879 D/AndroidRuntime(12346): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:52:44.138 D/AndroidRuntime(12346): Shutting down VM
+12-24 18:52:47.048 D/AndroidRuntime(12375): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:52:47.050 I/AndroidRuntime(12375): Using default boot image
+12-24 18:52:47.050 I/AndroidRuntime(12375): Leaving lock profiling enabled
+12-24 18:52:47.115 D/AndroidRuntime(12375): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:52:48.142 D/AndroidRuntime(12375): Shutting down VM
+12-24 18:52:49.041 I/ActivityTaskManager(  546): START u0 {flg=0x10000000 cmp=sa.abunawaf.shita/.MainActivity} with LAUNCH_SINGLE_TOP from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
+12-24 18:52:49.041 D/WindowManagerShell(  910): onActivityRestartAttempt: ComponentInfo{sa.abunawaf.shita/sa.abunawaf.shita.MainActivity}
+12-24 18:52:49.121 I/GoogleInputMethodService( 1618): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=sa.abunawaf.shita fieldId=0 fieldName=null extras=null}, true)
+12-24 18:52:49.210 I/GoogleInputMethodService( 1618): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=sa.abunawaf.shita fieldId=0 fieldName=null extras=null}, true)
+12-24 18:52:49.476 I/GoogleInputMethodService( 1618): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=sa.abunawaf.shita fieldId=0 fieldName=null extras=null}, true)
+12-24 18:52:49.610 I/WindowManager(  546): finishDrawing of relaunch: Window{826eac6 u0 sa.abunawaf.shita/sa.abunawaf.shita.MainActivity} 440ms
+12-24 18:52:49.685 W/InputManager-JNI(  546): Input channel object '826eac6 sa.abunawaf.shita/sa.abunawaf.shita.MainActivity (client)' was disposed without first being removed with the input manager!
+12-24 18:52:49.687 I/WindowManager(  546): setOnBackInvokedCallback(): No window state for package:sa.abunawaf.shita
+12-24 18:52:49.724 D/CoreBackPreview(  546): Window{5f2006 u0 sa.abunawaf.shita/sa.abunawaf.shita.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@31505ea, mPriority=0, mIsAnimationCallback=false}
+12-24 18:52:49.857 V/WindowManager(  546):     info={id=16 t=CHANGE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=CHANGE f=TRANSLUCENT|FLAG_IS_SYSTEM_WINDOW p=WCT{RemoteToken{e1c1727 Display{#0 state=ON size=720x1280 ROTATION_0}}} leash=Surface(name=WindowToken{d7f1517 type=2000 android.os.BinderProxy@de4dcb1})/@0x412d245 sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 720, 1280) d=0},{WCT{RemoteToken{6c54bee Task{aa72fbf #9 type=standard A=10192:sa.abunawaf.shita}}} m=CHANGE f=NONE p=WCT{RemoteToken{bbbd6cb DefaultTaskDisplayArea@268044978}} leash=Surface(name=Task=9)/@0xf087bf0 sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 720, 1280) d=0},{WCT{RemoteToken{bbbd6cb DefaultTaskDisplayArea@268044978}} m=CHANGE f=NONE p=WCT{RemoteToken{e1c1727 Display{#0 state=ON size=720x1280 ROTATION_0}}} leash=Surface(name=DefaultTaskDisplayArea)/@0x1ea81ab sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 720, 1280) d=0},{WCT{RemoteToken{e1c1727 Display{#0 state=ON size=720x1280 ROTATION_0}}} m=CHANGE f=IS_DISPLAY leash=Surface(name=WindowedMagnification:0:31)/@0x900aea1 sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 720, 1280) d=0}]}
+12-24 18:52:49.869 I/ImeTracker(  546): sa.abunawaf.shita:aa8504fd: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-24 18:52:49.869 I/ImeTracker(  546): sa.abunawaf.shita:aa8504fd: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-24 18:52:49.870 I/GoogleInputMethodService( 1618): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=sa.abunawaf.shita fieldId=0 fieldName=null extras=null}, false)
+12-24 18:52:50.439 I/Launcher.IconCache( 1183): Database bulk icon loading failed, using fallback bulk icon loading for: ComponentInfo{sa.abunawaf.shita/sa.abunawaf.shita.MainActivity}
+12-24 18:52:54.329 I/ActivityTaskManager(  546): START u0 {flg=0x10000000 cmp=sa.abunawaf.shita/.MainActivity} with LAUNCH_SINGLE_TOP from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
+12-24 18:52:54.330 D/WindowManagerShell(  910): onActivityRestartAttempt: ComponentInfo{sa.abunawaf.shita/sa.abunawaf.shita.MainActivity}
+12-24 18:52:54.381 D/AndroidRuntime(12494): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:52:54.383 I/AndroidRuntime(12494): Using default boot image
+12-24 18:52:54.383 I/AndroidRuntime(12494): Leaving lock profiling enabled
+12-24 18:52:54.444 D/AndroidRuntime(12494): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:52:55.485 D/AndroidRuntime(12494): Shutting down VM
+12-24 18:52:57.531 D/AndroidRuntime(12524): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:52:57.533 I/AndroidRuntime(12524): Using default boot image
+12-24 18:52:57.533 I/AndroidRuntime(12524): Leaving lock profiling enabled
+12-24 18:52:57.598 D/AndroidRuntime(12524): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:52:58.618 D/AndroidRuntime(12524): Shutting down VM
+12-24 18:52:59.539 D/AndroidRuntime(12548): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:52:59.542 I/AndroidRuntime(12548): Using default boot image
+12-24 18:52:59.542 I/AndroidRuntime(12548): Leaving lock profiling enabled
+12-24 18:52:59.603 D/AndroidRuntime(12548): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:53:00.623 D/AndroidRuntime(12548): Shutting down VM
+12-24 18:53:03.961 D/AndroidRuntime(12578): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:53:03.964 I/AndroidRuntime(12578): Using default boot image
+12-24 18:53:03.964 I/AndroidRuntime(12578): Leaving lock profiling enabled
+12-24 18:53:04.032 D/AndroidRuntime(12578): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:53:05.065 D/AndroidRuntime(12578): Shutting down VM
+12-24 18:53:08.412 D/AndroidRuntime(12608): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:53:08.415 I/AndroidRuntime(12608): Using default boot image
+12-24 18:53:08.415 I/AndroidRuntime(12608): Leaving lock profiling enabled
+12-24 18:53:08.481 D/AndroidRuntime(12608): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:53:09.508 D/AndroidRuntime(12608): Shutting down VM
+12-24 18:53:10.467 I/Mbgl-EGLConfigChooser(11503): In emulator: false
+12-24 18:53:10.587 V/Mbgl-ConnectivityReceiver(11503): connected - true
+12-24 18:53:17.871 D/AndroidRuntime(12642): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:53:17.874 I/AndroidRuntime(12642): Using default boot image
+12-24 18:53:17.874 I/AndroidRuntime(12642): Leaving lock profiling enabled
+12-24 18:53:17.941 D/AndroidRuntime(12642): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:53:19.008 D/AndroidRuntime(12642): Shutting down VM
+12-24 18:53:21.223 I/GoogleInputMethodService( 1618): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=sa.abunawaf.shita fieldId=0 fieldName=null extras=null}, true)
+12-24 18:53:21.280 I/GoogleInputMethodService( 1618): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=sa.abunawaf.shita fieldId=0 fieldName=null extras=null}, true)
+12-24 18:53:21.298 I/GoogleInputMethodService( 1618): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=sa.abunawaf.shita fieldId=0 fieldName=null extras=null}, true)
+12-24 18:53:21.461 I/GoogleInputMethodService( 1618): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=sa.abunawaf.shita fieldId=0 fieldName=null extras=null}, true)
+12-24 18:53:21.479 I/WindowManager(  546): finishDrawing of relaunch: Window{5f2006 u0 sa.abunawaf.shita/sa.abunawaf.shita.MainActivity} 248ms
+12-24 18:53:21.632 D/CoreBackPreview(  546): Window{5f2006 u0 sa.abunawaf.shita/sa.abunawaf.shita.MainActivity}: Setting back callback null
+12-24 18:53:21.642 W/InputManager-JNI(  546): Input channel object '5f2006 sa.abunawaf.shita/sa.abunawaf.shita.MainActivity (client)' was disposed without first being removed with the input manager!
+12-24 18:53:21.714 D/CoreBackPreview(  546): Window{ba155d7 u0 sa.abunawaf.shita/sa.abunawaf.shita.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@a2bc52e, mPriority=0, mIsAnimationCallback=false}
+12-24 18:53:21.991 V/WindowManager(  546):     info={id=18 t=CHANGE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=CHANGE f=TRANSLUCENT|FLAG_IS_SYSTEM_WINDOW p=WCT{RemoteToken{e1c1727 Display{#0 state=ON size=1080x2340 ROTATION_0}}} leash=Surface(name=WindowToken{d7f1517 type=2000 android.os.BinderProxy@de4dcb1})/@0x412d245 sb=Rect(0, 0 - 720, 1280) eb=Rect(0, 0 - 1080, 2340) d=0},{WCT{RemoteToken{6c54bee Task{aa72fbf #9 type=standard A=10192:sa.abunawaf.shita}}} m=CHANGE f=NONE p=WCT{RemoteToken{bbbd6cb DefaultTaskDisplayArea@268044978}} leash=Surface(name=Task=9)/@0xf087bf0 sb=Rect(0, 0 - 720, 1280) eb=Rect(0, 0 - 1080, 2340) d=0},{WCT{RemoteToken{bbbd6cb DefaultTaskDisplayArea@268044978}} m=CHANGE f=NONE p=WCT{RemoteToken{e1c1727 Display{#0 state=ON size=1080x2340 ROTATION_0}}} leash=Surface(name=DefaultTaskDisplayArea)/@0x1ea81ab sb=Rect(0, 0 - 720, 1280) eb=Rect(0, 0 - 1080, 2340) d=0},{WCT{RemoteToken{e1c1727 Display{#0 state=ON size=1080x2340 ROTATION_0}}} m=CHANGE f=IS_DISPLAY leash=Surface(name=WindowedMagnification:0:31)/@0x900aea1 sb=Rect(0, 0 - 720, 1280) eb=Rect(0, 0 - 1080, 2340) d=0}]}
+12-24 18:53:22.003 I/ImeTracker(  546): sa.abunawaf.shita:2f91f81c: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-24 18:53:22.003 I/ImeTracker(  546): sa.abunawaf.shita:2f91f81c: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-24 18:53:22.005 I/GoogleInputMethodService( 1618): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=sa.abunawaf.shita fieldId=0 fieldName=null extras=null}, false)
+12-24 18:53:22.594 I/Launcher.IconCache( 1183): Database bulk icon loading failed, using fallback bulk icon loading for: ComponentInfo{sa.abunawaf.shita/sa.abunawaf.shita.MainActivity}
+12-24 18:53:26.268 I/ActivityTaskManager(  546): START u0 {flg=0x10000000 cmp=sa.abunawaf.shita/.MainActivity} with LAUNCH_SINGLE_TOP from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
+12-24 18:53:26.268 D/WindowManagerShell(  910): onActivityRestartAttempt: ComponentInfo{sa.abunawaf.shita/sa.abunawaf.shita.MainActivity}
+12-24 18:53:26.324 D/AndroidRuntime(12757): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:53:26.326 I/AndroidRuntime(12757): Using default boot image
+12-24 18:53:26.326 I/AndroidRuntime(12757): Leaving lock profiling enabled
+12-24 18:53:26.387 D/AndroidRuntime(12757): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:53:27.444 D/AndroidRuntime(12757): Shutting down VM
+12-24 18:53:29.572 D/AndroidRuntime(12784): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:53:29.574 I/AndroidRuntime(12784): Using default boot image
+12-24 18:53:29.575 I/AndroidRuntime(12784): Leaving lock profiling enabled
+12-24 18:53:29.636 D/AndroidRuntime(12784): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:53:30.668 D/AndroidRuntime(12784): Shutting down VM
+12-24 18:53:31.567 D/AndroidRuntime(12808): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:53:31.569 I/AndroidRuntime(12808): Using default boot image
+12-24 18:53:31.569 I/AndroidRuntime(12808): Leaving lock profiling enabled
+12-24 18:53:31.632 D/AndroidRuntime(12808): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:53:32.658 D/AndroidRuntime(12808): Shutting down VM
+12-24 18:53:36.094 D/AndroidRuntime(12838): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:53:36.097 I/AndroidRuntime(12838): Using default boot image
+12-24 18:53:36.097 I/AndroidRuntime(12838): Leaving lock profiling enabled
+12-24 18:53:36.159 D/AndroidRuntime(12838): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:53:37.069 D/StrictMode(12690): StrictMode policy violation: android.os.strictmode.CustomViolation: gcore.dynamite
+12-24 18:53:37.069 D/StrictMode(12690): 	at android.os.StrictMode$AndroidBlockGuardPolicy.onCustomSlowCall(StrictMode.java:1633)
+12-24 18:53:37.069 D/StrictMode(12690): 	at android.os.StrictMode.noteSlowCall(StrictMode.java:2735)
+12-24 18:53:37.069 D/StrictMode(12690): 	at aciz.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-24 18:53:37.069 D/StrictMode(12690): 	at com.google.android.gms.chimera.container.GmsModuleChimeraProvider.query(:com.google.android.gms@231818047@23.18.18 (190800-535401451):10)
+12-24 18:53:37.069 D/StrictMode(12690): 	at zde.query(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+12-24 18:53:37.069 D/StrictMode(12690): 	at android.content.ContentProvider.query(ContentProvider.java:1596)
+12-24 18:53:37.069 D/StrictMode(12690): 	at hfr.superQuery(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-24 18:53:37.069 D/StrictMode(12690): 	at com.google.android.chimera.ContentProvider.query(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-24 18:53:37.069 D/StrictMode(12690): 	at zde.query(:com.google.android.gms@231818047@23.18.18 (190800-535401451):9)
+12-24 18:53:37.069 D/StrictMode(12690): 	at android.content.ContentProvider.query(ContentProvider.java:1692)
+12-24 18:53:37.069 D/StrictMode(12690): 	at hfr.superQuery(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+12-24 18:53:37.069 D/StrictMode(12690): 	at com.google.android.chimera.ContentProvider.query(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+12-24 18:53:37.069 D/StrictMode(12690): 	at hfr.query(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-24 18:53:37.069 D/StrictMode(12690): 	at android.content.ContentProvider$Transport.query(ContentProvider.java:292)
+12-24 18:53:37.069 D/StrictMode(12690): 	at android.content.ContentProviderNative.onTransact(ContentProviderNative.java:107)
+12-24 18:53:37.069 D/StrictMode(12690): 	at android.os.Binder.execTransactInternal(Binder.java:1339)
+12-24 18:53:37.069 D/StrictMode(12690): 	at android.os.Binder.execTransact(Binder.java:1275)
+12-24 18:53:37.069 D/StrictMode(12690): # via Binder call with stack:
+12-24 18:53:37.069 D/StrictMode(12690): 	at android.os.StrictMode.readAndHandleBinderCallViolations(StrictMode.java:2538)
+12-24 18:53:37.069 D/StrictMode(12690): 	at android.os.Parcel.readExceptionCode(Parcel.java:3002)
+12-24 18:53:37.069 D/StrictMode(12690): 	at android.database.DatabaseUtils.readExceptionFromParcel(DatabaseUtils.java:139)
+12-24 18:53:37.069 D/StrictMode(12690): 	at android.content.ContentProviderProxy.query(ContentProviderNative.java:495)
+12-24 18:53:37.069 D/StrictMode(12690): 	at android.content.ContentResolver.query(ContentResolver.java:1229)
+12-24 18:53:37.069 D/StrictMode(12690): 	at android.content.ContentResolver.query(ContentResolver.java:1161)
+12-24 18:53:37.069 D/StrictMode(12690): 	at android.content.ContentResolver.query(ContentResolver.java:1117)
+12-24 18:53:37.069 D/StrictMode(12690): 	at com.google.android.gms.dynamite.DynamiteModule.e(PG:10)
+12-24 18:53:37.069 D/StrictMode(12690): 	at com.google.android.gms.dynamite.DynamiteModule.b(PG:12)
+12-24 18:53:37.069 D/StrictMode(12690): 	at bnzi.b(PG:1)
+12-24 18:53:37.069 D/StrictMode(12690): 	at bnzj.a(PG:1)
+12-24 18:53:37.069 D/StrictMode(12690): 	at com.google.android.gms.dynamite.DynamiteModule.d(PG:8)
+12-24 18:53:37.069 D/StrictMode(12690): 	at boxj.b(PG:12)
+12-24 18:53:37.069 D/StrictMode(12690): 	at com.google.android.gms.net.PlayServicesCronetProvider.tryToInstallCronetProvider(PG:1)
+12-24 18:53:37.069 D/StrictMode(12690): 	at com.google.android.gms.net.PlayServicesCronetProvider.isEnabled(PG:1)
+12-24 18:53:37.069 D/StrictMode(12690): 	at org.chromium.net.CronetEngine$Builder.getEnabledCronetProviders(PG:5)
+12-24 18:53:37.069 D/StrictMode(12690): 	at org.chromium.net.CronetEngine$Builder.createBuilderDelegate(PG:2)
+12-24 18:53:37.069 D/StrictMode(12690): 	at org.chromium.net.CronetEngine$Builder.<init>(PG:1)
+12-24 18:53:37.069 D/StrictMode(12690): 	at org.chromium.net.ExperimentalCronetEngine$Builder.<init>(PG:1)
+12-24 18:53:37.069 D/StrictMode(12690): 	at zrs.c(PG:125)
+12-24 18:53:37.069 D/StrictMode(12690): 	at zrs.b(PG:265)
+12-24 18:53:37.069 D/StrictMode(12690): 	at daqh.b(PG:1)
+12-24 18:53:37.069 D/StrictMode(12690): 	at zrz.c(Unknown Source:5390)
+12-24 18:53:37.069 D/StrictMode(12690): 	at zrz.b(PG:1)
+12-24 18:53:37.069 D/StrictMode(12690): 	at daqh.b(PG:1)
+12-24 18:53:37.069 D/StrictMode(12690): 	at zfb.b(PG:1)
+12-24 18:53:37.069 D/StrictMode(12690): 	at zfa.get(PG:1)
+12-24 18:53:37.069 D/StrictMode(12690): 	at cpdm.get(PG:1)
+12-24 18:53:37.069 D/StrictMode(12690): 	at zfb.a(PG:1)
+12-24 18:53:37.069 D/StrictMode(12690): 	at zse.e(PG:70)
+12-24 18:53:37.069 D/StrictMode(12690): 	at zse.b(PG:32)
+12-24 18:53:37.069 D/StrictMode(12690): 	at daqh.b(PG:1)
+12-24 18:53:37.069 D/StrictMode(12690): 	at btcl.a(PG:11)
+12-24 18:53:37.069 D/StrictMode(12690): 	at ctbg.d(PG:2)
+12-24 18:53:37.069 D/StrictMode(12690): 	at ctbi.run(PG:9)
+12-24 18:53:37.069 D/StrictMode(12690): 	at bxfd.run(PG:1)
+12-24 18:53:37.069 D/StrictMode(12690): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-24 18:53:37.069 D/StrictMode(12690): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-24 18:53:37.069 D/StrictMode(12690): 	at bxho.run(PG:3)
+12-24 18:53:37.069 D/StrictMode(12690): 	at bxei.run(PG:2)
+12-24 18:53:37.069 D/StrictMode(12690): 	at java.lang.Thread.run(Thread.java:1012)
+12-24 18:53:37.069 D/StrictMode(12690): 	at bxfj.run(PG:5)
+12-24 18:53:37.075 D/StrictMode(12690): StrictMode policy violation: android.os.strictmode.DiskReadViolation
+12-24 18:53:37.075 D/StrictMode(12690): 	at android.os.StrictMode$AndroidBlockGuardPolicy.onReadFromDisk(StrictMode.java:1666)
+12-24 18:53:37.075 D/StrictMode(12690): 	at java.io.UnixFileSystem.getBooleanAttributes(UnixFileSystem.java:282)
+12-24 18:53:37.075 D/StrictMode(12690): 	at java.io.File.isDirectory(File.java:843)
+12-24 18:53:37.075 D/StrictMode(12690): 	at dalvik.system.DexPathList.makeDexElements(DexPathList.java:376)
+12-24 18:53:37.075 D/StrictMode(12690): 	at dalvik.system.DexPathList.<init>(DexPathList.java:166)
+12-24 18:53:37.075 D/StrictMode(12690): 	at dalvik.system.BaseDexClassLoader.<init>(BaseDexClassLoader.java:160)
+12-24 18:53:37.075 D/StrictMode(12690): 	at dalvik.system.BaseDexClassLoader.<init>(BaseDexClassLoader.java:105)
+12-24 18:53:37.075 D/StrictMode(12690): 	at dalvik.system.PathClassLoader.<init>(PathClassLoader.java:71)
+12-24 18:53:37.075 D/StrictMode(12690): 	at dalvik.system.DelegateLastClassLoader.<init>(DelegateLastClassLoader.java:106)
+12-24 18:53:37.075 D/StrictMode(12690): 	at dalvik.system.DelegateLastClassLoader.<init>(DelegateLastClassLoader.java:56)
+12-24 18:53:37.075 D/StrictMode(12690): 	at com.google.android.gms.dynamite.DynamiteModule.b(PG:17)
+12-24 18:53:37.075 D/StrictMode(12690): 	at bnzi.b(PG:1)
+12-24 18:53:37.075 D/StrictMode(12690): 	at bnzj.a(PG:1)
+12-24 18:53:37.075 D/StrictMode(12690): 	at com.google.android.gms.dynamite.DynamiteModule.d(PG:8)
+12-24 18:53:37.075 D/StrictMode(12690): 	at boxj.b(PG:12)
+12-24 18:53:37.075 D/StrictMode(12690): 	at com.google.android.gms.net.PlayServicesCronetProvider.tryToInstallCronetProvider(PG:1)
+12-24 18:53:37.075 D/StrictMode(12690): 	at com.google.android.gms.net.PlayServicesCronetProvider.isEnabled(PG:1)
+12-24 18:53:37.075 D/StrictMode(12690): 	at org.chromium.net.CronetEngine$Builder.getEnabledCronetProviders(PG:5)
+12-24 18:53:37.075 D/StrictMode(12690): 	at org.chromium.net.CronetEngine$Builder.createBuilderDelegate(PG:2)
+12-24 18:53:37.075 D/StrictMode(12690): 	at org.chromium.net.CronetEngine$Builder.<init>(PG:1)
+12-24 18:53:37.075 D/StrictMode(12690): 	at org.chromium.net.ExperimentalCronetEngine$Builder.<init>(PG:1)
+12-24 18:53:37.075 D/StrictMode(12690): 	at zrs.c(PG:125)
+12-24 18:53:37.075 D/StrictMode(12690): 	at zrs.b(PG:265)
+12-24 18:53:37.075 D/StrictMode(12690): 	at daqh.b(PG:1)
+12-24 18:53:37.075 D/StrictMode(12690): 	at zrz.c(Unknown Source:5390)
+12-24 18:53:37.075 D/StrictMode(12690): 	at zrz.b(PG:1)
+12-24 18:53:37.075 D/StrictMode(12690): 	at daqh.b(PG:1)
+12-24 18:53:37.075 D/StrictMode(12690): 	at zfb.b(PG:1)
+12-24 18:53:37.075 D/StrictMode(12690): 	at zfa.get(PG:1)
+12-24 18:53:37.075 D/StrictMode(12690): 	at cpdm.get(PG:1)
+12-24 18:53:37.075 D/StrictMode(12690): 	at zfb.a(PG:1)
+12-24 18:53:37.075 D/StrictMode(12690): 	at zse.e(PG:70)
+12-24 18:53:37.075 D/StrictMode(12690): 	at zse.b(PG:32)
+12-24 18:53:37.075 D/StrictMode(12690): 	at daqh.b(PG:1)
+12-24 18:53:37.075 D/StrictMode(12690): 	at btcl.a(PG:11)
+12-24 18:53:37.075 D/StrictMode(12690): 	at ctbg.d(PG:2)
+12-24 18:53:37.075 D/StrictMode(12690): 	at ctbi.run(PG:9)
+12-24 18:53:37.075 D/StrictMode(12690): 	at bxfd.run(PG:1)
+12-24 18:53:37.075 D/StrictMode(12690): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-24 18:53:37.075 D/StrictMode(12690): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-24 18:53:37.075 D/StrictMode(12690): 	at bxho.run(PG:3)
+12-24 18:53:37.075 D/StrictMode(12690): 	at bxei.run(PG:2)
+12-24 18:53:37.075 D/StrictMode(12690): 	at java.lang.Thread.run(Thread.java:1012)
+12-24 18:53:37.075 D/StrictMode(12690): 	at bxfj.run(PG:5)
+12-24 18:53:37.075 D/StrictMode(12690): StrictMode policy violation: android.os.strictmode.DiskReadViolation
+12-24 18:53:37.075 D/StrictMode(12690): 	at android.os.StrictMode$AndroidBlockGuardPolicy.onReadFromDisk(StrictMode.java:1666)
+12-24 18:53:37.075 D/StrictMode(12690): 	at java.io.UnixFileSystem.getBooleanAttributes(UnixFileSystem.java:282)
+12-24 18:53:37.075 D/StrictMode(12690): 	at java.io.File.isFile(File.java:876)
+12-24 18:53:37.075 D/StrictMode(12690): 	at dalvik.system.DexPathList.makeDexElements(DexPathList.java:380)
+12-24 18:53:37.075 D/StrictMode(12690): 	at dalvik.system.DexPathList.<init>(DexPathList.java:166)
+12-24 18:53:37.075 D/StrictMode(12690): 	at dalvik.system.BaseDexClassLoader.<init>(BaseDexClassLoader.java:160)
+12-24 18:53:37.075 D/StrictMode(12690): 	at dalvik.system.BaseDexClassLoader.<init>(BaseDexClassLoader.java:105)
+12-24 18:53:37.075 D/StrictMode(12690): 	at dalvik.system.PathClassLoader.<init>(PathClassLoader.java:71)
+12-24 18:53:37.075 D/StrictMode(12690): 	at dalvik.system.DelegateLastClassLoader.<init>(DelegateLastClassLoader.java:106)
+12-24 18:53:37.075 D/StrictMode(12690): 	at dalvik.system.DelegateLastClassLoader.<init>(DelegateLastClassLoader.java:56)
+12-24 18:53:37.075 D/StrictMode(12690): 	at com.google.android.gms.dynamite.DynamiteModule.b(PG:17)
+12-24 18:53:37.075 D/StrictMode(12690): 	at bnzi.b(PG:1)
+12-24 18:53:37.075 D/StrictMode(12690): 	at bnzj.a(PG:1)
+12-24 18:53:37.075 D/StrictMode(12690): 	at com.google.android.gms.dynamite.DynamiteModule.d(PG:8)
+12-24 18:53:37.075 D/StrictMode(12690): 	at boxj.b(PG:12)
+12-24 18:53:37.075 D/StrictMode(12690): 	at com.google.android.gms.net.PlayServicesCronetProvider.tryToInstallCronetProvider(PG:1)
+12-24 18:53:37.075 D/StrictMode(12690): 	at com.google.android.gms.net.PlayServicesCronetProvider.isEnabled(PG:1)
+12-24 18:53:37.075 D/StrictMode(12690): 	at org.chromium.net.CronetEngine$Builder.getEnabledCronetProviders(PG:5)
+12-24 18:53:37.075 D/StrictMode(12690): 	at org.chromium.net.CronetEngine$Builder.createBuilderDelegate(PG:2)
+12-24 18:53:37.075 D/StrictMode(12690): 	at org.chromium.net.CronetEngine$Builder.<init>(PG:1)
+12-24 18:53:37.075 D/StrictMode(12690): 	at org.chromium.net.ExperimentalCronetEngine$Builder.<init>(PG:1)
+12-24 18:53:37.075 D/StrictMode(12690): 	at zrs.c(PG:125)
+12-24 18:53:37.075 D/StrictMode(12690): 	at zrs.b(PG:265)
+12-24 18:53:37.075 D/StrictMode(12690): 	at daqh.b(PG:1)
+12-24 18:53:37.075 D/StrictMode(12690): 	at zrz.c(Unknown Source:5390)
+12-24 18:53:37.075 D/StrictMode(12690): 	at zrz.b(PG:1)
+12-24 18:53:37.075 D/StrictMode(12690): 	at daqh.b(PG:1)
+12-24 18:53:37.075 D/StrictMode(12690): 	at zfb.b(PG:1)
+12-24 18:53:37.075 D/StrictMode(12690): 	at zfa.get(PG:1)
+12-24 18:53:37.075 D/StrictMode(12690): 	at cpdm.get(PG:1)
+12-24 18:53:37.075 D/StrictMode(12690): 	at zfb.a(PG:1)
+12-24 18:53:37.075 D/StrictMode(12690): 	at zse.e(PG:70)
+12-24 18:53:37.075 D/StrictMode(12690): 	at zse.b(PG:32)
+12-24 18:53:37.075 D/StrictMode(12690): 	at daqh.b(PG:1)
+12-24 18:53:37.075 D/StrictMode(12690): 	at btcl.a(PG:11)
+12-24 18:53:37.075 D/StrictMode(12690): 	at ctbg.d(PG:2)
+12-24 18:53:37.075 D/StrictMode(12690): 	at ctbi.run(PG:9)
+12-24 18:53:37.075 D/StrictMode(12690): 	at bxfd.run(PG:1)
+12-24 18:53:37.075 D/StrictMode(12690): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-24 18:53:37.075 D/StrictMode(12690): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-24 18:53:37.075 D/StrictMode(12690): 	at bxho.run(PG:3)
+12-24 18:53:37.075 D/StrictMode(12690): 	at bxei.run(PG:2)
+12-24 18:53:37.075 D/StrictMode(12690): 	at java.lang.Thread.run(Thread.java:1012)
+12-24 18:53:37.075 D/StrictMode(12690): 	at bxfj.run(PG:5)
+12-24 18:53:37.077 D/StrictMode(12690): StrictMode policy violation: android.os.strictmode.DiskReadViolation
+12-24 18:53:37.077 D/StrictMode(12690): 	at android.os.StrictMode$AndroidBlockGuardPolicy.onReadFromDisk(StrictMode.java:1666)
+12-24 18:53:37.077 D/StrictMode(12690): 	at java.io.UnixFileSystem.getBooleanAttributes(UnixFileSystem.java:282)
+12-24 18:53:37.077 D/StrictMode(12690): 	at java.io.File.isDirectory(File.java:843)
+12-24 18:53:37.077 D/StrictMode(12690): 	at dalvik.system.DexPathList$Element.<init>(DexPathList.java:681)
+12-24 18:53:37.077 D/StrictMode(12690): 	at dalvik.system.DexPathList.makeDexElements(DexPathList.java:412)
+12-24 18:53:37.077 D/StrictMode(12690): 	at dalvik.system.DexPathList.<init>(DexPathList.java:166)
+12-24 18:53:37.077 D/StrictMode(12690): 	at dalvik.system.BaseDexClassLoader.<init>(BaseDexClassLoader.java:160)
+12-24 18:53:37.077 D/StrictMode(12690): 	at dalvik.system.BaseDexClassLoader.<init>(BaseDexClassLoader.java:105)
+12-24 18:53:37.077 D/StrictMode(12690): 	at dalvik.system.PathClassLoader.<init>(PathClassLoader.java:71)
+12-24 18:53:37.077 D/StrictMode(12690): 	at dalvik.system.DelegateLastClassLoader.<init>(DelegateLastClassLoader.java:106)
+12-24 18:53:37.077 D/StrictMode(12690): 	at dalvik.system.DelegateLastClassLoader.<init>(DelegateLastClassLoader.java:56)
+12-24 18:53:37.077 D/StrictMode(12690): 	at com.google.android.gms.dynamite.DynamiteModule.b(PG:17)
+12-24 18:53:37.077 D/StrictMode(12690): 	at bnzi.b(PG:1)
+12-24 18:53:37.077 D/StrictMode(12690): 	at bnzj.a(PG:1)
+12-24 18:53:37.077 D/StrictMode(12690): 	at com.google.android.gms.dynamite.DynamiteModule.d(PG:8)
+12-24 18:53:37.077 D/StrictMode(12690): 	at boxj.b(PG:12)
+12-24 18:53:37.077 D/StrictMode(12690): 	at com.google.android.gms.net.PlayServicesCronetProvider.tryToInstallCronetProvider(PG:1)
+12-24 18:53:37.077 D/StrictMode(12690): 	at com.google.android.gms.net.PlayServicesCronetProvider.isEnabled(PG:1)
+12-24 18:53:37.077 D/StrictMode(12690): 	at org.chromium.net.CronetEngine$Builder.getEnabledCronetProviders(PG:5)
+12-24 18:53:37.077 D/StrictMode(12690): 	at org.chromium.net.CronetEngine$Builder.createBuilderDelegate(PG:2)
+12-24 18:53:37.077 D/StrictMode(12690): 	at org.chromium.net.CronetEngine$Builder.<init>(PG:1)
+12-24 18:53:37.077 D/StrictMode(12690): 	at org.chromium.net.ExperimentalCronetEngine$Builder.<init>(PG:1)
+12-24 18:53:37.077 D/StrictMode(12690): 	at zrs.c(PG:125)
+12-24 18:53:37.077 D/StrictMode(12690): 	at zrs.b(PG:265)
+12-24 18:53:37.077 D/StrictMode(12690): 	at daqh.b(PG:1)
+12-24 18:53:37.077 D/StrictMode(12690): 	at zrz.c(Unknown Source:5390)
+12-24 18:53:37.077 D/StrictMode(12690): 	at zrz.b(PG:1)
+12-24 18:53:37.077 D/StrictMode(12690): 	at daqh.b(PG:1)
+12-24 18:53:37.077 D/StrictMode(12690): 	at zfb.b(PG:1)
+12-24 18:53:37.077 D/StrictMode(12690): 	at zfa.get(PG:1)
+12-24 18:53:37.077 D/StrictMode(12690): 	at cpdm.get(PG:1)
+12-24 18:53:37.077 D/StrictMode(12690): 	at zfb.a(PG:1)
+12-24 18:53:37.077 D/StrictMode(12690): 	at zse.e(PG:70)
+12-24 18:53:37.077 D/StrictMode(12690): 	at zse.b(PG:32)
+12-24 18:53:37.077 D/StrictMode(12690): 	at daqh.b(PG:1)
+12-24 18:53:37.077 D/StrictMode(12690): 	at btcl.a(PG:11)
+12-24 18:53:37.077 D/StrictMode(12690): 	at ctbg.d(PG:2)
+12-24 18:53:37.077 D/StrictMode(12690): 	at ctbi.run(PG:9)
+12-24 18:53:37.077 D/StrictMode(12690): 	at bxfd.run(PG:1)
+12-24 18:53:37.077 D/StrictMode(12690): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-24 18:53:37.077 D/StrictMode(12690): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-24 18:53:37.077 D/StrictMode(12690): 	at bxho.run(PG:3)
+12-24 18:53:37.077 D/StrictMode(12690): 	at bxei.run(PG:2)
+12-24 18:53:37.077 D/StrictMode(12690): 	at java.lang.Thread.run(Thread.java:1012)
+12-24 18:53:37.077 D/StrictMode(12690): 	at bxfj.run(PG:5)
+12-24 18:53:37.078 D/StrictMode(12690): StrictMode policy violation: android.os.strictmode.DiskReadViolation
+12-24 18:53:37.078 D/StrictMode(12690): 	at android.os.StrictMode$AndroidBlockGuardPolicy.onReadFromDisk(StrictMode.java:1666)
+12-24 18:53:37.078 D/StrictMode(12690): 	at libcore.io.BlockGuardOs.stat(BlockGuardOs.java:419)
+12-24 18:53:37.078 D/StrictMode(12690): 	at libcore.io.ForwardingOs.stat(ForwardingOs.java:846)
+12-24 18:53:37.078 D/StrictMode(12690): 	at android.app.ActivityThread$AndroidOs.stat(ActivityThread.java:8077)
+12-24 18:53:37.078 D/StrictMode(12690): 	at dalvik.system.DexPathList.splitPaths(DexPathList.java:319)
+12-24 18:53:37.078 D/StrictMode(12690): 	at dalvik.system.DexPathList.<init>(DexPathList.java:181)
+12-24 18:53:37.078 D/StrictMode(12690): 	at dalvik.system.BaseDexClassLoader.<init>(BaseDexClassLoader.java:160)
+12-24 18:53:37.078 D/StrictMode(12690): 	at dalvik.system.BaseDexClassLoader.<init>(BaseDexClassLoader.java:105)
+12-24 18:53:37.078 D/StrictMode(12690): 	at dalvik.system.PathClassLoader.<init>(PathClassLoader.java:71)
+12-24 18:53:37.078 D/StrictMode(12690): 	at dalvik.system.DelegateLastClassLoader.<init>(DelegateLastClassLoader.java:106)
+12-24 18:53:37.078 D/StrictMode(12690): 	at dalvik.system.DelegateLastClassLoader.<init>(DelegateLastClassLoader.java:56)
+12-24 18:53:37.078 D/StrictMode(12690): 	at com.google.android.gms.dynamite.DynamiteModule.b(PG:17)
+12-24 18:53:37.078 D/StrictMode(12690): 	at bnzi.b(PG:1)
+12-24 18:53:37.078 D/StrictMode(12690): 	at bnzj.a(PG:1)
+12-24 18:53:37.078 D/StrictMode(12690): 	at com.google.android.gms.dynamite.DynamiteModule.d(PG:8)
+12-24 18:53:37.078 D/StrictMode(12690): 	at boxj.b(PG:12)
+12-24 18:53:37.078 D/StrictMode(12690): 	at com.google.android.gms.net.PlayServicesCronetProvider.tryToInstallCronetProvider(PG:1)
+12-24 18:53:37.078 D/StrictMode(12690): 	at com.google.android.gms.net.PlayServicesCronetProvider.isEnabled(PG:1)
+12-24 18:53:37.078 D/StrictMode(12690): 	at org.chromium.net.CronetEngine$Builder.getEnabledCronetProviders(PG:5)
+12-24 18:53:37.078 D/StrictMode(12690): 	at org.chromium.net.CronetEngine$Builder.createBuilderDelegate(PG:2)
+12-24 18:53:37.078 D/StrictMode(12690): 	at org.chromium.net.CronetEngine$Builder.<init>(PG:1)
+12-24 18:53:37.078 D/StrictMode(12690): 	at org.chromium.net.ExperimentalCronetEngine$Builder.<init>(PG:1)
+12-24 18:53:37.078 D/StrictMode(12690): 	at zrs.c(PG:125)
+12-24 18:53:37.078 D/StrictMode(12690): 	at zrs.b(PG:265)
+12-24 18:53:37.078 D/StrictMode(12690): 	at daqh.b(PG:1)
+12-24 18:53:37.078 D/StrictMode(12690): 	at zrz.c(Unknown Source:5390)
+12-24 18:53:37.078 D/StrictMode(12690): 	at zrz.b(PG:1)
+12-24 18:53:37.078 D/StrictMode(12690): 	at daqh.b(PG:1)
+12-24 18:53:37.078 D/StrictMode(12690): 	at zfb.b(PG:1)
+12-24 18:53:37.078 D/StrictMode(12690): 	at zfa.get(PG:1)
+12-24 18:53:37.078 D/StrictMode(12690): 	at cpdm.get(PG:1)
+12-24 18:53:37.078 D/StrictMode(12690): 	at zfb.a(PG:1)
+12-24 18:53:37.078 D/StrictMode(12690): 	at zse.e(PG:70)
+12-24 18:53:37.078 D/StrictMode(12690): 	at zse.b(PG:32)
+12-24 18:53:37.078 D/StrictMode(12690): 	at daqh.b(PG:1)
+12-24 18:53:37.078 D/StrictMode(12690): 	at btcl.a(PG:11)
+12-24 18:53:37.078 D/StrictMode(12690): 	at ctbg.d(PG:2)
+12-24 18:53:37.078 D/StrictMode(12690): 	at ctbi.run(PG:9)
+12-24 18:53:37.078 D/StrictMode(12690): 	at bxfd.run(PG:1)
+12-24 18:53:37.078 D/StrictMode(12690): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-24 18:53:37.078 D/StrictMode(12690): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-24 18:53:37.078 D/StrictMode(12690): 	at bxho.run(PG:3)
+12-24 18:53:37.078 D/StrictMode(12690): 	at bxei.run(PG:2)
+12-24 18:53:37.078 D/StrictMode(12690): 	at java.lang.Thread.run(Thread.java:1012)
+12-24 18:53:37.078 D/StrictMode(12690): 	at bxfj.run(PG:5)
+12-24 18:53:37.078 D/StrictMode(12690): StrictMode policy violation: android.os.strictmode.DiskReadViolation
+12-24 18:53:37.078 D/StrictMode(12690): 	at android.os.StrictMode$AndroidBlockGuardPolicy.onReadFromDisk(StrictMode.java:1666)
+12-24 18:53:37.078 D/StrictMode(12690): 	at java.io.UnixFileSystem.getBooleanAttributes(UnixFileSystem.java:282)
+12-24 18:53:37.078 D/StrictMode(12690): 	at java.io.File.isDirectory(File.java:843)
+12-24 18:53:37.078 D/StrictMode(12690): 	at dalvik.system.DexPathList.makePathElements(DexPathList.java:507)
+12-24 18:53:37.078 D/StrictMode(12690): 	at dalvik.system.DexPathList.<init>(DexPathList.java:182)
+12-24 18:53:37.078 D/StrictMode(12690): 	at dalvik.system.BaseDexClassLoader.<init>(BaseDexClassLoader.java:160)
+12-24 18:53:37.078 D/StrictMode(12690): 	at dalvik.system.BaseDexClassLoader.<init>(BaseDexClassLoader.java:105)
+12-24 18:53:37.078 D/StrictMode(12690): 	at dalvik.system.PathClassLoader.<init>(PathClassLoader.java:71)
+12-24 18:53:37.078 D/StrictMode(12690): 	at dalvik.system.DelegateLastClassLoader.<init>(DelegateLastClassLoader.java:106)
+12-24 18:53:37.078 D/StrictMode(12690): 	at dalvik.system.DelegateLastClassLoader.<init>(DelegateLastClassLoader.java:56)
+12-24 18:53:37.078 D/StrictMode(12690): 	at com.google.android.gms.dynamite.DynamiteModule.b(PG:17)
+12-24 18:53:37.078 D/StrictMode(12690): 	at bnzi.b(PG:1)
+12-24 18:53:37.078 D/StrictMode(12690): 	at bnzj.a(PG:1)
+12-24 18:53:37.078 D/StrictMode(12690): 	at com.google.android.gms.dynamite.DynamiteModule.d(PG:8)
+12-24 18:53:37.078 D/StrictMode(12690): 	at boxj.b(PG:12)
+12-24 18:53:37.078 D/StrictMode(12690): 	at com.google.android.gms.net.PlayServicesCronetProvider.tryToInstallCronetProvider(PG:1)
+12-24 18:53:37.078 D/StrictMode(12690): 	at com.google.android.gms.net.PlayServicesCronetProvider.isEnabled(PG:1)
+12-24 18:53:37.078 D/StrictMode(12690): 	at org.chromium.net.CronetEngine$Builder.getEnabledCronetProviders(PG:5)
+12-24 18:53:37.078 D/StrictMode(12690): 	at org.chromium.net.CronetEngine$Builder.createBuilderDelegate(PG:2)
+12-24 18:53:37.078 D/StrictMode(12690): 	at org.chromium.net.CronetEngine$Builder.<init>(PG:1)
+12-24 18:53:37.078 D/StrictMode(12690): 	at org.chromium.net.ExperimentalCronetEngine$Builder.<init>(PG:1)
+12-24 18:53:37.078 D/StrictMode(12690): 	at zrs.c(PG:125)
+12-24 18:53:37.078 D/StrictMode(12690): 	at zrs.b(PG:265)
+12-24 18:53:37.078 D/StrictMode(12690): 	at daqh.b(PG:1)
+12-24 18:53:37.078 D/StrictMode(12690): 	at zrz.c(Unknown Source:5390)
+12-24 18:53:37.078 D/StrictMode(12690): 	at zrz.b(PG:1)
+12-24 18:53:37.078 D/StrictMode(12690): 	at daqh.b(PG:1)
+12-24 18:53:37.078 D/StrictMode(12690): 	at zfb.b(PG:1)
+12-24 18:53:37.078 D/StrictMode(12690): 	at zfa.get(PG:1)
+12-24 18:53:37.078 D/StrictMode(12690): 	at cpdm.get(PG:1)
+12-24 18:53:37.078 D/StrictMode(12690): 	at zfb.a(PG:1)
+12-24 18:53:37.078 D/StrictMode(12690): 	at zse.e(PG:70)
+12-24 18:53:37.078 D/StrictMode(12690): 	at zse.b(PG:32)
+12-24 18:53:37.078 D/StrictMode(12690): 	at daqh.b(PG:1)
+12-24 18:53:37.078 D/StrictMode(12690): 	at btcl.a(PG:11)
+12-24 18:53:37.078 D/StrictMode(12690): 	at ctbg.d(PG:2)
+12-24 18:53:37.078 D/StrictMode(12690): 	at ctbi.run(PG:9)
+12-24 18:53:37.078 D/StrictMode(12690): 	at bxfd.run(PG:1)
+12-24 18:53:37.078 D/StrictMode(12690): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-24 18:53:37.078 D/StrictMode(12690): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-24 18:53:37.078 D/StrictMode(12690): 	at bxho.run(PG:3)
+12-24 18:53:37.078 D/StrictMode(12690): 	at bxei.run(PG:2)
+12-24 18:53:37.078 D/StrictMode(12690): 	at java.lang.Thread.run(Thread.java:1012)
+12-24 18:53:37.078 D/StrictMode(12690): 	at bxfj.run(PG:5)
+12-24 18:53:37.135 D/StrictMode(12690): StrictMode policy violation: android.os.strictmode.DiskReadViolation
+12-24 18:53:37.135 D/StrictMode(12690): 	at android.os.StrictMode$AndroidBlockGuardPolicy.onReadFromDisk(StrictMode.java:1666)
+12-24 18:53:37.135 D/StrictMode(12690): 	at libcore.io.BlockGuardOs.access(BlockGuardOs.java:74)
+12-24 18:53:37.135 D/StrictMode(12690): 	at libcore.io.ForwardingOs.access(ForwardingOs.java:128)
+12-24 18:53:37.135 D/StrictMode(12690): 	at android.app.ActivityThread$AndroidOs.access(ActivityThread.java:8054)
+12-24 18:53:37.135 D/StrictMode(12690): 	at java.io.UnixFileSystem.checkAccess(UnixFileSystem.java:313)
+12-24 18:53:37.135 D/StrictMode(12690): 	at java.io.File.exists(File.java:813)
+12-24 18:53:37.135 D/StrictMode(12690): 	at android.app.ContextImpl.ensurePrivateDirExists(ContextImpl.java:790)
+12-24 18:53:37.135 D/StrictMode(12690): 	at android.app.ContextImpl.ensurePrivateDirExists(ContextImpl.java:781)
+12-24 18:53:37.135 D/StrictMode(12690): 	at android.app.ContextImpl.getPreferencesDir(ContextImpl.java:737)
+12-24 18:53:37.135 D/StrictMode(12690): 	at android.app.ContextImpl.getSharedPreferencesPath(ContextImpl.java:962)
+12-24 18:53:37.135 D/StrictMode(12690): 	at android.app.ContextImpl.getSharedPreferences(ContextImpl.java:583)
+12-24 18:53:37.135 D/StrictMode(12690): 	at android.content.ContextWrapper.getSharedPreferences(ContextWrapper.java:221)
+12-24 18:53:37.135 D/StrictMode(12690): 	at zrs.d(PG:93)
+12-24 18:53:37.135 D/StrictMode(12690): 	at zrs.b(PG:264)
+12-24 18:53:37.135 D/StrictMode(12690): 	at daqh.b(PG:1)
+12-24 18:53:37.135 D/StrictMode(12690): 	at cfbk.f(PG:1)
+12-24 18:53:37.135 D/StrictMode(12690): 	at cfbk.e(PG:24)
+12-24 18:53:37.135 D/StrictMode(12690): 	at cfbk.a(PG:1)
+12-24 18:53:37.135 D/StrictMode(12690): 	at bzrh.apply(PG:18)
+12-24 18:53:37.135 D/StrictMode(12690): 	at ctbh.d(PG:2)
+12-24 18:53:37.135 D/StrictMode(12690): 	at ctbi.run(PG:9)
+12-24 18:53:37.135 D/StrictMode(12690): 	at bxfd.run(PG:1)
+12-24 18:53:37.135 D/StrictMode(12690): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-24 18:53:37.135 D/StrictMode(12690): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-24 18:53:37.135 D/StrictMode(12690): 	at bxho.run(PG:3)
+12-24 18:53:37.135 D/StrictMode(12690): 	at bxei.run(PG:2)
+12-24 18:53:37.135 D/StrictMode(12690): 	at java.lang.Thread.run(Thread.java:1012)
+12-24 18:53:37.135 D/StrictMode(12690): 	at bxfj.run(PG:5)
+12-24 18:53:37.136 D/StrictMode(12690): StrictMode policy violation: android.os.strictmode.DiskReadViolation
+12-24 18:53:37.136 D/StrictMode(12690): 	at android.os.StrictMode$AndroidBlockGuardPolicy.onReadFromDisk(StrictMode.java:1666)
+12-24 18:53:37.136 D/StrictMode(12690): 	at android.app.SharedPreferencesImpl.awaitLoadedLocked(SharedPreferencesImpl.java:275)
+12-24 18:53:37.136 D/StrictMode(12690): 	at android.app.SharedPreferencesImpl.getString(SharedPreferencesImpl.java:301)
+12-24 18:53:37.136 D/StrictMode(12690): 	at cfbk.f(PG:1)
+12-24 18:53:37.136 D/StrictMode(12690): 	at cfbk.e(PG:24)
+12-24 18:53:37.136 D/StrictMode(12690): 	at cfbk.a(PG:1)
+12-24 18:53:37.136 D/StrictMode(12690): 	at bzrh.apply(PG:18)
+12-24 18:53:37.136 D/StrictMode(12690): 	at ctbh.d(PG:2)
+12-24 18:53:37.136 D/StrictMode(12690): 	at ctbi.run(PG:9)
+12-24 18:53:37.136 D/StrictMode(12690): 	at bxfd.run(PG:1)
+12-24 18:53:37.136 D/StrictMode(12690): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-24 18:53:37.136 D/StrictMode(12690): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-24 18:53:37.136 D/StrictMode(12690): 	at bxho.run(PG:3)
+12-24 18:53:37.136 D/StrictMode(12690): 	at bxei.run(PG:2)
+12-24 18:53:37.136 D/StrictMode(12690): 	at java.lang.Thread.run(Thread.java:1012)
+12-24 18:53:37.136 D/StrictMode(12690): 	at bxfj.run(PG:5)
+12-24 18:53:37.205 D/AndroidRuntime(12838): Shutting down VM
+12-24 18:53:40.657 D/AndroidRuntime(12915): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:53:40.660 I/AndroidRuntime(12915): Using default boot image
+12-24 18:53:40.660 I/AndroidRuntime(12915): Leaving lock profiling enabled
+12-24 18:53:40.733 D/AndroidRuntime(12915): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:53:41.769 D/AndroidRuntime(12915): Shutting down VM
+12-24 18:53:42.672 I/Mbgl-EGLConfigChooser(11503): In emulator: false
+12-24 18:53:42.706 V/Mbgl-ConnectivityReceiver(11503): connected - true
+12-24 18:53:50.248 D/AndroidRuntime(12949): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:53:50.250 I/AndroidRuntime(12949): Using default boot image
+12-24 18:53:50.250 I/AndroidRuntime(12949): Leaving lock profiling enabled
+12-24 18:53:50.313 D/AndroidRuntime(12949): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:53:51.342 D/AndroidRuntime(12949): Shutting down VM
+12-24 18:53:53.566 I/GoogleInputMethodService( 1618): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=sa.abunawaf.shita fieldId=0 fieldName=null extras=null}, true)
+12-24 18:53:53.697 I/WindowManager(  546): finishDrawing of relaunch: Window{ba155d7 u0 sa.abunawaf.shita/sa.abunawaf.shita.MainActivity} 127ms
+12-24 18:53:53.712 I/GoogleInputMethodService( 1618): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=sa.abunawaf.shita fieldId=0 fieldName=null extras=null}, true)
+12-24 18:53:53.728 D/CoreBackPreview(  546): Window{ba155d7 u0 sa.abunawaf.shita/sa.abunawaf.shita.MainActivity}: Setting back callback null
+12-24 18:53:53.731 W/InputManager-JNI(  546): Input channel object 'ba155d7 sa.abunawaf.shita/sa.abunawaf.shita.MainActivity (client)' was disposed without first being removed with the input manager!
+12-24 18:53:53.741 I/GoogleInputMethodService( 1618): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=sa.abunawaf.shita fieldId=0 fieldName=null extras=null}, true)
+12-24 18:53:53.751 D/CoreBackPreview(  546): Window{373eeb6 u0 sa.abunawaf.shita/sa.abunawaf.shita.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@c84042, mPriority=0, mIsAnimationCallback=false}
+12-24 18:53:54.016 I/GoogleInputMethodService( 1618): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=sa.abunawaf.shita fieldId=0 fieldName=null extras=null}, true)
+12-24 18:53:54.132 I/GoogleInputMethodService( 1618): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=sa.abunawaf.shita fieldId=0 fieldName=null extras=null}, true)
+12-24 18:53:54.233 V/WindowManager(  546):     info={id=20 t=CHANGE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=CHANGE f=TRANSLUCENT|FLAG_IS_SYSTEM_WINDOW p=WCT{RemoteToken{e1c1727 Display{#0 state=ON size=1600x2560 ROTATION_0}}} leash=Surface(name=WindowToken{d7f1517 type=2000 android.os.BinderProxy@de4dcb1})/@0x412d245 sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 1600, 2560) d=0},{WCT{RemoteToken{6c54bee Task{aa72fbf #9 type=standard A=10192:sa.abunawaf.shita}}} m=CHANGE f=NONE p=WCT{RemoteToken{bbbd6cb DefaultTaskDisplayArea@268044978}} leash=Surface(name=Task=9)/@0xf087bf0 sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 1600, 2560) d=0},{WCT{RemoteToken{bbbd6cb DefaultTaskDisplayArea@268044978}} m=CHANGE f=NONE p=WCT{RemoteToken{e1c1727 Display{#0 state=ON size=1600x2560 ROTATION_0}}} leash=Surface(name=DefaultTaskDisplayArea)/@0x1ea81ab sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 1600, 2560) d=0},{WCT{RemoteToken{e1c1727 Display{#0 state=ON size=1600x2560 ROTATION_0}}} m=CHANGE f=IS_DISPLAY leash=Surface(name=WindowedMagnification:0:31)/@0x900aea1 sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 1600, 2560) d=0}]}
+12-24 18:53:54.584 I/GoogleInputMethodService( 1618): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=sa.abunawaf.shita fieldId=0 fieldName=null extras=null}, true)
+12-24 18:53:54.626 I/ImeTracker(  546): sa.abunawaf.shita:afcf0dd2: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-24 18:53:54.626 I/ImeTracker(  546): sa.abunawaf.shita:afcf0dd2: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-24 18:53:54.630 I/GoogleInputMethodService( 1618): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=sa.abunawaf.shita fieldId=0 fieldName=null extras=null}, false)
+12-24 18:53:55.120 I/GoogleInputMethodService( 1618): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=sa.abunawaf.shita fieldId=0 fieldName=null extras=null}, true)
+12-24 18:53:55.907 I/Launcher.IconCache( 1183): Database bulk icon loading failed, using fallback bulk icon loading for: ComponentInfo{sa.abunawaf.shita/sa.abunawaf.shita.MainActivity}
+12-24 18:53:58.684 I/ActivityTaskManager(  546): START u0 {flg=0x10000000 cmp=sa.abunawaf.shita/.MainActivity} with LAUNCH_SINGLE_TOP from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
+12-24 18:53:58.685 D/WindowManagerShell(  910): onActivityRestartAttempt: ComponentInfo{sa.abunawaf.shita/sa.abunawaf.shita.MainActivity}
+12-24 18:53:58.738 D/AndroidRuntime(13027): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:53:58.740 I/AndroidRuntime(13027): Using default boot image
+12-24 18:53:58.740 I/AndroidRuntime(13027): Leaving lock profiling enabled
+12-24 18:53:58.805 D/AndroidRuntime(13027): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:53:59.915 D/AndroidRuntime(13027): Shutting down VM
+12-24 18:54:02.119 D/AndroidRuntime(13054): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:54:02.122 I/AndroidRuntime(13054): Using default boot image
+12-24 18:54:02.122 I/AndroidRuntime(13054): Leaving lock profiling enabled
+12-24 18:54:02.188 D/AndroidRuntime(13054): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:54:03.236 D/AndroidRuntime(13054): Shutting down VM
+12-24 18:54:04.162 D/AndroidRuntime(13078): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:54:04.164 I/AndroidRuntime(13078): Using default boot image
+12-24 18:54:04.164 I/AndroidRuntime(13078): Leaving lock profiling enabled
+12-24 18:54:04.227 D/AndroidRuntime(13078): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:54:05.274 D/AndroidRuntime(13078): Shutting down VM
+12-24 18:54:08.790 D/AndroidRuntime(13109): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:54:08.792 I/AndroidRuntime(13109): Using default boot image
+12-24 18:54:08.792 I/AndroidRuntime(13109): Leaving lock profiling enabled
+12-24 18:54:08.858 D/AndroidRuntime(13109): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:54:09.908 D/AndroidRuntime(13109): Shutting down VM
+12-24 18:54:13.409 D/AndroidRuntime(13141): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:54:13.412 I/AndroidRuntime(13141): Using default boot image
+12-24 18:54:13.412 I/AndroidRuntime(13141): Leaving lock profiling enabled
+12-24 18:54:13.476 D/AndroidRuntime(13141): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:54:14.565 D/AndroidRuntime(13141): Shutting down VM
+12-24 18:54:15.472 I/Mbgl-EGLConfigChooser(11503): In emulator: false
+12-24 18:54:15.475 V/Mbgl-ConnectivityReceiver(11503): connected - true
+12-24 18:54:16.317 V/Mbgl-HttpRequest(11503): [HTTP] Request was successful (code = 200).
+12-24 18:54:16.349 V/Mbgl-HttpRequest(11503): [HTTP] Request was successful (code = 200).
+12-24 18:54:16.360 D/Mbgl-HttpRequest(11503): [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261220_080001_pt/5/20/15.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-24 18:54:16.419 D/Mbgl-HttpRequest(11503): [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261220_080001_pt/5/19/15.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-24 18:54:23.151 D/AndroidRuntime(13188): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:54:23.154 I/AndroidRuntime(13188): Using default boot image
+12-24 18:54:23.154 I/AndroidRuntime(13188): Leaving lock profiling enabled
+12-24 18:54:23.219 D/AndroidRuntime(13188): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:54:24.253 D/AndroidRuntime(13188): Shutting down VM
+12-24 18:54:26.473 I/GoogleInputMethodService( 1618): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=sa.abunawaf.shita fieldId=0 fieldName=null extras=null}, true)
+12-24 18:54:26.557 I/WindowManager(  546): finishDrawing of relaunch: Window{373eeb6 u0 sa.abunawaf.shita/sa.abunawaf.shita.MainActivity} 65ms
+12-24 18:54:26.593 D/CoreBackPreview(  546): Window{373eeb6 u0 sa.abunawaf.shita/sa.abunawaf.shita.MainActivity}: Setting back callback null
+12-24 18:54:26.600 W/InputManager-JNI(  546): Input channel object '373eeb6 sa.abunawaf.shita/sa.abunawaf.shita.MainActivity (client)' was disposed without first being removed with the input manager!
+12-24 18:54:26.605 I/GoogleInputMethodService( 1618): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=sa.abunawaf.shita fieldId=0 fieldName=null extras=null}, true)
+12-24 18:54:26.630 D/CoreBackPreview(  546): Window{fb937a5 u0 sa.abunawaf.shita/sa.abunawaf.shita.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@ffb4f07, mPriority=0, mIsAnimationCallback=false}
+12-24 18:54:26.856 I/GoogleInputMethodService( 1618): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=sa.abunawaf.shita fieldId=0 fieldName=null extras=null}, true)
+12-24 18:54:26.861 V/WindowManager(  546):     info={id=24 t=CHANGE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=CHANGE f=TRANSLUCENT|FLAG_IS_SYSTEM_WINDOW p=WCT{RemoteToken{e1c1727 Display{#0 state=ON size=1280x720 ROTATION_0}}} leash=Surface(name=WindowToken{d7f1517 type=2000 android.os.BinderProxy@de4dcb1})/@0x412d245 sb=Rect(0, 0 - 1600, 2560) eb=Rect(0, 0 - 1280, 720) d=0},{WCT{RemoteToken{6c54bee Task{aa72fbf #9 type=standard A=10192:sa.abunawaf.shita}}} m=CHANGE f=NONE p=WCT{RemoteToken{bbbd6cb DefaultTaskDisplayArea@268044978}} leash=Surface(name=Task=9)/@0xf087bf0 sb=Rect(0, 0 - 1600, 2560) eb=Rect(0, 0 - 1280, 720) d=0},{WCT{RemoteToken{bbbd6cb DefaultTaskDisplayArea@268044978}} m=CHANGE f=NONE p=WCT{RemoteToken{e1c1727 Display{#0 state=ON size=1280x720 ROTATION_0}}} leash=Surface(name=DefaultTaskDisplayArea)/@0x1ea81ab sb=Rect(0, 0 - 1600, 2560) eb=Rect(0, 0 - 1280, 720) d=0},{WCT{RemoteToken{e1c1727 Display{#0 state=ON size=1280x720 ROTATION_0}}} m=CHANGE f=IS_DISPLAY leash=Surface(name=WindowedMagnification:0:31)/@0x900aea1 sb=Rect(0, 0 - 1600, 2560) eb=Rect(0, 0 - 1280, 720) d=0}]}
+12-24 18:54:26.967 I/GoogleInputMethodService( 1618): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=sa.abunawaf.shita fieldId=0 fieldName=null extras=null}, true)
+12-24 18:54:26.978 I/ImeTracker(  546): sa.abunawaf.shita:4fd71e80: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-24 18:54:26.980 I/ImeTracker(  546): sa.abunawaf.shita:4fd71e80: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-24 18:54:27.006 I/GoogleInputMethodService( 1618): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=sa.abunawaf.shita fieldId=0 fieldName=null extras=null}, false)
+12-24 18:54:27.722 I/Launcher.IconCache( 1183): Database bulk icon loading failed, using fallback bulk icon loading for: ComponentInfo{sa.abunawaf.shita/sa.abunawaf.shita.MainActivity}
+12-24 18:54:31.595 I/ActivityTaskManager(  546): START u0 {flg=0x10000000 cmp=sa.abunawaf.shita/.MainActivity} with LAUNCH_SINGLE_TOP from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
+12-24 18:54:31.596 D/WindowManagerShell(  910): onActivityRestartAttempt: ComponentInfo{sa.abunawaf.shita/sa.abunawaf.shita.MainActivity}
+12-24 18:54:31.647 D/AndroidRuntime(13247): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:54:31.649 I/AndroidRuntime(13247): Using default boot image
+12-24 18:54:31.649 I/AndroidRuntime(13247): Leaving lock profiling enabled
+12-24 18:54:31.711 D/AndroidRuntime(13247): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:54:32.772 D/AndroidRuntime(13247): Shutting down VM
+12-24 18:54:34.790 D/AndroidRuntime(13274): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:54:34.792 I/AndroidRuntime(13274): Using default boot image
+12-24 18:54:34.792 I/AndroidRuntime(13274): Leaving lock profiling enabled
+12-24 18:54:34.858 D/AndroidRuntime(13274): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:54:35.892 D/AndroidRuntime(13274): Shutting down VM
+12-24 18:54:36.790 D/AndroidRuntime(13297): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:54:36.792 I/AndroidRuntime(13297): Using default boot image
+12-24 18:54:36.792 I/AndroidRuntime(13297): Leaving lock profiling enabled
+12-24 18:54:36.853 D/AndroidRuntime(13297): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:54:37.881 D/AndroidRuntime(13297): Shutting down VM
+12-24 18:54:41.226 D/AndroidRuntime(13327): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:54:41.229 I/AndroidRuntime(13327): Using default boot image
+12-24 18:54:41.229 I/AndroidRuntime(13327): Leaving lock profiling enabled
+12-24 18:54:41.294 D/AndroidRuntime(13327): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:54:42.373 D/AndroidRuntime(13327): Shutting down VM
+12-24 18:54:45.714 D/AndroidRuntime(13359): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:54:45.716 I/AndroidRuntime(13359): Using default boot image
+12-24 18:54:45.716 I/AndroidRuntime(13359): Leaving lock profiling enabled
+12-24 18:54:45.782 D/AndroidRuntime(13359): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:54:46.817 D/AndroidRuntime(13359): Shutting down VM
+12-24 18:54:47.746 I/Mbgl-EGLConfigChooser(11503): In emulator: false
+12-24 18:54:47.771 V/Mbgl-ConnectivityReceiver(11503): connected - true
+12-24 18:54:48.965 V/Mbgl-HttpRequest(11503): [HTTP] Request was successful (code = 200).
+12-24 18:54:48.986 V/Mbgl-HttpRequest(11503): [HTTP] Request was successful (code = 200).
+12-24 18:54:49.006 D/Mbgl-HttpRequest(11503): [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261220_080001_pt/5/18/13.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-24 18:54:49.012 D/Mbgl-HttpRequest(11503): [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261220_080001_pt/5/18/14.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-24 18:54:55.172 D/AndroidRuntime(13392): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:54:55.175 I/AndroidRuntime(13392): Using default boot image
+12-24 18:54:55.175 I/AndroidRuntime(13392): Leaving lock profiling enabled
+12-24 18:54:55.240 D/AndroidRuntime(13392): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:54:56.275 D/AndroidRuntime(13392): Shutting down VM
+12-24 18:54:58.477 I/GoogleInputMethodService( 1618): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=sa.abunawaf.shita fieldId=0 fieldName=null extras=null}, true)
+12-24 18:54:58.544 I/GoogleInputMethodService( 1618): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=sa.abunawaf.shita fieldId=0 fieldName=null extras=null}, true)
+12-24 18:54:58.646 I/WindowManager(  546): finishDrawing of relaunch: Window{fb937a5 u0 sa.abunawaf.shita/sa.abunawaf.shita.MainActivity} 141ms
+12-24 18:54:58.698 D/CoreBackPreview(  546): Window{fb937a5 u0 sa.abunawaf.shita/sa.abunawaf.shita.MainActivity}: Setting back callback null
+12-24 18:54:58.700 W/InputManager-JNI(  546): Input channel object 'fb937a5 sa.abunawaf.shita/sa.abunawaf.shita.MainActivity (client)' was disposed without first being removed with the input manager!
+12-24 18:54:58.735 D/CoreBackPreview(  546): Window{5ba0ed4 u0 sa.abunawaf.shita/sa.abunawaf.shita.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@95194be, mPriority=0, mIsAnimationCallback=false}
+12-24 18:54:58.808 I/GoogleInputMethodService( 1618): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=sa.abunawaf.shita fieldId=0 fieldName=null extras=null}, true)
+12-24 18:54:58.893 V/WindowManager(  546):     info={id=27 t=CHANGE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=CHANGE f=TRANSLUCENT|FLAG_IS_SYSTEM_WINDOW p=WCT{RemoteToken{e1c1727 Display{#0 state=ON size=1080x2340 ROTATION_0}}} leash=Surface(name=WindowToken{d7f1517 type=2000 android.os.BinderProxy@de4dcb1})/@0x412d245 sb=Rect(0, 0 - 1280, 720) eb=Rect(0, 0 - 1080, 2340) d=0},{WCT{RemoteToken{6c54bee Task{aa72fbf #9 type=standard A=10192:sa.abunawaf.shita}}} m=CHANGE f=NONE p=WCT{RemoteToken{bbbd6cb DefaultTaskDisplayArea@268044978}} leash=Surface(name=Task=9)/@0xf087bf0 sb=Rect(0, 0 - 1280, 720) eb=Rect(0, 0 - 1080, 2340) d=0},{WCT{RemoteToken{bbbd6cb DefaultTaskDisplayArea@268044978}} m=CHANGE f=NONE p=WCT{RemoteToken{e1c1727 Display{#0 state=ON size=1080x2340 ROTATION_0}}} leash=Surface(name=DefaultTaskDisplayArea)/@0x1ea81ab sb=Rect(0, 0 - 1280, 720) eb=Rect(0, 0 - 1080, 2340) d=0},{WCT{RemoteToken{e1c1727 Display{#0 state=ON size=1080x2340 ROTATION_0}}} m=CHANGE f=IS_DISPLAY leash=Surface(name=WindowedMagnification:0:31)/@0x900aea1 sb=Rect(0, 0 - 1280, 720) eb=Rect(0, 0 - 1080, 2340) d=0}]}
+12-24 18:54:59.079 I/ImeTracker(  546): sa.abunawaf.shita:cf52fc1f: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-24 18:54:59.079 I/ImeTracker(  546): sa.abunawaf.shita:cf52fc1f: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-24 18:54:59.081 I/GoogleInputMethodService( 1618): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=sa.abunawaf.shita fieldId=0 fieldName=null extras=null}, false)
+12-24 18:54:59.775 I/Launcher.IconCache( 1183): Database bulk icon loading failed, using fallback bulk icon loading for: ComponentInfo{sa.abunawaf.shita/sa.abunawaf.shita.MainActivity}
+12-24 18:55:02.598 I/ActivityManager(  546): Force stopping sa.abunawaf.shita appid=10192 user=0: from pid 13456
+12-24 18:55:02.599 I/ActivityManager(  546): Killing 11503:sa.abunawaf.shita/u0a192 (adj 0): stop sa.abunawaf.shita due to from pid 13456
+12-24 18:55:02.599 W/ActivityTaskManager(  546): Force removing ActivityRecord{c48d1de u0 sa.abunawaf.shita/.MainActivity t9 f}}: app died, no saved state
+12-24 18:55:02.600 V/WindowManagerShell(  910): Transition requested: android.os.BinderProxy@2792e26 TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=9 displayId=0 isRunning=false baseIntent=Intent { flg=0x10000000 cmp=sa.abunawaf.shita/.MainActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{sa.abunawaf.shita/sa.abunawaf.shita.MainActivity} numActivities=0 lastActiveTime=689131 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@10c6a67} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-24 18:55:02.632 D/CarrierSvcBindHelper( 1144): onHandleForceStop: [sa.abunawaf.shita]
+12-24 18:55:02.717 W/WindowManager(  546): Failed to deliver inset control state change to w=Window{5ba0ed4 u0 sa.abunawaf.shita/sa.abunawaf.shita.MainActivity}
+12-24 18:55:02.725 V/ActivityManager(  546): Got obituary of 11503:sa.abunawaf.shita
+12-24 18:55:02.728 I/ImeTracker(  546): sa.abunawaf.shita:2afadd6a: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_REMOVE_CLIENT
+12-24 18:55:02.728 I/ImeTracker(  546): sa.abunawaf.shita:2afadd6a: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-24 18:55:02.731 D/ConnectivityService(  546): releasing NetworkRequest [ REQUEST id=173, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: sa.abunawaf.shita UnderlyingNetworks: Null] ] (release request)
+12-24 18:55:02.798 I/ActivityTaskManager(  546): Add Task{aa72fbf #9 type=standard A=10192:sa.abunawaf.shita} to hidden list because adding Task{8b9af5c #10 type=standard A=10192:sa.abunawaf.shita}
+12-24 18:55:02.810 I/ActivityTaskManager(  546): START u0 {flg=0x10000000 cmp=sa.abunawaf.shita/.MainActivity} with LAUNCH_SINGLE_TOP from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-24 18:55:02.822 I/WindowManager(  546): WIN DEATH: Window{5ba0ed4 u0 sa.abunawaf.shita/sa.abunawaf.shita.MainActivity}
+12-24 18:55:02.827 W/InputManager-JNI(  546): Input channel object '5ba0ed4 sa.abunawaf.shita/sa.abunawaf.shita.MainActivity (client)' was disposed without first being removed with the input manager!
+12-24 18:55:02.855 I/ActivityManager(  546): Start proc 13469:sa.abunawaf.shita/u0a192 for next-top-activity {sa.abunawaf.shita/sa.abunawaf.shita.MainActivity}
+12-24 18:55:03.035 W/WindowManager(  546): Failed to deliver inset control state change to w=Window{5ba0ed4 u0 sa.abunawaf.shita/sa.abunawaf.shita.MainActivity EXITING}
+12-24 18:55:03.037 D/CoreBackPreview(  546): Window{5e6f91d u0 Splash Screen sa.abunawaf.shita}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@9001690, mPriority=0, mIsAnimationCallback=false}
+12-24 18:55:03.051 D/nativeloader(13469): Configuring clns-6 for other apk /data/app/~~vDF8XN5PDjqjuov8JScbyQ==/sa.abunawaf.shita-LFvpjJAqaoabTW2UymXFKw==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~vDF8XN5PDjqjuov8JScbyQ==/sa.abunawaf.shita-LFvpjJAqaoabTW2UymXFKw==/lib/x86_64:/data/app/~~vDF8XN5PDjqjuov8JScbyQ==/sa.abunawaf.shita-LFvpjJAqaoabTW2UymXFKw==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/sa.abunawaf.shita
+12-24 18:55:03.062 V/GraphicsEnvironment(13469): ANGLE GameManagerService for sa.abunawaf.shita: false
+12-24 18:55:03.062 V/GraphicsEnvironment(13469): sa.abunawaf.shita is not listed in per-application setting
+12-24 18:55:03.153 V/WindowManager(  546): Sent Transition #28 createdAt=12-24 18:55:02.599 via request=TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=9 displayId=0 isRunning=false baseIntent=Intent { flg=0x10000000 cmp=sa.abunawaf.shita/.MainActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{sa.abunawaf.shita/sa.abunawaf.shita.MainActivity} numActivities=0 lastActiveTime=689131 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{6c54bee Task{aa72fbf #9 type=standard A=10192:sa.abunawaf.shita}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-24 18:55:03.153 V/WindowManager(  546):     info={id=28 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{ece83cb Task{8b9af5c #10 type=standard A=10192:sa.abunawaf.shita}}} m=OPEN f=MOVE_TO_TOP leash=Surface(name=Task=10)/@0x9987745 sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 1080, 2340) d=0},{WCT{RemoteToken{6c54bee Task{aa72fbf #9 type=standard A=10192:sa.abunawaf.shita}}} m=CLOSE f=NONE leash=Surface(name=Task=9)/@0xf087bf0 sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 1080, 2340) d=0},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{7ea750d token=android.os.Binder@1cfc3a4})/@0x505dc33 sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 1080, 2340) d=0}]}
+12-24 18:55:03.186 D/ConnectivityService(  546): requestNetwork for uid/pid:10192/13469 activeRequest: null callbackRequest: 181 [NetworkRequest [ REQUEST id=182, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: sa.abunawaf.shita UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+12-24 18:55:03.192 D/WifiNetworkFactory(  546): got request NetworkRequest [ REQUEST id=182, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: sa.abunawaf.shita UnderlyingNetworks: Null] ]
+12-24 18:55:03.192 D/UntrustedWifiNetworkFactory(  546): got request NetworkRequest [ REQUEST id=182, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: sa.abunawaf.shita UnderlyingNetworks: Null] ]
+12-24 18:55:03.192 D/OemPaidWifiNetworkFactory(  546): got request NetworkRequest [ REQUEST id=182, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: sa.abunawaf.shita UnderlyingNetworks: Null] ]
+12-24 18:55:03.192 D/MultiInternetWifiNetworkFactory(  546): got request NetworkRequest [ REQUEST id=182, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: sa.abunawaf.shita UnderlyingNetworks: Null] ]
+12-24 18:55:03.215 D/CoreBackPreview(  546): Window{f788f9 u0 sa.abunawaf.shita/sa.abunawaf.shita.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@ec5424a, mPriority=0, mIsAnimationCallback=false}
+12-24 18:55:03.227 W/WindowManager(  546): Failed to deliver inset control state change to w=Window{5ba0ed4 u0 sa.abunawaf.shita/sa.abunawaf.shita.MainActivity EXITING}
+12-24 18:55:03.670 W/WindowManager(  546): Exception thrown during dispatchAppVisibility Window{5ba0ed4 u0 sa.abunawaf.shita/sa.abunawaf.shita.MainActivity EXITING}
+12-24 18:55:04.796 I/ActivityTaskManager(  546): Displayed sa.abunawaf.shita/.MainActivity for user 0: +2s72ms
+12-24 18:55:05.211 W/InputManager-JNI(  546): Input channel object '5e6f91d Splash Screen sa.abunawaf.shita (client)' was disposed without first being removed with the input manager!
+12-24 18:55:05.211 D/CoreBackPreview(  546): Window{5e6f91d u0 Splash Screen sa.abunawaf.shita EXITING}: Setting back callback null
+12-24 18:55:05.463 I/ImeTracker(  546): sa.abunawaf.shita:554a9aaa: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-24 18:55:05.465 I/ImeTracker(  546): sa.abunawaf.shita:554a9aaa: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-24 18:55:05.497 I/GoogleInputMethodService( 1618): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=sa.abunawaf.shita fieldId=0 fieldName=null extras=null}, false)
+12-24 18:55:07.857 I/ActivityManager(  546): Force stopping sa.abunawaf.shita appid=10192 user=0: from pid 13508
+12-24 18:55:07.859 I/ActivityManager(  546): Killing 13469:sa.abunawaf.shita/u0a192 (adj 0): stop sa.abunawaf.shita due to from pid 13508
+12-24 18:55:07.861 W/ActivityTaskManager(  546): Force removing ActivityRecord{32f49cf u0 sa.abunawaf.shita/.MainActivity t10 f}}: app died, no saved state
+12-24 18:55:07.862 V/WindowManagerShell(  910): Transition requested: android.os.BinderProxy@8e066a4 TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=10 displayId=0 isRunning=false baseIntent=Intent { flg=0x10000000 cmp=sa.abunawaf.shita/.MainActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{sa.abunawaf.shita/sa.abunawaf.shita.MainActivity} numActivities=0 lastActiveTime=919670 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@da9dc0d} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-24 18:55:07.881 V/ActivityManager(  546): Got obituary of 13469:sa.abunawaf.shita
+12-24 18:55:07.881 I/ImeTracker(  546): sa.abunawaf.shita:14bba504: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_REMOVE_CLIENT
+12-24 18:55:07.881 I/WindowManager(  546): WIN DEATH: Window{f788f9 u0 sa.abunawaf.shita/sa.abunawaf.shita.MainActivity}
+12-24 18:55:07.881 I/ImeTracker(  546): sa.abunawaf.shita:14bba504: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-24 18:55:07.881 W/InputManager-JNI(  546): Input channel object 'f788f9 sa.abunawaf.shita/sa.abunawaf.shita.MainActivity (client)' was disposed without first being removed with the input manager!
+12-24 18:55:07.882 D/ConnectivityService(  546): releasing NetworkRequest [ REQUEST id=182, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: sa.abunawaf.shita UnderlyingNetworks: Null] ] (release request)
+12-24 18:55:07.899 W/WindowManager(  546): Failed to deliver inset control state change to w=Window{f788f9 u0 sa.abunawaf.shita/sa.abunawaf.shita.MainActivity EXITING}
+12-24 18:55:07.913 D/CarrierSvcBindHelper( 1144): onHandleForceStop: [sa.abunawaf.shita]
+12-24 18:55:08.007 V/WindowManager(  546): Sent Transition #29 createdAt=12-24 18:55:07.861 via request=TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=10 displayId=0 isRunning=false baseIntent=Intent { flg=0x10000000 cmp=sa.abunawaf.shita/.MainActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{sa.abunawaf.shita/sa.abunawaf.shita.MainActivity} numActivities=0 lastActiveTime=919670 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{ece83cb Task{8b9af5c #10 type=standard A=10192:sa.abunawaf.shita}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-24 18:55:08.007 V/WindowManager(  546):     info={id=29 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{ece83cb Task{8b9af5c #10 type=standard A=10192:sa.abunawaf.shita}}} m=CLOSE f=NONE leash=Surface(name=Task=10)/@0x9987745 sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 1080, 2340) d=0},{WCT{RemoteToken{46aea74 Task{ce14e75 #1 type=home}}} m=TO_FRONT f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x99d8008 sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 1080, 2340) d=0},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{7ea750d token=android.os.Binder@1cfc3a4})/@0x505dc33 sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 1080, 2340) d=0}]}
+12-24 18:55:08.071 W/WindowManager(  546): Failed to deliver inset control state change to w=Window{f788f9 u0 sa.abunawaf.shita/sa.abunawaf.shita.MainActivity EXITING}
+12-24 18:55:08.267 W/WindowManager(  546): Exception thrown during dispatchAppVisibility Window{f788f9 u0 sa.abunawaf.shita/sa.abunawaf.shita.MainActivity EXITING}
+12-24 18:55:08.907 V/WindowManagerShell(  910): Transition requested: android.os.BinderProxy@7d6e27d TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=11 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=sa.abunawaf.shita/.MainActivity } baseActivity=ComponentInfo{sa.abunawaf.shita/sa.abunawaf.shita.MainActivity} topActivity=ComponentInfo{sa.abunawaf.shita/sa.abunawaf.shita.MainActivity} origActivity=null realActivity=ComponentInfo{sa.abunawaf.shita/sa.abunawaf.shita.MainActivity} numActivities=1 lastActiveTime=925615 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@92eb572} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{c582dc3 sa.abunawaf.shita.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-24 18:55:08.907 I/ActivityTaskManager(  546): START u0 {flg=0x10000000 cmp=sa.abunawaf.shita/.MainActivity} with LAUNCH_SINGLE_TOP from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-24 18:55:08.915 I/ActivityManager(  546): Start proc 13518:sa.abunawaf.shita/u0a192 for next-top-activity {sa.abunawaf.shita/sa.abunawaf.shita.MainActivity}
+12-24 18:55:08.934 D/CoreBackPreview(  546): Window{60afb47 u0 Splash Screen sa.abunawaf.shita}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@efaf512, mPriority=0, mIsAnimationCallback=false}
+12-24 18:55:09.091 D/nativeloader(13518): Configuring clns-6 for other apk /data/app/~~vDF8XN5PDjqjuov8JScbyQ==/sa.abunawaf.shita-LFvpjJAqaoabTW2UymXFKw==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~vDF8XN5PDjqjuov8JScbyQ==/sa.abunawaf.shita-LFvpjJAqaoabTW2UymXFKw==/lib/x86_64:/data/app/~~vDF8XN5PDjqjuov8JScbyQ==/sa.abunawaf.shita-LFvpjJAqaoabTW2UymXFKw==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/sa.abunawaf.shita
+12-24 18:55:09.096 V/GraphicsEnvironment(13518): ANGLE GameManagerService for sa.abunawaf.shita: false
+12-24 18:55:09.096 V/GraphicsEnvironment(13518): sa.abunawaf.shita is not listed in per-application setting
+12-24 18:55:09.098 V/WindowManager(  546): Sent Transition #30 createdAt=12-24 18:55:08.904 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=11 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=sa.abunawaf.shita/.MainActivity } baseActivity=ComponentInfo{sa.abunawaf.shita/sa.abunawaf.shita.MainActivity} topActivity=ComponentInfo{sa.abunawaf.shita/sa.abunawaf.shita.MainActivity} origActivity=null realActivity=ComponentInfo{sa.abunawaf.shita/sa.abunawaf.shita.MainActivity} numActivities=1 lastActiveTime=925615 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{9c30255 Task{878936b #11 type=standard A=10192:sa.abunawaf.shita}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{57c146a sa.abunawaf.shita.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-24 18:55:09.098 V/WindowManager(  546):     info={id=30 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{9c30255 Task{878936b #11 type=standard A=10192:sa.abunawaf.shita}}} m=OPEN f=NONE leash=Surface(name=Task=11)/@0xab60c3f sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 1080, 2340) d=0},{WCT{RemoteToken{46aea74 Task{ce14e75 #1 type=home}}} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x99d8008 sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 1080, 2340) d=0}]}
+12-24 18:55:09.216 D/ConnectivityService(  546): requestNetwork for uid/pid:10192/13518 activeRequest: null callbackRequest: 183 [NetworkRequest [ REQUEST id=184, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: sa.abunawaf.shita UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+12-24 18:55:09.217 D/WifiNetworkFactory(  546): got request NetworkRequest [ REQUEST id=184, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: sa.abunawaf.shita UnderlyingNetworks: Null] ]
+12-24 18:55:09.217 D/UntrustedWifiNetworkFactory(  546): got request NetworkRequest [ REQUEST id=184, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: sa.abunawaf.shita UnderlyingNetworks: Null] ]
+12-24 18:55:09.217 D/OemPaidWifiNetworkFactory(  546): got request NetworkRequest [ REQUEST id=184, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: sa.abunawaf.shita UnderlyingNetworks: Null] ]
+12-24 18:55:09.218 D/MultiInternetWifiNetworkFactory(  546): got request NetworkRequest [ REQUEST id=184, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: sa.abunawaf.shita UnderlyingNetworks: Null] ]
+12-24 18:55:09.254 D/CoreBackPreview(  546): Window{d10832f u0 sa.abunawaf.shita/sa.abunawaf.shita.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@50e1128, mPriority=0, mIsAnimationCallback=false}
+12-24 18:55:10.637 I/ActivityTaskManager(  546): Displayed sa.abunawaf.shita/.MainActivity for user 0: +1s732ms
+12-24 18:55:10.853 I/ImeTracker(  546): sa.abunawaf.shita:31f15205: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-24 18:55:10.853 I/ImeTracker(  546): sa.abunawaf.shita:31f15205: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-24 18:55:10.863 I/GoogleInputMethodService( 1618): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=sa.abunawaf.shita fieldId=0 fieldName=null extras=null}, false)
+12-24 18:55:11.217 W/InputManager-JNI(  546): Input channel object '60afb47 Splash Screen sa.abunawaf.shita (client)' was disposed without first being removed with the input manager!
+12-24 18:55:11.220 D/CoreBackPreview(  546): Window{60afb47 u0 Splash Screen sa.abunawaf.shita EXITING}: Setting back callback null
+12-24 18:55:13.698 I/ActivityManager(  546): Force stopping sa.abunawaf.shita appid=10192 user=0: from pid 13556
+12-24 18:55:13.702 I/ActivityManager(  546): Killing 13518:sa.abunawaf.shita/u0a192 (adj 0): stop sa.abunawaf.shita due to from pid 13556
+12-24 18:55:13.702 W/ActivityTaskManager(  546): Force removing ActivityRecord{5b008ba u0 sa.abunawaf.shita/.MainActivity t11 f}}: app died, no saved state
+12-24 18:55:13.714 D/CarrierSvcBindHelper( 1144): onHandleForceStop: [sa.abunawaf.shita]
+12-24 18:55:13.719 V/ActivityManager(  546): Got obituary of 13518:sa.abunawaf.shita
+12-24 18:55:13.720 I/WindowManager(  546): WIN DEATH: Window{d10832f u0 sa.abunawaf.shita/sa.abunawaf.shita.MainActivity}
+12-24 18:55:13.720 W/InputManager-JNI(  546): Input channel object 'd10832f sa.abunawaf.shita/sa.abunawaf.shita.MainActivity (client)' was disposed without first being removed with the input manager!
+12-24 18:55:13.722 D/ConnectivityService(  546): releasing NetworkRequest [ REQUEST id=184, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: sa.abunawaf.shita UnderlyingNetworks: Null] ] (release request)
+12-24 18:55:13.722 I/ImeTracker(  546): sa.abunawaf.shita:6c53d626: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_REMOVE_CLIENT
+12-24 18:55:13.722 I/ImeTracker(  546): sa.abunawaf.shita:6c53d626: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-24 18:55:13.728 V/WindowManagerShell(  910): Transition requested: android.os.BinderProxy@32fd859 TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=11 displayId=0 isRunning=false baseIntent=Intent { flg=0x10000000 cmp=sa.abunawaf.shita/.MainActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{sa.abunawaf.shita/sa.abunawaf.shita.MainActivity} numActivities=0 lastActiveTime=925740 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@d206c1e} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-24 18:55:13.733 W/WindowManager(  546): Failed to deliver inset control state change to w=Window{d10832f u0 sa.abunawaf.shita/sa.abunawaf.shita.MainActivity EXITING}
+12-24 18:55:13.887 V/WindowManager(  546): Sent Transition #31 createdAt=12-24 18:55:13.702 via request=TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=11 displayId=0 isRunning=false baseIntent=Intent { flg=0x10000000 cmp=sa.abunawaf.shita/.MainActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{sa.abunawaf.shita/sa.abunawaf.shita.MainActivity} numActivities=0 lastActiveTime=925740 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{9c30255 Task{878936b #11 type=standard A=10192:sa.abunawaf.shita}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-24 18:55:13.887 V/WindowManager(  546):     info={id=31 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{9c30255 Task{878936b #11 type=standard A=10192:sa.abunawaf.shita}}} m=CLOSE f=NONE leash=Surface(name=Task=11)/@0xab60c3f sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 1080, 2340) d=0},{WCT{RemoteToken{46aea74 Task{ce14e75 #1 type=home}}} m=TO_FRONT f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x99d8008 sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 1080, 2340) d=0},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{7ea750d token=android.os.Binder@1cfc3a4})/@0x505dc33 sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 1080, 2340) d=0}]}
+12-24 18:55:13.912 W/WindowManager(  546): Failed to deliver inset control state change to w=Window{d10832f u0 sa.abunawaf.shita/sa.abunawaf.shita.MainActivity EXITING}
+12-24 18:55:14.143 W/WindowManager(  546): Exception thrown during dispatchAppVisibility Window{d10832f u0 sa.abunawaf.shita/sa.abunawaf.shita.MainActivity EXITING}
+12-24 18:55:14.745 V/WindowManagerShell(  910): Transition requested: android.os.BinderProxy@a383ef TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=12 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=sa.abunawaf.shita/.MainActivity } baseActivity=ComponentInfo{sa.abunawaf.shita/sa.abunawaf.shita.MainActivity} topActivity=ComponentInfo{sa.abunawaf.shita/sa.abunawaf.shita.MainActivity} origActivity=null realActivity=ComponentInfo{sa.abunawaf.shita/sa.abunawaf.shita.MainActivity} numActivities=1 lastActiveTime=931453 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@1ac2efc} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{f88f985 sa.abunawaf.shita.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-24 18:55:14.745 I/ActivityTaskManager(  546): START u0 {flg=0x10000000 cmp=sa.abunawaf.shita/.MainActivity} with LAUNCH_SINGLE_TOP from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-24 18:55:14.754 D/CoreBackPreview(  546): Window{848c965 u0 Splash Screen sa.abunawaf.shita}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@ec772eb, mPriority=0, mIsAnimationCallback=false}
+12-24 18:55:14.754 I/ActivityManager(  546): Start proc 13568:sa.abunawaf.shita/u0a192 for next-top-activity {sa.abunawaf.shita/sa.abunawaf.shita.MainActivity}
+12-24 18:55:14.818 V/WindowManager(  546): Sent Transition #32 createdAt=12-24 18:55:14.741 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=12 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=sa.abunawaf.shita/.MainActivity } baseActivity=ComponentInfo{sa.abunawaf.shita/sa.abunawaf.shita.MainActivity} topActivity=ComponentInfo{sa.abunawaf.shita/sa.abunawaf.shita.MainActivity} origActivity=null realActivity=ComponentInfo{sa.abunawaf.shita/sa.abunawaf.shita.MainActivity} numActivities=1 lastActiveTime=931453 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{d1fc01d Task{3031ba9 #12 type=standard A=10192:sa.abunawaf.shita}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{67bd292 sa.abunawaf.shita.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-24 18:55:14.818 V/WindowManager(  546):     info={id=32 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{d1fc01d Task{3031ba9 #12 type=standard A=10192:sa.abunawaf.shita}}} m=OPEN f=NONE leash=Surface(name=Task=12)/@0xd8196e1 sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 1080, 2340) d=0},{WCT{RemoteToken{46aea74 Task{ce14e75 #1 type=home}}} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x99d8008 sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 1080, 2340) d=0}]}
+12-24 18:55:14.898 D/nativeloader(13568): Configuring clns-6 for other apk /data/app/~~vDF8XN5PDjqjuov8JScbyQ==/sa.abunawaf.shita-LFvpjJAqaoabTW2UymXFKw==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~vDF8XN5PDjqjuov8JScbyQ==/sa.abunawaf.shita-LFvpjJAqaoabTW2UymXFKw==/lib/x86_64:/data/app/~~vDF8XN5PDjqjuov8JScbyQ==/sa.abunawaf.shita-LFvpjJAqaoabTW2UymXFKw==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/sa.abunawaf.shita
+12-24 18:55:14.914 V/GraphicsEnvironment(13568): ANGLE GameManagerService for sa.abunawaf.shita: false
+12-24 18:55:14.914 V/GraphicsEnvironment(13568): sa.abunawaf.shita is not listed in per-application setting
+12-24 18:55:15.044 D/ConnectivityService(  546): requestNetwork for uid/pid:10192/13568 activeRequest: null callbackRequest: 185 [NetworkRequest [ REQUEST id=186, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: sa.abunawaf.shita UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+12-24 18:55:15.046 D/WifiNetworkFactory(  546): got request NetworkRequest [ REQUEST id=186, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: sa.abunawaf.shita UnderlyingNetworks: Null] ]
+12-24 18:55:15.046 D/UntrustedWifiNetworkFactory(  546): got request NetworkRequest [ REQUEST id=186, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: sa.abunawaf.shita UnderlyingNetworks: Null] ]
+12-24 18:55:15.046 D/OemPaidWifiNetworkFactory(  546): got request NetworkRequest [ REQUEST id=186, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: sa.abunawaf.shita UnderlyingNetworks: Null] ]
+12-24 18:55:15.046 D/MultiInternetWifiNetworkFactory(  546): got request NetworkRequest [ REQUEST id=186, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: sa.abunawaf.shita UnderlyingNetworks: Null] ]
+12-24 18:55:15.086 D/CoreBackPreview(  546): Window{2ec1c53 u0 sa.abunawaf.shita/sa.abunawaf.shita.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@8a7d99a, mPriority=0, mIsAnimationCallback=false}
+12-24 18:55:16.381 I/ActivityTaskManager(  546): Displayed sa.abunawaf.shita/.MainActivity for user 0: +1s639ms
+12-24 18:55:16.556 I/ImeTracker(  546): sa.abunawaf.shita:de69c7df: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-24 18:55:16.556 I/ImeTracker(  546): sa.abunawaf.shita:de69c7df: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-24 18:55:16.561 I/GoogleInputMethodService( 1618): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=sa.abunawaf.shita fieldId=0 fieldName=null extras=null}, false)
+12-24 18:55:16.895 W/InputManager-JNI(  546): Input channel object '848c965 Splash Screen sa.abunawaf.shita (client)' was disposed without first being removed with the input manager!
+12-24 18:55:16.902 D/CoreBackPreview(  546): Window{848c965 u0 Splash Screen sa.abunawaf.shita EXITING}: Setting back callback null
+12-24 18:55:19.477 I/ActivityManager(  546): Force stopping sa.abunawaf.shita appid=10192 user=0: from pid 13607
+12-24 18:55:19.478 I/ActivityManager(  546): Killing 13568:sa.abunawaf.shita/u0a192 (adj 0): stop sa.abunawaf.shita due to from pid 13607
+12-24 18:55:19.478 W/ActivityTaskManager(  546): Force removing ActivityRecord{236b330 u0 sa.abunawaf.shita/.MainActivity t12 f}}: app died, no saved state
+12-24 18:55:19.482 V/WindowManagerShell(  910): Transition requested: android.os.BinderProxy@8959e65 TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=12 displayId=0 isRunning=false baseIntent=Intent { flg=0x10000000 cmp=sa.abunawaf.shita/.MainActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{sa.abunawaf.shita/sa.abunawaf.shita.MainActivity} numActivities=0 lastActiveTime=931560 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@515673a} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-24 18:55:19.494 D/ConnectivityService(  546): releasing NetworkRequest [ REQUEST id=186, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: sa.abunawaf.shita UnderlyingNetworks: Null] ] (release request)
+12-24 18:55:19.494 I/WindowManager(  546): WIN DEATH: Window{2ec1c53 u0 sa.abunawaf.shita/sa.abunawaf.shita.MainActivity}
+12-24 18:55:19.494 W/InputManager-JNI(  546): Input channel object '2ec1c53 sa.abunawaf.shita/sa.abunawaf.shita.MainActivity (client)' was disposed without first being removed with the input manager!
+12-24 18:55:19.494 I/ImeTracker(  546): sa.abunawaf.shita:ac269374: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_REMOVE_CLIENT
+12-24 18:55:19.494 I/ImeTracker(  546): sa.abunawaf.shita:ac269374: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-24 18:55:19.518 D/CarrierSvcBindHelper( 1144): onHandleForceStop: [sa.abunawaf.shita]
+12-24 18:55:19.518 V/ActivityManager(  546): Got obituary of 13568:sa.abunawaf.shita
+12-24 18:55:19.539 W/WindowManager(  546): Failed to deliver inset control state change to w=Window{2ec1c53 u0 sa.abunawaf.shita/sa.abunawaf.shita.MainActivity EXITING}
+12-24 18:55:19.613 V/WindowManager(  546): Sent Transition #33 createdAt=12-24 18:55:19.478 via request=TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=12 displayId=0 isRunning=false baseIntent=Intent { flg=0x10000000 cmp=sa.abunawaf.shita/.MainActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{sa.abunawaf.shita/sa.abunawaf.shita.MainActivity} numActivities=0 lastActiveTime=931560 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{d1fc01d Task{3031ba9 #12 type=standard A=10192:sa.abunawaf.shita}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-24 18:55:19.613 V/WindowManager(  546):     info={id=33 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{d1fc01d Task{3031ba9 #12 type=standard A=10192:sa.abunawaf.shita}}} m=CLOSE f=NONE leash=Surface(name=Task=12)/@0xd8196e1 sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 1080, 2340) d=0},{WCT{RemoteToken{46aea74 Task{ce14e75 #1 type=home}}} m=TO_FRONT f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x99d8008 sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 1080, 2340) d=0},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{7ea750d token=android.os.Binder@1cfc3a4})/@0x505dc33 sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 1080, 2340) d=0}]}
+12-24 18:55:19.633 W/WindowManager(  546): Failed to deliver inset control state change to w=Window{2ec1c53 u0 sa.abunawaf.shita/sa.abunawaf.shita.MainActivity EXITING}
+12-24 18:55:19.869 W/WindowManager(  546): Exception thrown during dispatchAppVisibility Window{2ec1c53 u0 sa.abunawaf.shita/sa.abunawaf.shita.MainActivity EXITING}
+12-24 18:55:20.545 V/WindowManagerShell(  910): Transition requested: android.os.BinderProxy@e716503 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=13 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=sa.abunawaf.shita/.MainActivity } baseActivity=ComponentInfo{sa.abunawaf.shita/sa.abunawaf.shita.MainActivity} topActivity=ComponentInfo{sa.abunawaf.shita/sa.abunawaf.shita.MainActivity} origActivity=null realActivity=ComponentInfo{sa.abunawaf.shita/sa.abunawaf.shita.MainActivity} numActivities=1 lastActiveTime=937254 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@6611c80} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{90852b9 sa.abunawaf.shita.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-24 18:55:20.546 I/ActivityTaskManager(  546): START u0 {flg=0x10000000 cmp=sa.abunawaf.shita/.MainActivity} with LAUNCH_SINGLE_TOP from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-24 18:55:20.555 I/ActivityManager(  546): Start proc 13617:sa.abunawaf.shita/u0a192 for next-top-activity {sa.abunawaf.shita/sa.abunawaf.shita.MainActivity}
+12-24 18:55:20.560 D/CoreBackPreview(  546): Window{61db05a u0 Splash Screen sa.abunawaf.shita}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@f138f68, mPriority=0, mIsAnimationCallback=false}
+12-24 18:55:20.613 V/WindowManager(  546): Sent Transition #34 createdAt=12-24 18:55:20.543 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=13 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=sa.abunawaf.shita/.MainActivity } baseActivity=ComponentInfo{sa.abunawaf.shita/sa.abunawaf.shita.MainActivity} topActivity=ComponentInfo{sa.abunawaf.shita/sa.abunawaf.shita.MainActivity} origActivity=null realActivity=ComponentInfo{sa.abunawaf.shita/sa.abunawaf.shita.MainActivity} numActivities=1 lastActiveTime=937254 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{741f0b2 Task{4aa0d4e #13 type=standard A=10192:sa.abunawaf.shita}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{a15e803 sa.abunawaf.shita.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-24 18:55:20.613 V/WindowManager(  546):     info={id=34 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{741f0b2 Task{4aa0d4e #13 type=standard A=10192:sa.abunawaf.shita}}} m=OPEN f=NONE leash=Surface(name=Task=13)/@0x6f67826 sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 1080, 2340) d=0},{WCT{RemoteToken{46aea74 Task{ce14e75 #1 type=home}}} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x99d8008 sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 1080, 2340) d=0}]}
+12-24 18:55:20.680 D/nativeloader(13617): Configuring clns-6 for other apk /data/app/~~vDF8XN5PDjqjuov8JScbyQ==/sa.abunawaf.shita-LFvpjJAqaoabTW2UymXFKw==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~vDF8XN5PDjqjuov8JScbyQ==/sa.abunawaf.shita-LFvpjJAqaoabTW2UymXFKw==/lib/x86_64:/data/app/~~vDF8XN5PDjqjuov8JScbyQ==/sa.abunawaf.shita-LFvpjJAqaoabTW2UymXFKw==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/sa.abunawaf.shita
+12-24 18:55:20.690 V/GraphicsEnvironment(13617): ANGLE GameManagerService for sa.abunawaf.shita: false
+12-24 18:55:20.690 V/GraphicsEnvironment(13617): sa.abunawaf.shita is not listed in per-application setting
+12-24 18:55:20.716 D/ConnectivityService(  546): requestNetwork for uid/pid:10192/13617 activeRequest: null callbackRequest: 187 [NetworkRequest [ REQUEST id=188, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: sa.abunawaf.shita UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+12-24 18:55:20.720 D/WifiNetworkFactory(  546): got request NetworkRequest [ REQUEST id=188, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: sa.abunawaf.shita UnderlyingNetworks: Null] ]
+12-24 18:55:20.720 D/UntrustedWifiNetworkFactory(  546): got request NetworkRequest [ REQUEST id=188, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: sa.abunawaf.shita UnderlyingNetworks: Null] ]
+12-24 18:55:20.720 D/OemPaidWifiNetworkFactory(  546): got request NetworkRequest [ REQUEST id=188, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: sa.abunawaf.shita UnderlyingNetworks: Null] ]
+12-24 18:55:20.720 D/MultiInternetWifiNetworkFactory(  546): got request NetworkRequest [ REQUEST id=188, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: sa.abunawaf.shita UnderlyingNetworks: Null] ]
+12-24 18:55:20.814 D/CoreBackPreview(  546): Window{daa2cb0 u0 sa.abunawaf.shita/sa.abunawaf.shita.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@fed526b, mPriority=0, mIsAnimationCallback=false}
+12-24 18:55:22.166 I/ActivityTaskManager(  546): Displayed sa.abunawaf.shita/.MainActivity for user 0: +1s621ms
+12-24 18:55:22.341 D/AndroidRuntime(13652): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:55:22.346 I/AndroidRuntime(13652): Using default boot image
+12-24 18:55:22.346 I/AndroidRuntime(13652): Leaving lock profiling enabled
+12-24 18:55:22.437 I/ImeTracker(  546): sa.abunawaf.shita:52dc9b7b: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-24 18:55:22.437 I/ImeTracker(  546): sa.abunawaf.shita:52dc9b7b: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-24 18:55:22.440 I/GoogleInputMethodService( 1618): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=sa.abunawaf.shita fieldId=0 fieldName=null extras=null}, false)
+12-24 18:55:22.562 D/AndroidRuntime(13652): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:55:22.830 W/InputManager-JNI(  546): Input channel object '61db05a Splash Screen sa.abunawaf.shita (client)' was disposed without first being removed with the input manager!
+12-24 18:55:22.841 D/CoreBackPreview(  546): Window{61db05a u0 Splash Screen sa.abunawaf.shita EXITING}: Setting back callback null
+12-24 18:55:25.362 D/AndroidRuntime(13652): Shutting down VM
+12-24 18:55:26.541 D/AndroidRuntime(13697): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:55:26.545 I/AndroidRuntime(13697): Using default boot image
+12-24 18:55:26.545 I/AndroidRuntime(13697): Leaving lock profiling enabled
+12-24 18:55:26.639 D/AndroidRuntime(13697): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:55:26.657 D/ProfileInstaller(13617): Skipping profile installation for sa.abunawaf.shita
+12-24 18:55:29.321 D/AndroidRuntime(13697): Shutting down VM
+12-24 18:55:30.626 I/Mbgl-EGLConfigChooser(13617): In emulator: false
+12-24 18:55:30.757 V/Mbgl-ConnectivityReceiver(13617): connected - true
+12-24 18:55:30.766 I/Mbgl    (13617): {TextureViewRend}[General]: GPU Identifier: Android Emulator OpenGL ES Translator (Google SwiftShader)
+12-24 18:55:33.788 D/AndroidRuntime(13753): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:55:33.792 I/AndroidRuntime(13753): Using default boot image
+12-24 18:55:33.792 I/AndroidRuntime(13753): Leaving lock profiling enabled
+12-24 18:55:33.917 D/AndroidRuntime(13753): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:55:37.624 D/AndroidRuntime(13753): Shutting down VM
+12-24 18:55:41.135 D/AndroidRuntime(13823): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:55:41.140 I/AndroidRuntime(13823): Using default boot image
+12-24 18:55:41.140 I/AndroidRuntime(13823): Leaving lock profiling enabled
+12-24 18:55:41.276 D/AndroidRuntime(13823): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:55:44.218 D/AndroidRuntime(13823): Shutting down VM
+12-24 18:55:45.363 I/Mbgl-EGLConfigChooser(13617): In emulator: false
+12-24 18:55:45.426 V/Mbgl-ConnectivityReceiver(13617): connected - true
+12-24 18:55:48.670 D/AndroidRuntime(13857): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:55:48.674 I/AndroidRuntime(13857): Using default boot image
+12-24 18:55:48.674 I/AndroidRuntime(13857): Leaving lock profiling enabled
+12-24 18:55:48.766 D/AndroidRuntime(13857): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:55:49.803 D/AndroidRuntime(13857): Shutting down VM
+12-24 18:55:53.114 D/AndroidRuntime(13885): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:55:53.118 I/AndroidRuntime(13885): Using default boot image
+12-24 18:55:53.118 I/AndroidRuntime(13885): Leaving lock profiling enabled
+12-24 18:55:53.245 D/AndroidRuntime(13885): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:55:56.013 D/AndroidRuntime(13885): Shutting down VM
+12-24 18:55:57.214 I/Mbgl-EGLConfigChooser(13617): In emulator: false
+12-24 18:55:57.290 V/Mbgl-ConnectivityReceiver(13617): connected - true
+12-24 18:56:00.426 D/AndroidRuntime(13917): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:56:00.428 I/AndroidRuntime(13917): Using default boot image
+12-24 18:56:00.428 I/AndroidRuntime(13917): Leaving lock profiling enabled
+12-24 18:56:00.491 D/AndroidRuntime(13917): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:56:01.522 D/AndroidRuntime(13917): Shutting down VM
+12-24 18:56:04.766 D/AndroidRuntime(13946): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:56:04.768 I/AndroidRuntime(13946): Using default boot image
+12-24 18:56:04.768 I/AndroidRuntime(13946): Leaving lock profiling enabled
+12-24 18:56:04.831 D/AndroidRuntime(13946): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:56:05.859 D/AndroidRuntime(13946): Shutting down VM
+12-24 18:56:06.781 I/Mbgl-EGLConfigChooser(13617): In emulator: false
+12-24 18:56:06.795 V/Mbgl-ConnectivityReceiver(13617): connected - true
+12-24 18:56:10.076 D/AndroidRuntime(13979): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:56:10.079 I/AndroidRuntime(13979): Using default boot image
+12-24 18:56:10.079 I/AndroidRuntime(13979): Leaving lock profiling enabled
+12-24 18:56:10.144 D/AndroidRuntime(13979): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:56:11.176 D/AndroidRuntime(13979): Shutting down VM
+12-24 18:56:14.405 D/AndroidRuntime(14006): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:56:14.407 I/AndroidRuntime(14006): Using default boot image
+12-24 18:56:14.407 I/AndroidRuntime(14006): Leaving lock profiling enabled
+12-24 18:56:14.470 D/AndroidRuntime(14006): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:56:15.497 D/AndroidRuntime(14006): Shutting down VM
+12-24 18:56:16.416 I/Mbgl-EGLConfigChooser(13617): In emulator: false
+12-24 18:56:16.437 V/Mbgl-ConnectivityReceiver(13617): connected - true
+12-24 18:56:19.709 D/AndroidRuntime(14035): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:56:19.712 I/AndroidRuntime(14035): Using default boot image
+12-24 18:56:19.712 I/AndroidRuntime(14035): Leaving lock profiling enabled
+12-24 18:56:19.775 D/AndroidRuntime(14035): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:56:20.804 D/AndroidRuntime(14035): Shutting down VM
+12-24 18:56:24.009 D/AndroidRuntime(14065): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:56:24.011 I/AndroidRuntime(14065): Using default boot image
+12-24 18:56:24.011 I/AndroidRuntime(14065): Leaving lock profiling enabled
+12-24 18:56:24.073 D/AndroidRuntime(14065): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:56:25.106 D/AndroidRuntime(14065): Shutting down VM
+12-24 18:56:26.018 I/Mbgl-EGLConfigChooser(13617): In emulator: false
+12-24 18:56:26.166 V/Mbgl-ConnectivityReceiver(13617): connected - true
+12-24 18:56:29.309 D/AndroidRuntime(14097): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:56:29.311 I/AndroidRuntime(14097): Using default boot image
+12-24 18:56:29.311 I/AndroidRuntime(14097): Leaving lock profiling enabled
+12-24 18:56:29.374 D/AndroidRuntime(14097): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:56:30.421 D/AndroidRuntime(14097): Shutting down VM
+12-24 18:56:47.333 D/AndroidRuntime(14172): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:56:47.335 I/AndroidRuntime(14172): Using default boot image
+12-24 18:56:47.335 I/AndroidRuntime(14172): Leaving lock profiling enabled
+12-24 18:56:47.398 D/AndroidRuntime(14172): Calling main entry com.android.commands.monkey.Monkey
+12-24 18:56:47.398 W/Monkey  (14172): args: [-p, sa.abunawaf.shita, --pct-syskeys, 0, --pct-appswitch, 5, --throttle, 90, -s, 42, 1500]
+12-24 18:56:47.399 W/Monkey  (14172):  arg: "sa.abunawaf.shita"
+12-24 18:56:47.399 W/Monkey  (14172): data="sa.abunawaf.shita"
+12-24 18:56:47.413 I/ActivityTaskManager(  546): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=sa.abunawaf.shita/.MainActivity} with LAUNCH_SINGLE_TOP from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
+12-24 18:56:47.414 D/WindowManagerShell(  910): onActivityRestartAttempt: ComponentInfo{sa.abunawaf.shita/sa.abunawaf.shita.MainActivity}
+12-24 18:56:48.176 I/ActivityTaskManager(  546): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=sa.abunawaf.shita/.MainActivity} with LAUNCH_SINGLE_TOP from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
+12-24 18:56:48.179 D/WindowManagerShell(  910): onActivityRestartAttempt: ComponentInfo{sa.abunawaf.shita/sa.abunawaf.shita.MainActivity}
+12-24 18:56:48.193 I/GoogleInputMethodService( 1618): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=sa.abunawaf.shita fieldId=0 fieldName=null extras=null}, false)
+12-24 18:56:50.474 I/ActivityTaskManager(  546): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=sa.abunawaf.shita/.MainActivity} with LAUNCH_SINGLE_TOP from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
+12-24 18:56:50.478 D/WindowManagerShell(  910): onActivityRestartAttempt: ComponentInfo{sa.abunawaf.shita/sa.abunawaf.shita.MainActivity}
+12-24 18:56:50.574 I/ActivityTaskManager(  546): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=sa.abunawaf.shita/.MainActivity} with LAUNCH_SINGLE_TOP from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
+12-24 18:56:50.574 D/WindowManagerShell(  910): onActivityRestartAttempt: ComponentInfo{sa.abunawaf.shita/sa.abunawaf.shita.MainActivity}
+12-24 18:56:54.804 I/ActivityTaskManager(  546): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=sa.abunawaf.shita/.MainActivity} with LAUNCH_SINGLE_TOP from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
+12-24 18:56:54.805 D/WindowManagerShell(  910): onActivityRestartAttempt: ComponentInfo{sa.abunawaf.shita/sa.abunawaf.shita.MainActivity}
+12-24 18:56:59.093 I/ActivityTaskManager(  546): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=sa.abunawaf.shita/.MainActivity} with LAUNCH_SINGLE_TOP from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
+12-24 18:56:59.104 D/WindowManagerShell(  910): onActivityRestartAttempt: ComponentInfo{sa.abunawaf.shita/sa.abunawaf.shita.MainActivity}
+12-24 18:57:00.597 I/ActivityTaskManager(  546): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=sa.abunawaf.shita/.MainActivity} with LAUNCH_SINGLE_TOP from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
+12-24 18:57:00.598 D/WindowManagerShell(  910): onActivityRestartAttempt: ComponentInfo{sa.abunawaf.shita/sa.abunawaf.shita.MainActivity}
+12-24 18:57:05.464 I/ActivityTaskManager(  546): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=sa.abunawaf.shita/.MainActivity} with LAUNCH_SINGLE_TOP from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
+12-24 18:57:05.467 D/WindowManagerShell(  910): onActivityRestartAttempt: ComponentInfo{sa.abunawaf.shita/sa.abunawaf.shita.MainActivity}
+12-24 18:57:07.132 V/WindowManager(  546):     info={id=43 t=TO_FRONT f=0x80 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{46aea74 Task{ce14e75 #1 type=home}}} m=TO_FRONT f=SHOW_WALLPAPER|MOVE_TO_TOP leash=Surface(name=Task=1)/@0x99d8008 sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 1080, 2340) d=0},{WCT{RemoteToken{741f0b2 Task{4aa0d4e #13 type=standard A=10192:sa.abunawaf.shita}}} m=TO_BACK f=NONE leash=Surface(name=Task=13)/@0x6f67826 sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 1080, 2340) d=0},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{7ea750d token=android.os.Binder@1cfc3a4})/@0x505dc33 sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 1080, 2340) d=0}]}
+12-24 18:57:08.810 I/ImeTracker(  546): sa.abunawaf.shita:458e009a: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_SAME_WINDOW_FOCUSED_WITHOUT_EDITOR
+12-24 18:57:08.810 I/ImeTracker(  546): sa.abunawaf.shita:458e009a: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-24 18:57:08.828 I/GoogleInputMethodService( 1618): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=sa.abunawaf.shita fieldId=0 fieldName=null extras=null}, false)
+12-24 18:57:08.897 I/GoogleInputMethodService( 1618): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=sa.abunawaf.shita fieldId=0 fieldName=null extras=null}, false)
+12-24 18:57:10.448 I/ActivityTaskManager(  546): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=sa.abunawaf.shita/.MainActivity} with LAUNCH_SINGLE_TOP from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
+12-24 18:57:10.449 D/WindowManagerShell(  910): onActivityRestartAttempt: ComponentInfo{sa.abunawaf.shita/sa.abunawaf.shita.MainActivity}
+12-24 18:57:11.332 I/Mbgl-EGLConfigChooser(13617): In emulator: false
+12-24 18:57:11.391 V/Mbgl-ConnectivityReceiver(13617): connected - true
+12-24 18:57:11.397 I/ActivityTaskManager(  546): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=sa.abunawaf.shita/.MainActivity} with LAUNCH_SINGLE_TOP from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
+12-24 18:57:11.402 D/WindowManagerShell(  910): onActivityRestartAttempt: ComponentInfo{sa.abunawaf.shita/sa.abunawaf.shita.MainActivity}
+12-24 18:57:12.282 I/ActivityTaskManager(  546): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=sa.abunawaf.shita/.MainActivity} with LAUNCH_SINGLE_TOP from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
+12-24 18:57:12.286 D/WindowManagerShell(  910): onActivityRestartAttempt: ComponentInfo{sa.abunawaf.shita/sa.abunawaf.shita.MainActivity}
+12-24 18:57:13.098 W/InputDispatcher(  546): Dispatching key to daa2cb0 sa.abunawaf.shita/sa.abunawaf.shita.MainActivity even though there are other unprocessed events
+12-24 18:57:14.606 I/ActivityTaskManager(  546): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=sa.abunawaf.shita/.MainActivity} with LAUNCH_SINGLE_TOP from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
+12-24 18:57:14.610 D/WindowManagerShell(  910): onActivityRestartAttempt: ComponentInfo{sa.abunawaf.shita/sa.abunawaf.shita.MainActivity}
+12-24 18:57:21.770 I/ImeTracker(  546): sa.abunawaf.shita:ee490fbb: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_SAME_WINDOW_FOCUSED_WITHOUT_EDITOR
+12-24 18:57:21.771 I/ImeTracker(  546): sa.abunawaf.shita:ee490fbb: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-24 18:57:21.772 I/GoogleInputMethodService( 1618): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=sa.abunawaf.shita fieldId=0 fieldName=null extras=null}, false)
+12-24 18:57:22.197 I/ActivityTaskManager(  546): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=sa.abunawaf.shita/.MainActivity} with LAUNCH_SINGLE_TOP from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
+12-24 18:57:22.198 D/WindowManagerShell(  910): onActivityRestartAttempt: ComponentInfo{sa.abunawaf.shita/sa.abunawaf.shita.MainActivity}
+12-24 18:57:22.830 I/GoogleInputMethodService( 1618): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=sa.abunawaf.shita fieldId=0 fieldName=null extras=null}, false)
+12-24 18:57:24.175 I/ActivityTaskManager(  546): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=sa.abunawaf.shita/.MainActivity} with LAUNCH_SINGLE_TOP from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
+12-24 18:57:24.176 D/WindowManagerShell(  910): onActivityRestartAttempt: ComponentInfo{sa.abunawaf.shita/sa.abunawaf.shita.MainActivity}
+12-24 18:57:24.646 I/ActivityTaskManager(  546): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=sa.abunawaf.shita/.MainActivity} with LAUNCH_SINGLE_TOP from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
+12-24 18:57:24.647 D/WindowManagerShell(  910): onActivityRestartAttempt: ComponentInfo{sa.abunawaf.shita/sa.abunawaf.shita.MainActivity}
+12-24 18:57:25.247 V/WindowManager(  546):     info={id=51 t=TO_FRONT f=0x80 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{46aea74 Task{ce14e75 #1 type=home}}} m=TO_FRONT f=SHOW_WALLPAPER|MOVE_TO_TOP leash=Surface(name=Task=1)/@0x99d8008 sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 1080, 2340) d=0},{WCT{RemoteToken{741f0b2 Task{4aa0d4e #13 type=standard A=10192:sa.abunawaf.shita}}} m=TO_BACK f=NONE leash=Surface(name=Task=13)/@0x6f67826 sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 1080, 2340) d=0},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{7ea750d token=android.os.Binder@1cfc3a4})/@0x505dc33 sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 1080, 2340) d=0}]}
+12-24 18:57:25.546 V/Mbgl-HttpRequest(13617): [HTTP] Request was successful (code = 200).
+12-24 18:57:25.560 D/Mbgl-HttpRequest(13617): [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261220_080001_pt/6/40/29.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-24 18:57:25.562 V/Mbgl-HttpRequest(13617): [HTTP] Request was successful (code = 200).
+12-24 18:57:25.573 V/Mbgl-HttpRequest(13617): [HTTP] Request was successful (code = 200).
+12-24 18:57:25.574 D/Mbgl-HttpRequest(13617): [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261220_080001_pt/6/40/28.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-24 18:57:25.586 D/Mbgl-HttpRequest(13617): [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261220_080001_pt/6/39/29.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-24 18:57:25.856 I/ActivityTaskManager(  546): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=sa.abunawaf.shita/.MainActivity} with LAUNCH_SINGLE_TOP from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
+12-24 18:57:25.857 D/WindowManagerShell(  910): onActivityRestartAttempt: ComponentInfo{sa.abunawaf.shita/sa.abunawaf.shita.MainActivity}
+12-24 18:57:25.891 I/Mbgl-EGLConfigChooser(13617): In emulator: false
+12-24 18:57:25.965 V/Mbgl-ConnectivityReceiver(13617): connected - true
+12-24 18:57:27.155 W/InputDispatcher(  546): Dispatching key to daa2cb0 sa.abunawaf.shita/sa.abunawaf.shita.MainActivity even though there are other unprocessed events
+12-24 18:57:27.758 W/InputDispatcher(  546): Dispatching key to daa2cb0 sa.abunawaf.shita/sa.abunawaf.shita.MainActivity even though there are other unprocessed events
+12-24 18:57:28.259 W/InputDispatcher(  546): Dispatching key to daa2cb0 sa.abunawaf.shita/sa.abunawaf.shita.MainActivity even though there are other unprocessed events
+12-24 18:57:29.426 E/Mbgl-NativeMapView(13617): You're calling `queryPointAnnotations` after the `MapView` was destroyed, were you invoking it after `onDestroy()`?
+12-24 18:57:29.426 E/Mbgl-NativeMapView(13617): You're calling `queryShapeAnnotations` after the `MapView` was destroyed, were you invoking it after `onDestroy()`?
+12-24 18:57:29.427 E/Mbgl-NativeMapView(13617): You're calling `latLngForPixel` after the `MapView` was destroyed, were you invoking it after `onDestroy()`?
+12-24 18:57:30.038 I/ActivityTaskManager(  546): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=sa.abunawaf.shita/.MainActivity} with LAUNCH_SINGLE_TOP from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
+12-24 18:57:30.040 D/WindowManagerShell(  910): onActivityRestartAttempt: ComponentInfo{sa.abunawaf.shita/sa.abunawaf.shita.MainActivity}
+12-24 18:57:31.026 I/ImeTracker(13617): sa.abunawaf.shita:3a0649e4: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT_BY_INSETS_API
+12-24 18:57:31.050 I/GoogleInputMethodService( 1618): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x8001(Normal) imeOptions=0x2000003 privateImeOptions=null actionName=SEARCH actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x0 hintText=null label=null packageName=sa.abunawaf.shita fieldId=-1 fieldName=null extras=Bundle[mParcelledData.dataSize=404]}, true)
+12-24 18:57:31.062 I/GoogleInputMethodService( 1618): GoogleInputMethodService.onStartInputView():1995 onStartInputView(EditorInfo{inputType=0x8001(Normal) imeOptions=0x2000003 privateImeOptions=null actionName=SEARCH actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x0 hintText=null label=null packageName=sa.abunawaf.shita fieldId=-1 fieldName=null extras=Bundle[{android.support.text.emoji.emojiCompat_metadataVersion=9, androidx.core.view.inputmethod.EditorInfoCompat.STYLUS_HANDWRITING_ENABLED=true, android.support.text.emoji.emojiCompat_replaceAll=false}]}, false)
+12-24 18:57:31.083 D/ContentCapturePerUserService(  546): Notified activity assist data for activity: Token{4c99e6f ActivityRecord{f238049 u0 sa.abunawaf.shita/.MainActivity t13}} without a session Id
+12-24 18:57:31.084 I/ImeTracker(13617): sa.abunawaf.shita:d8422a35: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+12-24 18:57:31.201 I/AndroidIME( 1618): AbstractIme.onActivate():86 LatinIme.onActivate() : EditorInfo = inputType=0x8001(Normal) imeOptions=0x2000003 privateImeOptions=null actionName=SEARCH actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x0 hintText=null label=null packageName=sa.abunawaf.shita fieldId=-1 fieldName=null extras=Bundle[{android.support.text.emoji.emojiCompat_metadataVersion=9, androidx.core.view.inputmethod.EditorInfoCompat.STYLUS_HANDWRITING_ENABLED=true, android.support.text.emoji.emojiCompat_replaceAll=false}], IncognitoMode = false, DeviceLocked = false
+12-24 18:57:31.229 I/ImeTracker(  546): sa.abunawaf.shita:3a0649e4: onFailed at PHASE_WM_SHOW_IME_RUNNER
+12-24 18:57:31.304 D/CoreBackPreview(  546): Window{daa2cb0 u0 sa.abunawaf.shita/sa.abunawaf.shita.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@105b43, mPriority=0, mIsAnimationCallback=false}
+12-24 18:57:31.388 I/ImeTracker(13617): sa.abunawaf.shita:3504b8c0: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+12-24 18:57:31.390 I/ImeTracker(13617): sa.abunawaf.shita:18c19b05: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT_BY_INSETS_API
+12-24 18:57:31.394 I/ImeTracker(13617): sa.abunawaf.shita:fc2dbef: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT_BY_INSETS_API
+12-24 18:57:31.398 I/ImeTracker(13617): sa.abunawaf.shita:18c19b05: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+12-24 18:57:31.465 I/GoogleInputMethodService( 1618): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=sa.abunawaf.shita fieldId=0 fieldName=null extras=null}, true)
+12-24 18:57:31.697 I/ImeTracker(13617): sa.abunawaf.shita:d8422a35: onCancelled at PHASE_CLIENT_ANIMATION_CANCEL
+12-24 18:57:31.698 I/ImeTracker(13617): sa.abunawaf.shita:fc2dbef: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+12-24 18:57:31.699 D/CoreBackPreview(  546): Window{daa2cb0 u0 sa.abunawaf.shita/sa.abunawaf.shita.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@95c6c69, mPriority=0, mIsAnimationCallback=false}
+12-24 18:57:32.150 I/ImeTracker(13617): sa.abunawaf.shita:94c420de: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT_BY_INSETS_API
+12-24 18:57:32.150 I/ImeTracker(  546): sa.abunawaf.shita:94c420de: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-24 18:57:32.150 I/ImeTracker(13617): sa.abunawaf.shita:3504b8c0: onHidden
+12-24 18:57:32.503 W/FrameTracker(13617): Missed App frame:UNKNOWN: 74, 88763, 0, CUJ=J<IME_INSETS_ANIMATION::1@1@sa.abunawaf.shita>
+12-24 18:57:32.503 W/FrameTracker(13617): Missed SF frame:UNKNOWN: 74, 88763, 0, CUJ=J<IME_INSETS_ANIMATION::1@1@sa.abunawaf.shita>
+12-24 18:57:32.503 W/FrameTracker(13617): Missed App frame:UNKNOWN: 74, 88794, 0, CUJ=J<IME_INSETS_ANIMATION::1@1@sa.abunawaf.shita>
+12-24 18:57:32.503 W/FrameTracker(13617): Missed SF frame:UNKNOWN: 74, 88794, 0, CUJ=J<IME_INSETS_ANIMATION::1@1@sa.abunawaf.shita>
+12-24 18:57:32.503 W/FrameTracker(13617): Missed App frame:UNKNOWN: 74, 88817, 0, CUJ=J<IME_INSETS_ANIMATION::1@1@sa.abunawaf.shita>
+12-24 18:57:32.503 W/FrameTracker(13617): Missed SF frame:UNKNOWN: 74, 88817, 0, CUJ=J<IME_INSETS_ANIMATION::1@1@sa.abunawaf.shita>
+12-24 18:57:32.503 W/FrameTracker(13617): Missed App frame:UNKNOWN: 88, 88825, 0, CUJ=J<IME_INSETS_ANIMATION::1@1@sa.abunawaf.shita>
+12-24 18:57:32.503 W/FrameTracker(13617): Missed SF frame:UNKNOWN: 88, 88825, 0, CUJ=J<IME_INSETS_ANIMATION::1@1@sa.abunawaf.shita>
+12-24 18:57:32.503 W/FrameTracker(13617): Missed App frame:UNKNOWN: 74, 88834, 0, CUJ=J<IME_INSETS_ANIMATION::1@1@sa.abunawaf.shita>
+12-24 18:57:32.503 W/FrameTracker(13617): Missed SF frame:UNKNOWN: 74, 88834, 0, CUJ=J<IME_INSETS_ANIMATION::1@1@sa.abunawaf.shita>
+12-24 18:57:32.503 W/FrameTracker(13617): Missed App frame:UNKNOWN: 88, 88842, 0, CUJ=J<IME_INSETS_ANIMATION::1@1@sa.abunawaf.shita>
+12-24 18:57:32.503 W/FrameTracker(13617): Missed SF frame:UNKNOWN: 88, 88842, 0, CUJ=J<IME_INSETS_ANIMATION::1@1@sa.abunawaf.shita>
+12-24 18:57:34.598 I/ImeTracker(13617): sa.abunawaf.shita:282f17f3: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+12-24 18:57:34.598 I/ImeTracker(  546): sa.abunawaf.shita:282f17f3: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-24 18:57:34.598 I/ImeTracker(13617): sa.abunawaf.shita:6cc0e249: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT_BY_INSETS_API
+12-24 18:57:34.599 I/ImeTracker(13617): sa.abunawaf.shita:6cc0e249: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+12-24 18:57:34.714 I/ActivityTaskManager(  546): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=sa.abunawaf.shita/.MainActivity} with LAUNCH_SINGLE_TOP from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
+12-24 18:57:34.720 D/WindowManagerShell(  910): onActivityRestartAttempt: ComponentInfo{sa.abunawaf.shita/sa.abunawaf.shita.MainActivity}
+12-24 18:57:36.991 I/AndroidRuntime(14172): VM exiting with result code 0.
