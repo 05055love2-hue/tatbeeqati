@@ -1209,7 +1209,7 @@ function addLink(){
 }
 function pickOpen(){
   $('pick').classList.add('show');$('pkQ').value='';
-  if(window.Native&&Native.getApps){if(!APPS)$('pkG').innerHTML='<div class="empty" style="grid-column:1/-1">جارٍ تحميل تطبيقات الشاشة...</div>';else pickRender();setTimeout(()=>{try{APPS=JSON.parse(Native.getApps()).sort((a,b)=>a.n.localeCompare(b.n,'ar'))}catch(e){APPS=APPS||[]}pickRender()},30)}
+  if(window.Native&&Native.getApps){if(!APPS)$('pkG').innerHTML='<div class="empty" style="grid-column:1/-1">جارٍ تحميل تطبيقات الشاشة...</div>';else pickRender();setTimeout(()=>{try{APPS=JSON.parse(Native.getApps()).sort((a,b)=>(b.pkg==='sa.abunawaf.lanshrati')-(a.pkg==='sa.abunawaf.lanshrati')||a.n.localeCompare(b.n,'ar'))}catch(e){APPS=APPS||[]}pickRender()},30)}
   else pickRender();
 }
 function pickClose(){$('pick').classList.remove('show')}
@@ -1605,7 +1605,7 @@ const WEBAPPS=[['يوتيوب','https://m.youtube.com','c-yt','play'],['خرائ
 function loadApps(){
   if(window.Native&&Native.getApps){
     if(APPS) renderApps(); else $('apG').innerHTML='<div class="empty" style="grid-column:1/-1">جارٍ تحميل تطبيقات الشاشة...</div>';
-    setTimeout(()=>{try{APPS=JSON.parse(Native.getApps()).sort((a,b)=>a.n.localeCompare(b.n,'ar'))}catch(e){APPS=APPS||[]}renderApps()},30);
+    setTimeout(()=>{try{APPS=JSON.parse(Native.getApps()).sort((a,b)=>(b.pkg==='sa.abunawaf.lanshrati')-(a.pkg==='sa.abunawaf.lanshrati')||a.n.localeCompare(b.n,'ar'))}catch(e){APPS=APPS||[]}renderApps()},30);
   }else{APPS=[];renderApps()}
 }
 function renderApps(){
@@ -1622,7 +1622,7 @@ function renderApps(){
 function openPkg(i){if(!Native.openApp(APPS[i].pkg))toast('ما قدرت أفتح التطبيق')}
 $('apQ').addEventListener('input',renderApps);
 $('pkQ').addEventListener('input',pickRender);
-if(window.Native&&Native.getApps&&DK().some(x=>x.t==='app'))setTimeout(()=>{if(!APPS){try{APPS=JSON.parse(Native.getApps()).sort((a,b)=>a.n.localeCompare(b.n,'ar'))}catch(e){APPS=[]}}renderDock()},1200);
+if(window.Native&&Native.getApps&&DK().some(x=>x.t==='app'))setTimeout(()=>{if(!APPS){try{APPS=JSON.parse(Native.getApps()).sort((a,b)=>(b.pkg==='sa.abunawaf.lanshrati')-(a.pkg==='sa.abunawaf.lanshrati')||a.n.localeCompare(b.n,'ar'))}catch(e){APPS=[]}}renderDock()},1200);
 
 /* ══════ مواقيت الصلاة (أم القرى — تنحسب بالجهاز وتشتغل بدون إنترنت) ══════ */
 const PRN=[['Fajr','الفجر','🌄'],['Sunrise','الشروق','🌅'],['Dhuhr','الظهر','☀️'],['Asr','العصر','🌤️'],['Maghrib','المغرب','🌇'],['Isha','العشاء','🌙']];

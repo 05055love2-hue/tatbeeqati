@@ -46,14 +46,26 @@
   }
 
   /* ===== أزرار الواجهة نفسها: شريط التطبيقات في كل واجهة ياخذ الشكل المختار ===== */
-  var K = null, BN = [['maps', 'خرائط', 'Maps'], ['phone', 'الهاتف', 'Phone'], ['music', 'الموسيقى', 'Music'], ['bt', 'بلوتوث', 'Bluetooth'], ['yt', 'يوتيوب', 'YouTube'], ['radio', 'الراديو', 'Radio'], ['set', 'الإعدادات', 'Settings'], ['apps', 'التطبيقات', 'Apps'], ['recent', 'المفتوحة', 'Running'], ['files', 'الملفات', 'Files'], ['cam', 'الكاميرا', 'Camera'], ['web', 'المتصفح', 'Browser']];
-  var GO = { nav: 'maps', maps: 'maps', phone: 'phone', music: 'music', media: 'music', bt: 'bt', yt: 'yt', radio: 'radio', set: 'set', settings: 'set', apps: 'apps', all: 'apps', files: 'files', map: 'maps', recent: 'recent', sys: 'set', q: '', web: 'web', cam: 'cam' };
-  var RX = [['recent', /المفتوحة|running/i], ['yt', /يوتيوب|youtube/i], ['apps', /تطبيقات|\bapps\b/i], ['bt', /بلوتوث|bluetooth/i], ['radio', /راديو|radio/i], ['music', /موسيق|الوسائط|\bmusic\b|\bmedia\b/i], ['maps', /خرائط|ملاحة|\bmaps\b|navigation/i], ['phone', /هاتف|اتصال|\bphone\b/i], ['set', /إعدادات|الضبط|\bsettings\b/i], ['files', /الملفات|\bfiles\b/i], ['web', /متصفح|browser/i], ['cam', /كاميرا|camera/i]];
-  function kinds() { if (!K || !Object.keys(K).length) try { K = JSON.parse(ICO.kinds() || '{}'); } catch (e) { K = {}; } return K; }
+  var K = null, BN = [['maps', 'خرائط', 'Maps'], ['phone', 'الهاتف', 'Phone'], ['music', 'الموسيقى', 'Music'], ['bt', 'بلوتوث', 'Bluetooth'], ['yt', 'يوتيوب', 'YouTube'], ['radio', 'الراديو', 'Radio'], ['set', 'الإعدادات', 'Settings'], ['apps', 'التطبيقات', 'Apps'], ['files', 'الملفات', 'Files'], ['cam', 'الكاميرا', 'Camera'], ['web', 'المتصفح', 'Browser'],
+    /* أزرار الواجهات الخاصة: لها رسمات بنفس ستايل الباقي، عشان ما يبقى زر شكله غير */
+    ['car', 'القيادة', 'Driving'], ['home', 'الرئيسية', 'Home'], ['salati', 'الصلاة', 'Prayer'], ['wx', 'الطقس', 'Weather'], ['sport', 'رياضي', 'Sport'], ['earth', 'الأرض', 'Earth'], ['taq', 'شاشة سودا', 'Black screen'], ['look', 'شكل الواجهة', 'Look'], ['add', 'أضف', 'Add']];
+  var GO = { nav: 'maps', maps: 'maps', phone: 'phone', music: 'music', media: 'music', bt: 'bt', yt: 'yt', radio: 'radio', set: 'set', settings: 'set', apps: 'apps', all: 'apps', files: 'files', map: 'maps', recent: 'recent', sys: 'set', q: '', web: 'web', cam: 'cam', drive: 'car', car: 'car', home: 'home', today: 'salati', wx: 'wx', sport: 'sport' };
+  var RX = [['recent', /المفتوحة|running/i], ['car', /سيارتك/], ['yt', /يوتيوب|youtube/i], ['apps', /تطبيقات|\bapps\b/i], ['bt', /بلوتوث|bluetooth/i], ['radio', /راديو|radio/i], ['music', /موسيق|الوسائط|\bmusic\b|\bmedia\b/i], ['maps', /خرائط|ملاحة|\bmaps\b|navigation/i], ['phone', /هاتف|اتصال|\bphone\b/i], ['set', /إعدادات|الضبط|\bsettings\b/i], ['files', /الملفات|\bfiles\b/i], ['web', /متصفح|browser/i], ['cam', /كاميرا|camera/i],
+    ['look', /شكل الواجهة|الثيمات|^\W*(themes?|look|theme style)\W*$/i], ['taq', /شاشة سودا|black screen/i], ['salati', /الصلاة|صلاتي|^\s*اليوم\s*$|prayer|^\s*today\s*$/i], ['wx', /الطقس|weather/i], ['sport', /رياضي|\bsport\b/i], ['earth', /الأرض|\bearth\b/i], ['car', /القيادة|سيارتك|سيارتي|السيارة|\bdriv(e|ing)\b|\b(my|your) car\b/i], ['home', /الرئيسية|\bhome\b/i], ['add', /أضف|^\W*add\W*$/i]];
+  /* أزرار التطبيقات المعروفة (واتساب، ويز...): تاخذ أيقونة التطبيق نفسه بعد ما تشكّلت */
+  var AP = [['com.waze', /^\W*(ويز|waze)\W*$/i], ['com.spotify.music', /سبوتيفاي|spotify/i], ['com.whatsapp', /واتس|whatsapp/i], ['com.anghami', /أنغامي|anghami/i], ['org.telegram.messenger', /تيليجرام|تلقرام|telegram/i]];
+  function kinds() {
+    if (!K || !Object.keys(K).length) {
+      try { K = JSON.parse(ICO.kinds() || '{}'); } catch (e) { K = {}; }
+      if (K._tile) try { JSON.parse(Android.listApps()).forEach(function (a) { AP.forEach(function (p) { if (a.pkg.split('/')[0] === p[0] && a.img) K['p:' + p[0]] = a.img; }); }); } catch (e) {}
+    }
+    return K;
+  }
   function kindOf(b) {
     var d = b.dataset, x = (b.getAttribute('aria-label') || '') + ' ' + b.textContent + ' ' + (b.title || '');
     if (d.lnbtn) return '';
     for (var i = 0; i < RX.length; i++) if (RX[i][1].test(x)) return RX[i][0];
+    for (i = 0; i < AP.length; i++) if (K['p:' + AP[i][0]] && AP[i][1].test(b.textContent.trim())) return 'p:' + AP[i][0];
     if (x.replace(/\s|=/g, '').length > 2) return '';
     if (d.dock !== undefined && !x.trim()) try { var n = [].indexOf.call(b.parentNode.querySelectorAll('[data-dock]'), b), q = S.dock[n]; if (q) { if (GO[q.k]) return GO[q.k]; for (i = 0; i < RX.length; i++) if (RX[i][1].test(q.n)) return RX[i][0]; } } catch (e) {}
     return GO[d.go] || GO[d.id] || GO[d.tgt] || GO[d.lnsc] || '';
@@ -65,7 +77,7 @@
     if (b.dataset.icok === key && (!key || b.querySelector('[data-icod]'))) return;
     if (b.dataset.icok !== undefined || b.querySelector('[data-icod]')) clear(b);
     b.dataset.icok = key; if (!key) return;
-    var ic = b.querySelector('svg') || b.querySelector('.ti,i'); if (!ic || b.querySelector('img:not([data-icod])')) return; /* تطبيق أضافه السايق: أيقونته تبدّلت أصلًا */
+    var ic = b.querySelector('svg') || b.querySelector('.ti,i') || (k === 'add' && [].filter.call(b.querySelectorAll('span,b,div'), function (s) { return /^[+＋]$/.test(s.textContent.trim()); })[0]); if (!ic || b.querySelector('img:not([data-icod])')) return; /* تطبيق أضافه السايق: أيقونته تبدّلت أصلًا */
     var B = b.getBoundingClientRect(), z = b.offsetWidth ? B.width / b.offsetWidth : 1; if (B.width < 10) { delete b.dataset.icok; return; }
     /* مربّع الأيقونة الملوّن حق الواجهة، إذا فيه */
     var h = ic.nodeName.toLowerCase() === 'svg' ? ic.parentNode : ic, hb = h.getBoundingClientRect();
@@ -78,7 +90,7 @@
     }
     var i = document.createElement(im ? 'img' : 'span'); i.setAttribute('data-icod', '1');
     var img = im || K._tile;
-    if (im) i.src = im;
+    if (im) { i.src = im; if (!sq && !row) i.setAttribute('data-icos', size); }
     i.style.cssText = 'pointer-events:none;flex:none;display:block;padding:0;border:0;border-radius:0;box-shadow:none;max-width:none;filter:none;width:' + size + 'px;height:' + size + 'px;' + (im ? 'background:none;' : 'background:url(' + img + ') center/100% 100%;');
     if (sq) {
       css(h, { flex: 'none', background: 'none', 'box-shadow': 'none', border: '0', 'backdrop-filter': 'none', '-webkit-backdrop-filter': 'none', 'font-size': im ? '0' : '' });
@@ -101,6 +113,8 @@
     var it = [].slice.call(document.querySelectorAll('[data-dock],#fav button,.apb,.qb'));
     L.forEach(function (d) { [].forEach.call(d.children, function (b) { if (it.indexOf(b) < 0) it.push(b); }); });
     it.forEach(function (b) { try { if (b.id !== 'dkBar' && !b.hidden && (b.nodeName === 'BUTTON' || b.classList.contains('tap') || b.hasAttribute('data-dock'))) dress(b); } catch (e) {} });
+    /* كل أيقونات الشريط الواحد بنفس المقاس (قبل كانت أول وحدتين تطلع أصغر) */
+    L.forEach(function (d) { var m = 0, q = [].slice.call(d.querySelectorAll('[data-icos]')); q.forEach(function (i) { m = Math.max(m, +i.getAttribute('data-icos')); }); q.forEach(function (i) { if (parseFloat(i.style.width) !== m) i.style.width = i.style.height = m + 'px'; }); });
   }
   var dt = 0; function soon() { if (!dt) dt = setTimeout(function () { dt = 0; dock(); }, 120); }
   if (ok) { try { if (ICO.kinds && ICO.sig()) { dock(); new MutationObserver(soon).observe(document.body, { childList: true, subtree: true }); setInterval(dock, 2500); } } catch (e) {} }
@@ -182,7 +196,7 @@
   function paint() {
     var ps = [], cur = ICO.pack(), P = $('.sh'), G = $('.g.ap');
     try { ps = JSON.parse(ICO.packs()); } catch (e) {}
-    try { apps = JSON.parse(Android.listApps()).sort(function (a, b) { return a.n.localeCompare(b.n, 'ar'); }); } catch (e) { apps = []; }
+    try { apps = JSON.parse(Android.listApps()).sort(function (a, b) { return (b.pkg==='sa.abunawaf.lanshrati')-(a.pkg==='sa.abunawaf.lanshrati')||a.n.localeCompare(b.n,'ar'); }); } catch (e) { apps = []; }
     looks(); mysets(); if (!PV.soft) ICO.styles();
     $('.no').textContent = ps.length ? t('اختر الحزمة، وتتبدّل الأيقونات في كل الواجهات.', 'Pick a pack and the icons change in every theme.') : t('لو تبي أشكال أكثر، ثبّت حزمة من المتجر وارجع هنا، تطلع لك على طول.', 'Want more? Install a pack from the store and come back, it shows up here.');
     P.innerHTML = '';

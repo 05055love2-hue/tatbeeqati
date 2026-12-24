@@ -84,8 +84,19 @@ final class Icons {
         if (!active(a)) return;
         // نفتح بآخر قائمة محفوظة على طول، وبالخلفية نجددها لو تغيّر شي وقت ما كان مقفول
         String j = read(saved(a));
-        if (j != null) { remember(j); cache(j); }
+        if (j != null) { j = withSelf(a, j); remember(j); cache(j); }
         later(j == null ? 0 : 4000);
+    }
+
+    /** القائمة المحفوظة من نسخة قديمة ما فيها لانشراتي: نضيفه أول القائمة على طول، ما ننتظر التجديد */
+    private static String withSelf(Context c, String j) {
+        if (j.contains("\"" + c.getPackageName())) return j;
+        try {
+            JSONArray l = new JSONArray(j), o = new JSONArray(); PackageManager pm = c.getPackageManager(); ApplicationInfo i = c.getApplicationInfo();
+            o.put(new JSONObject().put("n", i.loadLabel(pm).toString()).put("pkg", c.getPackageName()).put("img", data(full(i.loadIcon(pm), false))));
+            for (int k = 0; k < l.length(); k++) o.put(l.get(k));
+            return o.toString();
+        } catch (Throwable e) { return j; }
     }
 
     private static void later(final long ms) {
@@ -168,7 +179,8 @@ final class Icons {
     }
 
     // ---------- أزرار الواجهات نفسها (خرائط، موسيقى، بلوتوث...) ----------
-    static final String[] BTN = {"maps", "phone", "music", "bt", "yt", "radio", "video", "set", "apps", "recent", "files", "cam", "photos", "web", "msg", "mail", "store", "cal", "clock", "calc"};
+    static final String[] BTN = {"maps", "phone", "music", "bt", "yt", "radio", "video", "set", "apps", "recent", "files", "cam", "photos", "web", "msg", "mail", "store", "cal", "clock", "calc",
+        "car", "home", "salati", "wx", "sport", "earth", "taq", "look", "add"};
     private static File btn(Context c) { return new File(c.getFilesDir(), "appbuttons.json"); }
 
     /** صورة لكل زر بنفس الشكل المختار، ومعها مربّع فاضي للأزرار الخاصة بالواجهة */
@@ -199,7 +211,7 @@ final class Icons {
             if (b == null) b = drawn(c, st == null ? "color" : st, k);
             if (b != null) out.put(k, data(b));
         } catch (Throwable ignored) {}
-        if (!pack.isEmpty()) out.put("_tile", data(tile(st == null ? "night" : st))).put("_tint", "gold".equals(st) ? "#ffe3a0" : "neon".equals(st) ? "#7df9ff" : "#ffffff");
+        if (!pack.isEmpty()) out.put("_tile", data(tile(st == null || st.equals("soft") ? "color" : st))).put("_tint", "gold".equals(st) ? "#ffe3a0" : "neon".equals(st) ? "#7df9ff" : "#ffffff");
         return out.toString();
     }
 
@@ -216,6 +228,8 @@ final class Icons {
 
     private static Bitmap tile(String st) {
         if (st.equals("round")) { Bitmap o = Bitmap.createBitmap(S, S, Bitmap.Config.ARGB_8888); Paint p = new Paint(Paint.ANTI_ALIAS_FLAG); p.setShader(new LinearGradient(0, 0, 0, S, 0xFF3A4252, 0xFF12151C, Shader.TileMode.CLAMP)); new Canvas(o).drawCircle(S / 2f, S / 2f, S / 2f - 1.5f, p); return o; }
+        // الأشكال الملوّنة: أي زر ما نعرفه ياخذ مربّع ملوّن مثل اللي جنبه، مو مربّع أسود
+        if (st.equals("color")) return onTile("color", null, false);
         return onTile(st.equals("glass") || st.equals("gold") || st.equals("neon") ? st : "night", null, false);
     }
 
@@ -273,6 +287,7 @@ final class Icons {
         if (st.equals("glass")) { top = 0x80FFFFFF; bot = 0x33FFFFFF; r1 = 0xE6FFFFFF; r2 = 0x40FFFFFF; }
         else if (st.equals("gold")) { top = 0xFF2B2418; bot = 0xFF0E0B06; r1 = 0xFFFFE3A0; r2 = 0xFF7A5012; }
         else if (st.equals("neon")) { top = 0xFF141236; bot = 0xFF070714; r1 = 0xFF7DF9FF; r2 = 0xFF8A3DFF; }
+        else if (st.equals("color")) { top = 0xFF8FA6FF; bot = 0xFF4438C8; r1 = 0xCCFFFFFF; r2 = 0x40FFFFFF; }
         else { top = 0xFF3A4252; bot = 0xFF12151C; r1 = 0x66FFFFFF; r2 = 0x14FFFFFF; if (g != null && dark(g)) { top = 0xFFE9EDF4; bot = 0xFFB9C2D0; } }
         Bitmap o = Bitmap.createBitmap(S, S, Bitmap.Config.ARGB_8888); Canvas cv = new Canvas(o);
         Paint t = new Paint(Paint.ANTI_ALIAS_FLAG); t.setShader(new LinearGradient(0, 0, 0, S, top, bot, Shader.TileMode.CLAMP));

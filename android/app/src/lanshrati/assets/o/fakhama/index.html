@@ -710,7 +710,8 @@ let CUR=0;
 function markCur(){const r=rail.getBoundingClientRect(),mid=r.left+r.width/2;let best=0,bd=1e9;
   cards.forEach((c,i)=>{const b=c.getBoundingClientRect(),d=Math.abs(b.left+b.width/2-mid);if(d<bd){bd=d;best=i}});
   /* أول وآخر بطاقة تلصق على طرف الشاشة (بدل ما يبقى نصها فاضي): إذا وصلنا الطرف نختارها */
-  {const sl=Math.abs(rail.scrollLeft),mx=rail.scrollWidth-rail.clientWidth;if(mx>2){if(sl<2&&(_want===0||_want===-2))best=0;else if(sl>mx-2&&(_want===cards.length-1||_want===-2))best=cards.length-1}}
+  /* نقيس من مكان البطاقة نفسها: شاشات أندرويد 9 تحسب التمرير بالعكس، فكانت آخر بطاقة (التطبيقات) ما تتفعّل وزر «الكل» ما يستجيب */
+  {const z=cards.length-1,mx=rail.scrollWidth-rail.clientWidth;if(mx>2){const f=cards[0].getBoundingClientRect(),l=cards[z].getBoundingClientRect();if(f.right<=r.right+2&&(_want===0||_want===-2))best=0;else if(l.left>=r.left-2&&(_want===z||_want===-2))best=z}}
   if(best===CUR&&cards[best].classList.contains('cur'))return;CUR=best;
   cards.forEach((c,i)=>c.classList.toggle('cur',i===best));
   [...$('dots').children].forEach((d,i)=>d.classList.toggle('on',i===best));
@@ -727,7 +728,7 @@ let _want=-1;rail.addEventListener('pointerdown',()=>{_want=-2},{passive:true});
   /* لو البطاقة بعيدة (أكثر من وحدة) نقفز لها على طول بدل التمرير الطويل — التمرير الطويل يخلّي شاشة السيارة تفضى ثانية وهي ترسم البطاقات */
   const far=c!==cards[CUR]; /* أي ضغطة من الأيقونات تقفز للبطاقة على طول */
   if(far&&smooth!==false){rail.classList.remove('jmp');void rail.offsetWidth;rail.classList.add('jmp')}
-  rail.scrollTo({left:c.offsetLeft-(rail.clientWidth-c.offsetWidth)/2,behavior:(smooth===false||far)?'auto':'smooth'})}
+  rail.scrollTo({left:c.offsetLeft-(rail.clientWidth-c.offsetWidth)/2,behavior:(smooth===false||far)?'auto':'smooth'});setTimeout(markCur,80)}
 cards.forEach(c=>c.addEventListener('click',e=>{if(!c.classList.contains('cur')){e.stopPropagation();e.preventDefault();goCard(c.dataset.k)}},true));
 document.querySelectorAll('#dk [data-go]').forEach(b=>b.onclick=()=>goCard(b.dataset.go));
 let _rw=innerWidth;addEventListener('resize',()=>{if(Math.abs(innerWidth-_rw)<4)return;_rw=innerWidth;goCard(cards[CUR].dataset.k,false)});
@@ -737,13 +738,13 @@ setTimeout(()=>{goCard(store.get('card','drive'),false);markCur()},50);
 let APPS=null;
 function apps(){if(APPS)return APPS;try{APPS=NATIVE?JSON.parse(Native.getApps()):[]}catch(e){APPS=[]}
   if(!APPS.length&&!NATIVE)APPS=[{n:'YouTube',pkg:'com.google.android.youtube'},{n:'WhatsApp',pkg:'com.whatsapp'},{n:'Spotify',pkg:'com.spotify.music'},{n:'Maps',pkg:'com.google.android.apps.maps'},{n:'Waze',pkg:'com.waze'},{n:'Anghami',pkg:'com.anghami'},{n:'Chrome',pkg:'com.android.chrome'},{n:'Settings',pkg:'com.android.settings'}];
-  APPS.sort((a,b)=>a.n.localeCompare(b.n,'ar'));return APPS}
+  APPS.sort((a,b)=>(b.pkg==='sa.abunawaf.lanshrati')-(a.pkg==='sa.abunawaf.lanshrati')||a.n.localeCompare(b.n,'ar'));return APPS}
 const findPkg=re=>apps().find(a=>re.test(a.pkg+' '+a.n));
 function openApp(a){if(!a){toast('التطبيق مو موجود في الشاشة');return}if(NATIVE){if(Native.open(a.pkg))toast('يفتح '+a.n+'…');else toast('ما قدرت أفتحه');return}toast('يفتح '+a.n+' (داخل التطبيق)')}
 function appEl(a,cls){const b=document.createElement('button');b.className='ag'+(cls?' '+cls:'');b.innerHTML='<i>'+(a.img?'<img src="'+a.img+'" alt="" decoding="async">':(a.e||'📱'))+'</i><span></span>';b.lastChild.textContent=a.n;return b}
 function drawGrid(){const g=$('agrid');g.innerHTML='';let fav=[];try{fav=JSON.parse(store.get('fav','[]'))}catch(e){}
-  let L=fav.map(p=>apps().find(a=>a.pkg===p)).filter(Boolean);
-  if(!L.length)L=apps().filter(a=>!/settings|إعدادات|launcher/i.test(a.pkg+a.n)).slice(0,7);
+  let L=fav.map(p=>apps().find(a=>a.pkg===p)).filter(a=>a&&a.pkg!=='sa.abunawaf.lanshrati'); /* لانشراتي في «الكل» (تطبيقات الجهاز)، مو في بطاقة الواجهة */
+  if(!L.length)L=apps().filter(a=>!/settings|إعدادات|launcher|abunawaf\.lanshrati/i.test(a.pkg+a.n)).slice(0,7);
   L.slice(0,7).forEach(a=>{const b=appEl(a);b.onclick=()=>openApp(a);g.appendChild(b)});
   const al=appEl({n:'الكل',e:ic('grid')},'all');al.onclick=openAll;g.appendChild(al)}
 function openAll(){$('aq').value='';drawAll();$('allOv').classList.add('show')}
@@ -753,8 +754,8 @@ function drawAll(){const q=$('aq').value.trim().toLowerCase(),L=$('alla'),AL=app
   L.innerHTML='';L._n=AL.length;L._b=1;
   AL.forEach(a=>{const b=appEl(a);b._nm=a.n.toLowerCase();let t,long=false;
     b.onpointerdown=()=>{long=false;t=setTimeout(()=>{long=true;let f=[];try{f=JSON.parse(store.get('fav','[]'))}catch(e){}
-      if(!f.length)f=[...$('agrid').querySelectorAll('.ag:not(.all)')].map((x,i)=>apps().filter(a=>!/settings|إعدادات|launcher/i.test(a.pkg+a.n))[i]).filter(Boolean).map(a=>a.pkg);
-      if(f.includes(a.pkg)){toast(a.n+' موجود في بطاقة التطبيقات');return}f.unshift(a.pkg);f=f.slice(0,7);store.set('fav',JSON.stringify(f));drawGrid();toast('انضاف '+a.n+' لبطاقة التطبيقات')},650)};
+      if(!f.length)f=[...$('agrid').querySelectorAll('.ag:not(.all)')].map((x,i)=>apps().filter(a=>!/settings|إعدادات|launcher|abunawaf\.lanshrati/i.test(a.pkg+a.n))[i]).filter(Boolean).map(a=>a.pkg);
+      if(f.includes(a.pkg)){toast(a.n+' موجود في بطاقة التطبيقات');return}f.unshift(a.pkg);f=f.slice(0,7);f=f.filter(p=>p!=='sa.abunawaf.lanshrati');store.set('fav',JSON.stringify(f));drawGrid();toast('انضاف '+a.n+' لبطاقة التطبيقات')},650)};
     b.onpointerup=b.onpointerleave=()=>clearTimeout(t);b.oncontextmenu=e=>e.preventDefault();
     b.onclick=()=>{if(long)return;$('allOv').classList.remove('show');openApp(a)};L.appendChild(b)});
   if(q)drawAll()}
@@ -1367,7 +1368,7 @@ document.querySelectorAll('.ov').forEach(o=>o.onclick=e=>{if(e.target===o)o.clas
   const v0=store.get('cop','.75');ap(v0);optRow('copR',L,v0,set);
   window.setCardOpacity=set;})();
 </script>
-<script>window.__lnDockFixed=1; /* الشريط ٧ أيقونات بس: ٦ + لانشراتي */</script>
+<script>window.__lnDockFixed=1; /* الشريط ٦ أيقونات بس */</script>
 <script src="../../ln-dock.js"></script>
 <script src="../../ls.js"></script>
 <script src="../../notes.js"></script>

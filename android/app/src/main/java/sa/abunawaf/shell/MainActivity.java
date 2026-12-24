@@ -616,6 +616,7 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public boolean openApp(String pkg) {
             if (twice(pkg)) return true;
+            if (openSelf(pkg)) return true;
             try {
                 Intent c = compIntent(pkg);
                 if (c != null) { startActivity(c); return true; }
@@ -982,6 +983,16 @@ public class MainActivity extends Activity {
         }).start();
     }
 
+    private static boolean selfInApps() { return "lanshrati".equals(BuildConfig.APK_NAME); }
+
+    /* ضغط «لانشراتي» من صفحة التطبيقات: يفتح صفحته داخل نفس الشاشة */
+    boolean openSelf(String pkg) {
+        if (pkg == null || !selfInApps()) return false;
+        if (!pkg.equals(getPackageName()) && !pkg.startsWith(getPackageName() + "/")) return false;
+        runOnUiThread(() -> web.evaluateJavascript("window.lnOpen&&lnOpen()", null));
+        return true;
+    }
+
     String appsJson() {
         String c = appsCache;
         if (c != null) return c;
@@ -1004,8 +1015,9 @@ public class MainActivity extends Activity {
             try {
                 for (ResolveInfo r : pm.queryIntentActivities(new Intent(Intent.ACTION_MAIN).addCategory(cat), 0)) {
                     String p = r.activityInfo.packageName, k = p + "/" + r.activityInfo.name;
-                    if (p.equals(getPackageName()) || !seen.add(k)) continue;
-                    all.add(r);
+                    // لانشراتي يطلع بين التطبيقات (بدل زره على الواجهات)، وباقي تطبيقاتنا ما تعرض نفسها
+                    if ((p.equals(getPackageName()) && !selfInApps()) || !seen.add(k)) continue;
+                    if (p.equals(getPackageName())) all.add(0, r); else all.add(r);
                     perPkg.put(p, perPkg.containsKey(p) ? perPkg.get(p) + 1 : 1);
                 }
             } catch (Throwable ignored) {}
