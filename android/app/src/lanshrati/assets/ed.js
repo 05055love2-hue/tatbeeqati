@@ -247,7 +247,7 @@
   /* ضغطة طويلة على مكان فاضي في الشاشة = تعديل */
   function longPress() {
     var t = null, x0 = 0, y0 = 0;
-    var bad = 'button,a,input,select,textarea,iframe,video,[onclick],[data-dock],[data-go],.tap,.dk-b,.ytHost,.ov,[role=button]';
+    var bad = 'button,a,input,select,textarea,iframe,video,[onclick],[data-dock],[data-go],.tap,.dk-b,.ytHost,.ov,[role=button],#spl';
     addEventListener('pointerdown', function (e) {
       if (on || e.isPrimary === false) return;
       var tg = e.target; if (!tg || !tg.closest || tg.closest(bad) || isOurs(tg)) return;

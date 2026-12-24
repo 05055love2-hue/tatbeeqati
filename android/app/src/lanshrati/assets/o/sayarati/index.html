@@ -1368,6 +1368,8 @@ function buildUI(){
 /* ══════ التنقل ══════ */
 let cur='home';
 function go(name){
+  /* وضع التعديل للرئيسية بس: لو بقى شغّال في صفحة ثانية يوقف كل أزرارها */
+  if(name!=='home'&&document.body.classList.contains('edit'))edDone();
   cur=name;if(name==='settings')renderDockSet();
   $$('.pg').forEach(p=>p.classList.toggle('act',p.dataset.pg===name));
   $$('.dk-b').forEach(b=>b.classList.toggle('act',b.dataset.tgt===name));
@@ -1828,7 +1830,7 @@ function edReset(){if(S.ed)delete S.ed[S.layout];S.dkS=1;document.documentElemen
     const h=e.target.closest('.eh');
     if(ED&&h){e.preventDefault();const k=h.dataset.k;const v=k==='dock'?(S.dkS||1):((S.ed[S.layout]||{})[k]||{}).s||1;drag={k,v,x:e.clientX,y:e.clientY,el:h};try{h.setPointerCapture(e.pointerId)}catch(_){}return}
     if(ED||cur!=='home')return;
-    if(!(home().contains(e.target)||e.target.closest('.dk')))return;
+    if(!home().contains(e.target))return; /* الشريط له ضغطته المطوّلة (dockEdit)، ما نشغّل الثنتين مع بعض */
     sx=e.clientX;sy=e.clientY;clearTimeout(t);t=setTimeout(()=>{t=null;edOn()},650);
   },true);
   document.addEventListener('pointermove',e=>{
