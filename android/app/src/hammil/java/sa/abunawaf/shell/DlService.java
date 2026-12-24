@@ -133,7 +133,7 @@ public class DlService extends Service {
         try {
             wipe(dir);
             dir.mkdirs();
-            File f = j.mode.equals("file") ? plain(j, dir) : engine(j, dir);
+            File f = j.mode.equals("file") || j.mode.equals("image") ? plain(j, dir) : engine(j, dir);
             if (j.state.equals("canceled")) return;
             front("حفظ في الجهاز…", 100);
             save(j, f);
@@ -207,7 +207,7 @@ public class DlService extends Service {
             c.setRequestProperty("User-Agent", "Mozilla/5.0 (Linux; Android 12) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Mobile Safari/537.36");
             if (c.getResponseCode() != 200) throw new Exception("HTTP Error " + c.getResponseCode());
             String type = String.valueOf(c.getContentType()).split(";")[0].trim();
-            if (!type.startsWith("video/") && !type.startsWith("image/") && !type.startsWith("audio/")) type = "video/mp4";
+            if (!type.startsWith("video/") && !type.startsWith("image/") && !type.startsWith("audio/")) type = j.mode.equals("image") ? "image/jpeg" : "video/mp4";
             String ext = MimeTypeMap.getSingleton().getExtensionFromMimeType(type);
             String name = j.title.replaceAll("[\\\\/:*?\"<>|#%\\n\\r]", " ").trim();
             File f = new File(dir, (name.isEmpty() ? "حمّل-" + j.t : name) + "." + (ext == null ? "mp4" : ext));

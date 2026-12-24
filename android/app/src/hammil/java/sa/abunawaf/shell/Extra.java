@@ -16,14 +16,16 @@ import java.util.ArrayList;
 public class Extra {
     public static void attach(Activity a, WebView w) {
         Jobs.load(a);
-        w.addJavascriptInterface(new Dl(a), "Dl");
+        w.addJavascriptInterface(new Dl(a, w), "Dl");
         // نجهّز المحرك من الحين عشان أول تحميل يكون أسرع
         if (Dl.supported()) new Thread(() -> { try { DlService.init(a.getApplicationContext()); } catch (Throwable ignored) {} }).start();
     }
 
     public static class Dl {
         private final Activity a;
-        Dl(Activity a) { this.a = a; }
+        private final WebView web;
+        private android.app.Dialog box;
+        Dl(Activity a, WebView w) { this.a = a; web = w; }
 
         static boolean supported() { return Build.VERSION.SDK_INT >= 24; }
 
@@ -64,6 +66,59 @@ public class Extra {
                 }
                 return u.toString();
             } catch (Exception e) { return url; }
+        }
+
+        /** يفتح صفحة سناب العامة قدام المستخدم لحظات، يشغّل عليها كود القراءة، ثم يقفلها ويرجّع النتيجة لـ onSnapPage */
+        @JavascriptInterface
+        public void browse(String url, String js) {
+            a.runOnUiThread(() -> {
+                if (box != null || !snapUrl(Uri.parse(url))) return;
+                final WebView v = new WebView(a);
+                final boolean[] end = {false};
+                final android.app.Dialog d = new android.app.Dialog(a, android.R.style.Theme_Black_NoTitleBar);
+                box = d;
+                v.getSettings().setJavaScriptEnabled(true);
+                v.getSettings().setDomStorageEnabled(true);
+                v.getSettings().setAllowFileAccess(false);
+                v.getSettings().setMediaPlaybackRequiresUserGesture(true);
+                v.setWebViewClient(new android.webkit.WebViewClient() {
+                    @Override public boolean shouldOverrideUrlLoading(WebView w, android.webkit.WebResourceRequest r) { return r.isForMainFrame() && !snapUrl(r.getUrl()); }
+                });
+                android.widget.Button x = new android.widget.Button(a);
+                x.setText("✕  أجيب السنابة من صفحة سناب... (اضغط للإلغاء)");
+                x.setOnClickListener(b -> d.cancel());
+                android.widget.LinearLayout l = new android.widget.LinearLayout(a);
+                l.setOrientation(android.widget.LinearLayout.VERTICAL);
+                l.setFitsSystemWindows(true);
+                l.addView(x, new android.widget.LinearLayout.LayoutParams(-1, -2));
+                l.addView(v, new android.widget.LinearLayout.LayoutParams(-1, 0, 1));
+                d.setContentView(l);
+                final String[] res = {"\"\""};
+                d.setOnDismissListener(q -> {
+                    end[0] = true; box = null;
+                    v.stopLoading(); v.destroy();
+                    web.evaluateJavascript("window.onSnapPage&&onSnapPage(" + res[0] + ")", null);
+                });
+                d.show();
+                v.loadUrl(url);
+                final long t0 = System.currentTimeMillis();
+                final Runnable[] tick = {null};
+                tick[0] = () -> {
+                    if (end[0] || a.isDestroyed()) return;
+                    if (System.currentTimeMillis() - t0 > 30000) { d.dismiss(); return; }
+                    v.evaluateJavascript(js, r -> {
+                        if (end[0]) return;
+                        if (r != null && r.startsWith("\"") && r.length() > 2) { res[0] = r; d.dismiss(); }
+                        else v.postDelayed(tick[0], 700);
+                    });
+                };
+                v.postDelayed(tick[0], 1500);
+            });
+        }
+
+        private static boolean snapUrl(Uri u) {
+            String h = String.valueOf(u.getHost());
+            return "https".equals(u.getScheme()) && (h.equals("snapchat.com") || h.endsWith(".snapchat.com"));
         }
 
         @JavascriptInterface public String jobs() { return Jobs.json(); }

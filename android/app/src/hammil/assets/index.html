@@ -240,21 +240,39 @@ function snapEmbed(html){
   return{t:(n&&n[1])||'سناب',d:(t&&t[1])||'',c:v.getAttribute('poster')||'',items:[{u:v.getAttribute('src'),k:'v'}]};
 }
 const snapId=u=>(/spotlight\/([\w-]{20,})/.exec(u)||[])[1];
-function snapFind(html,u){
-  const m=/<script id="__NEXT_DATA__"[^>]*>([\s\S]*?)<\/script>/.exec(html||'');if(!m)return null;
-  let p;try{p=JSON.parse(m[1]).props.pageProps}catch(e){return null}
-  const val=x=>x&&typeof x==='object'?(x.value||''):(x||'');
-  const L=(p.spotlightFeed&&p.spotlightFeed.spotlightStories)||[];
-  if(L.length){
-    const s=L.find(x=>{const i=val(x.story&&x.story.storyId);return i&&u.includes(i)})||(/spotlight\/\w/.test(u)?null:L[0]);
-    const v=s&&s.metadata&&s.metadata.videoMetadata;
-    if(v&&v.contentUrl){const c=v.creator&&v.creator.personCreator;return{t:(c&&c.username)||'سناب',d:v.description||v.name||'',c:v.thumbnailUrl||'',items:[{u:v.contentUrl,k:'v'}]}}
-  }
-  const st=p.story||p.highlight||{};
-  const items=(st.snapList||[]).map(x=>({u:x.snapUrls&&x.snapUrls.mediaUrl,k:+x.snapMediaType===0?'i':'v',c:val(x.snapUrls&&x.snapUrls.mediaPreviewUrl)})).filter(x=>x.u);
+const snapSid=u=>(/(?:\/@|\/add\/)[\w.-]+\/([\w-]{20,})/.exec(u)||[])[1];
+/* القصص العامة: تنقرا من بيانات صفحة سناب. هالدالة تشتغل داخل الصفحة نفسها بعد، فلازم تكون مستقلة */
+function snapStory(html){
+  let f='',m;const R=/self\.__next_f\.push\(\[1,"((?:[^"\\]|\\.)*)"\]\)/g,un=x=>{try{return JSON.parse('"'+x+'"')}catch(e){return ''}};
+  while((m=R.exec(html||'')))f+=un(m[1]);
+  const items=[],seen={};
+  f.split('"kind":').slice(1).forEach(p=>{
+    const k=/^"(image|video)"/.exec(p),i=/"id":"([\w-]{20,})"/.exec(p),s=/"(?:src|videoUrl)":"(https:[^"]+)"/.exec(p);
+    if(!k||!i||!s||seen[i[1]])return;const u=un(s[1]);
+    if(!/^https:\/\/[\w.-]+\.sc-cdn\.net\//.test(u))return;
+    seen[i[1]]=1;items.push({id:i[1],u:u,k:k[1]==='image'?'i':'v'});
+  });
   if(!items.length)return null;
-  const pr=p.userProfile&&(p.userProfile.publicProfileInfo||p.userProfile.userInfo)||{};
-  return{t:pr.title||pr.displayName||pr.username||'سناب',d:'قصة عامة',c:items[0].c||'',items};
+  const n=/"snapPathBase":"\/@([\w.-]+)"/.exec(f);
+  return{t:n?n[1]:'سناب',items:items};
+}
+let snapWant='';
+function browseSnap(u){
+  snapWant=u;msg('أفتح صفحة سناب وأجيب السنابة...','',true);
+  Dl.browse(u,'(function(){var r=('+snapStory+')(document.documentElement.outerHTML);return r?JSON.stringify(r):null})()');
+}
+window.onSnapPage=r=>{
+  let f=null;try{f=r&&JSON.parse(r)}catch(e){}
+  if(f&&f.items&&f.items.length)showStory(f,snapWant);
+  else msg('ما لقيت سنابة عامة في هالرابط. يمكن القصة انتهت أو خاصة.','bad');
+};
+function showStory(f,u){
+  const id=snapSid(u),n=f.items.length,name=safe(f.t)+'-'+Date.now().toString(36),w=id&&f.items.find(x=>x.id===id);
+  const go=(x,s)=>engGo(x.u,x.k==='i'?'image':'file',name+s),all=()=>f.items.forEach((x,i)=>go(x,'-'+(i+1)));
+  const pic=w||f.items[0];card('@'+f.t,w?(w.k==='i'?'صورة من القصة':'فيديو من القصة'):'القصة العامة',pic.k==='i'?pic.u:'','👻 سناب');
+  if(w)setOpts([['main',w.k==='i'?'🖼️ حمّل الصورة':'🎬 حمّل الفيديو','ينحفظ في الصور',()=>go(w,'')]].concat(n>1?[['','⬇️ القصة كلها',n+' سنابات',all]]:[]));
+  else setOpts([['main','⬇️ حمّل القصة كلها',n+' سنابات',all]].concat(f.items.slice(0,40).map((x,i)=>['',(x.k==='i'?'🖼️ ':'🎬 ')+(i+1),x.k==='i'?'صورة':'فيديو',()=>go(x,'-'+(i+1))])));
+  msg(id&&!w?'السنابة نفسها ما عادت موجودة، وهذي باقي القصة':'لقيته ✅ اختر وش تبي تحمّل',id&&!w?'':'ok');
 }
 async function engine(u){
   const s=siteOf(u);
@@ -262,15 +280,17 @@ async function engine(u){
     msg('أدوّر على السناب...','',true);await new Promise(r=>setTimeout(r,30));
     if(!snapId(u))u=Dl.resolve(u)||u;
     const id=snapId(u);let f=id?snapEmbed(await get('https://www.snapchat.com/spotlight/'+id+'/embed')):null;
-    if(!f){const h=await get(u);f=snapLd(h,u)||snapFind(h,u)}
+    if(!f&&(id||!/\/@|\/add\//.test(u)))f=snapLd(await get(u),u);
     if(f){
-      const n=f.items.length,name=safe(f.t)+'-'+Date.now().toString(36);
       card(f.t,f.d,f.c,'👻 سناب');
-      setOpts(n===1?[['main',f.items[0].k==='i'?'🖼️ حمّل الصورة':'🎬 حمّل الفيديو','ينحفظ في الصور',()=>engGo(f.items[0].u,'file',name)]]
-        :[['main','⬇️ حمّل الكل',n+' سنابات',()=>f.items.forEach((x,i)=>engGo(x.u,'file',name+'-'+(i+1)))]].concat(f.items.slice(0,20).map((x,i)=>['',(x.k==='i'?'🖼️ ':'🎬 ')+(i+1),x.k==='i'?'صورة':'فيديو',()=>engGo(x.u,'file',name+'-'+(i+1))])));
+      setOpts([['main','🎬 حمّل الفيديو','ينحفظ في الصور',()=>engGo(f.items[0].u,'file',safe(f.t)+'-'+Date.now().toString(36))]]);
       msg('لقيته ✅ اختر وش تبي تحمّل','ok');return;
     }
-    msg(id?'سناب ما عطانا هالمقطع. يمكن انحذف، جرّب بعد شوي.':'هذا مو رابط مقطع «سبوت لايت». القصص والحسابات والسنابات الخاصة ما تنزل للحين.','bad');return;
+    if(id){msg('سناب ما عطانا هالمقطع. يمكن انحذف، جرّب بعد شوي.','bad');return}
+    if(!/\/@|\/add\//.test(u)){msg('هذا مو رابط مقطع أو قصة عامة. السنابات الخاصة ما تنزل.','bad');return}
+    const st=snapStory(await get(u));
+    if(st)showStory(st,u);else browseSnap(u);
+    return;
   }
   let t='مقطع '+s[1],n='',d='',c='';
   if(YT.test(u)){
@@ -291,7 +311,7 @@ function drawJobs(){
     const st=j.state==='queued'?'بالانتظار...':j.state==='running'?(j.progress>0?j.progress+'%'+(j.eta>0?' • باقي '+fmtDur(j.eta):''):'جاري التجهيز...'):
       j.state==='done'?'✅ '+(j.mode==='audio'?'انحفظ في الموسيقى':'انحفظ في الصور')+' • '+mb(j.size):j.state==='canceled'?'ألغيته':'⚠️ '+esc(j.err);
     const b=(a,i,t)=>'<button data-a="'+a+'" title="'+t+'">'+i+'</button>';
-    return '<div class="it job" data-id="'+esc(j.id)+'"><div class="ph">'+(j.mode==='audio'?'🎵':j.mode==='file'?'👻':s[0])+'</div><div class="t"><b>'+esc(j.title||'مقطع '+s[1])+'</b><small class="'+(j.state==='error'?'err':'')+'">'+st+'</small></div>'+
+    return '<div class="it job" data-id="'+esc(j.id)+'"><div class="ph">'+(j.mode==='audio'?'🎵':j.mode==='file'||j.mode==='image'?'👻':s[0])+'</div><div class="t"><b>'+esc(j.title||'مقطع '+s[1])+'</b><small class="'+(j.state==='error'?'err':'')+'">'+st+'</small></div>'+
       (run?b('cancel','✕','إلغاء'):j.state==='done'?b('open','▶','افتح')+b('share','↗','مشاركة'):b('retry','↻','أعد')+b('remove','🗑','احذف'))+
       (run?'<div class="bar"><i style="width:'+j.progress+'%"></i></div>':'')+'</div>'}).join('');
   if(html!==jobH){const had=!!jobH;jobH=html;$('jobs').innerHTML=html;if(had!==!!html)drawHist()}
