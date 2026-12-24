@@ -1,0 +1,1357 @@
+2-24 18:46:25.108 D/AndroidRuntime(10256): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:46:25.109 I/AndroidRuntime(10256): Using default boot image
+12-24 18:46:25.110 I/AndroidRuntime(10256): Leaving lock profiling enabled
+12-24 18:46:25.158 D/AndroidRuntime(10256): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:46:26.200 D/AndroidRuntime(10256): Shutting down VM
+12-24 18:46:26.305 D/AndroidRuntime(10276): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:46:26.307 I/AndroidRuntime(10276): Using default boot image
+12-24 18:46:26.307 I/AndroidRuntime(10276): Leaving lock profiling enabled
+12-24 18:46:26.359 D/AndroidRuntime(10276): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:46:27.404 D/AndroidRuntime(10276): Shutting down VM
+12-24 18:46:28.208 D/AndroidRuntime(10296): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:46:28.210 I/AndroidRuntime(10296): Using default boot image
+12-24 18:46:28.210 I/AndroidRuntime(10296): Leaving lock profiling enabled
+12-24 18:46:28.262 D/AndroidRuntime(10296): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:46:29.310 D/AndroidRuntime(10296): Shutting down VM
+12-24 18:46:30.114 D/AndroidRuntime(10316): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:46:30.116 I/AndroidRuntime(10316): Using default boot image
+12-24 18:46:30.116 I/AndroidRuntime(10316): Leaving lock profiling enabled
+12-24 18:46:30.173 D/AndroidRuntime(10316): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:46:31.224 D/AndroidRuntime(10316): Shutting down VM
+12-24 18:46:32.026 D/AndroidRuntime(10343): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:46:32.029 I/AndroidRuntime(10343): Using default boot image
+12-24 18:46:32.029 I/AndroidRuntime(10343): Leaving lock profiling enabled
+12-24 18:46:32.078 D/AndroidRuntime(10343): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:46:33.125 D/AndroidRuntime(10343): Shutting down VM
+12-24 18:46:33.930 D/AndroidRuntime(10363): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:46:33.931 I/AndroidRuntime(10363): Using default boot image
+12-24 18:46:33.931 I/AndroidRuntime(10363): Leaving lock profiling enabled
+12-24 18:46:33.982 D/AndroidRuntime(10363): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:46:35.034 D/AndroidRuntime(10363): Shutting down VM
+12-24 18:46:35.832 D/AndroidRuntime(10383): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:46:35.834 I/AndroidRuntime(10383): Using default boot image
+12-24 18:46:35.834 I/AndroidRuntime(10383): Leaving lock profiling enabled
+12-24 18:46:35.885 D/AndroidRuntime(10383): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:46:36.933 D/AndroidRuntime(10383): Shutting down VM
+12-24 18:46:37.738 D/AndroidRuntime(10403): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:46:37.740 I/AndroidRuntime(10403): Using default boot image
+12-24 18:46:37.740 I/AndroidRuntime(10403): Leaving lock profiling enabled
+12-24 18:46:37.790 D/AndroidRuntime(10403): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:46:38.836 D/AndroidRuntime(10403): Shutting down VM
+12-24 18:46:39.640 D/AndroidRuntime(10424): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:46:39.641 I/AndroidRuntime(10424): Using default boot image
+12-24 18:46:39.641 I/AndroidRuntime(10424): Leaving lock profiling enabled
+12-24 18:46:39.692 D/AndroidRuntime(10424): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:46:40.733 D/AndroidRuntime(10424): Shutting down VM
+12-24 18:46:41.532 D/AndroidRuntime(10444): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:46:41.533 I/AndroidRuntime(10444): Using default boot image
+12-24 18:46:41.533 I/AndroidRuntime(10444): Leaving lock profiling enabled
+12-24 18:46:41.584 D/AndroidRuntime(10444): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:46:42.640 D/AndroidRuntime(10444): Shutting down VM
+12-24 18:46:43.443 D/AndroidRuntime(10464): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:46:43.444 I/AndroidRuntime(10464): Using default boot image
+12-24 18:46:43.445 I/AndroidRuntime(10464): Leaving lock profiling enabled
+12-24 18:46:43.495 D/AndroidRuntime(10464): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:46:44.545 D/AndroidRuntime(10464): Shutting down VM
+12-24 18:46:45.340 D/AndroidRuntime(10484): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:46:45.341 I/AndroidRuntime(10484): Using default boot image
+12-24 18:46:45.341 I/AndroidRuntime(10484): Leaving lock profiling enabled
+12-24 18:46:45.393 D/AndroidRuntime(10484): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:46:46.434 D/AndroidRuntime(10484): Shutting down VM
+12-24 18:46:47.234 D/AndroidRuntime(10504): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:46:47.236 I/AndroidRuntime(10504): Using default boot image
+12-24 18:46:47.236 I/AndroidRuntime(10504): Leaving lock profiling enabled
+12-24 18:46:47.285 D/AndroidRuntime(10504): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:46:48.334 D/AndroidRuntime(10504): Shutting down VM
+12-24 18:46:49.134 D/AndroidRuntime(10524): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:46:49.136 I/AndroidRuntime(10524): Using default boot image
+12-24 18:46:49.137 I/AndroidRuntime(10524): Leaving lock profiling enabled
+12-24 18:46:49.186 D/AndroidRuntime(10524): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:46:50.232 D/AndroidRuntime(10524): Shutting down VM
+12-24 18:46:51.027 D/AndroidRuntime(10545): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:46:51.028 I/AndroidRuntime(10545): Using default boot image
+12-24 18:46:51.028 I/AndroidRuntime(10545): Leaving lock profiling enabled
+12-24 18:46:51.079 D/AndroidRuntime(10545): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:46:52.121 D/AndroidRuntime(10545): Shutting down VM
+12-24 18:46:52.954 D/AndroidRuntime(10573): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:46:52.955 I/AndroidRuntime(10573): Using default boot image
+12-24 18:46:52.955 I/AndroidRuntime(10573): Leaving lock profiling enabled
+12-24 18:46:53.004 D/AndroidRuntime(10573): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:46:54.046 D/AndroidRuntime(10573): Shutting down VM
+12-24 18:46:54.373 D/AndroidRuntime(10598): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:46:54.375 I/AndroidRuntime(10598): Using default boot image
+12-24 18:46:54.375 I/AndroidRuntime(10598): Leaving lock profiling enabled
+12-24 18:46:54.429 D/AndroidRuntime(10598): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:46:55.476 D/AndroidRuntime(10598): Shutting down VM
+12-24 18:46:55.578 D/AndroidRuntime(10617): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:46:55.580 I/AndroidRuntime(10617): Using default boot image
+12-24 18:46:55.580 I/AndroidRuntime(10617): Leaving lock profiling enabled
+12-24 18:46:55.631 D/AndroidRuntime(10617): Calling main entry com.android.commands.input.Input
+12-24 18:46:55.638 D/AndroidRuntime(10617): Shutting down VM
+12-24 18:46:57.096 D/AndroidRuntime(10633): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:46:57.097 I/AndroidRuntime(10633): Using default boot image
+12-24 18:46:57.097 I/AndroidRuntime(10633): Leaving lock profiling enabled
+12-24 18:46:57.147 D/AndroidRuntime(10633): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:46:58.176 D/AndroidRuntime(10633): Shutting down VM
+12-24 18:46:58.511 D/AndroidRuntime(10657): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:46:58.512 I/AndroidRuntime(10657): Using default boot image
+12-24 18:46:58.512 I/AndroidRuntime(10657): Leaving lock profiling enabled
+12-24 18:46:58.566 D/AndroidRuntime(10657): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:46:59.604 D/AndroidRuntime(10657): Shutting down VM
+12-24 18:46:59.708 D/AndroidRuntime(10676): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:46:59.710 I/AndroidRuntime(10676): Using default boot image
+12-24 18:46:59.710 I/AndroidRuntime(10676): Leaving lock profiling enabled
+12-24 18:46:59.761 D/AndroidRuntime(10676): Calling main entry com.android.commands.input.Input
+12-24 18:46:59.767 D/AndroidRuntime(10676): Shutting down VM
+12-24 18:46:59.930 D/WM-WorkerWrapper( 5481): Starting work for sa.abunawaf.shita.alerts.AlertWorker
+12-24 18:47:00.094 I/WM-WorkerWrapper( 5481): Worker result SUCCESS for Work [ id=d20cc06e-4bdb-42c7-97fd-a611f3b75321, tags={ sa.abunawaf.shita.alerts.AlertWorker } ]
+12-24 18:47:00.956 I/Fitness ( 2106): OnPackageChangedOperation got intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package:sa.abunawaf.shita flg=0x45000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) } [CONTEXT service_id=17 ]
+12-24 18:47:01.185 D/AndroidRuntime(10709): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:47:01.187 I/AndroidRuntime(10709): Using default boot image
+12-24 18:47:01.187 I/AndroidRuntime(10709): Leaving lock profiling enabled
+12-24 18:47:01.245 D/AndroidRuntime(10709): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:47:02.295 D/AndroidRuntime(10709): Shutting down VM
+12-24 18:47:02.397 D/AndroidRuntime(10729): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:47:02.398 I/AndroidRuntime(10729): Using default boot image
+12-24 18:47:02.398 I/AndroidRuntime(10729): Leaving lock profiling enabled
+12-24 18:47:02.448 D/AndroidRuntime(10729): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:47:03.493 D/AndroidRuntime(10729): Shutting down VM
+12-24 18:47:03.595 D/AndroidRuntime(10747): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:47:03.596 I/AndroidRuntime(10747): Using default boot image
+12-24 18:47:03.596 I/AndroidRuntime(10747): Leaving lock profiling enabled
+12-24 18:47:03.646 D/AndroidRuntime(10747): Calling main entry com.android.commands.input.Input
+12-24 18:47:03.654 D/AndroidRuntime(10747): Shutting down VM
+12-24 18:47:05.094 D/AndroidRuntime(10763): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:47:05.095 I/AndroidRuntime(10763): Using default boot image
+12-24 18:47:05.095 I/AndroidRuntime(10763): Leaving lock profiling enabled
+12-24 18:47:05.145 D/AndroidRuntime(10763): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:47:06.182 D/AndroidRuntime(10763): Shutting down VM
+12-24 18:47:06.302 D/AndroidRuntime(10783): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:47:06.304 I/AndroidRuntime(10783): Using default boot image
+12-24 18:47:06.304 I/AndroidRuntime(10783): Leaving lock profiling enabled
+12-24 18:47:06.354 D/AndroidRuntime(10783): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:47:07.394 D/AndroidRuntime(10783): Shutting down VM
+12-24 18:47:07.501 D/AndroidRuntime(10801): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:47:07.502 I/AndroidRuntime(10801): Using default boot image
+12-24 18:47:07.502 I/AndroidRuntime(10801): Leaving lock profiling enabled
+12-24 18:47:07.551 D/AndroidRuntime(10801): Calling main entry com.android.commands.input.Input
+12-24 18:47:07.557 D/AndroidRuntime(10801): Shutting down VM
+12-24 18:47:08.927 D/AndroidRuntime(10817): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:47:08.929 I/AndroidRuntime(10817): Using default boot image
+12-24 18:47:08.929 I/AndroidRuntime(10817): Leaving lock profiling enabled
+12-24 18:47:08.977 D/AndroidRuntime(10817): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:47:10.022 D/AndroidRuntime(10817): Shutting down VM
+12-24 18:47:10.131 D/AndroidRuntime(10837): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:47:10.132 I/AndroidRuntime(10837): Using default boot image
+12-24 18:47:10.132 I/AndroidRuntime(10837): Leaving lock profiling enabled
+12-24 18:47:10.184 D/AndroidRuntime(10837): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:47:11.233 D/AndroidRuntime(10837): Shutting down VM
+12-24 18:47:11.336 D/AndroidRuntime(10856): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:47:11.338 I/AndroidRuntime(10856): Using default boot image
+12-24 18:47:11.338 I/AndroidRuntime(10856): Leaving lock profiling enabled
+12-24 18:47:11.390 D/AndroidRuntime(10856): Calling main entry com.android.commands.input.Input
+12-24 18:47:11.397 D/AndroidRuntime(10856): Shutting down VM
+12-24 18:47:12.769 D/AndroidRuntime(10872): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:47:12.770 I/AndroidRuntime(10872): Using default boot image
+12-24 18:47:12.770 I/AndroidRuntime(10872): Leaving lock profiling enabled
+12-24 18:47:12.819 D/AndroidRuntime(10872): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:47:13.868 D/AndroidRuntime(10872): Shutting down VM
+12-24 18:47:13.966 D/AndroidRuntime(10890): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:47:13.967 I/AndroidRuntime(10890): Using default boot image
+12-24 18:47:13.967 I/AndroidRuntime(10890): Leaving lock profiling enabled
+12-24 18:47:14.024 D/AndroidRuntime(10890): Calling main entry com.android.commands.input.Input
+12-24 18:47:14.029 D/AndroidRuntime(10890): Shutting down VM
+12-24 18:47:15.627 D/AndroidRuntime(10911): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:47:15.629 I/AndroidRuntime(10911): Using default boot image
+12-24 18:47:15.630 I/AndroidRuntime(10911): Leaving lock profiling enabled
+12-24 18:47:15.684 D/AndroidRuntime(10911): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:47:16.732 D/AndroidRuntime(10911): Shutting down VM
+12-24 18:47:16.840 D/AndroidRuntime(10932): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:47:16.842 I/AndroidRuntime(10932): Using default boot image
+12-24 18:47:16.842 I/AndroidRuntime(10932): Leaving lock profiling enabled
+12-24 18:47:16.891 D/AndroidRuntime(10932): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:47:17.937 D/AndroidRuntime(10932): Shutting down VM
+12-24 18:47:18.040 D/AndroidRuntime(10950): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:47:18.042 I/AndroidRuntime(10950): Using default boot image
+12-24 18:47:18.042 I/AndroidRuntime(10950): Leaving lock profiling enabled
+12-24 18:47:18.090 D/AndroidRuntime(10950): Calling main entry com.android.commands.input.Input
+12-24 18:47:18.097 D/AndroidRuntime(10950): Shutting down VM
+12-24 18:47:19.485 D/AndroidRuntime(10966): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:47:19.488 I/AndroidRuntime(10966): Using default boot image
+12-24 18:47:19.488 I/AndroidRuntime(10966): Leaving lock profiling enabled
+12-24 18:47:19.536 D/AndroidRuntime(10966): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:47:20.580 D/AndroidRuntime(10966): Shutting down VM
+12-24 18:47:20.689 D/AndroidRuntime(10987): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:47:20.691 I/AndroidRuntime(10987): Using default boot image
+12-24 18:47:20.691 I/AndroidRuntime(10987): Leaving lock profiling enabled
+12-24 18:47:20.740 D/AndroidRuntime(10987): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:47:21.794 D/AndroidRuntime(10987): Shutting down VM
+12-24 18:47:21.890 D/AndroidRuntime(11005): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:47:21.892 I/AndroidRuntime(11005): Using default boot image
+12-24 18:47:21.892 I/AndroidRuntime(11005): Leaving lock profiling enabled
+12-24 18:47:21.947 D/AndroidRuntime(11005): Calling main entry com.android.commands.input.Input
+12-24 18:47:21.954 D/AndroidRuntime(11005): Shutting down VM
+12-24 18:47:23.384 D/AndroidRuntime(11021): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:47:23.385 I/AndroidRuntime(11021): Using default boot image
+12-24 18:47:23.385 I/AndroidRuntime(11021): Leaving lock profiling enabled
+12-24 18:47:23.435 D/AndroidRuntime(11021): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:47:24.483 D/AndroidRuntime(11021): Shutting down VM
+12-24 18:47:24.582 D/AndroidRuntime(11041): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:47:24.583 I/AndroidRuntime(11041): Using default boot image
+12-24 18:47:24.583 I/AndroidRuntime(11041): Leaving lock profiling enabled
+12-24 18:47:24.634 D/AndroidRuntime(11041): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:47:25.679 D/AndroidRuntime(11041): Shutting down VM
+12-24 18:47:25.780 D/AndroidRuntime(11059): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:47:25.782 I/AndroidRuntime(11059): Using default boot image
+12-24 18:47:25.782 I/AndroidRuntime(11059): Leaving lock profiling enabled
+12-24 18:47:25.833 D/AndroidRuntime(11059): Calling main entry com.android.commands.input.Input
+12-24 18:47:25.841 D/AndroidRuntime(11059): Shutting down VM
+12-24 18:47:27.213 D/AndroidRuntime(11075): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:47:27.214 I/AndroidRuntime(11075): Using default boot image
+12-24 18:47:27.215 I/AndroidRuntime(11075): Leaving lock profiling enabled
+12-24 18:47:27.264 D/AndroidRuntime(11075): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:47:28.330 D/AndroidRuntime(11075): Shutting down VM
+12-24 18:47:28.438 D/AndroidRuntime(11095): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:47:28.439 I/AndroidRuntime(11095): Using default boot image
+12-24 18:47:28.440 I/AndroidRuntime(11095): Leaving lock profiling enabled
+12-24 18:47:28.491 D/AndroidRuntime(11095): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:47:29.534 D/AndroidRuntime(11095): Shutting down VM
+12-24 18:47:29.631 D/AndroidRuntime(11113): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:47:29.633 I/AndroidRuntime(11113): Using default boot image
+12-24 18:47:29.633 I/AndroidRuntime(11113): Leaving lock profiling enabled
+12-24 18:47:29.684 D/AndroidRuntime(11113): Calling main entry com.android.commands.input.Input
+12-24 18:47:29.689 D/AndroidRuntime(11113): Shutting down VM
+12-24 18:47:31.090 D/AndroidRuntime(11129): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:47:31.091 I/AndroidRuntime(11129): Using default boot image
+12-24 18:47:31.091 I/AndroidRuntime(11129): Leaving lock profiling enabled
+12-24 18:47:31.144 D/AndroidRuntime(11129): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:47:32.194 D/AndroidRuntime(11129): Shutting down VM
+12-24 18:47:32.293 D/AndroidRuntime(11150): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:47:32.295 I/AndroidRuntime(11150): Using default boot image
+12-24 18:47:32.295 I/AndroidRuntime(11150): Leaving lock profiling enabled
+12-24 18:47:32.348 D/AndroidRuntime(11150): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:47:33.397 D/AndroidRuntime(11150): Shutting down VM
+12-24 18:47:33.493 D/AndroidRuntime(11168): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:47:33.494 I/AndroidRuntime(11168): Using default boot image
+12-24 18:47:33.495 I/AndroidRuntime(11168): Leaving lock profiling enabled
+12-24 18:47:33.546 D/AndroidRuntime(11168): Calling main entry com.android.commands.input.Input
+12-24 18:47:33.551 D/AndroidRuntime(11168): Shutting down VM
+12-24 18:47:35.018 D/AndroidRuntime(11184): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:47:35.020 I/AndroidRuntime(11184): Using default boot image
+12-24 18:47:35.020 I/AndroidRuntime(11184): Leaving lock profiling enabled
+12-24 18:47:35.071 D/AndroidRuntime(11184): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:47:36.123 D/AndroidRuntime(11184): Shutting down VM
+12-24 18:47:36.233 D/AndroidRuntime(11204): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:47:36.234 I/AndroidRuntime(11204): Using default boot image
+12-24 18:47:36.234 I/AndroidRuntime(11204): Leaving lock profiling enabled
+12-24 18:47:36.285 D/AndroidRuntime(11204): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:47:37.338 D/AndroidRuntime(11204): Shutting down VM
+12-24 18:47:37.437 D/AndroidRuntime(11222): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:47:37.439 I/AndroidRuntime(11222): Using default boot image
+12-24 18:47:37.439 I/AndroidRuntime(11222): Leaving lock profiling enabled
+12-24 18:47:37.489 D/AndroidRuntime(11222): Calling main entry com.android.commands.input.Input
+12-24 18:47:37.496 D/AndroidRuntime(11222): Shutting down VM
+12-24 18:47:38.872 D/AndroidRuntime(11238): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:47:38.874 I/AndroidRuntime(11238): Using default boot image
+12-24 18:47:38.874 I/AndroidRuntime(11238): Leaving lock profiling enabled
+12-24 18:47:38.925 D/AndroidRuntime(11238): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:47:39.980 D/AndroidRuntime(11238): Shutting down VM
+12-24 18:47:40.079 D/AndroidRuntime(11258): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:47:40.080 I/AndroidRuntime(11258): Using default boot image
+12-24 18:47:40.080 I/AndroidRuntime(11258): Leaving lock profiling enabled
+12-24 18:47:40.132 D/AndroidRuntime(11258): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:47:41.186 D/AndroidRuntime(11258): Shutting down VM
+12-24 18:47:41.281 D/AndroidRuntime(11276): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:47:41.282 I/AndroidRuntime(11276): Using default boot image
+12-24 18:47:41.282 I/AndroidRuntime(11276): Leaving lock profiling enabled
+12-24 18:47:41.333 D/AndroidRuntime(11276): Calling main entry com.android.commands.input.Input
+12-24 18:47:41.339 D/AndroidRuntime(11276): Shutting down VM
+12-24 18:47:42.772 D/AndroidRuntime(11292): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:47:42.773 I/AndroidRuntime(11292): Using default boot image
+12-24 18:47:42.773 I/AndroidRuntime(11292): Leaving lock profiling enabled
+12-24 18:47:42.826 D/AndroidRuntime(11292): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:47:43.884 D/AndroidRuntime(11292): Shutting down VM
+12-24 18:47:43.992 D/AndroidRuntime(11312): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:47:43.993 I/AndroidRuntime(11312): Using default boot image
+12-24 18:47:43.993 I/AndroidRuntime(11312): Leaving lock profiling enabled
+12-24 18:47:44.044 D/AndroidRuntime(11312): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:47:45.082 D/AndroidRuntime(11312): Shutting down VM
+12-24 18:47:45.203 D/AndroidRuntime(11330): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:47:45.205 I/AndroidRuntime(11330): Using default boot image
+12-24 18:47:45.205 I/AndroidRuntime(11330): Leaving lock profiling enabled
+12-24 18:47:45.263 D/AndroidRuntime(11330): Calling main entry com.android.commands.input.Input
+12-24 18:47:45.270 D/AndroidRuntime(11330): Shutting down VM
+12-24 18:47:46.680 D/AndroidRuntime(11346): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:47:46.681 I/AndroidRuntime(11346): Using default boot image
+12-24 18:47:46.681 I/AndroidRuntime(11346): Leaving lock profiling enabled
+12-24 18:47:46.734 D/AndroidRuntime(11346): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:47:47.786 D/AndroidRuntime(11346): Shutting down VM
+12-24 18:47:47.887 D/AndroidRuntime(11366): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:47:47.889 I/AndroidRuntime(11366): Using default boot image
+12-24 18:47:47.889 I/AndroidRuntime(11366): Leaving lock profiling enabled
+12-24 18:47:47.938 D/AndroidRuntime(11366): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:47:48.986 D/AndroidRuntime(11366): Shutting down VM
+12-24 18:47:49.090 D/AndroidRuntime(11384): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:47:49.092 I/AndroidRuntime(11384): Using default boot image
+12-24 18:47:49.092 I/AndroidRuntime(11384): Leaving lock profiling enabled
+12-24 18:47:49.141 D/AndroidRuntime(11384): Calling main entry com.android.commands.input.Input
+12-24 18:47:49.147 D/AndroidRuntime(11384): Shutting down VM
+12-24 18:47:50.569 D/AndroidRuntime(11405): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:47:50.570 I/AndroidRuntime(11405): Using default boot image
+12-24 18:47:50.570 I/AndroidRuntime(11405): Leaving lock profiling enabled
+12-24 18:47:50.621 D/AndroidRuntime(11405): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:47:51.663 D/AndroidRuntime(11405): Shutting down VM
+12-24 18:47:51.818 D/AndroidRuntime(11423): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:47:51.820 I/AndroidRuntime(11423): Using default boot image
+12-24 18:47:51.820 I/AndroidRuntime(11423): Leaving lock profiling enabled
+12-24 18:47:51.886 D/AndroidRuntime(11423): Calling main entry com.android.commands.input.Input
+12-24 18:47:51.896 D/AndroidRuntime(11423): Shutting down VM
+12-24 18:47:59.076 D/AndroidRuntime(11488): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:47:59.078 I/AndroidRuntime(11488): Using default boot image
+12-24 18:47:59.078 I/AndroidRuntime(11488): Leaving lock profiling enabled
+12-24 18:47:59.130 D/AndroidRuntime(11488): Calling main entry com.android.commands.input.Input
+12-24 18:47:59.491 D/AndroidRuntime(11488): Shutting down VM
+12-24 18:48:00.665 D/AndroidRuntime(11502): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:48:00.666 I/AndroidRuntime(11502): Using default boot image
+12-24 18:48:00.666 I/AndroidRuntime(11502): Leaving lock profiling enabled
+12-24 18:48:00.715 D/AndroidRuntime(11502): Calling main entry com.android.commands.input.Input
+12-24 18:48:01.075 D/AndroidRuntime(11502): Shutting down VM
+12-24 18:48:02.245 D/AndroidRuntime(11516): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:48:02.246 I/AndroidRuntime(11516): Using default boot image
+12-24 18:48:02.246 I/AndroidRuntime(11516): Leaving lock profiling enabled
+12-24 18:48:02.297 D/AndroidRuntime(11516): Calling main entry com.android.commands.input.Input
+12-24 18:48:02.657 D/AndroidRuntime(11516): Shutting down VM
+12-24 18:48:03.829 D/AndroidRuntime(11532): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:48:03.832 I/AndroidRuntime(11532): Using default boot image
+12-24 18:48:03.832 I/AndroidRuntime(11532): Leaving lock profiling enabled
+12-24 18:48:03.895 D/AndroidRuntime(11532): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:48:04.943 D/AndroidRuntime(11532): Shutting down VM
+12-24 18:48:05.043 D/AndroidRuntime(11550): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:48:05.045 I/AndroidRuntime(11550): Using default boot image
+12-24 18:48:05.045 I/AndroidRuntime(11550): Leaving lock profiling enabled
+12-24 18:48:05.095 D/AndroidRuntime(11550): Calling main entry com.android.commands.input.Input
+12-24 18:48:05.102 D/AndroidRuntime(11550): Shutting down VM
+12-24 18:48:06.520 D/AndroidRuntime(11566): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:48:06.522 I/AndroidRuntime(11566): Using default boot image
+12-24 18:48:06.522 I/AndroidRuntime(11566): Leaving lock profiling enabled
+12-24 18:48:06.573 D/AndroidRuntime(11566): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:48:07.605 D/AndroidRuntime(11566): Shutting down VM
+12-24 18:48:07.700 D/AndroidRuntime(11587): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:48:07.701 I/AndroidRuntime(11587): Using default boot image
+12-24 18:48:07.701 I/AndroidRuntime(11587): Leaving lock profiling enabled
+12-24 18:48:07.751 D/AndroidRuntime(11587): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:48:08.794 D/AndroidRuntime(11587): Shutting down VM
+12-24 18:48:08.895 D/AndroidRuntime(11605): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:48:08.896 I/AndroidRuntime(11605): Using default boot image
+12-24 18:48:08.896 I/AndroidRuntime(11605): Leaving lock profiling enabled
+12-24 18:48:08.947 D/AndroidRuntime(11605): Calling main entry com.android.commands.input.Input
+12-24 18:48:08.952 D/AndroidRuntime(11605): Shutting down VM
+12-24 18:48:10.352 D/AndroidRuntime(11622): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:48:10.353 I/AndroidRuntime(11622): Using default boot image
+12-24 18:48:10.353 I/AndroidRuntime(11622): Leaving lock profiling enabled
+12-24 18:48:10.405 D/AndroidRuntime(11622): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:48:11.453 D/AndroidRuntime(11622): Shutting down VM
+12-24 18:48:11.555 D/AndroidRuntime(11640): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:48:11.556 I/AndroidRuntime(11640): Using default boot image
+12-24 18:48:11.556 I/AndroidRuntime(11640): Leaving lock profiling enabled
+12-24 18:48:11.608 D/AndroidRuntime(11640): Calling main entry com.android.commands.input.Input
+12-24 18:48:11.616 D/AndroidRuntime(11640): Shutting down VM
+12-24 18:48:12.990 D/AndroidRuntime(11656): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:48:12.991 I/AndroidRuntime(11656): Using default boot image
+12-24 18:48:12.992 I/AndroidRuntime(11656): Leaving lock profiling enabled
+12-24 18:48:13.042 D/AndroidRuntime(11656): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:48:14.091 D/AndroidRuntime(11656): Shutting down VM
+12-24 18:48:14.416 D/AndroidRuntime(11680): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:48:14.417 I/AndroidRuntime(11680): Using default boot image
+12-24 18:48:14.418 I/AndroidRuntime(11680): Leaving lock profiling enabled
+12-24 18:48:14.473 D/AndroidRuntime(11680): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:48:15.521 D/AndroidRuntime(11680): Shutting down VM
+12-24 18:48:15.625 D/AndroidRuntime(11699): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:48:15.627 I/AndroidRuntime(11699): Using default boot image
+12-24 18:48:15.627 I/AndroidRuntime(11699): Leaving lock profiling enabled
+12-24 18:48:15.677 D/AndroidRuntime(11699): Calling main entry com.android.commands.input.Input
+12-24 18:48:15.683 D/AndroidRuntime(11699): Shutting down VM
+12-24 18:48:18.808 D/AndroidRuntime(11719): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:48:18.810 I/AndroidRuntime(11719): Using default boot image
+12-24 18:48:18.810 I/AndroidRuntime(11719): Leaving lock profiling enabled
+12-24 18:48:18.869 D/AndroidRuntime(11719): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:48:19.926 D/AndroidRuntime(11719): Shutting down VM
+12-24 18:48:20.028 D/AndroidRuntime(11737): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:48:20.029 I/AndroidRuntime(11737): Using default boot image
+12-24 18:48:20.029 I/AndroidRuntime(11737): Leaving lock profiling enabled
+12-24 18:48:20.078 D/AndroidRuntime(11737): Calling main entry com.android.commands.input.Input
+12-24 18:48:20.084 D/AndroidRuntime(11737): Shutting down VM
+12-24 18:48:21.488 D/AndroidRuntime(11753): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:48:21.490 I/AndroidRuntime(11753): Using default boot image
+12-24 18:48:21.490 I/AndroidRuntime(11753): Leaving lock profiling enabled
+12-24 18:48:21.540 D/AndroidRuntime(11753): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:48:22.600 D/AndroidRuntime(11753): Shutting down VM
+12-24 18:48:22.733 D/AndroidRuntime(11771): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:48:22.735 I/AndroidRuntime(11771): Using default boot image
+12-24 18:48:22.735 I/AndroidRuntime(11771): Leaving lock profiling enabled
+12-24 18:48:22.789 D/AndroidRuntime(11771): Calling main entry com.android.commands.input.Input
+12-24 18:48:22.797 D/AndroidRuntime(11771): Shutting down VM
+12-24 18:48:24.203 D/AndroidRuntime(11787): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:48:24.204 I/AndroidRuntime(11787): Using default boot image
+12-24 18:48:24.204 I/AndroidRuntime(11787): Leaving lock profiling enabled
+12-24 18:48:24.253 D/AndroidRuntime(11787): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:48:25.301 D/AndroidRuntime(11787): Shutting down VM
+12-24 18:48:25.408 D/AndroidRuntime(11805): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:48:25.410 I/AndroidRuntime(11805): Using default boot image
+12-24 18:48:25.410 I/AndroidRuntime(11805): Leaving lock profiling enabled
+12-24 18:48:25.459 D/AndroidRuntime(11805): Calling main entry com.android.commands.input.Input
+12-24 18:48:25.464 D/AndroidRuntime(11805): Shutting down VM
+12-24 18:48:27.901 D/AndroidRuntime(11821): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:48:27.902 I/AndroidRuntime(11821): Using default boot image
+12-24 18:48:27.902 I/AndroidRuntime(11821): Leaving lock profiling enabled
+12-24 18:48:27.952 D/AndroidRuntime(11821): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:48:28.993 D/AndroidRuntime(11821): Shutting down VM
+12-24 18:48:29.323 D/AndroidRuntime(11845): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:48:29.325 I/AndroidRuntime(11845): Using default boot image
+12-24 18:48:29.325 I/AndroidRuntime(11845): Leaving lock profiling enabled
+12-24 18:48:29.379 D/AndroidRuntime(11845): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:48:30.420 D/AndroidRuntime(11845): Shutting down VM
+12-24 18:48:30.751 D/AndroidRuntime(11870): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:48:30.752 I/AndroidRuntime(11870): Using default boot image
+12-24 18:48:30.752 I/AndroidRuntime(11870): Leaving lock profiling enabled
+12-24 18:48:30.808 D/AndroidRuntime(11870): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:48:31.860 D/AndroidRuntime(11870): Shutting down VM
+12-24 18:48:31.967 D/AndroidRuntime(11888): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:48:31.968 I/AndroidRuntime(11888): Using default boot image
+12-24 18:48:31.968 I/AndroidRuntime(11888): Leaving lock profiling enabled
+12-24 18:48:32.018 D/AndroidRuntime(11888): Calling main entry com.android.commands.input.Input
+12-24 18:48:32.024 D/AndroidRuntime(11888): Shutting down VM
+12-24 18:48:33.462 D/AndroidRuntime(11904): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:48:33.464 I/AndroidRuntime(11904): Using default boot image
+12-24 18:48:33.464 I/AndroidRuntime(11904): Leaving lock profiling enabled
+12-24 18:48:33.516 D/AndroidRuntime(11904): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:48:34.567 D/AndroidRuntime(11904): Shutting down VM
+12-24 18:48:34.667 D/AndroidRuntime(11922): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:48:34.668 I/AndroidRuntime(11922): Using default boot image
+12-24 18:48:34.668 I/AndroidRuntime(11922): Leaving lock profiling enabled
+12-24 18:48:34.718 D/AndroidRuntime(11922): Calling main entry com.android.commands.input.Input
+12-24 18:48:34.724 D/AndroidRuntime(11922): Shutting down VM
+12-24 18:48:36.093 D/AndroidRuntime(11938): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:48:36.095 I/AndroidRuntime(11938): Using default boot image
+12-24 18:48:36.095 I/AndroidRuntime(11938): Leaving lock profiling enabled
+12-24 18:48:36.145 D/AndroidRuntime(11938): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:48:37.193 D/AndroidRuntime(11938): Shutting down VM
+12-24 18:48:37.292 D/AndroidRuntime(11956): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:48:37.294 I/AndroidRuntime(11956): Using default boot image
+12-24 18:48:37.294 I/AndroidRuntime(11956): Leaving lock profiling enabled
+12-24 18:48:37.344 D/AndroidRuntime(11956): Calling main entry com.android.commands.input.Input
+12-24 18:48:37.350 D/AndroidRuntime(11956): Shutting down VM
+12-24 18:48:38.738 D/AndroidRuntime(11972): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:48:38.739 I/AndroidRuntime(11972): Using default boot image
+12-24 18:48:38.740 I/AndroidRuntime(11972): Leaving lock profiling enabled
+12-24 18:48:38.790 D/AndroidRuntime(11972): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:48:39.835 D/AndroidRuntime(11972): Shutting down VM
+12-24 18:48:39.940 D/AndroidRuntime(11990): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:48:39.941 I/AndroidRuntime(11990): Using default boot image
+12-24 18:48:39.941 I/AndroidRuntime(11990): Leaving lock profiling enabled
+12-24 18:48:39.994 D/AndroidRuntime(11990): Calling main entry com.android.commands.input.Input
+12-24 18:48:39.999 D/AndroidRuntime(11990): Shutting down VM
+12-24 18:48:41.381 D/AndroidRuntime(12007): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:48:41.383 I/AndroidRuntime(12007): Using default boot image
+12-24 18:48:41.383 I/AndroidRuntime(12007): Leaving lock profiling enabled
+12-24 18:48:41.435 D/AndroidRuntime(12007): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:48:42.482 D/AndroidRuntime(12007): Shutting down VM
+12-24 18:48:42.584 D/AndroidRuntime(12025): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:48:42.586 I/AndroidRuntime(12025): Using default boot image
+12-24 18:48:42.586 I/AndroidRuntime(12025): Leaving lock profiling enabled
+12-24 18:48:42.636 D/AndroidRuntime(12025): Calling main entry com.android.commands.input.Input
+12-24 18:48:43.050 D/AndroidRuntime(12025): Shutting down VM
+12-24 18:48:44.280 D/AndroidRuntime(12041): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:48:44.281 I/AndroidRuntime(12041): Using default boot image
+12-24 18:48:44.281 I/AndroidRuntime(12041): Leaving lock profiling enabled
+12-24 18:48:44.332 D/AndroidRuntime(12041): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:48:45.386 D/AndroidRuntime(12041): Shutting down VM
+12-24 18:48:45.491 D/AndroidRuntime(12059): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:48:45.493 I/AndroidRuntime(12059): Using default boot image
+12-24 18:48:45.493 I/AndroidRuntime(12059): Leaving lock profiling enabled
+12-24 18:48:45.542 D/AndroidRuntime(12059): Calling main entry com.android.commands.input.Input
+12-24 18:48:45.549 D/AndroidRuntime(12059): Shutting down VM
+12-24 18:48:46.950 D/AndroidRuntime(12075): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:48:46.951 I/AndroidRuntime(12075): Using default boot image
+12-24 18:48:46.951 I/AndroidRuntime(12075): Leaving lock profiling enabled
+12-24 18:48:47.002 D/AndroidRuntime(12075): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:48:48.041 D/AndroidRuntime(12075): Shutting down VM
+12-24 18:48:48.378 D/AndroidRuntime(12099): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:48:48.380 I/AndroidRuntime(12099): Using default boot image
+12-24 18:48:48.380 I/AndroidRuntime(12099): Leaving lock profiling enabled
+12-24 18:48:48.435 D/AndroidRuntime(12099): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:48:49.470 D/AndroidRuntime(12099): Shutting down VM
+12-24 18:48:49.578 D/AndroidRuntime(12117): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:48:49.579 I/AndroidRuntime(12117): Using default boot image
+12-24 18:48:49.580 I/AndroidRuntime(12117): Leaving lock profiling enabled
+12-24 18:48:49.630 D/AndroidRuntime(12117): Calling main entry com.android.commands.input.Input
+12-24 18:48:49.639 D/AndroidRuntime(12117): Shutting down VM
+12-24 18:48:51.038 D/AndroidRuntime(12134): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:48:51.040 I/AndroidRuntime(12134): Using default boot image
+12-24 18:48:51.040 I/AndroidRuntime(12134): Leaving lock profiling enabled
+12-24 18:48:51.090 D/AndroidRuntime(12134): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:48:52.125 D/AndroidRuntime(12134): Shutting down VM
+12-24 18:48:52.940 D/AndroidRuntime(12154): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:48:52.941 I/AndroidRuntime(12154): Using default boot image
+12-24 18:48:52.941 I/AndroidRuntime(12154): Leaving lock profiling enabled
+12-24 18:48:52.992 D/AndroidRuntime(12154): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:48:54.027 D/AndroidRuntime(12154): Shutting down VM
+12-24 18:48:54.832 D/AndroidRuntime(12174): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:48:54.833 I/AndroidRuntime(12174): Using default boot image
+12-24 18:48:54.833 I/AndroidRuntime(12174): Leaving lock profiling enabled
+12-24 18:48:54.883 D/AndroidRuntime(12174): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:48:55.916 D/AndroidRuntime(12174): Shutting down VM
+12-24 18:48:56.715 D/AndroidRuntime(12194): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:48:56.716 I/AndroidRuntime(12194): Using default boot image
+12-24 18:48:56.717 I/AndroidRuntime(12194): Leaving lock profiling enabled
+12-24 18:48:56.768 D/AndroidRuntime(12194): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:48:57.821 D/AndroidRuntime(12194): Shutting down VM
+12-24 18:48:58.611 D/AndroidRuntime(12214): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:48:58.612 I/AndroidRuntime(12214): Using default boot image
+12-24 18:48:58.612 I/AndroidRuntime(12214): Leaving lock profiling enabled
+12-24 18:48:58.662 D/AndroidRuntime(12214): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:48:59.703 D/AndroidRuntime(12214): Shutting down VM
+12-24 18:49:00.510 D/AndroidRuntime(12234): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:49:00.512 I/AndroidRuntime(12234): Using default boot image
+12-24 18:49:00.512 I/AndroidRuntime(12234): Leaving lock profiling enabled
+12-24 18:49:00.562 D/AndroidRuntime(12234): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:49:01.601 D/AndroidRuntime(12234): Shutting down VM
+12-24 18:49:02.413 D/AndroidRuntime(12254): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:49:02.414 I/AndroidRuntime(12254): Using default boot image
+12-24 18:49:02.415 I/AndroidRuntime(12254): Leaving lock profiling enabled
+12-24 18:49:02.465 D/AndroidRuntime(12254): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:49:03.508 D/AndroidRuntime(12254): Shutting down VM
+12-24 18:49:04.308 D/AndroidRuntime(12274): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:49:04.310 I/AndroidRuntime(12274): Using default boot image
+12-24 18:49:04.310 I/AndroidRuntime(12274): Leaving lock profiling enabled
+12-24 18:49:04.361 D/AndroidRuntime(12274): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:49:05.400 D/AndroidRuntime(12274): Shutting down VM
+12-24 18:49:06.206 D/AndroidRuntime(12295): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:49:06.207 I/AndroidRuntime(12295): Using default boot image
+12-24 18:49:06.207 I/AndroidRuntime(12295): Leaving lock profiling enabled
+12-24 18:49:06.258 D/AndroidRuntime(12295): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:49:07.293 D/AndroidRuntime(12295): Shutting down VM
+12-24 18:49:08.117 D/AndroidRuntime(12315): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:49:08.118 I/AndroidRuntime(12315): Using default boot image
+12-24 18:49:08.118 I/AndroidRuntime(12315): Leaving lock profiling enabled
+12-24 18:49:08.170 D/AndroidRuntime(12315): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:49:09.202 D/AndroidRuntime(12315): Shutting down VM
+12-24 18:49:10.013 D/AndroidRuntime(12336): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:49:10.014 I/AndroidRuntime(12336): Using default boot image
+12-24 18:49:10.014 I/AndroidRuntime(12336): Leaving lock profiling enabled
+12-24 18:49:10.066 D/AndroidRuntime(12336): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:49:11.102 D/AndroidRuntime(12336): Shutting down VM
+12-24 18:49:11.915 D/AndroidRuntime(12356): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:49:11.917 I/AndroidRuntime(12356): Using default boot image
+12-24 18:49:11.917 I/AndroidRuntime(12356): Leaving lock profiling enabled
+12-24 18:49:11.968 D/AndroidRuntime(12356): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:49:13.000 D/AndroidRuntime(12356): Shutting down VM
+12-24 18:49:13.800 D/AndroidRuntime(12376): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:49:13.801 I/AndroidRuntime(12376): Using default boot image
+12-24 18:49:13.802 I/AndroidRuntime(12376): Leaving lock profiling enabled
+12-24 18:49:13.855 D/AndroidRuntime(12376): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:49:14.887 D/AndroidRuntime(12376): Shutting down VM
+12-24 18:49:15.699 D/AndroidRuntime(12396): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:49:15.701 I/AndroidRuntime(12396): Using default boot image
+12-24 18:49:15.701 I/AndroidRuntime(12396): Leaving lock profiling enabled
+12-24 18:49:15.750 D/AndroidRuntime(12396): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:49:16.779 D/AndroidRuntime(12396): Shutting down VM
+12-24 18:49:17.579 D/AndroidRuntime(12417): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:49:17.581 I/AndroidRuntime(12417): Using default boot image
+12-24 18:49:17.581 I/AndroidRuntime(12417): Leaving lock profiling enabled
+12-24 18:49:17.631 D/AndroidRuntime(12417): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:49:18.664 D/AndroidRuntime(12417): Shutting down VM
+12-24 18:49:18.762 D/AndroidRuntime(12437): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:49:18.763 I/AndroidRuntime(12437): Using default boot image
+12-24 18:49:18.763 I/AndroidRuntime(12437): Leaving lock profiling enabled
+12-24 18:49:18.814 D/AndroidRuntime(12437): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:49:19.844 D/AndroidRuntime(12437): Shutting down VM
+12-24 18:49:19.945 D/AndroidRuntime(12456): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:49:19.946 I/AndroidRuntime(12456): Using default boot image
+12-24 18:49:19.946 I/AndroidRuntime(12456): Leaving lock profiling enabled
+12-24 18:49:19.998 D/AndroidRuntime(12456): Calling main entry com.android.commands.input.Input
+12-24 18:49:20.003 D/AndroidRuntime(12456): Shutting down VM
+12-24 18:49:21.434 D/AndroidRuntime(12472): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:49:21.435 I/AndroidRuntime(12472): Using default boot image
+12-24 18:49:21.435 I/AndroidRuntime(12472): Leaving lock profiling enabled
+12-24 18:49:21.487 D/AndroidRuntime(12472): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:49:22.536 D/AndroidRuntime(12472): Shutting down VM
+12-24 18:49:22.651 D/AndroidRuntime(12491): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:49:22.652 I/AndroidRuntime(12491): Using default boot image
+12-24 18:49:22.652 I/AndroidRuntime(12491): Leaving lock profiling enabled
+12-24 18:49:22.708 D/AndroidRuntime(12491): Calling main entry com.android.commands.input.Input
+12-24 18:49:22.714 D/AndroidRuntime(12491): Shutting down VM
+12-24 18:49:22.999 D/AndroidRuntime(12508): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:49:23.000 I/AndroidRuntime(12508): Using default boot image
+12-24 18:49:23.000 I/AndroidRuntime(12508): Leaving lock profiling enabled
+12-24 18:49:23.092 D/AndroidRuntime(12508): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:49:24.147 D/AndroidRuntime(12508): Shutting down VM
+12-24 18:49:29.252 D/AndroidRuntime(12530): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:49:29.253 I/AndroidRuntime(12530): Using default boot image
+12-24 18:49:29.253 I/AndroidRuntime(12530): Leaving lock profiling enabled
+12-24 18:49:29.303 D/AndroidRuntime(12530): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:49:30.348 D/AndroidRuntime(12530): Shutting down VM
+12-24 18:49:30.455 D/AndroidRuntime(12548): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:49:30.456 I/AndroidRuntime(12548): Using default boot image
+12-24 18:49:30.456 I/AndroidRuntime(12548): Leaving lock profiling enabled
+12-24 18:49:30.508 D/AndroidRuntime(12548): Calling main entry com.android.commands.input.Input
+12-24 18:49:30.514 D/AndroidRuntime(12548): Shutting down VM
+12-24 18:49:31.902 D/AndroidRuntime(12564): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:49:31.903 I/AndroidRuntime(12564): Using default boot image
+12-24 18:49:31.903 I/AndroidRuntime(12564): Leaving lock profiling enabled
+12-24 18:49:31.954 D/AndroidRuntime(12564): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:49:32.995 D/AndroidRuntime(12564): Shutting down VM
+12-24 18:49:35.099 D/AndroidRuntime(12584): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:49:35.100 I/AndroidRuntime(12584): Using default boot image
+12-24 18:49:35.100 I/AndroidRuntime(12584): Leaving lock profiling enabled
+12-24 18:49:35.152 D/AndroidRuntime(12584): Calling main entry com.android.commands.svc.Svc
+12-24 18:49:35.154 D/AndroidRuntime(12584): Shutting down VM
+12-24 18:49:35.316 D/AndroidRuntime(12600): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:49:35.319 I/AndroidRuntime(12600): Using default boot image
+12-24 18:49:35.319 I/AndroidRuntime(12600): Leaving lock profiling enabled
+12-24 18:49:35.398 D/AndroidRuntime(12600): Calling main entry com.android.commands.svc.Svc
+12-24 18:49:35.404 D/AndroidRuntime(12600): Shutting down VM
+12-24 18:49:39.476 I/ActivityManager( 1963): Force stopping sa.abunawaf.shita appid=10146 user=0: from pid 12649
+12-24 18:49:39.477 I/ActivityManager( 1963): Killing 5481:sa.abunawaf.shita/u0a146 (adj 0): stop sa.abunawaf.shita
+12-24 18:49:39.478 W/ActivityTaskManager( 1963): Force removing ActivityRecord{67bf09c u0 sa.abunawaf.shita/.MainActivity t6 f}: app died, no saved state
+12-24 18:49:39.600 I/ActivityTaskManager( 1963): START u0 {flg=0x10000000 cmp=sa.abunawaf.shita/.MainActivity} from uid 2000
+12-24 18:49:39.724 I/ActivityManager( 1963): Start proc 12658:sa.abunawaf.shita/u0a146 for activity {sa.abunawaf.shita/sa.abunawaf.shita.MainActivity}
+12-24 18:49:39.922 D/AndroidRuntime(12666): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:49:39.924 I/AndroidRuntime(12666): Using default boot image
+12-24 18:49:39.924 I/AndroidRuntime(12666): Leaving lock profiling enabled
+12-24 18:49:40.000 I/ActivityTaskManager( 1963): Displayed sa.abunawaf.shita/.MainActivity: +36ms
+12-24 18:49:39.960 W/RenderThread(12658): type=1400 audit(0.0:915): avc: denied { write } for name="property_service" dev="tmpfs" ino=1289 scontext=u:r:untrusted_app:s0:c146,c256,c512,c768 tcontext=u:object_r:property_socket:s0 tclass=sock_file permissive=0 app=sa.abunawaf.shita
+12-24 18:49:40.153 D/AndroidRuntime(12666): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:49:42.832 D/AndroidRuntime(12666): Shutting down VM
+12-24 18:49:42.957 D/AndroidRuntime(12725): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:49:42.960 I/AndroidRuntime(12725): Using default boot image
+12-24 18:49:42.960 I/AndroidRuntime(12725): Leaving lock profiling enabled
+12-24 18:49:43.011 D/AndroidRuntime(12725): Calling main entry com.android.commands.input.Input
+12-24 18:49:43.593 D/AndroidRuntime(12725): Shutting down VM
+12-24 18:49:45.025 D/AndroidRuntime(12743): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:49:45.026 I/AndroidRuntime(12743): Using default boot image
+12-24 18:49:45.026 I/AndroidRuntime(12743): Leaving lock profiling enabled
+12-24 18:49:45.078 D/AndroidRuntime(12743): Calling main entry com.android.commands.input.Input
+12-24 18:49:45.583 D/AndroidRuntime(12743): Shutting down VM
+12-24 18:49:45.616 D/ProfileInstaller(12658): Skipping profile installation for sa.abunawaf.shita
+12-24 18:49:46.811 D/AndroidRuntime(12767): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:49:46.812 I/AndroidRuntime(12767): Using default boot image
+12-24 18:49:46.812 I/AndroidRuntime(12767): Leaving lock profiling enabled
+12-24 18:49:46.864 D/AndroidRuntime(12767): Calling main entry com.android.commands.input.Input
+12-24 18:49:47.284 D/AndroidRuntime(12767): Shutting down VM
+12-24 18:49:48.562 D/AndroidRuntime(12785): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:49:48.563 I/AndroidRuntime(12785): Using default boot image
+12-24 18:49:48.563 I/AndroidRuntime(12785): Leaving lock profiling enabled
+12-24 18:49:48.614 D/AndroidRuntime(12785): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:49:49.680 D/AndroidRuntime(12785): Shutting down VM
+12-24 18:49:50.025 D/AndroidRuntime(12810): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:49:50.026 I/AndroidRuntime(12810): Using default boot image
+12-24 18:49:50.027 I/AndroidRuntime(12810): Leaving lock profiling enabled
+12-24 18:49:50.086 D/AndroidRuntime(12810): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:49:51.146 D/AndroidRuntime(12810): Shutting down VM
+12-24 18:49:51.258 D/AndroidRuntime(12829): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:49:51.260 I/AndroidRuntime(12829): Using default boot image
+12-24 18:49:51.260 I/AndroidRuntime(12829): Leaving lock profiling enabled
+12-24 18:49:51.310 D/AndroidRuntime(12829): Calling main entry com.android.commands.input.Input
+12-24 18:49:51.318 D/AndroidRuntime(12829): Shutting down VM
+12-24 18:49:51.511 I/Mbgl-EGLConfigChooser(12658): In emulator: true
+12-24 18:49:51.596 I/Mbgl    (12658): {TextureViewRend}[General]: GPU Identifier: Android Emulator OpenGL ES Translator (Google SwiftShader)
+12-24 18:49:51.606 V/Mbgl-ConnectivityReceiver(12658): connected - false
+12-24 18:49:52.726 D/AndroidRuntime(12864): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:49:52.727 I/AndroidRuntime(12864): Using default boot image
+12-24 18:49:52.727 I/AndroidRuntime(12864): Leaving lock profiling enabled
+12-24 18:49:52.779 D/AndroidRuntime(12864): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:49:53.847 D/AndroidRuntime(12864): Shutting down VM
+12-24 18:49:54.178 D/AndroidRuntime(12888): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:49:54.180 I/AndroidRuntime(12888): Using default boot image
+12-24 18:49:54.180 I/AndroidRuntime(12888): Leaving lock profiling enabled
+12-24 18:49:54.236 D/AndroidRuntime(12888): Calling main entry com.android.commands.svc.Svc
+12-24 18:49:54.238 D/AndroidRuntime(12888): Shutting down VM
+12-24 18:49:54.320 D/AndroidRuntime(12903): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:49:54.321 I/AndroidRuntime(12903): Using default boot image
+12-24 18:49:54.321 I/AndroidRuntime(12903): Leaving lock profiling enabled
+12-24 18:49:54.372 D/AndroidRuntime(12903): Calling main entry com.android.commands.svc.Svc
+12-24 18:49:54.377 D/AndroidRuntime(12903): Shutting down VM
+12-24 18:49:54.624 V/Mbgl-ConnectivityReceiver(12658): connected - true
+12-24 18:49:56.071 E/Mbgl-MapRenderer(12658): std::bad_alloc
+12-24 18:49:56.500 V/Mbgl-HttpRequest(12658): [HTTP] Request was successful (code = 200).
+12-24 18:49:56.799 E/Mbgl-MapRenderer(12658): std::bad_alloc
+12-24 18:49:57.005 V/Mbgl-HttpRequest(12658): [HTTP] Request was successful (code = 200).
+12-24 18:49:57.007 D/Mbgl-HttpRequest(12658): [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261220_080001_pt/5/20/13.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-24 18:49:57.035 D/Mbgl-HttpRequest(12658): [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261220_080001_pt/5/20/14.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-24 18:49:59.070 V/Mbgl-ConnectivityReceiver(12658): connected - true
+12-24 18:49:59.080 V/Mbgl-ConnectivityReceiver(12658): connected - true
+12-24 18:50:03.455 D/AndroidRuntime(12982): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:50:03.456 I/AndroidRuntime(12982): Using default boot image
+12-24 18:50:03.456 I/AndroidRuntime(12982): Leaving lock profiling enabled
+12-24 18:50:03.515 D/AndroidRuntime(12982): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:50:04.583 D/AndroidRuntime(12982): Shutting down VM
+12-24 18:50:04.694 D/AndroidRuntime(13012): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:50:04.695 I/AndroidRuntime(13012): Using default boot image
+12-24 18:50:04.695 I/AndroidRuntime(13012): Leaving lock profiling enabled
+12-24 18:50:04.746 D/AndroidRuntime(13012): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:50:05.808 D/AndroidRuntime(13012): Shutting down VM
+12-24 18:50:12.172 D/AndroidRuntime(13036): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:50:12.173 I/AndroidRuntime(13036): Using default boot image
+12-24 18:50:12.173 I/AndroidRuntime(13036): Leaving lock profiling enabled
+12-24 18:50:12.228 D/AndroidRuntime(13036): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:50:13.300 D/AndroidRuntime(13036): Shutting down VM
+12-24 18:50:13.401 D/AndroidRuntime(13054): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:50:13.403 I/AndroidRuntime(13054): Using default boot image
+12-24 18:50:13.403 I/AndroidRuntime(13054): Leaving lock profiling enabled
+12-24 18:50:13.455 D/AndroidRuntime(13054): Calling main entry com.android.commands.input.Input
+12-24 18:50:13.463 D/AndroidRuntime(13054): Shutting down VM
+12-24 18:50:14.834 D/AndroidRuntime(13070): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:50:14.836 I/AndroidRuntime(13070): Using default boot image
+12-24 18:50:14.836 I/AndroidRuntime(13070): Leaving lock profiling enabled
+12-24 18:50:14.886 D/AndroidRuntime(13070): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:50:15.932 D/AndroidRuntime(13070): Shutting down VM
+12-24 18:50:16.065 D/AndroidRuntime(13091): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:50:16.066 D/AndroidRuntime(13093): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:50:16.067 I/AndroidRuntime(13091): Using default boot image
+12-24 18:50:16.067 I/AndroidRuntime(13091): Leaving lock profiling enabled
+12-24 18:50:16.068 I/AndroidRuntime(13093): Using default boot image
+12-24 18:50:16.068 I/AndroidRuntime(13093): Leaving lock profiling enabled
+12-24 18:50:16.113 D/AndroidRuntime(13090): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:50:16.114 I/AndroidRuntime(13090): Using default boot image
+12-24 18:50:16.114 I/AndroidRuntime(13090): Leaving lock profiling enabled
+12-24 18:50:16.128 D/AndroidRuntime(13092): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:50:16.137 D/AndroidRuntime(13091): Calling main entry com.android.commands.input.Input
+12-24 18:50:16.139 D/AndroidRuntime(13093): Calling main entry com.android.commands.input.Input
+12-24 18:50:16.142 I/AndroidRuntime(13092): Using default boot image
+12-24 18:50:16.142 I/AndroidRuntime(13092): Leaving lock profiling enabled
+12-24 18:50:16.150 D/AndroidRuntime(13093): Shutting down VM
+12-24 18:50:16.150 D/AndroidRuntime(13091): Shutting down VM
+12-24 18:50:16.155 D/AndroidRuntime(13094): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:50:16.156 I/AndroidRuntime(13091): NOTE: attach of thread 'Binder:13091_2' failed
+12-24 18:50:16.169 I/AndroidRuntime(13094): Using default boot image
+12-24 18:50:16.170 I/AndroidRuntime(13094): Leaving lock profiling enabled
+12-24 18:50:16.189 I/AndroidRuntime(13093): NOTE: attach of thread 'Binder:13093_1' failed
+12-24 18:50:16.278 D/AndroidRuntime(13092): Calling main entry com.android.commands.input.Input
+12-24 18:50:16.314 D/AndroidRuntime(13090): Calling main entry com.android.commands.input.Input
+12-24 18:50:16.347 D/AndroidRuntime(13092): Shutting down VM
+12-24 18:50:16.347 D/AndroidRuntime(13090): Shutting down VM
+12-24 18:50:16.363 D/AndroidRuntime(13094): Calling main entry com.android.commands.input.Input
+12-24 18:50:16.435 D/AndroidRuntime(13094): Shutting down VM
+12-24 18:50:19.083 D/AndroidRuntime(13154): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:50:19.084 I/AndroidRuntime(13154): Using default boot image
+12-24 18:50:19.084 I/AndroidRuntime(13154): Leaving lock profiling enabled
+12-24 18:50:19.143 D/AndroidRuntime(13154): Calling main entry com.android.commands.input.Input
+12-24 18:50:19.149 D/AndroidRuntime(13154): Shutting down VM
+12-24 18:50:20.579 D/AndroidRuntime(13170): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:50:20.581 I/AndroidRuntime(13170): Using default boot image
+12-24 18:50:20.581 I/AndroidRuntime(13170): Leaving lock profiling enabled
+12-24 18:50:20.632 D/AndroidRuntime(13170): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:50:21.689 D/AndroidRuntime(13170): Shutting down VM
+12-24 18:50:21.793 D/AndroidRuntime(13190): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:50:21.794 I/AndroidRuntime(13190): Using default boot image
+12-24 18:50:21.794 I/AndroidRuntime(13190): Leaving lock profiling enabled
+12-24 18:50:21.852 D/AndroidRuntime(13190): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:50:22.914 D/AndroidRuntime(13190): Shutting down VM
+12-24 18:50:23.045 D/AndroidRuntime(13208): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:50:23.046 I/AndroidRuntime(13208): Using default boot image
+12-24 18:50:23.046 I/AndroidRuntime(13208): Leaving lock profiling enabled
+12-24 18:50:23.099 D/AndroidRuntime(13208): Calling main entry com.android.commands.input.Input
+12-24 18:50:23.109 D/AndroidRuntime(13208): Shutting down VM
+12-24 18:50:23.371 D/AndroidRuntime(13224): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:50:23.373 I/AndroidRuntime(13224): Using default boot image
+12-24 18:50:23.373 I/AndroidRuntime(13224): Leaving lock profiling enabled
+12-24 18:50:23.570 D/AndroidRuntime(13224): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:50:24.684 D/AndroidRuntime(13224): Shutting down VM
+12-24 18:50:24.795 D/AndroidRuntime(13242): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:50:24.796 I/AndroidRuntime(13242): Using default boot image
+12-24 18:50:24.797 I/AndroidRuntime(13242): Leaving lock profiling enabled
+12-24 18:50:24.846 D/AndroidRuntime(13242): Calling main entry com.android.commands.input.Input
+12-24 18:50:24.855 D/AndroidRuntime(13242): Shutting down VM
+12-24 18:50:24.929 I/Mbgl-EGLConfigChooser(12658): In emulator: true
+12-24 18:50:25.030 V/Mbgl-ConnectivityReceiver(12658): connected - true
+12-24 18:50:25.066 D/AndroidRuntime(13259): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:50:25.073 I/AndroidRuntime(13259): Using default boot image
+12-24 18:50:25.075 I/AndroidRuntime(13259): Leaving lock profiling enabled
+12-24 18:50:25.346 D/AndroidRuntime(13259): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:50:25.436 E/Mbgl-MapRenderer(12658): std::bad_alloc
+12-24 18:50:26.578 D/AndroidRuntime(13259): Shutting down VM
+12-24 18:50:26.925 D/AndroidRuntime(13282): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:50:26.928 I/AndroidRuntime(13282): Using default boot image
+12-24 18:50:26.928 I/AndroidRuntime(13282): Leaving lock profiling enabled
+12-24 18:50:27.066 D/AndroidRuntime(13282): Calling main entry com.android.commands.input.Input
+12-24 18:50:27.116 D/AndroidRuntime(13282): Shutting down VM
+12-24 18:50:27.482 D/AndroidRuntime(13298): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:50:27.486 I/AndroidRuntime(13298): Using default boot image
+12-24 18:50:27.492 I/AndroidRuntime(13298): Leaving lock profiling enabled
+12-24 18:50:27.619 D/AndroidRuntime(13298): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:50:28.650 D/AndroidRuntime(13298): Shutting down VM
+12-24 18:50:28.755 D/AndroidRuntime(13317): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:50:28.757 I/AndroidRuntime(13317): Using default boot image
+12-24 18:50:28.757 I/AndroidRuntime(13317): Leaving lock profiling enabled
+12-24 18:50:28.809 D/AndroidRuntime(13317): Calling main entry com.android.commands.input.Input
+12-24 18:50:28.817 D/AndroidRuntime(13317): Shutting down VM
+12-24 18:50:29.005 D/AndroidRuntime(13332): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:50:29.007 I/AndroidRuntime(13332): Using default boot image
+12-24 18:50:29.007 I/AndroidRuntime(13332): Leaving lock profiling enabled
+12-24 18:50:29.127 D/AndroidRuntime(13332): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:50:30.174 D/AndroidRuntime(13332): Shutting down VM
+12-24 18:50:30.277 D/AndroidRuntime(13353): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:50:30.278 I/AndroidRuntime(13353): Using default boot image
+12-24 18:50:30.278 I/AndroidRuntime(13353): Leaving lock profiling enabled
+12-24 18:50:30.327 D/AndroidRuntime(13353): Calling main entry com.android.commands.input.Input
+12-24 18:50:30.334 D/AndroidRuntime(13353): Shutting down VM
+12-24 18:50:30.529 D/AndroidRuntime(13369): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:50:30.532 I/AndroidRuntime(13369): Using default boot image
+12-24 18:50:30.532 I/AndroidRuntime(13369): Leaving lock profiling enabled
+12-24 18:50:30.673 D/AndroidRuntime(13369): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:50:31.735 D/AndroidRuntime(13369): Shutting down VM
+12-24 18:50:31.849 D/AndroidRuntime(13387): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:50:31.850 I/AndroidRuntime(13387): Using default boot image
+12-24 18:50:31.850 I/AndroidRuntime(13387): Leaving lock profiling enabled
+12-24 18:50:31.901 D/AndroidRuntime(13387): Calling main entry com.android.commands.input.Input
+12-24 18:50:31.908 D/AndroidRuntime(13387): Shutting down VM
+12-24 18:50:32.076 D/AndroidRuntime(13403): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:50:32.085 I/AndroidRuntime(13403): Using default boot image
+12-24 18:50:32.085 I/AndroidRuntime(13403): Leaving lock profiling enabled
+12-24 18:50:32.222 D/AndroidRuntime(13403): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:50:33.320 D/AndroidRuntime(13403): Shutting down VM
+12-24 18:50:33.418 D/AndroidRuntime(13421): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:50:33.420 I/AndroidRuntime(13421): Using default boot image
+12-24 18:50:33.420 I/AndroidRuntime(13421): Leaving lock profiling enabled
+12-24 18:50:33.471 D/AndroidRuntime(13421): Calling main entry com.android.commands.input.Input
+12-24 18:50:33.479 D/AndroidRuntime(13421): Shutting down VM
+12-24 18:50:33.585 I/Mbgl-EGLConfigChooser(12658): In emulator: true
+12-24 18:50:33.615 D/AndroidRuntime(13437): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:50:33.618 I/AndroidRuntime(13437): Using default boot image
+12-24 18:50:33.621 I/AndroidRuntime(13437): Leaving lock profiling enabled
+12-24 18:50:33.665 V/Mbgl-ConnectivityReceiver(12658): connected - true
+12-24 18:50:33.755 D/AndroidRuntime(13437): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:50:34.040 E/Mbgl-MapRenderer(12658): std::bad_alloc
+12-24 18:50:34.278 E/Mbgl-MapRenderer(12658): std::bad_alloc
+12-24 18:50:35.045 D/AndroidRuntime(13437): Shutting down VM
+12-24 18:50:35.281 D/AndroidRuntime(13462): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:50:35.285 I/AndroidRuntime(13462): Using default boot image
+12-24 18:50:35.285 I/AndroidRuntime(13462): Leaving lock profiling enabled
+12-24 18:50:35.395 D/AndroidRuntime(13462): Calling main entry com.android.commands.input.Input
+12-24 18:50:35.438 D/AndroidRuntime(13462): Shutting down VM
+12-24 18:50:35.649 D/AndroidRuntime(13478): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:50:35.657 I/AndroidRuntime(13478): Using default boot image
+12-24 18:50:35.660 I/AndroidRuntime(13478): Leaving lock profiling enabled
+12-24 18:50:35.771 D/AndroidRuntime(13478): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:50:36.799 D/AndroidRuntime(13478): Shutting down VM
+12-24 18:50:36.915 D/AndroidRuntime(13496): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:50:36.916 I/AndroidRuntime(13496): Using default boot image
+12-24 18:50:36.916 I/AndroidRuntime(13496): Leaving lock profiling enabled
+12-24 18:50:36.968 D/AndroidRuntime(13496): Calling main entry com.android.commands.input.Input
+12-24 18:50:36.976 D/AndroidRuntime(13496): Shutting down VM
+12-24 18:50:37.129 D/AndroidRuntime(13512): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:50:37.136 I/AndroidRuntime(13512): Using default boot image
+12-24 18:50:37.136 I/AndroidRuntime(13512): Leaving lock profiling enabled
+12-24 18:50:37.315 D/AndroidRuntime(13512): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:50:38.368 D/AndroidRuntime(13512): Shutting down VM
+12-24 18:50:38.487 D/AndroidRuntime(13530): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:50:38.488 I/AndroidRuntime(13530): Using default boot image
+12-24 18:50:38.488 I/AndroidRuntime(13530): Leaving lock profiling enabled
+12-24 18:50:38.537 D/AndroidRuntime(13530): Calling main entry com.android.commands.input.Input
+12-24 18:50:38.543 D/AndroidRuntime(13530): Shutting down VM
+12-24 18:50:38.709 D/AndroidRuntime(13546): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:50:38.759 I/AndroidRuntime(13546): Using default boot image
+12-24 18:50:38.760 I/AndroidRuntime(13546): Leaving lock profiling enabled
+12-24 18:50:38.888 D/AndroidRuntime(13546): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:50:39.936 D/AndroidRuntime(13546): Shutting down VM
+12-24 18:50:40.055 D/AndroidRuntime(13564): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:50:40.056 I/AndroidRuntime(13564): Using default boot image
+12-24 18:50:40.056 I/AndroidRuntime(13564): Leaving lock profiling enabled
+12-24 18:50:40.106 D/AndroidRuntime(13564): Calling main entry com.android.commands.input.Input
+12-24 18:50:40.112 D/AndroidRuntime(13564): Shutting down VM
+12-24 18:50:40.304 D/AndroidRuntime(13580): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:50:40.306 I/AndroidRuntime(13580): Using default boot image
+12-24 18:50:40.308 I/AndroidRuntime(13580): Leaving lock profiling enabled
+12-24 18:50:40.417 D/AndroidRuntime(13580): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:50:41.532 D/AndroidRuntime(13580): Shutting down VM
+12-24 18:50:41.634 D/AndroidRuntime(13600): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:50:41.635 I/AndroidRuntime(13600): Using default boot image
+12-24 18:50:41.635 I/AndroidRuntime(13600): Leaving lock profiling enabled
+12-24 18:50:41.684 D/AndroidRuntime(13600): Calling main entry com.android.commands.input.Input
+12-24 18:50:41.719 D/AndroidRuntime(13600): Shutting down VM
+12-24 18:50:41.790 I/Mbgl-EGLConfigChooser(12658): In emulator: true
+12-24 18:50:41.870 V/Mbgl-ConnectivityReceiver(12658): connected - true
+12-24 18:50:42.098 D/AndroidRuntime(13617): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:50:42.100 I/AndroidRuntime(13617): Using default boot image
+12-24 18:50:42.100 I/AndroidRuntime(13617): Leaving lock profiling enabled
+12-24 18:50:42.364 D/AndroidRuntime(13617): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:50:42.476 E/Mbgl-MapRenderer(12658): std::bad_alloc
+12-24 18:50:42.624 E/Mbgl-MapRenderer(12658): std::bad_alloc
+12-24 18:50:43.596 D/AndroidRuntime(13617): Shutting down VM
+12-24 18:50:43.950 D/AndroidRuntime(13639): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:50:43.951 I/AndroidRuntime(13639): Using default boot image
+12-24 18:50:43.951 I/AndroidRuntime(13639): Leaving lock profiling enabled
+12-24 18:50:44.095 D/AndroidRuntime(13639): Calling main entry com.android.commands.input.Input
+12-24 18:50:44.131 D/AndroidRuntime(13639): Shutting down VM
+12-24 18:50:44.391 D/AndroidRuntime(13655): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:50:44.393 I/AndroidRuntime(13655): Using default boot image
+12-24 18:50:44.393 I/AndroidRuntime(13655): Leaving lock profiling enabled
+12-24 18:50:44.507 D/AndroidRuntime(13655): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:50:45.536 D/AndroidRuntime(13655): Shutting down VM
+12-24 18:50:45.646 D/AndroidRuntime(13673): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:50:45.647 I/AndroidRuntime(13673): Using default boot image
+12-24 18:50:45.648 I/AndroidRuntime(13673): Leaving lock profiling enabled
+12-24 18:50:45.698 D/AndroidRuntime(13673): Calling main entry com.android.commands.input.Input
+12-24 18:50:45.705 D/AndroidRuntime(13673): Shutting down VM
+12-24 18:50:45.978 D/AndroidRuntime(13689): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:50:45.980 I/AndroidRuntime(13689): Using default boot image
+12-24 18:50:45.981 I/AndroidRuntime(13689): Leaving lock profiling enabled
+12-24 18:50:46.035 D/AndroidRuntime(13689): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:50:47.080 D/AndroidRuntime(13689): Shutting down VM
+12-24 18:50:47.184 D/AndroidRuntime(13707): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:50:47.186 I/AndroidRuntime(13707): Using default boot image
+12-24 18:50:47.186 I/AndroidRuntime(13707): Leaving lock profiling enabled
+12-24 18:50:47.243 D/AndroidRuntime(13707): Calling main entry com.android.commands.input.Input
+12-24 18:50:47.249 D/AndroidRuntime(13707): Shutting down VM
+12-24 18:50:49.382 D/AndroidRuntime(13725): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:50:49.384 I/AndroidRuntime(13725): Using default boot image
+12-24 18:50:49.384 I/AndroidRuntime(13725): Leaving lock profiling enabled
+12-24 18:50:49.434 D/AndroidRuntime(13725): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:50:50.487 D/AndroidRuntime(13725): Shutting down VM
+12-24 18:50:50.553 I/ActivityTaskManager( 1963): START u0 {flg=0x10000000 cmp=sa.abunawaf.shita/.MainActivity} from uid 2000
+12-24 18:50:55.820 I/ActivityTaskManager( 1963): START u0 {flg=0x10000000 cmp=sa.abunawaf.shita/.MainActivity} from uid 2000
+12-24 18:50:55.901 D/AndroidRuntime(13783): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:50:55.902 I/AndroidRuntime(13783): Using default boot image
+12-24 18:50:55.902 I/AndroidRuntime(13783): Leaving lock profiling enabled
+12-24 18:50:55.952 D/AndroidRuntime(13783): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:50:57.015 D/AndroidRuntime(13783): Shutting down VM
+12-24 18:50:58.298 D/AndroidRuntime(13808): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:50:58.301 I/AndroidRuntime(13808): Using default boot image
+12-24 18:50:58.301 I/AndroidRuntime(13808): Leaving lock profiling enabled
+12-24 18:50:58.354 D/AndroidRuntime(13808): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:50:59.387 D/AndroidRuntime(13808): Shutting down VM
+12-24 18:50:59.506 D/AndroidRuntime(13830): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:50:59.507 I/AndroidRuntime(13830): Using default boot image
+12-24 18:50:59.507 I/AndroidRuntime(13830): Leaving lock profiling enabled
+12-24 18:50:59.556 D/AndroidRuntime(13830): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:51:00.593 D/AndroidRuntime(13830): Shutting down VM
+12-24 18:51:00.700 D/AndroidRuntime(13848): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:51:00.702 I/AndroidRuntime(13848): Using default boot image
+12-24 18:51:00.702 I/AndroidRuntime(13848): Leaving lock profiling enabled
+12-24 18:51:00.752 D/AndroidRuntime(13848): Calling main entry com.android.commands.input.Input
+12-24 18:51:00.761 D/AndroidRuntime(13848): Shutting down VM
+12-24 18:51:03.278 D/AndroidRuntime(13869): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:51:03.279 I/AndroidRuntime(13869): Using default boot image
+12-24 18:51:03.280 I/AndroidRuntime(13869): Leaving lock profiling enabled
+12-24 18:51:03.333 D/AndroidRuntime(13869): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:51:04.384 D/AndroidRuntime(13869): Shutting down VM
+12-24 18:51:04.485 D/AndroidRuntime(13887): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:51:04.487 I/AndroidRuntime(13887): Using default boot image
+12-24 18:51:04.487 I/AndroidRuntime(13887): Leaving lock profiling enabled
+12-24 18:51:04.536 D/AndroidRuntime(13887): Calling main entry com.android.commands.input.Input
+12-24 18:51:04.548 D/AndroidRuntime(13887): Shutting down VM
+12-24 18:51:07.058 D/AndroidRuntime(13907): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:51:07.060 I/AndroidRuntime(13907): Using default boot image
+12-24 18:51:07.060 I/AndroidRuntime(13907): Leaving lock profiling enabled
+12-24 18:51:07.113 D/AndroidRuntime(13907): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:51:08.156 D/AndroidRuntime(13907): Shutting down VM
+12-24 18:51:08.260 D/AndroidRuntime(13925): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:51:08.261 I/AndroidRuntime(13925): Using default boot image
+12-24 18:51:08.261 I/AndroidRuntime(13925): Leaving lock profiling enabled
+12-24 18:51:08.311 D/AndroidRuntime(13925): Calling main entry com.android.commands.input.Input
+12-24 18:51:08.318 D/AndroidRuntime(13925): Shutting down VM
+12-24 18:51:08.355 I/Mbgl-EGLConfigChooser(12658): In emulator: true
+12-24 18:51:08.361 V/Mbgl-ConnectivityReceiver(12658): connected - true
+12-24 18:51:08.631 E/Mbgl-MapRenderer(12658): std::bad_alloc
+12-24 18:51:09.153 E/Mbgl-MapRenderer(12658): std::bad_alloc
+12-24 18:51:15.839 D/AndroidRuntime(13951): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:51:15.841 I/AndroidRuntime(13951): Using default boot image
+12-24 18:51:15.841 I/AndroidRuntime(13951): Leaving lock profiling enabled
+12-24 18:51:15.894 D/AndroidRuntime(13951): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:51:16.951 D/AndroidRuntime(13951): Shutting down VM
+12-24 18:51:17.054 D/AndroidRuntime(13969): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:51:17.055 I/AndroidRuntime(13969): Using default boot image
+12-24 18:51:17.055 I/AndroidRuntime(13969): Leaving lock profiling enabled
+12-24 18:51:17.105 D/AndroidRuntime(13969): Calling main entry com.android.commands.input.Input
+12-24 18:51:17.112 D/AndroidRuntime(13969): Shutting down VM
+12-24 18:51:18.938 E/InputDispatcher( 1963): Window handle Window{580df91 u0 sa.abunawaf.shita/sa.abunawaf.shita.MainActivity} has no registered input channel
+12-24 18:51:19.423 I/WindowManager( 1963): Screen frozen for +971ms due to Window{46e87aa u0 sa.abunawaf.shita/sa.abunawaf.shita.MainActivity}
+12-24 18:51:23.752 I/ActivityTaskManager( 1963): START u0 {flg=0x10000000 cmp=sa.abunawaf.shita/.MainActivity} from uid 2000
+12-24 18:51:23.839 D/AndroidRuntime(14012): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:51:23.841 I/AndroidRuntime(14012): Using default boot image
+12-24 18:51:23.841 I/AndroidRuntime(14012): Leaving lock profiling enabled
+12-24 18:51:23.893 D/AndroidRuntime(14012): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:51:25.001 D/AndroidRuntime(14012): Shutting down VM
+12-24 18:51:26.343 D/AndroidRuntime(14036): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:51:26.345 I/AndroidRuntime(14036): Using default boot image
+12-24 18:51:26.345 I/AndroidRuntime(14036): Leaving lock profiling enabled
+12-24 18:51:26.401 D/AndroidRuntime(14036): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:51:27.451 D/AndroidRuntime(14036): Shutting down VM
+12-24 18:51:27.580 D/AndroidRuntime(14058): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:51:27.581 I/AndroidRuntime(14058): Using default boot image
+12-24 18:51:27.581 I/AndroidRuntime(14058): Leaving lock profiling enabled
+12-24 18:51:27.630 D/AndroidRuntime(14058): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:51:28.687 D/AndroidRuntime(14058): Shutting down VM
+12-24 18:51:28.793 D/AndroidRuntime(14076): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:51:28.795 I/AndroidRuntime(14076): Using default boot image
+12-24 18:51:28.795 I/AndroidRuntime(14076): Leaving lock profiling enabled
+12-24 18:51:28.844 D/AndroidRuntime(14076): Calling main entry com.android.commands.input.Input
+12-24 18:51:28.851 D/AndroidRuntime(14076): Shutting down VM
+12-24 18:51:31.549 D/AndroidRuntime(14102): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:51:31.550 I/AndroidRuntime(14102): Using default boot image
+12-24 18:51:31.551 I/AndroidRuntime(14102): Leaving lock profiling enabled
+12-24 18:51:31.604 D/AndroidRuntime(14102): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:51:32.677 D/AndroidRuntime(14102): Shutting down VM
+12-24 18:51:32.776 D/AndroidRuntime(14120): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:51:32.778 I/AndroidRuntime(14120): Using default boot image
+12-24 18:51:32.778 I/AndroidRuntime(14120): Leaving lock profiling enabled
+12-24 18:51:32.827 D/AndroidRuntime(14120): Calling main entry com.android.commands.input.Input
+12-24 18:51:32.835 D/AndroidRuntime(14120): Shutting down VM
+12-24 18:51:35.527 D/AndroidRuntime(14141): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:51:35.529 I/AndroidRuntime(14141): Using default boot image
+12-24 18:51:35.529 I/AndroidRuntime(14141): Leaving lock profiling enabled
+12-24 18:51:35.585 D/AndroidRuntime(14141): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:51:36.629 D/AndroidRuntime(14141): Shutting down VM
+12-24 18:51:36.726 D/AndroidRuntime(14159): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:51:36.728 I/AndroidRuntime(14159): Using default boot image
+12-24 18:51:36.728 I/AndroidRuntime(14159): Leaving lock profiling enabled
+12-24 18:51:36.782 D/AndroidRuntime(14159): Calling main entry com.android.commands.input.Input
+12-24 18:51:36.791 D/AndroidRuntime(14159): Shutting down VM
+12-24 18:51:36.869 I/Mbgl-EGLConfigChooser(12658): In emulator: true
+12-24 18:51:36.916 V/Mbgl-ConnectivityReceiver(12658): connected - true
+12-24 18:51:37.295 E/Mbgl-MapRenderer(12658): std::bad_alloc
+12-24 18:51:38.079 E/Mbgl-MapRenderer(12658): std::bad_alloc
+12-24 18:51:44.452 D/AndroidRuntime(14187): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:51:44.453 I/AndroidRuntime(14187): Using default boot image
+12-24 18:51:44.453 I/AndroidRuntime(14187): Leaving lock profiling enabled
+12-24 18:51:44.505 D/AndroidRuntime(14187): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:51:45.557 D/AndroidRuntime(14187): Shutting down VM
+12-24 18:51:45.657 D/AndroidRuntime(14205): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:51:45.658 I/AndroidRuntime(14205): Using default boot image
+12-24 18:51:45.658 I/AndroidRuntime(14205): Leaving lock profiling enabled
+12-24 18:51:45.709 D/AndroidRuntime(14205): Calling main entry com.android.commands.input.Input
+12-24 18:51:45.721 D/AndroidRuntime(14205): Shutting down VM
+12-24 18:51:51.213 I/ActivityManager( 1963): Force stopping sa.abunawaf.shita appid=10146 user=0: from pid 14245
+12-24 18:51:51.213 I/ActivityManager( 1963): Killing 12658:sa.abunawaf.shita/u0a146 (adj 0): stop sa.abunawaf.shita
+12-24 18:51:51.214 W/ActivityTaskManager( 1963): Force removing ActivityRecord{d78b84b u0 sa.abunawaf.shita/.MainActivity t7 f}: app died, no saved state
+12-24 18:51:51.282 I/ActivityTaskManager( 1963): START u0 {flg=0x10000000 cmp=sa.abunawaf.shita/.MainActivity} from uid 2000
+12-24 18:51:51.404 I/ActivityManager( 1963): Start proc 14253:sa.abunawaf.shita/u0a146 for activity {sa.abunawaf.shita/sa.abunawaf.shita.MainActivity}
+12-24 18:51:51.569 I/ActivityTaskManager( 1963): Displayed sa.abunawaf.shita/.MainActivity: +59ms
+12-24 18:51:51.670 W/RenderThread(14253): type=1400 audit(0.0:1136): avc: denied { write } for name="property_service" dev="tmpfs" ino=1289 scontext=u:r:untrusted_app:s0:c146,c256,c512,c768 tcontext=u:object_r:property_socket:s0 tclass=sock_file permissive=0 app=sa.abunawaf.shita
+12-24 18:51:54.394 I/ActivityManager( 1963): Force stopping sa.abunawaf.shita appid=10146 user=0: from pid 14304
+12-24 18:51:54.395 I/ActivityManager( 1963): Killing 14253:sa.abunawaf.shita/u0a146 (adj 0): stop sa.abunawaf.shita
+12-24 18:51:54.396 W/ActivityTaskManager( 1963): Force removing ActivityRecord{274acf u0 sa.abunawaf.shita/.MainActivity t8 f}: app died, no saved state
+12-24 18:51:55.458 I/ActivityTaskManager( 1963): START u0 {flg=0x10000000 cmp=sa.abunawaf.shita/.MainActivity} from uid 2000
+12-24 18:51:55.489 I/ActivityManager( 1963): Start proc 14312:sa.abunawaf.shita/u0a146 for activity {sa.abunawaf.shita/sa.abunawaf.shita.MainActivity}
+12-24 18:51:55.710 W/RenderThread(14312): type=1400 audit(0.0:1137): avc: denied { write } for name="property_service" dev="tmpfs" ino=1289 scontext=u:r:untrusted_app:s0:c146,c256,c512,c768 tcontext=u:object_r:property_socket:s0 tclass=sock_file permissive=0 app=sa.abunawaf.shita
+12-24 18:51:57.246 I/ActivityTaskManager( 1963): Displayed sa.abunawaf.shita/.MainActivity: +1s783ms
+12-24 18:52:00.262 I/ActivityManager( 1963): Force stopping sa.abunawaf.shita appid=10146 user=0: from pid 14352
+12-24 18:52:00.262 I/ActivityManager( 1963): Killing 14312:sa.abunawaf.shita/u0a146 (adj 0): stop sa.abunawaf.shita
+12-24 18:52:00.263 W/ActivityTaskManager( 1963): Force removing ActivityRecord{7d6b7a6 u0 sa.abunawaf.shita/.MainActivity t9 f}: app died, no saved state
+12-24 18:52:01.316 I/ActivityTaskManager( 1963): START u0 {flg=0x10000000 cmp=sa.abunawaf.shita/.MainActivity} from uid 2000
+12-24 18:52:01.436 I/ActivityManager( 1963): Start proc 14360:sa.abunawaf.shita/u0a146 for activity {sa.abunawaf.shita/sa.abunawaf.shita.MainActivity}
+12-24 18:52:01.650 W/RenderThread(14360): type=1400 audit(0.0:1138): avc: denied { write } for name="property_service" dev="tmpfs" ino=1289 scontext=u:r:untrusted_app:s0:c146,c256,c512,c768 tcontext=u:object_r:property_socket:s0 tclass=sock_file permissive=0 app=sa.abunawaf.shita
+12-24 18:52:03.191 I/ActivityTaskManager( 1963): Displayed sa.abunawaf.shita/.MainActivity: +1s856ms
+12-24 18:52:06.217 I/ActivityManager( 1963): Force stopping sa.abunawaf.shita appid=10146 user=0: from pid 14399
+12-24 18:52:06.218 I/ActivityManager( 1963): Killing 14360:sa.abunawaf.shita/u0a146 (adj 0): stop sa.abunawaf.shita
+12-24 18:52:06.219 W/ActivityTaskManager( 1963): Force removing ActivityRecord{66ae31 u0 sa.abunawaf.shita/.MainActivity t10 f}: app died, no saved state
+12-24 18:52:07.264 I/ActivityTaskManager( 1963): START u0 {flg=0x10000000 cmp=sa.abunawaf.shita/.MainActivity} from uid 2000
+12-24 18:52:07.378 I/ActivityManager( 1963): Start proc 14407:sa.abunawaf.shita/u0a146 for activity {sa.abunawaf.shita/sa.abunawaf.shita.MainActivity}
+12-24 18:52:07.460 W/RenderThread(14407): type=1400 audit(0.0:1139): avc: denied { write } for name="property_service" dev="tmpfs" ino=1289 scontext=u:r:untrusted_app:s0:c146,c256,c512,c768 tcontext=u:object_r:property_socket:s0 tclass=sock_file permissive=0 app=sa.abunawaf.shita
+12-24 18:52:09.116 I/ActivityTaskManager( 1963): Displayed sa.abunawaf.shita/.MainActivity: +1s837ms
+12-24 18:52:09.482 D/AndroidRuntime(14445): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:52:09.485 I/AndroidRuntime(14445): Using default boot image
+12-24 18:52:09.485 I/AndroidRuntime(14445): Leaving lock profiling enabled
+12-24 18:52:09.574 D/AndroidRuntime(14445): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:52:10.714 D/AndroidRuntime(14445): Shutting down VM
+12-24 18:52:10.868 D/AndroidRuntime(14470): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:52:10.869 I/AndroidRuntime(14470): Using default boot image
+12-24 18:52:10.869 I/AndroidRuntime(14470): Leaving lock profiling enabled
+12-24 18:52:10.920 D/AndroidRuntime(14470): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:52:11.970 D/AndroidRuntime(14470): Shutting down VM
+12-24 18:52:12.079 D/AndroidRuntime(14488): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:52:12.081 I/AndroidRuntime(14488): Using default boot image
+12-24 18:52:12.081 I/AndroidRuntime(14488): Leaving lock profiling enabled
+12-24 18:52:12.131 D/AndroidRuntime(14488): Calling main entry com.android.commands.input.Input
+12-24 18:52:12.155 D/AndroidRuntime(14488): Shutting down VM
+12-24 18:52:12.521 I/Mbgl-EGLConfigChooser(14407): In emulator: true
+12-24 18:52:12.608 I/Mbgl    (14407): {TextureViewRend}[General]: GPU Identifier: Android Emulator OpenGL ES Translator (Google SwiftShader)
+12-24 18:52:12.640 V/Mbgl-ConnectivityReceiver(14407): connected - true
+12-24 18:52:13.076 D/ProfileInstaller(14407): Skipping profile installation for sa.abunawaf.shita
+12-24 18:52:13.335 E/Mbgl-MapRenderer(14407): std::bad_alloc
+12-24 18:52:14.019 E/Mbgl-MapRenderer(14407): std::bad_alloc
+12-24 18:52:15.551 D/AndroidRuntime(14533): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:52:15.552 I/AndroidRuntime(14533): Using default boot image
+12-24 18:52:15.552 I/AndroidRuntime(14533): Leaving lock profiling enabled
+12-24 18:52:15.602 D/AndroidRuntime(14533): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:52:16.710 D/AndroidRuntime(14533): Shutting down VM
+12-24 18:52:16.818 D/AndroidRuntime(14551): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:52:16.821 I/AndroidRuntime(14551): Using default boot image
+12-24 18:52:16.821 I/AndroidRuntime(14551): Leaving lock profiling enabled
+12-24 18:52:16.873 D/AndroidRuntime(14551): Calling main entry com.android.commands.input.Input
+12-24 18:52:16.881 D/AndroidRuntime(14551): Shutting down VM
+12-24 18:52:19.280 D/AndroidRuntime(14567): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:52:19.281 I/AndroidRuntime(14567): Using default boot image
+12-24 18:52:19.281 I/AndroidRuntime(14567): Leaving lock profiling enabled
+12-24 18:52:19.331 D/AndroidRuntime(14567): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:52:20.398 D/AndroidRuntime(14567): Shutting down VM
+12-24 18:52:20.516 D/AndroidRuntime(14586): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:52:20.517 I/AndroidRuntime(14586): Using default boot image
+12-24 18:52:20.517 I/AndroidRuntime(14586): Leaving lock profiling enabled
+12-24 18:52:20.567 D/AndroidRuntime(14586): Calling main entry com.android.commands.input.Input
+12-24 18:52:20.579 D/AndroidRuntime(14586): Shutting down VM
+12-24 18:52:20.715 I/Mbgl-EGLConfigChooser(14407): In emulator: true
+12-24 18:52:20.797 V/Mbgl-ConnectivityReceiver(14407): connected - true
+12-24 18:52:21.167 E/Mbgl-MapRenderer(14407): std::bad_alloc
+12-24 18:52:21.917 E/Mbgl-MapRenderer(14407): std::bad_alloc
+12-24 18:52:24.021 D/AndroidRuntime(14608): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:52:24.022 I/AndroidRuntime(14608): Using default boot image
+12-24 18:52:24.023 I/AndroidRuntime(14608): Leaving lock profiling enabled
+12-24 18:52:24.073 D/AndroidRuntime(14608): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:52:25.150 D/AndroidRuntime(14608): Shutting down VM
+12-24 18:52:25.250 D/AndroidRuntime(14626): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:52:25.252 I/AndroidRuntime(14626): Using default boot image
+12-24 18:52:25.252 I/AndroidRuntime(14626): Leaving lock profiling enabled
+12-24 18:52:25.300 D/AndroidRuntime(14626): Calling main entry com.android.commands.input.Input
+12-24 18:52:25.319 D/AndroidRuntime(14626): Shutting down VM
+12-24 18:52:27.745 D/AndroidRuntime(14642): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:52:27.747 I/AndroidRuntime(14642): Using default boot image
+12-24 18:52:27.747 I/AndroidRuntime(14642): Leaving lock profiling enabled
+12-24 18:52:27.797 D/AndroidRuntime(14642): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:52:28.847 D/AndroidRuntime(14642): Shutting down VM
+12-24 18:52:28.960 D/AndroidRuntime(14660): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:52:28.961 I/AndroidRuntime(14660): Using default boot image
+12-24 18:52:28.961 I/AndroidRuntime(14660): Leaving lock profiling enabled
+12-24 18:52:29.011 D/AndroidRuntime(14660): Calling main entry com.android.commands.input.Input
+12-24 18:52:29.017 D/AndroidRuntime(14660): Shutting down VM
+12-24 18:52:29.088 I/Mbgl-EGLConfigChooser(14407): In emulator: true
+12-24 18:52:29.176 V/Mbgl-ConnectivityReceiver(14407): connected - true
+12-24 18:52:29.538 E/Mbgl-MapRenderer(14407): std::bad_alloc
+12-24 18:52:29.748 E/Mbgl-MapRenderer(14407): std::bad_alloc
+12-24 18:52:32.440 D/AndroidRuntime(14679): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:52:32.441 I/AndroidRuntime(14679): Using default boot image
+12-24 18:52:32.441 I/AndroidRuntime(14679): Leaving lock profiling enabled
+12-24 18:52:32.490 D/AndroidRuntime(14679): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:52:33.546 D/AndroidRuntime(14679): Shutting down VM
+12-24 18:52:33.656 D/AndroidRuntime(14697): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:52:33.657 I/AndroidRuntime(14697): Using default boot image
+12-24 18:52:33.657 I/AndroidRuntime(14697): Leaving lock profiling enabled
+12-24 18:52:33.709 D/AndroidRuntime(14697): Calling main entry com.android.commands.input.Input
+12-24 18:52:33.715 D/AndroidRuntime(14697): Shutting down VM
+12-24 18:52:36.106 D/AndroidRuntime(14713): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:52:36.108 I/AndroidRuntime(14713): Using default boot image
+12-24 18:52:36.108 I/AndroidRuntime(14713): Leaving lock profiling enabled
+12-24 18:52:36.157 D/AndroidRuntime(14713): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:52:37.220 D/AndroidRuntime(14713): Shutting down VM
+12-24 18:52:37.312 D/AndroidRuntime(14731): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:52:37.314 I/AndroidRuntime(14731): Using default boot image
+12-24 18:52:37.314 I/AndroidRuntime(14731): Leaving lock profiling enabled
+12-24 18:52:37.361 D/AndroidRuntime(14731): Calling main entry com.android.commands.input.Input
+12-24 18:52:37.368 D/AndroidRuntime(14731): Shutting down VM
+12-24 18:52:37.423 I/Mbgl-EGLConfigChooser(14407): In emulator: true
+12-24 18:52:37.524 V/Mbgl-ConnectivityReceiver(14407): connected - true
+12-24 18:52:37.981 E/Mbgl-MapRenderer(14407): std::bad_alloc
+12-24 18:52:38.198 E/Mbgl-MapRenderer(14407): std::bad_alloc
+12-24 18:52:40.745 D/AndroidRuntime(14750): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:52:40.746 I/AndroidRuntime(14750): Using default boot image
+12-24 18:52:40.746 I/AndroidRuntime(14750): Leaving lock profiling enabled
+12-24 18:52:40.796 D/AndroidRuntime(14750): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:52:41.862 D/AndroidRuntime(14750): Shutting down VM
+12-24 18:52:41.964 D/AndroidRuntime(14768): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:52:41.965 I/AndroidRuntime(14768): Using default boot image
+12-24 18:52:41.965 I/AndroidRuntime(14768): Leaving lock profiling enabled
+12-24 18:52:42.014 D/AndroidRuntime(14768): Calling main entry com.android.commands.input.Input
+12-24 18:52:42.021 D/AndroidRuntime(14768): Shutting down VM
+12-24 18:52:44.464 D/AndroidRuntime(14784): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:52:44.465 I/AndroidRuntime(14784): Using default boot image
+12-24 18:52:44.466 I/AndroidRuntime(14784): Leaving lock profiling enabled
+12-24 18:52:44.518 D/AndroidRuntime(14784): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:52:45.565 D/AndroidRuntime(14784): Shutting down VM
+12-24 18:52:45.669 D/AndroidRuntime(14802): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:52:45.671 I/AndroidRuntime(14802): Using default boot image
+12-24 18:52:45.671 I/AndroidRuntime(14802): Leaving lock profiling enabled
+12-24 18:52:45.720 D/AndroidRuntime(14802): Calling main entry com.android.commands.input.Input
+12-24 18:52:45.728 D/AndroidRuntime(14802): Shutting down VM
+12-24 18:52:45.815 I/Mbgl-EGLConfigChooser(14407): In emulator: true
+12-24 18:52:45.891 V/Mbgl-ConnectivityReceiver(14407): connected - true
+12-24 18:52:46.327 E/Mbgl-MapRenderer(14407): std::bad_alloc
+12-24 18:52:49.122 D/AndroidRuntime(14820): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:52:49.123 I/AndroidRuntime(14820): Using default boot image
+12-24 18:52:49.124 I/AndroidRuntime(14820): Leaving lock profiling enabled
+12-24 18:52:49.173 D/AndroidRuntime(14820): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:52:50.226 D/AndroidRuntime(14820): Shutting down VM
+12-24 18:52:50.328 D/AndroidRuntime(14838): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:52:50.331 I/AndroidRuntime(14838): Using default boot image
+12-24 18:52:50.331 I/AndroidRuntime(14838): Leaving lock profiling enabled
+12-24 18:52:50.380 D/AndroidRuntime(14838): Calling main entry com.android.commands.input.Input
+12-24 18:52:50.386 D/AndroidRuntime(14838): Shutting down VM
+12-24 18:52:52.803 D/AndroidRuntime(14854): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:52:52.805 I/AndroidRuntime(14854): Using default boot image
+12-24 18:52:52.805 I/AndroidRuntime(14854): Leaving lock profiling enabled
+12-24 18:52:52.857 D/AndroidRuntime(14854): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:52:53.909 D/AndroidRuntime(14854): Shutting down VM
+12-24 18:52:54.019 D/AndroidRuntime(14872): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:52:54.020 I/AndroidRuntime(14872): Using default boot image
+12-24 18:52:54.021 I/AndroidRuntime(14872): Leaving lock profiling enabled
+12-24 18:52:54.071 D/AndroidRuntime(14872): Calling main entry com.android.commands.input.Input
+12-24 18:52:54.077 D/AndroidRuntime(14872): Shutting down VM
+12-24 18:52:54.168 I/Mbgl-EGLConfigChooser(14407): In emulator: true
+12-24 18:52:54.235 V/Mbgl-ConnectivityReceiver(14407): connected - true
+12-24 18:52:54.646 E/Mbgl-MapRenderer(14407): std::bad_alloc
+12-24 18:52:55.311 E/Mbgl-MapRenderer(14407): std::bad_alloc
+12-24 18:52:57.478 D/AndroidRuntime(14891): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:52:57.479 I/AndroidRuntime(14891): Using default boot image
+12-24 18:52:57.479 I/AndroidRuntime(14891): Leaving lock profiling enabled
+12-24 18:52:57.528 D/AndroidRuntime(14891): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 18:52:58.580 D/AndroidRuntime(14891): Shutting down VM
+12-24 18:52:58.682 D/AndroidRuntime(14909): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:52:58.684 I/AndroidRuntime(14909): Using default boot image
+12-24 18:52:58.684 I/AndroidRuntime(14909): Leaving lock profiling enabled
+12-24 18:52:58.734 D/AndroidRuntime(14909): Calling main entry com.android.commands.input.Input
+12-24 18:52:58.749 D/AndroidRuntime(14909): Shutting down VM
+12-24 18:53:05.320 D/AndroidRuntime(14931): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:53:05.321 I/AndroidRuntime(14931): Using default boot image
+12-24 18:53:05.322 I/AndroidRuntime(14931): Leaving lock profiling enabled
+12-24 18:53:05.371 D/AndroidRuntime(14931): Calling main entry com.android.commands.input.Input
+12-24 18:53:05.728 D/AndroidRuntime(14931): Shutting down VM
+12-24 18:53:06.946 D/AndroidRuntime(14945): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:53:06.948 I/AndroidRuntime(14945): Using default boot image
+12-24 18:53:06.948 I/AndroidRuntime(14945): Leaving lock profiling enabled
+12-24 18:53:06.999 D/AndroidRuntime(14945): Calling main entry com.android.commands.input.Input
+12-24 18:53:07.470 D/AndroidRuntime(14945): Shutting down VM
+12-24 18:53:08.675 D/AndroidRuntime(14961): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:53:08.676 I/AndroidRuntime(14961): Using default boot image
+12-24 18:53:08.676 I/AndroidRuntime(14961): Leaving lock profiling enabled
+12-24 18:53:08.725 D/AndroidRuntime(14961): Calling main entry com.android.commands.input.Input
+12-24 18:53:09.289 D/AndroidRuntime(14961): Shutting down VM
+12-24 18:53:10.499 D/AndroidRuntime(14975): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:53:10.500 I/AndroidRuntime(14975): Using default boot image
+12-24 18:53:10.500 I/AndroidRuntime(14975): Leaving lock profiling enabled
+12-24 18:53:10.549 D/AndroidRuntime(14975): Calling main entry com.android.commands.input.Input
+12-24 18:53:10.992 D/AndroidRuntime(14975): Shutting down VM
+12-24 18:53:12.241 D/AndroidRuntime(14989): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:53:12.242 I/AndroidRuntime(14989): Using default boot image
+12-24 18:53:12.242 I/AndroidRuntime(14989): Leaving lock profiling enabled
+12-24 18:53:12.292 D/AndroidRuntime(14989): Calling main entry com.android.commands.input.Input
+12-24 18:53:12.680 D/AndroidRuntime(14989): Shutting down VM
+12-24 18:53:13.943 D/AndroidRuntime(15003): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:53:13.944 I/AndroidRuntime(15003): Using default boot image
+12-24 18:53:13.944 I/AndroidRuntime(15003): Leaving lock profiling enabled
+12-24 18:53:13.997 D/AndroidRuntime(15003): Calling main entry com.android.commands.input.Input
+12-24 18:53:14.592 D/AndroidRuntime(15003): Shutting down VM
+12-24 18:53:15.968 D/AndroidRuntime(15021): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 18:53:15.969 I/AndroidRuntime(15021): Using default boot image
+12-24 18:53:15.970 I/AndroidRuntime(15021): Leaving lock profiling enabled
+12-24 18:53:16.020 D/AndroidRuntime(15021): Calling main entry com.android.commands.monkey.Monkey
+12-24 18:53:16.021 W/Monkey  (15021): args: [-p, sa.abunawaf.shita, --pct-syskeys, 0, --pct-appswitch, 0, --throttle, 90, -s, 42, 1500]
+12-24 18:53:16.022 W/Monkey  (15021):  arg: "sa.abunawaf.shita"
+12-24 18:53:16.027 W/Monkey  (15021): data="sa.abunawaf.shita"
+12-24 18:53:16.053 I/ActivityTaskManager( 1963): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=sa.abunawaf.shita/.MainActivity} from uid 2000
+12-24 18:53:22.322 I/InputDispatcher( 1963): Application is not responding: AppWindowToken{2691ec8 token=Token{dba636b ActivityRecord{29718ba u0 sa.abunawaf.shita/.MainActivity t11}}}.  It has been 5007.8ms since event, 5006.0ms since wait started.  Reason: Waiting because no window has focus but there is a focused application that may eventually add a window when it finishes starting up.
+12-24 18:53:27.339 I/InputDispatcher( 1963): Application is not responding: AppWindowToken{2691ec8 token=Token{dba636b ActivityRecord{29718ba u0 sa.abunawaf.shita/.MainActivity t11}}}.  It has been 5006.4ms since event, 5005.2ms since wait started.  Reason: Waiting because no window has focus but there is a focused application that may eventually add a window when it finishes starting up.
+12-24 18:53:32.440 I/InputDispatcher( 1963): Application is not responding: AppWindowToken{2691ec8 token=Token{dba636b ActivityRecord{29718ba u0 sa.abunawaf.shita/.MainActivity t11}}}.  It has been 5003.8ms since event, 5003.0ms since wait started.  Reason: Waiting because no window has focus but there is a focused application that may eventually add a window when it finishes starting up.
+12-24 18:53:37.453 I/InputDispatcher( 1963): Application is not responding: AppWindowToken{2691ec8 token=Token{dba636b ActivityRecord{29718ba u0 sa.abunawaf.shita/.MainActivity t11}}}.  It has been 5007.0ms since event, 5005.6ms since wait started.  Reason: Waiting because no window has focus but there is a focused application that may eventually add a window when it finishes starting up.
+12-24 18:53:42.471 I/InputDispatcher( 1963): Application is not responding: AppWindowToken{2691ec8 token=Token{dba636b ActivityRecord{29718ba u0 sa.abunawaf.shita/.MainActivity t11}}}.  It has been 5006.4ms since event, 5005.6ms since wait started.  Reason: Waiting because no window has focus but there is a focused application that may eventually add a window when it finishes starting up.
+12-24 18:53:47.489 I/InputDispatcher( 1963): Application is not responding: AppWindowToken{2691ec8 token=Token{dba636b ActivityRecord{29718ba u0 sa.abunawaf.shita/.MainActivity t11}}}.  It has been 5006.2ms since event, 5005.6ms since wait started.  Reason: Waiting because no window has focus but there is a focused application that may eventually add a window when it finishes starting up.
+12-24 18:53:52.501 I/InputDispatcher( 1963): Application is not responding: AppWindowToken{2691ec8 token=Token{dba636b ActivityRecord{29718ba u0 sa.abunawaf.shita/.MainActivity t11}}}.  It has been 5006.7ms since event, 5005.4ms since wait started.  Reason: Waiting because no window has focus but there is a focused application that may eventually add a window when it finishes starting up.
+12-24 18:53:57.518 I/InputDispatcher( 1963): Application is not responding: AppWindowToken{2691ec8 token=Token{dba636b ActivityRecord{29718ba u0 sa.abunawaf.shita/.MainActivity t11}}}.  It has been 5006.4ms since event, 5005.4ms since wait started.  Reason: Waiting because no window has focus but there is a focused application that may eventually add a window when it finishes starting up.
+12-24 18:54:02.529 I/InputDispatcher( 1963): Application is not responding: AppWindowToken{2691ec8 token=Token{dba636b ActivityRecord{29718ba u0 sa.abunawaf.shita/.MainActivity t11}}}.  It has been 5004.3ms since event, 5003.2ms since wait started.  Reason: Waiting because no window has focus but there is a focused application that may eventually add a window when it finishes starting up.
+12-24 18:54:07.541 I/InputDispatcher( 1963): Application is not responding: AppWindowToken{2691ec8 token=Token{dba636b ActivityRecord{29718ba u0 sa.abunawaf.shita/.MainActivity t11}}}.  It has been 5006.6ms since event, 5005.6ms since wait started.  Reason: Waiting because no window has focus but there is a focused application that may eventually add a window when it finishes starting up.
+12-24 18:54:12.553 I/InputDispatcher( 1963): Application is not responding: AppWindowToken{2691ec8 token=Token{dba636b ActivityRecord{29718ba u0 sa.abunawaf.shita/.MainActivity t11}}}.  It has been 5006.8ms since event, 5005.5ms since wait started.  Reason: Waiting because no window has focus but there is a focused application that may eventually add a window when it finishes starting up.
+12-24 18:54:17.567 I/InputDispatcher( 1963): Application is not responding: AppWindowToken{2691ec8 token=Token{dba636b ActivityRecord{29718ba u0 sa.abunawaf.shita/.MainActivity t11}}}.  It has been 5006.5ms since event, 5005.5ms since wait started.  Reason: Waiting because no window has focus but there is a focused application that may eventually add a window when it finishes starting up.
+12-24 18:54:22.687 I/InputDispatcher( 1963): Application is not responding: AppWindowToken{2691ec8 token=Token{dba636b ActivityRecord{29718ba u0 sa.abunawaf.shita/.MainActivity t11}}}.  It has been 5010.0ms since event, 5001.1ms since wait started.  Reason: Waiting because no window has focus but there is a focused application that may eventually add a window when it finishes starting up.
+12-24 18:54:27.701 I/InputDispatcher( 1963): Application is not responding: AppWindowToken{2691ec8 token=Token{dba636b ActivityRecord{29718ba u0 sa.abunawaf.shita/.MainActivity t11}}}.  It has been 5007.2ms since event, 5005.3ms since wait started.  Reason: Waiting because no window has focus but there is a focused application that may eventually add a window when it finishes starting up.
+12-24 18:54:32.802 I/InputDispatcher( 1963): Application is not responding: AppWindowToken{2691ec8 token=Token{dba636b ActivityRecord{29718ba u0 sa.abunawaf.shita/.MainActivity t11}}}.  It has been 5005.3ms since event, 5003.4ms since wait started.  Reason: Waiting because no window has focus but there is a focused application that may eventually add a window when it finishes starting up.
+12-24 18:54:37.819 I/InputDispatcher( 1963): Application is not responding: AppWindowToken{2691ec8 token=Token{dba636b ActivityRecord{29718ba u0 sa.abunawaf.shita/.MainActivity t11}}}.  It has been 5008.7ms since event, 5005.3ms since wait started.  Reason: Waiting because no window has focus but there is a focused application that may eventually add a window when it finishes starting up.
+12-24 18:54:43.018 I/InputDispatcher( 1963): Application is not responding: AppWindowToken{2691ec8 token=Token{dba636b ActivityRecord{29718ba u0 sa.abunawaf.shita/.MainActivity t11}}}.  It has been 5006.7ms since event, 5005.3ms since wait started.  Reason: Waiting because no window has focus but there is a focused application that may eventually add a window when it finishes starting up.
+12-24 18:54:48.030 I/InputDispatcher( 1963): Application is not responding: AppWindowToken{2691ec8 token=Token{dba636b ActivityRecord{29718ba u0 sa.abunawaf.shita/.MainActivity t11}}}.  It has been 5007.0ms since event, 5005.2ms since wait started.  Reason: Waiting because no window has focus but there is a focused application that may eventually add a window when it finishes starting up.
+12-24 18:54:53.134 I/InputDispatcher( 1963): Application is not responding: AppWindowToken{2691ec8 token=Token{dba636b ActivityRecord{29718ba u0 sa.abunawaf.shita/.MainActivity t11}}}.  It has been 5006.7ms since event, 5005.3ms since wait started.  Reason: Waiting because no window has focus but there is a focused application that may eventually add a window when it finishes starting up.
+12-24 18:54:58.147 I/InputDispatcher( 1963): Application is not responding: AppWindowToken{2691ec8 token=Token{dba636b ActivityRecord{29718ba u0 sa.abunawaf.shita/.MainActivity t11}}}.  It has been 5006.6ms since event, 5005.3ms since wait started.  Reason: Waiting because no window has focus but there is a focused application that may eventually add a window when it finishes starting up.
+12-24 18:55:03.249 I/InputDispatcher( 1963): Application is not responding: AppWindowToken{2691ec8 token=Token{dba636b ActivityRecord{29718ba u0 sa.abunawaf.shita/.MainActivity t11}}}.  It has been 5005.0ms since event, 5003.7ms since wait started.  Reason: Waiting because no window has focus but there is a focused application that may eventually add a window when it finishes starting up.
+12-24 18:55:08.261 I/InputDispatcher( 1963): Application is not responding: AppWindowToken{2691ec8 token=Token{dba636b ActivityRecord{29718ba u0 sa.abunawaf.shita/.MainActivity t11}}}.  It has been 5006.6ms since event, 5005.6ms since wait started.  Reason: Waiting because no window has focus but there is a focused application that may eventually add a window when it finishes starting up.
+12-24 18:55:13.271 I/InputDispatcher( 1963): Application is not responding: AppWindowToken{2691ec8 token=Token{dba636b ActivityRecord{29718ba u0 sa.abunawaf.shita/.MainActivity t11}}}.  It has been 5004.3ms since event, 5003.0ms since wait started.  Reason: Waiting because no window has focus but there is a focused application that may eventually add a window when it finishes starting up.
+12-24 18:55:18.284 I/InputDispatcher( 1963): Application is not responding: AppWindowToken{2691ec8 token=Token{dba636b ActivityRecord{29718ba u0 sa.abunawaf.shita/.MainActivity t11}}}.  It has been 5006.7ms since event, 5005.4ms since wait started.  Reason: Waiting because no window has focus but there is a focused application that may eventually add a window when it finishes starting up.
+12-24 18:55:23.297 I/InputDispatcher( 1963): Application is not responding: AppWindowToken{2691ec8 token=Token{dba636b ActivityRecord{29718ba u0 sa.abunawaf.shita/.MainActivity t11}}}.  It has been 5006.1ms since event, 5005.6ms since wait started.  Reason: Waiting because no window has focus but there is a focused application that may eventually add a window when it finishes starting up.
+12-24 18:55:28.310 I/InputDispatcher( 1963): Application is not responding: AppWindowToken{2691ec8 token=Token{dba636b ActivityRecord{29718ba u0 sa.abunawaf.shita/.MainActivity t11}}}.  It has been 5006.8ms since event, 5005.5ms since wait started.  Reason: Waiting because no window has focus but there is a focused application that may eventually add a window when it finishes starting up.
+12-24 18:55:33.321 I/InputDispatcher( 1963): Application is not responding: AppWindowToken{2691ec8 token=Token{dba636b ActivityRecord{29718ba u0 sa.abunawaf.shita/.MainActivity t11}}}.  It has been 5004.4ms since event, 5003.6ms since wait started.  Reason: Waiting because no window has focus but there is a focused application that may eventually add a window when it finishes starting up.
+12-24 18:55:38.335 I/InputDispatcher( 1963): Application is not responding: AppWindowToken{2691ec8 token=Token{dba636b ActivityRecord{29718ba u0 sa.abunawaf.shita/.MainActivity t11}}}.  It has been 5006.2ms since event, 5005.6ms since wait started.  Reason: Waiting because no window has focus but there is a focused application that may eventually add a window when it finishes starting up.
+12-24 18:55:43.347 I/InputDispatcher( 1963): Application is not responding: AppWindowToken{2691ec8 token=Token{dba636b ActivityRecord{29718ba u0 sa.abunawaf.shita/.MainActivity t11}}}.  It has been 5006.6ms since event, 5005.5ms since wait started.  Reason: Waiting because no window has focus but there is a focused application that may eventually add a window when it finishes starting up.
+12-24 18:55:48.361 I/InputDispatcher( 1963): Application is not responding: AppWindowToken{2691ec8 token=Token{dba636b ActivityRecord{29718ba u0 sa.abunawaf.shita/.MainActivity t11}}}.  It has been 5006.4ms since event, 5005.5ms since wait started.  Reason: Waiting because no window has focus but there is a focused application that may eventually add a window when it finishes starting up.
+12-24 18:55:53.371 I/InputDispatcher( 1963): Application is not responding: AppWindowToken{2691ec8 token=Token{dba636b ActivityRecord{29718ba u0 sa.abunawaf.shita/.MainActivity t11}}}.  It has been 5004.4ms since event, 5002.2ms since wait started.  Reason: Waiting because no window has focus but there is a focused application that may eventually add a window when it finishes starting up.
+12-24 18:55:58.385 I/InputDispatcher( 1963): Application is not responding: AppWindowToken{2691ec8 token=Token{dba636b ActivityRecord{29718ba u0 sa.abunawaf.shita/.MainActivity t11}}}.  It has been 5006.6ms since event, 5005.2ms since wait started.  Reason: Waiting because no window has focus but there is a focused application that may eventually add a window when it finishes starting up.
+12-24 18:56:03.486 I/InputDispatcher( 1963): Application is not responding: AppWindowToken{2691ec8 token=Token{dba636b ActivityRecord{29718ba u0 sa.abunawaf.shita/.MainActivity t11}}}.  It has been 5005.0ms since event, 5003.7ms since wait started.  Reason: Waiting because no window has focus but there is a focused application that may eventually add a window when it finishes starting up.
+12-24 18:56:08.500 I/InputDispatcher( 1963): Application is not responding: AppWindowToken{2691ec8 token=Token{dba636b ActivityRecord{29718ba u0 sa.abunawaf.shita/.MainActivity t11}}}.  It has been 5006.2ms since event, 5005.5ms since wait started.  Reason: Waiting because no window has focus but there is a focused application that may eventually add a window when it finishes starting up.
+12-24 18:56:13.512 I/InputDispatcher( 1963): Application is not responding: AppWindowToken{2691ec8 token=Token{dba636b ActivityRecord{29718ba u0 sa.abunawaf.shita/.MainActivity t11}}}.  It has been 5007.0ms since event, 5005.5ms since wait started.  Reason: Waiting because no window has focus but there is a focused application that may eventually add a window when it finishes starting up.
+12-24 18:56:18.524 I/InputDispatcher( 1963): Application is not responding: AppWindowToken{2691ec8 token=Token{dba636b ActivityRecord{29718ba u0 sa.abunawaf.shita/.MainActivity t11}}}.  It has been 5003.1ms since event, 5002.6ms since wait started.  Reason: Waiting because no window has focus but there is a focused application that may eventually add a window when it finishes starting up.
+12-24 18:56:23.537 I/InputDispatcher( 1963): Application is not responding: AppWindowToken{2691ec8 token=Token{dba636b ActivityRecord{29718ba u0 sa.abunawaf.shita/.MainActivity t11}}}.  It has been 5006.1ms since event, 5005.5ms since wait started.  Reason: Waiting because no window has focus but there is a focused application that may eventually add a window when it finishes starting up.
+12-24 18:56:28.552 I/InputDispatcher( 1963): Application is not responding: AppWindowToken{2691ec8 token=Token{dba636b ActivityRecord{29718ba u0 sa.abunawaf.shita/.MainActivity t11}}}.  It has been 5006.2ms since event, 5005.6ms since wait started.  Reason: Waiting because no window has focus but there is a focused application that may eventually add a window when it finishes starting up.
+12-24 18:56:33.564 I/InputDispatcher( 1963): Application is not responding: AppWindowToken{2691ec8 token=Token{dba636b ActivityRecord{29718ba u0 sa.abunawaf.shita/.MainActivity t11}}}.  It has been 5005.6ms since event, 5004.4ms since wait started.  Reason: Waiting because no window has focus but there is a focused application that may eventually add a window when it finishes starting up.
+12-24 18:56:38.578 I/InputDispatcher( 1963): Application is not responding: AppWindowToken{2691ec8 token=Token{dba636b ActivityRecord{29718ba u0 sa.abunawaf.shita/.MainActivity t11}}}.  It has been 5006.3ms since event, 5005.7ms since wait started.  Reason: Waiting because no window has focus but there is a focused application that may eventually add a window when it finishes starting up.
+12-24 18:56:43.588 I/InputDispatcher( 1963): Application is not responding: AppWindowToken{2691ec8 token=Token{dba636b ActivityRecord{29718ba u0 sa.abunawaf.shita/.MainActivity t11}}}.  It has been 5004.0ms since event, 5002.6ms since wait started.  Reason: Waiting because no window has focus but there is a focused application that may eventually add a window when it finishes starting up.
+12-24 18:56:48.602 I/InputDispatcher( 1963): Application is not responding: AppWindowToken{2691ec8 token=Token{dba636b ActivityRecord{29718ba u0 sa.abunawaf.shita/.MainActivity t11}}}.  It has been 5006.8ms since event, 5005.9ms since wait started.  Reason: Waiting because no window has focus but there is a focused application that may eventually add a window when it finishes starting up.
+12-24 18:56:53.718 I/InputDispatcher( 1963): Application is not responding: AppWindowToken{2691ec8 token=Token{dba636b ActivityRecord{29718ba u0 sa.abunawaf.shita/.MainActivity t11}}}.  It has been 5009.7ms since event, 5005.2ms since wait started.  Reason: Waiting because no window has focus but there is a focused application that may eventually add a window when it finishes starting up.
+12-24 18:56:58.732 I/InputDispatcher( 1963): Application is not responding: AppWindowToken{2691ec8 token=Token{dba636b ActivityRecord{29718ba u0 sa.abunawaf.shita/.MainActivity t11}}}.  It has been 5006.9ms since event, 5005.2ms since wait started.  Reason: Waiting because no window has focus but there is a focused application that may eventually add a window when it finishes starting up.
+12-24 18:57:03.836 I/InputDispatcher( 1963): Application is not responding: AppWindowToken{2691ec8 token=Token{dba636b ActivityRecord{29718ba u0 sa.abunawaf.shita/.MainActivity t11}}}.  It has been 5006.1ms since event, 5004.4ms since wait started.  Reason: Waiting because no window has focus but there is a focused application that may eventually add a window when it finishes starting up.
+12-24 18:57:08.852 I/InputDispatcher( 1963): Application is not responding: AppWindowToken{2691ec8 token=Token{dba636b ActivityRecord{29718ba u0 sa.abunawaf.shita/.MainActivity t11}}}.  It has been 5007.3ms since event, 5005.2ms since wait started.  Reason: Waiting because no window has focus but there is a focused application that may eventually add a window when it finishes starting up.
+12-24 18:57:13.954 I/InputDispatcher( 1963): Application is not responding: AppWindowToken{2691ec8 token=Token{dba636b ActivityRecord{29718ba u0 sa.abunawaf.shita/.MainActivity t11}}}.  It has been 5005.7ms since event, 5004.6ms since wait started.  Reason: Waiting because no window has focus but there is a focused application that may eventually add a window when it finishes starting up.
+12-24 18:57:18.967 I/InputDispatcher( 1963): Application is not responding: AppWindowToken{2691ec8 token=Token{dba636b ActivityRecord{29718ba u0 sa.abunawaf.shita/.MainActivity t11}}}.  It has been 5007.0ms since event, 5005.3ms since wait started.  Reason: Waiting because no window has focus but there is a focused application that may eventually add a window when it finishes starting up.
+12-24 18:57:24.162 I/InputDispatcher( 1963): Application is not responding: AppWindowToken{2691ec8 token=Token{dba636b ActivityRecord{29718ba u0 sa.abunawaf.shita/.MainActivity t11}}}.  It has been 5006.4ms since event, 5005.3ms since wait started.  Reason: Waiting because no window has focus but there is a focused application that may eventually add a window when it finishes starting up.
+12-24 18:57:29.176 I/InputDispatcher( 1963): Application is not responding: AppWindowToken{2691ec8 token=Token{dba636b ActivityRecord{29718ba u0 sa.abunawaf.shita/.MainActivity t11}}}.  It has been 5006.9ms since event, 5005.3ms since wait started.  Reason: Waiting because no window has focus but there is a focused application that may eventually add a window when it finishes starting up.
+12-24 18:57:34.280 I/InputDispatcher( 1963): Application is not responding: AppWindowToken{2691ec8 token=Token{dba636b ActivityRecord{29718ba u0 sa.abunawaf.shita/.MainActivity t11}}}.  It has been 5006.3ms since event, 5005.1ms since wait started.  Reason: Waiting because no window has focus but there is a focused application that may eventually add a window when it finishes starting up.
+12-24 18:57:39.289 I/InputDispatcher( 1963): Application is not responding: AppWindowToken{2691ec8 token=Token{dba636b ActivityRecord{29718ba u0 sa.abunawaf.shita/.MainActivity t11}}}.  It has been 5003.2ms since event, 5002.0ms since wait started.  Reason: Waiting because no window has focus but there is a focused application that may eventually add a window when it finishes starting up.
+12-24 18:57:44.388 I/InputDispatcher( 1963): Application is not responding: AppWindowToken{2691ec8 token=Token{dba636b ActivityRecord{29718ba u0 sa.abunawaf.shita/.MainActivity t11}}}.  It has been 5002.1ms since event, 5000.7ms since wait started.  Reason: Waiting because no window has focus but there is a focused application that may eventually add a window when it finishes starting up.
+12-24 18:57:49.400 I/InputDispatcher( 1963): Application is not responding: AppWindowToken{2691ec8 token=Token{dba636b ActivityRecord{29718ba u0 sa.abunawaf.shita/.MainActivity t11}}}.  It has been 5006.4ms since event, 5005.2ms since wait started.  Reason: Waiting because no window has focus but there is a focused application that may eventually add a window when it finishes starting up.
+12-24 18:57:54.596 I/InputDispatcher( 1963): Application is not responding: AppWindowToken{2691ec8 token=Token{dba636b ActivityRecord{29718ba u0 sa.abunawaf.shita/.MainActivity t11}}}.  It has been 5006.4ms since event, 5005.2ms since wait started.  Reason: Waiting because no window has focus but there is a focused application that may eventually add a window when it finishes starting up.
+12-24 18:57:59.604 I/InputDispatcher( 1963): Application is not responding: AppWindowToken{2691ec8 token=Token{dba636b ActivityRecord{29718ba u0 sa.abunawaf.shita/.MainActivity t11}}}.  It has been 5002.7ms since event, 5001.4ms since wait started.  Reason: Waiting because no window has focus but there is a focused application that may eventually add a window when it finishes starting up.
+12-24 18:58:04.709 I/InputDispatcher( 1963): Application is not responding: AppWindowToken{2691ec8 token=Token{dba636b ActivityRecord{29718ba u0 sa.abunawaf.shita/.MainActivity t11}}}.  It has been 5007.0ms since event, 5005.3ms since wait started.  Reason: Waiting because no window has focus but there is a focused application that may eventually add a window when it finishes starting up.
+12-24 18:58:09.721 I/InputDispatcher( 1963): Application is not responding: AppWindowToken{2691ec8 token=Token{dba636b ActivityRecord{29718ba u0 sa.abunawaf.shita/.MainActivity t11}}}.  It has been 5005.4ms since event, 5003.8ms since wait started.  Reason: Waiting because no window has focus but there is a focused application that may eventually add a window when it finishes starting up.
+12-24 18:58:14.821 I/InputDispatcher( 1963): Application is not responding: AppWindowToken{2691ec8 token=Token{dba636b ActivityRecord{29718ba u0 sa.abunawaf.shita/.MainActivity t11}}}.  It has been 5004.4ms since event, 5002.5ms since wait started.  Reason: Waiting because no window has focus but there is a focused application that may eventually add a window when it finishes starting up.
+12-24 18:58:19.836 I/InputDispatcher( 1963): Application is not responding: AppWindowToken{2691ec8 token=Token{dba636b ActivityRecord{29718ba u0 sa.abunawaf.shita/.MainActivity t11}}}.  It has been 5007.8ms since event, 5005.2ms since wait started.  Reason: Waiting because no window has focus but there is a focused application that may eventually add a window when it finishes starting up.
+12-24 18:58:25.032 I/InputDispatcher( 1963): Application is not responding: AppWindowToken{2691ec8 token=Token{dba636b ActivityRecord{29718ba u0 sa.abunawaf.shita/.MainActivity t11}}}.  It has been 5006.9ms since event, 5005.2ms since wait started.  Reason: Waiting because no window has focus but there is a focused application that may eventually add a window when it finishes starting up.
+12-24 18:58:30.045 I/InputDispatcher( 1963): Application is not responding: AppWindowToken{2691ec8 token=Token{dba636b ActivityRecord{29718ba u0 sa.abunawaf.shita/.MainActivity t11}}}.  It has been 5007.2ms since event, 5005.3ms since wait started.  Reason: Waiting because no window has focus but there is a focused application that may eventually add a window when it finishes starting up.
+12-24 18:58:35.249 I/InputDispatcher( 1963): Application is not responding: AppWindowToken{2691ec8 token=Token{dba636b ActivityRecord{29718ba u0 sa.abunawaf.shita/.MainActivity t11}}}.  It has been 5006.8ms since event, 5005.3ms since wait started.  Reason: Waiting because no window has focus but there is a focused application that may eventually add a window when it finishes starting up.
+12-24 18:58:40.262 I/InputDispatcher( 1963): Application is not responding: AppWindowToken{2691ec8 token=Token{dba636b ActivityRecord{29718ba u0 sa.abunawaf.shita/.MainActivity t11}}}.  It has been 5006.3ms since event, 5005.3ms since wait started.  Reason: Waiting because no window has focus but there is a focused application that may eventually add a window when it finishes starting up.
+12-24 18:58:45.365 I/InputDispatcher( 1963): Application is not responding: AppWindowToken{2691ec8 token=Token{dba636b ActivityRecord{29718ba u0 sa.abunawaf.shita/.MainActivity t11}}}.  It has been 5006.8ms since event, 5005.0ms since wait started.  Reason: Waiting because no window has focus but there is a focused application that may eventually add a window when it finishes starting up.
+12-24 18:58:50.378 I/InputDispatcher( 1963): Application is not responding: AppWindowToken{2691ec8 token=Token{dba636b ActivityRecord{29718ba u0 sa.abunawaf.shita/.MainActivity t11}}}.  It has been 5006.6ms since event, 5005.2ms since wait started.  Reason: Waiting because no window has focus but there is a focused application that may eventually add a window when it finishes starting up.
+12-24 18:58:55.481 I/InputDispatcher( 1963): Application is not responding: AppWindowToken{2691ec8 token=Token{dba636b ActivityRecord{29718ba u0 sa.abunawaf.shita/.MainActivity t11}}}.  It has been 5006.7ms since event, 5005.3ms since wait started.  Reason: Waiting because no window has focus but there is a focused application that may eventually add a window when it finishes starting up.
+12-24 18:59:00.493 I/InputDispatcher( 1963): Application is not responding: AppWindowToken{2691ec8 token=Token{dba636b ActivityRecord{29718ba u0 sa.abunawaf.shita/.MainActivity t11}}}.  It has been 5003.4ms since event, 5001.5ms since wait started.  Reason: Waiting because no window has focus but there is a focused application that may eventually add a window when it finishes starting up.
+12-24 18:59:05.599 I/InputDispatcher( 1963): Application is not responding: AppWindowToken{2691ec8 token=Token{dba636b ActivityRecord{29718ba u0 sa.abunawaf.shita/.MainActivity t11}}}.  It has been 5006.9ms since event, 5005.2ms since wait started.  Reason: Waiting because no window has focus but there is a focused application that may eventually add a window when it finishes starting up.
+12-24 18:59:10.613 I/InputDispatcher( 1963): Application is not responding: AppWindowToken{2691ec8 token=Token{dba636b ActivityRecord{29718ba u0 sa.abunawaf.shita/.MainActivity t11}}}.  It has been 5006.4ms since event, 5005.3ms since wait started.  Reason: Waiting because no window has focus but there is a focused application that may eventually add a window when it finishes starting up.
+12-24 18:59:15.717 I/InputDispatcher( 1963): Application is not responding: AppWindowToken{2691ec8 token=Token{dba636b ActivityRecord{29718ba u0 sa.abunawaf.shita/.MainActivity t11}}}.  It has been 5007.1ms since event, 5005.6ms since wait started.  Reason: Waiting because no window has focus but there is a focused application that may eventually add a window when it finishes starting up.
+12-24 18:59:20.730 I/InputDispatcher( 1963): Application is not responding: AppWindowToken{2691ec8 token=Token{dba636b ActivityRecord{29718ba u0 sa.abunawaf.shita/.MainActivity t11}}}.  It has been 5006.5ms since event, 5005.6ms since wait started.  Reason: Waiting because no window has focus but there is a focused application that may eventually add a window when it finishes starting up.
+12-24 18:59:25.745 I/InputDispatcher( 1963): Application is not responding: AppWindowToken{2691ec8 token=Token{dba636b ActivityRecord{29718ba u0 sa.abunawaf.shita/.MainActivity t11}}}.  It has been 5007.0ms since event, 5005.6ms since wait started.  Reason: Waiting because no window has focus but there is a focused application that may eventually add a window when it finishes starting up.
+12-24 18:59:30.754 I/InputDispatcher( 1963): Application is not responding: AppWindowToken{2691ec8 token=Token{dba636b ActivityRecord{29718ba u0 sa.abunawaf.shita/.MainActivity t11}}}.  It has been 5002.5ms since event, 5001.3ms since wait started.  Reason: Waiting because no window has focus but there is a focused application that may eventually add a window when it finishes starting up.
+12-24 18:59:35.768 I/InputDispatcher( 1963): Application is not responding: AppWindowToken{2691ec8 token=Token{dba636b ActivityRecord{29718ba u0 sa.abunawaf.shita/.MainActivity t11}}}.  It has been 5007.0ms since event, 5005.5ms since wait started.  Reason: Waiting because no window has focus but there is a focused application that may eventually add a window when it finishes starting up.
+12-24 18:59:40.780 I/InputDispatcher( 1963): Application is not responding: AppWindowToken{2691ec8 token=Token{dba636b ActivityRecord{29718ba u0 sa.abunawaf.shita/.MainActivity t11}}}.  It has been 5006.6ms since event, 5005.5ms since wait started.  Reason: Waiting because no window has focus but there is a focused application that may eventually add a window when it finishes starting up.
+12-24 18:59:45.801 I/InputDispatcher( 1963): Application is not responding: AppWindowToken{2691ec8 token=Token{dba636b ActivityRecord{29718ba u0 sa.abunawaf.shita/.MainActivity t11}}}.  It has been 5006.6ms since event, 5005.5ms since wait started.  Reason: Waiting because no window has focus but there is a focused application that may eventually add a window when it finishes starting up.
+12-24 18:59:50.813 I/InputDispatcher( 1963): Application is not responding: AppWindowToken{2691ec8 token=Token{dba636b ActivityRecord{29718ba u0 sa.abunawaf.shita/.MainActivity t11}}}.  It has been 5006.9ms since event, 5005.6ms since wait started.  Reason: Waiting because no window has focus but there is a focused application that may eventually add a window when it finishes starting up.
+12-24 18:59:55.826 I/InputDispatcher( 1963): Application is not responding: AppWindowToken{2691ec8 token=Token{dba636b ActivityRecord{29718ba u0 sa.abunawaf.shita/.MainActivity t11}}}.  It has been 5006.5ms since event, 5005.7ms since wait started.  Reason: Waiting because no window has focus but there is a focused application that may eventually add a window when it finishes starting up.
+12-24 19:00:00.839 I/InputDispatcher( 1963): Application is not responding: AppWindowToken{2691ec8 token=Token{dba636b ActivityRecord{29718ba u0 sa.abunawaf.shita/.MainActivity t11}}}.  It has been 5005.2ms since event, 5001.2ms since wait started.  Reason: Waiting because no window has focus but there is a focused application that may eventually add a window when it finishes starting up.
+12-24 19:00:05.854 I/InputDispatcher( 1963): Application is not responding: AppWindowToken{2691ec8 token=Token{dba636b ActivityRecord{29718ba u0 sa.abunawaf.shita/.MainActivity t11}}}.  It has been 5005.7ms since event, 5004.2ms since wait started.  Reason: Waiting because no window has focus but there is a focused application that may eventually add a window when it finishes starting up.
+12-24 19:00:10.868 I/InputDispatcher( 1963): Application is not responding: AppWindowToken{2691ec8 token=Token{dba636b ActivityRecord{29718ba u0 sa.abunawaf.shita/.MainActivity t11}}}.  It has been 5006.4ms since event, 5005.3ms since wait started.  Reason: Waiting because no window has focus but there is a focused application that may eventually add a window when it finishes starting up.
+12-24 19:00:15.971 I/InputDispatcher( 1963): Application is not responding: AppWindowToken{2691ec8 token=Token{dba636b ActivityRecord{29718ba u0 sa.abunawaf.shita/.MainActivity t11}}}.  It has been 5003.3ms since event, 5001.6ms since wait started.  Reason: Waiting because no window has focus but there is a focused application that may eventually add a window when it finishes starting up.
+12-24 19:00:20.987 I/InputDispatcher( 1963): Application is not responding: AppWindowToken{2691ec8 token=Token{dba636b ActivityRecord{29718ba u0 sa.abunawaf.shita/.MainActivity t11}}}.  It has been 5009.0ms since event, 5004.7ms since wait started.  Reason: Waiting because no window has focus but there is a focused application that may eventually add a window when it finishes starting up.
+12-24 19:00:26.184 I/InputDispatcher( 1963): Application is not responding: AppWindowToken{2691ec8 token=Token{dba636b ActivityRecord{29718ba u0 sa.abunawaf.shita/.MainActivity t11}}}.  It has been 5006.7ms since event, 5005.2ms since wait started.  Reason: Waiting because no window has focus but there is a focused application that may eventually add a window when it finishes starting up.
+12-24 19:00:31.194 I/InputDispatcher( 1963): Application is not responding: AppWindowToken{2691ec8 token=Token{dba636b ActivityRecord{29718ba u0 sa.abunawaf.shita/.MainActivity t11}}}.  It has been 5003.2ms since event, 5001.5ms since wait started.  Reason: Waiting because no window has focus but there is a focused application that may eventually add a window when it finishes starting up.
+12-24 19:00:36.298 I/InputDispatcher( 1963): Application is not responding: AppWindowToken{2691ec8 token=Token{dba636b ActivityRecord{29718ba u0 sa.abunawaf.shita/.MainActivity t11}}}.  It has been 5006.3ms since event, 5005.3ms since wait started.  Reason: Waiting because no window has focus but there is a focused application that may eventually add a window when it finishes starting up.
+12-24 19:00:41.311 I/InputDispatcher( 1963): Application is not responding: AppWindowToken{2691ec8 token=Token{dba636b ActivityRecord{29718ba u0 sa.abunawaf.shita/.MainActivity t11}}}.  It has been 5007.0ms since event, 5005.2ms since wait started.  Reason: Waiting because no window has focus but there is a focused application that may eventually add a window when it finishes starting up.
+12-24 19:00:46.415 I/InputDispatcher( 1963): Application is not responding: AppWindowToken{2691ec8 token=Token{dba636b ActivityRecord{29718ba u0 sa.abunawaf.shita/.MainActivity t11}}}.  It has been 5006.3ms since event, 5005.2ms since wait started.  Reason: Waiting because no window has focus but there is a focused application that may eventually add a window when it finishes starting up.
+12-24 19:00:51.431 I/InputDispatcher( 1963): Application is not responding: AppWindowToken{2691ec8 token=Token{dba636b ActivityRecord{29718ba u0 sa.abunawaf.shita/.MainActivity t11}}}.  It has been 5006.7ms since event, 5005.2ms since wait started.  Reason: Waiting because no window has focus but there is a focused application that may eventually add a window when it finishes starting up.
+12-24 19:00:56.547 I/InputDispatcher( 1963): Application is not responding: AppWindowToken{2691ec8 token=Token{dba636b ActivityRecord{29718ba u0 sa.abunawaf.shita/.MainActivity t11}}}.  It has been 5007.0ms since event, 5005.2ms since wait started.  Reason: Waiting because no window has focus but there is a focused application that may eventually add a window when it finishes starting up.
+12-24 19:01:01.556 I/InputDispatcher( 1963): Application is not responding: AppWindowToken{2691ec8 token=Token{dba636b ActivityRecord{29718ba u0 sa.abunawaf.shita/.MainActivity t11}}}.  It has been 5003.9ms since event, 5002.4ms since wait started.  Reason: Waiting because no window has focus but there is a focused application that may eventually add a window when it finishes starting up.
+12-24 19:01:06.659 I/InputDispatcher( 1963): Application is not responding: AppWindowToken{2691ec8 token=Token{dba636b ActivityRecord{29718ba u0 sa.abunawaf.shita/.MainActivity t11}}}.  It has been 5006.9ms since event, 5005.3ms since wait started.  Reason: Waiting because no window has focus but there is a focused application that may eventually add a window when it finishes starting up.
+12-24 19:01:11.671 I/InputDispatcher( 1963): Application is not responding: AppWindowToken{2691ec8 token=Token{dba636b ActivityRecord{29718ba u0 sa.abunawaf.shita/.MainActivity t11}}}.  It has been 5005.3ms since event, 5003.4ms since wait started.  Reason: Waiting because no window has focus but there is a focused application that may eventually add a window when it finishes starting up.
+12-24 19:01:16.771 I/InputDispatcher( 1963): Application is not responding: AppWindowToken{2691ec8 token=Token{dba636b ActivityRecord{29718ba u0 sa.abunawaf.shita/.MainActivity t11}}}.  It has been 5002.4ms since event, 5001.6ms since wait started.  Reason: Waiting because no window has focus but there is a focused application that may eventually add a window when it finishes starting up.
+12-24 19:01:21.783 I/InputDispatcher( 1963): Application is not responding: AppWindowToken{2691ec8 token=Token{dba636b ActivityRecord{29718ba u0 sa.abunawaf.shita/.MainActivity t11}}}.  It has been 5006.8ms since event, 5005.6ms since wait started.  Reason: Waiting because no window has focus but there is a focused application that may eventually add a window when it finishes starting up.
+12-24 19:01:26.796 I/InputDispatcher( 1963): Application is not responding: AppWindowToken{2691ec8 token=Token{dba636b ActivityRecord{29718ba u0 sa.abunawaf.shita/.MainActivity t11}}}.  It has been 5006.4ms since event, 5005.9ms since wait started.  Reason: Waiting because no window has focus but there is a focused application that may eventually add a window when it finishes starting up.
+12-24 19:01:31.806 I/InputDispatcher( 1963): Application is not responding: AppWindowToken{2691ec8 token=Token{dba636b ActivityRecord{29718ba u0 sa.abunawaf.shita/.MainActivity t11}}}.  It has been 5004.8ms since event, 5002.6ms since wait started.  Reason: Waiting because no window has focus but there is a focused application that may eventually add a window when it finishes starting up.
+12-24 19:01:36.821 I/InputDispatcher( 1963): Application is not responding: AppWindowToken{2691ec8 token=Token{dba636b ActivityRecord{29718ba u0 sa.abunawaf.shita/.MainActivity t11}}}.  It has been 5004.3ms since event, 5003.6ms since wait started.  Reason: Waiting because no window has focus but there is a focused application that may eventually add a window when it finishes starting up.
+12-24 19:01:41.834 I/InputDispatcher( 1963): Application is not responding: AppWindowToken{2691ec8 token=Token{dba636b ActivityRecord{29718ba u0 sa.abunawaf.shita/.MainActivity t11}}}.  It has been 5006.7ms since event, 5005.5ms since wait started.  Reason: Waiting because no window has focus but there is a focused application that may eventually add a window when it finishes starting up.
+12-24 19:01:46.847 I/InputDispatcher( 1963): Application is not responding: AppWindowToken{2691ec8 token=Token{dba636b ActivityRecord{29718ba u0 sa.abunawaf.shita/.MainActivity t11}}}.  It has been 5006.5ms since event, 5005.6ms since wait started.  Reason: Waiting because no window has focus but there is a focused application that may eventually add a window when it finishes starting up.
+12-24 19:01:51.865 I/InputDispatcher( 1963): Application is not responding: AppWindowToken{2691ec8 token=Token{dba636b ActivityRecord{29718ba u0 sa.abunawaf.shita/.MainActivity t11}}}.  It has been 5006.3ms since event, 5005.6ms since wait started.  Reason: Waiting because no window has focus but there is a focused application that may eventually add a window when it finishes starting up.
+12-24 19:01:56.879 I/InputDispatcher( 1963): Application is not responding: AppWindowToken{2691ec8 token=Token{dba636b ActivityRecord{29718ba u0 sa.abunawaf.shita/.MainActivity t11}}}.  It has been 5007.2ms since event, 5005.6ms since wait started.  Reason: Waiting because no window has focus but there is a focused application that may eventually add a window when it finishes starting up.
+12-24 19:02:01.888 I/InputDispatcher( 1963): Application is not responding: AppWindowToken{2691ec8 token=Token{dba636b ActivityRecord{29718ba u0 sa.abunawaf.shita/.MainActivity t11}}}.  It has been 5002.1ms since event, 5001.1ms since wait started.  Reason: Waiting because no window has focus but there is a focused application that may eventually add a window when it finishes starting up.
+12-24 19:02:06.904 I/InputDispatcher( 1963): Application is not responding: AppWindowToken{2691ec8 token=Token{dba636b ActivityRecord{29718ba u0 sa.abunawaf.shita/.MainActivity t11}}}.  It has been 5005.6ms since event, 5003.9ms since wait started.  Reason: Waiting because no window has focus but there is a focused application that may eventually add a window when it finishes starting up.
+12-24 19:02:11.917 I/InputDispatcher( 1963): Application is not responding: AppWindowToken{2691ec8 token=Token{dba636b ActivityRecord{29718ba u0 sa.abunawaf.shita/.MainActivity t11}}}.  It has been 5006.5ms since event, 5005.6ms since wait started.  Reason: Waiting because no window has focus but there is a focused application that may eventually add a window when it finishes starting up.
+12-24 19:02:16.929 I/InputDispatcher( 1963): Application is not responding: AppWindowToken{2691ec8 token=Token{dba636b ActivityRecord{29718ba u0 sa.abunawaf.shita/.MainActivity t11}}}.  It has been 5007.0ms since event, 5005.6ms since wait started.  Reason: Waiting because no window has focus but there is a focused application that may eventually add a window when it finishes starting up.
+12-24 19:02:21.947 I/InputDispatcher( 1963): Application is not responding: AppWindowToken{2691ec8 token=Token{dba636b ActivityRecord{29718ba u0 sa.abunawaf.shita/.MainActivity t11}}}.  It has been 5006.3ms since event, 5005.6ms since wait started.  Reason: Waiting because no window has focus but there is a focused application that may eventually add a window when it finishes starting up.
+12-24 19:02:26.954 I/InputDispatcher( 1963): Application is not responding: AppWindowToken{2691ec8 token=Token{dba636b ActivityRecord{29718ba u0 sa.abunawaf.shita/.MainActivity t11}}}.  It has been 5001.7ms since event, 5000.6ms since wait started.  Reason: Waiting because no window has focus but there is a focused application that may eventually add a window when it finishes starting up.
+12-24 19:02:31.964 I/InputDispatcher( 1963): Application is not responding: AppWindowToken{2691ec8 token=Token{dba636b ActivityRecord{29718ba u0 sa.abunawaf.shita/.MainActivity t11}}}.  It has been 5003.9ms since event, 5002.7ms since wait started.  Reason: Waiting because no window has focus but there is a focused application that may eventually add a window when it finishes starting up.
+12-24 19:02:36.174 D/AndroidRuntime(15110): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 19:02:36.176 I/AndroidRuntime(15110): Using default boot image
+12-24 19:02:36.176 I/AndroidRuntime(15110): Leaving lock profiling enabled
+12-24 19:02:36.228 D/AndroidRuntime(15110): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 19:02:36.977 I/InputDispatcher( 1963): Application is not responding: AppWindowToken{2691ec8 token=Token{dba636b ActivityRecord{29718ba u0 sa.abunawaf.shita/.MainActivity t11}}}.  It has been 5002.3ms since event, 5001.2ms since wait started.  Reason: Waiting because no window has focus but there is a focused application that may eventually add a window when it finishes starting up.
+12-24 19:02:37.248 D/AndroidRuntime(15110): Shutting down VM
+12-24 19:02:41.989 I/InputDispatcher( 1963): Application is not responding: AppWindowToken{2691ec8 token=Token{dba636b ActivityRecord{29718ba u0 sa.abunawaf.shita/.MainActivity t11}}}.  It has been 5006.2ms since event, 5005.1ms since wait started.  Reason: Waiting because no window has focus but there is a focused application that may eventually add a window when it finishes starting up.
