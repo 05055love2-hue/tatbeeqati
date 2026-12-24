@@ -81,19 +81,19 @@ public class Trash {
         try { return new File(p).getCanonicalPath().startsWith(root().getCanonicalPath() + "/"); } catch (Exception e) { return false; }
     }
 
-    /** ينقل ملف للسلة ويضيفه للسجل (الحفظ على اللي ينادي) */
-    static synchronized boolean put(File f, JSONArray a, String kind) {
-        if (!f.isFile() || !inside(f.getPath()) || !ready()) return false;
+    /** نكتب السجل أول وبعدها ننقل، فلو انقفل التطبيق بالنص ما يضيع مكان أي ملف (السجل يتجاهل اللي ما انتقل) */
+    static JSONObject plan(File f, String kind) {
+        if (!f.isFile() || !inside(f.getPath())) return null;
         try {
-            long now = System.currentTimeMillis(), s = f.length(), m = f.lastModified();
+            long now = System.currentTimeMillis();
             String n = f.getName();
             if (n.getBytes("UTF-8").length > 180) { String e = Engine.ext(n); n = "file" + (e.isEmpty() ? "" : "." + e); }
             String id = Long.toString(now, 36) + "_" + Integer.toString((int) (Math.random() * 1e9), 36) + "__" + n;
-            if (!f.renameTo(new File(dir(), id))) return false;
-            a.put(new JSONObject().put("id", id).put("p", f.getPath()).put("s", s).put("m", m).put("t", now).put("k", kind));
-            return true;
-        } catch (Exception e) { return false; }
+            return new JSONObject().put("id", id).put("p", f.getPath()).put("s", f.length()).put("m", f.lastModified()).put("t", now).put("k", kind);
+        } catch (Exception e) { return null; }
     }
+
+    static boolean move(JSONObject o) { return new File(o.optString("p")).renameTo(new File(dir(), o.optString("id"))); }
 
     static File free(File f) {
         if (!f.exists()) return f;

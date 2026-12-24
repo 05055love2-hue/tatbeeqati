@@ -110,14 +110,15 @@ public class More {
             try {
                 JSONArray l = new JSONArray(json);
                 synchronized (Trash.class) {
-                    JSONArray idx = Trash.load();
-                    for (int i = 0; i < l.length(); i++) {
-                        File f = new File(l.getString(i)); long s = f.length();
-                        if (Trash.put(f, idx, kind)) { b += s; n++; gone.add(f.getPath()); media.add(f.getPath()); } else fail.put(f.getPath());
-                        if (i % 50 == 49) Trash.save(idx);
-                        if (i % 20 == 0) cb("onDelProg", "" + i * 100 / Math.max(1, l.length()));
+                    boolean ready = Trash.ready(); JSONArray idx = Trash.load(); JSONObject[] o = new JSONObject[l.length()];
+                    for (int i = 0; i < o.length; i++) if (ready && (o[i] = Trash.plan(new File(l.getString(i)), kind)) != null) idx.put(o[i]);
+                    ready = ready && Trash.save(idx);
+                    for (int i = 0; i < o.length; i++) {
+                        String p = l.getString(i);
+                        if (ready && o[i] != null && Trash.move(o[i])) { b += o[i].getLong("s"); n++; gone.add(p); media.add(p); } else fail.put(p);
+                        if (i % 20 == 0) cb("onDelProg", "" + i * 100 / o.length);
                     }
-                    Trash.save(idx);
+                    Trash.save(Trash.load());
                 }
             } catch (Exception ignored) {}
             if (a.eng != null) a.eng.forget(gone);
@@ -201,11 +202,14 @@ public class More {
                     if (t == null) { if (!stop) skip++; continue; }
                     // الأصل ما يتحرك إلا بعد ما نتأكد إن الجديد سليم، ولو ما قدرنا نبدّله يرجع مكانه
                     File out = f; if (type.equals("v") && !f.getName().toLowerCase().endsWith(".mp4")) out = Trash.free(new File(f.getParentFile(), f.getName().replaceAll("\\.[^.]+$", "") + ".mp4"));
-                    File hold = new File(Trash.tmp(), "o" + System.nanoTime());
-                    if (!f.renameTo(hold)) { t.delete(); skip++; continue; }
+                    long z = t.length(); JSONObject o = Trash.plan(f, "compress");
+                    if (o == null) { t.delete(); skip++; continue; }
+                    o.put("q", out.getPath()).put("z", z);
+                    synchronized (Trash.class) { JSONArray idx = Trash.load(); idx.put(o); if (!Trash.save(idx) || !Trash.move(o)) { t.delete(); skip++; continue; } }
+                    File hold = new File(Trash.dir(), o.getString("id"));
                     if (!t.renameTo(out)) { hold.renameTo(f); t.delete(); skip++; continue; }
-                    out.setLastModified(m); long z = out.length();
-                    if (keep) park(hold, f.getPath(), s, m, out.getPath(), z); else { hold.delete(); Hist.add(a, "compress", s - z, 1); }
+                    out.setLastModified(m);
+                    if (!keep) Trash.purge(a, Collections.singleton(o.getString("id")), false);
                     before += s; after += z; ok++; media.add(f.getPath()); if (out != f) media.add(out.getPath());
                     e.forget(Collections.singleton(f.getPath())); e.all.add(new Engine.F(out.getPath(), z, m));
                     String d = sp().getString("cmp", ""); if (d.length() > 400000) d = d.substring(200000);
@@ -215,17 +219,6 @@ public class More {
             scan(media); busy = false; awake(false); CleanWidget.updateAll(a);
             cb("onCmpDone", before + "," + after + "," + ok + "," + skip + "," + MainActivity.q(stop ? "stop" : err));
         });
-    }
-
-    /** الأصل يروح للسلة باسمه ومكانه الأول */
-    static void park(File hold, String p, long s, long m, String q, long z) {
-        synchronized (Trash.class) {
-            try {
-                JSONArray idx = Trash.load(); String x = Engine.ext(p);
-                String id = Long.toString(System.currentTimeMillis(), 36) + "_" + Integer.toString((int) (Math.random() * 1e9), 36) + "__original" + (x.isEmpty() ? "" : "." + x);
-                if (hold.renameTo(new File(Trash.dir(), id))) { idx.put(new JSONObject().put("id", id).put("p", p).put("s", s).put("m", m).put("t", System.currentTimeMillis()).put("k", "compress").put("q", q).put("z", z)); Trash.save(idx); }
-            } catch (Exception ignored) {}
-        }
     }
 
     // ===== الخزنة =====
