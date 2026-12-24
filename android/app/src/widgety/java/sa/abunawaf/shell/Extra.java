@@ -41,6 +41,23 @@ public class Extra {
             return false;
         }
 
+        /** الأشكال الجديدة: رقم الشكل من 1 إلى 40 */
+        @JavascriptInterface
+        public boolean pinN(int n) {
+            if (Build.VERSION.SDK_INT < 26 || n < 1 || n > Nw.N) return false;
+            try {
+                AppWidgetManager m = AppWidgetManager.getInstance(a);
+                return m.isRequestPinAppWidgetSupported() && m.requestPinAppWidget(new ComponentName(a, Nw.cls(n)), null, null);
+            } catch (Exception e) { return false; }
+        }
+
+        /** لون مجموعة الآيفون: glass / light / dark */
+        @JavascriptInterface
+        public void setIp(String t) { sp().edit().putString("ipTheme", "light".equals(t) || "dark".equals(t) ? t : "glass").apply(); Nw.updateAll(a.getApplicationContext()); }
+
+        @JavascriptInterface
+        public String getIp() { return Nw.theme(a); }
+
         @JavascriptInterface
         public void keepOn(final boolean on) {
             a.runOnUiThread(() -> {
@@ -81,6 +98,8 @@ public class Extra {
                 e.apply();
                 Wg.updateAll(a);
                 Wg.schedule(a);
+                final android.content.Context ap = a.getApplicationContext();
+                Nw.EX.execute(() -> { if (Nw.any(ap)) { Nd.fetch(ap); Nw.run(ap); } });
             } catch (Exception ignored) {}
         }
 

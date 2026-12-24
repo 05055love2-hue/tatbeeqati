@@ -390,6 +390,7 @@ public class Wg {
                 m.updateAppWidget(ids, v);
             } catch (Throwable ignored) {}
         }
+        Nw.updateAll(c); // الأشكال الجديدة
     }
 
     static boolean anyMusic(Context c) {
@@ -425,6 +426,7 @@ public class Wg {
         new Thread(() -> {
             try {
                 if (System.currentTimeMillis() - sp(c).getLong("wxAt", 0) > 30 * 60_000L) fetchWx(c);
+                if (Nw.any(c)) Nd.fetch(c);
                 updateAll(c);
                 schedule(c);
             } catch (Throwable ignored) {
