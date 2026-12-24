@@ -69,6 +69,12 @@ ok('ما فيه زر لانشراتي على الواجهة', pg.js(VIS) == 0, p
 pg.js("localStorage.setItem('L_theme','\"fakhama\"');location.replace('https://appassets.androidplatform.net/assets/o/fakhama/index.html')"); time.sleep(9); shot('self-2'); ok('فخامة بدون زر لانشراتي', pg.js(VIS) == 0, pg.js(VIS)); pg.js("Native.open(JSON.parse(Native.getApps()).find(a=>a.pkg.split('/')[0]==='%s').pkg)" % P); time.sleep(7); shot('self-3'); ok('لانشراتي يفتح من تطبيقات فخامة', pg.js("!!document.querySelector('#setOv.show')"))
 pg.js("localStorage.setItem('L_theme','\"darbi\"');location.replace('https://appassets.androidplatform.net/assets/index.html')"); time.sleep(7)
 pg.js('openSet()'); time.sleep(1.5); shot('settings'); sh('input keyevent 4'); time.sleep(1); ok('الرجوع يقفل الإعدادات', not pg.js("!!document.querySelector('.ov.show')"))
+ok('لانشراتي أول التطبيقات', pg.js("JSON.parse(Android.listApps())[0].pkg.split('/')[0]") == P)
+pg.js("ICO.setPack('in:soft')"); time.sleep(14)
+# مثل اللي عنده أشكال أيقونات ومحدّث من نسخة قديمة: القائمة المحفوظة ما فيها لانشراتي
+F = '/data/data/%s/files/appicons.json' % P; sh('am force-stop ' + P); adb('pull', F, 'ai.json'); d = json.load(open('ai.json')); json.dump([x for x in d if x['pkg'].split('/')[0] != P], open('ai.json', 'w')); adb('push', 'ai.json', '/data/local/tmp/ai.json'); sh('cat /data/local/tmp/ai.json > ' + F)
+sh('am start -W -n ' + ACT); time.sleep(3); pg = Page(); v = pg.js("JSON.parse(Android.listApps())[0].pkg.split('/')[0]"); ok('بعد التحديث من نسخة قديمة يطلع لانشراتي على طول', v == P and len(d) > 3, v)
+pg.js("localStorage.setItem('f_fav',JSON.stringify(JSON.parse(Android.listApps()).slice(1,9).map(a=>a.pkg)));localStorage.setItem('L_theme','\"fakhama\"');location.replace('https://appassets.androidplatform.net/assets/o/fakhama/index.html')"); time.sleep(9); pg.js("document.querySelector('#dk [data-go=apps]').click()"); time.sleep(2); shot('self-card'); v = pg.js("document.querySelector('#agrid .ag').textContent"); ok('لانشراتي أول بطاقة التطبيقات في فخامة', v == 'لانشراتي', v)
 # أزرار الواجهات الخاصة (القيادة، الرئيسية...) تاخذ أيقونة من نفس الشكل المختار
 for st in ('glass', 'soft'):
     pg.js("ICO.setPack('in:%s')" % st); time.sleep(14); kk = json.loads(pg.js("JSON.stringify(Object.keys(JSON.parse(ICO.kinds())))") or '[]'); ok('رسمات الأزرار الخاصة ' + st, all(x in kk for x in ('car', 'home', 'salati', 'wx', 'sport', 'earth', 'taq', 'look', 'add', '_tile')), kk)

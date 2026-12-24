@@ -84,8 +84,19 @@ final class Icons {
         if (!active(a)) return;
         // نفتح بآخر قائمة محفوظة على طول، وبالخلفية نجددها لو تغيّر شي وقت ما كان مقفول
         String j = read(saved(a));
-        if (j != null) { remember(j); cache(j); }
+        if (j != null) { j = withSelf(a, j); remember(j); cache(j); }
         later(j == null ? 0 : 4000);
+    }
+
+    /** القائمة المحفوظة من نسخة قديمة ما فيها لانشراتي: نضيفه أول القائمة على طول، ما ننتظر التجديد */
+    private static String withSelf(Context c, String j) {
+        if (j.contains("\"" + c.getPackageName())) return j;
+        try {
+            JSONArray l = new JSONArray(j), o = new JSONArray(); PackageManager pm = c.getPackageManager(); ApplicationInfo i = c.getApplicationInfo();
+            o.put(new JSONObject().put("n", i.loadLabel(pm).toString()).put("pkg", c.getPackageName()).put("img", data(full(i.loadIcon(pm), false))));
+            for (int k = 0; k < l.length(); k++) o.put(l.get(k));
+            return o.toString();
+        } catch (Throwable e) { return j; }
     }
 
     private static void later(final long ms) {

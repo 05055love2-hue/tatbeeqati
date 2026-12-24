@@ -1017,7 +1017,7 @@ public class MainActivity extends Activity {
                     String p = r.activityInfo.packageName, k = p + "/" + r.activityInfo.name;
                     // لانشراتي يطلع بين التطبيقات (بدل زره على الواجهات)، وباقي تطبيقاتنا ما تعرض نفسها
                     if ((p.equals(getPackageName()) && !selfInApps()) || !seen.add(k)) continue;
-                    all.add(r);
+                    if (p.equals(getPackageName())) all.add(0, r); else all.add(r);
                     perPkg.put(p, perPkg.containsKey(p) ? perPkg.get(p) + 1 : 1);
                 }
             } catch (Throwable ignored) {}

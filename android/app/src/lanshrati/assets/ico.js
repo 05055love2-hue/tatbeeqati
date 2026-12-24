@@ -196,7 +196,7 @@
   function paint() {
     var ps = [], cur = ICO.pack(), P = $('.sh'), G = $('.g.ap');
     try { ps = JSON.parse(ICO.packs()); } catch (e) {}
-    try { apps = JSON.parse(Android.listApps()).sort(function (a, b) { return a.n.localeCompare(b.n, 'ar'); }); } catch (e) { apps = []; }
+    try { apps = JSON.parse(Android.listApps()).sort(function (a, b) { return (b.pkg==='sa.abunawaf.lanshrati')-(a.pkg==='sa.abunawaf.lanshrati')||a.n.localeCompare(b.n,'ar'); }); } catch (e) { apps = []; }
     looks(); mysets(); if (!PV.soft) ICO.styles();
     $('.no').textContent = ps.length ? t('اختر الحزمة، وتتبدّل الأيقونات في كل الواجهات.', 'Pick a pack and the icons change in every theme.') : t('لو تبي أشكال أكثر، ثبّت حزمة من المتجر وارجع هنا، تطلع لك على طول.', 'Want more? Install a pack from the store and come back, it shows up here.');
     P.innerHTML = '';

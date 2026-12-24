@@ -99,7 +99,7 @@
   function A() { return typeof Android !== 'undefined' && Android; }
   function tryPkgs(l) { for (var i = 0; i < l.length; i++) try { if (Android.openApp(l[i])) return true; } catch (e) {} return false; }
   var DEV = null;
-  function apps() { if (DEV) return DEV; try { DEV = JSON.parse(Android.listApps()).sort(function (a, b) { return a.n.localeCompare(b.n, 'ar'); }); } catch (e) { DEV = []; } return DEV; }
+  function apps() { if (DEV) return DEV; try { DEV = JSON.parse(Android.listApps()).sort(function (a, b) { return (b.pkg==='sa.abunawaf.lanshrati')-(a.pkg==='sa.abunawaf.lanshrati')||a.n.localeCompare(b.n,'ar'); }); } catch (e) { DEV = []; } return DEV; }
   function run(k) {
     if (!A()) { msg('يشتغل في شاشة السيارة'); return; }
     if (k === 'apps') return drawer();

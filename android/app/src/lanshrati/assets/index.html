@@ -1316,7 +1316,7 @@ function wifiSet(on){if(!APP){st.set('wifiDemo',on);wifiPaint();toast(on?'شغّ
 function wifiToggle(){wifiSet(!wifiIs())}
 $('wifiNet').onclick=()=>{if(!APP){toast('يشتغل في شاشة السيارة');return}Android.openSettings('android.settings.WIFI_SETTINGS')||Android.openSettings('android.settings.SETTINGS')};
 let DEV=null,pickIdx=null;
-function loadDev(cb){if(DEV)return cb();if(!APP){DEV=[];return cb()}$('appsGrid').innerHTML='<p style="opacity:.7">لحظة…</p>';setTimeout(()=>{try{DEV=JSON.parse(Android.listApps()).sort((a,b)=>a.n.localeCompare(b.n,'ar'))}catch(e){DEV=[]}cb()},50)}
+function loadDev(cb){if(DEV)return cb();if(!APP){DEV=[];return cb()}$('appsGrid').innerHTML='<p style="opacity:.7">لحظة…</p>';setTimeout(()=>{try{DEV=JSON.parse(Android.listApps()).sort((a,b)=>(b.pkg==='sa.abunawaf.lanshrati')-(a.pkg==='sa.abunawaf.lanshrati')||a.n.localeCompare(b.n,'ar'))}catch(e){DEV=[]}cb()},50)}
 function drawApps(){const g=$('appsGrid'),q=$('appsS').value.trim().toLowerCase();g.innerHTML='';
   let list=(DEV||[]).filter(a=>!q||a.n.toLowerCase().includes(q));
   if(pickIdx!==null){const base=DEF_DOCK.map(d=>({...d,e:1}));list=base.concat(list)}
