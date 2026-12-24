@@ -1,0 +1,25 @@
+12-24 23:16:50.730  5366  5366 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-24 23:16:50.736   507  2185 I ActivityManager: Killing 5366:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a167i0 (adj 0): isolated not needed
+12-24 23:16:52.526   507   551 I ActivityManager: Start proc 6138:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i1 for  {com.monadhif.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-24 23:17:21.945  6088  6142 E BitmapFactory: Unable to decode stream: java.io.FileNotFoundException: /storage/emulated/0/.MonadhifTrash/my26lwhg_czcg8u__original.jpg: open failed: ENOENT (No such file or directory)
+12-24 23:17:21.946  6088  6142 E BitmapFactory: Unable to decode stream: java.io.FileNotFoundException: /storage/emulated/0/.MonadhifTrash/my26lwhg_czcg8u__original.jpg: open failed: ENOENT (No such file or directory)
+12-24 23:17:25.834  6088  6088 I TransformerInternal: Init af7f54a [AndroidXMedia3/1.4.1] [generic_x86_64_arm64, sdk_gphone_x86_64, Google, 30]
+12-24 23:17:54.934  6088  6775 I TransformerInternal: Release af7f54a [AndroidXMedia3/1.4.1] [generic_x86_64_arm64, sdk_gphone_x86_64, Google, 30] [media3.common, media3.transformer, media3.exoplayer, media3.decoder, media3.datasource, media3.extractor, media3.effect]
+12-24 23:17:54.970  6088  6088 I TransformerInternal: Init b93e0aa [AndroidXMedia3/1.4.1] [generic_x86_64_arm64, sdk_gphone_x86_64, Google, 30]
+12-24 23:18:22.752  6088  7712 I TransformerInternal: Release b93e0aa [AndroidXMedia3/1.4.1] [generic_x86_64_arm64, sdk_gphone_x86_64, Google, 30] [media3.common, media3.transformer, media3.exoplayer, media3.decoder, media3.datasource, media3.extractor, media3.effect]
+12-24 23:18:54.527  6088  6088 I TransformerInternal: Init f180ff3 [AndroidXMedia3/1.4.1] [generic_x86_64_arm64, sdk_gphone_x86_64, Google, 30]
+12-24 23:18:57.682  6088  8495 I TransformerInternal: Release f180ff3 [AndroidXMedia3/1.4.1] [generic_x86_64_arm64, sdk_gphone_x86_64, Google, 30] [media3.common, media3.transformer, media3.exoplayer, media3.decoder, media3.datasource, media3.extractor, media3.effect]
+12-24 23:19:15.068  8667  8667 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-24 23:19:15.070  8667  8667 I AndroidRuntime: Using default boot image
+12-24 23:19:15.070  8667  8667 I AndroidRuntime: Leaving lock profiling enabled
+12-24 23:19:15.117  8667  8667 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-24 23:19:15.119  8667  8667 D AndroidRuntime: Shutting down VM
+12-24 23:19:41.588   507  1755 I ActivityManager: Killing 6138:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a167i1 (adj 0): isolated not needed
+12-24 23:19:41.703   507   551 I ActivityManager: Start proc 8739:com.android.chrome/u0a131 for broadcast {com.android.chrome/org.chromium.chrome.browser.browserservices.ClientAppBroadcastReceiver}
+12-24 23:19:42.180   507   551 I ActivityManager: Start proc 8942:com.google.android.webview:webview_service/u0a144 for service {com.google.android.webview/org.chromium.android_webview.services.VariationsSeedServer}
+12-24 23:19:42.188  8880  8880 E chromium: [ERROR:filesystem_posix.cc(62)] mkdir /data/user/0/com.monadhif.app/cache/WebView/Crashpad: No such file or directory (2)
+12-24 23:19:42.190   507   551 I ActivityManager: Start proc 8962:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i2 for  {com.monadhif.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-24 23:20:17.795   507  1929 I ActivityManager: Killing 8962:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a167i2 (adj 0): isolated not needed
+12-24 23:20:18.377   507   551 I ActivityManager: Start proc 9387:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i3 for  {com.monadhif.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-24 23:20:37.798   507  2414 I ActivityManager: Killing 9387:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a167i3 (adj 0): isolated not needed
+12-24 23:20:38.990   507   551 I ActivityManager: Start proc 9628:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i4 for  {com.monadhif.app/org.chromium.content.app.SandboxedProcessService0:0}
