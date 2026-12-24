@@ -44,6 +44,7 @@ fun SearchScreen(vm: MainViewModel, s: UiState, back: () -> Unit, done: () -> Un
     val focus = LocalFocusManager.current
     val locate = rememberLocate(vm, done)
     val choose: (Place) -> Unit = { focus.clearFocus(); vm.choose(it); done() }
+    LaunchedEffect(Unit) { vm.warmSearch() }
     DisposableEffect(Unit) { onDispose { vm.query("") } }
     Page("اختر مدينة", back) {
         item {

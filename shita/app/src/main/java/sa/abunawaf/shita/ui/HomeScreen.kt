@@ -69,7 +69,7 @@ fun WelcomeScreen(vm: MainViewModel, s: UiState, onSearch: () -> Unit) {
     val locate = rememberLocate(vm)
     Box(Modifier.fillMaxSize()) {
         WeatherFx(Sky.SNOW, true, false, s.settings.effects)
-        Ridge(Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(300.dp), true)
+        Ridge(Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(210.dp), true)
         Column(Modifier.align(Alignment.Center).widthIn(max = 460.dp).fillMaxSize().verticalScroll(rememberScrollState()).windowInsetsPadding(WindowInsets.statusBars).navigationBarsPadding().padding(28.dp),
             verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
             Ic(R.drawable.ic_cold, null, 56.dp)
@@ -141,8 +141,8 @@ private fun Hero(f: Forecast, fmt: Fmt, now: Long, onClick: () -> Unit) {
     val c = f.current
     val d = f.daysFrom(now).firstOrNull()
     Box(Modifier.fillMaxWidth().clip(RoundedCornerShape(22.dp)).clickable(onClickLabel = "تفاصيل الطقس", role = Role.Button, onClick = once(onClick = onClick))) {
-        Ridge(Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(150.dp), Wmo.sky(c.code) == Sky.SNOW)
-        Column(Modifier.fillMaxWidth().padding(start = 10.dp, end = 10.dp, top = 6.dp, bottom = 62.dp)) {
+        Ridge(Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(120.dp), Wmo.sky(c.code) == Sky.SNOW)
+        Column(Modifier.fillMaxWidth().padding(start = 10.dp, end = 10.dp, top = 6.dp, bottom = 98.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(fmt.temp(c.temp), Modifier.weight(1f), fontSize = 104.sp, lineHeight = 124.sp, fontWeight = FontWeight.Light, maxLines = 1, overflow = TextOverflow.Visible, softWrap = false)
                 WxIcon(c.code, c.isDay, 84.dp)

@@ -203,6 +203,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     // ——— البحث ———
+    fun warmSearch() { viewModelScope.launch { a.cities.warm() } }
     fun query(q: String) {
         _search.update { it.copy(query = q, note = null) }
         searchJob?.cancel()

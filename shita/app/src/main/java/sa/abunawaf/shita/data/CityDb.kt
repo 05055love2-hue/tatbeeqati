@@ -21,6 +21,9 @@ class CityDb(private val ctx: Context) {
         }.also { list = it }
     }
 
+    /** نجهّز القائمة أول ما تنفتح صفحة البحث */
+    suspend fun warm() { all() }
+
     suspend fun search(q: String, max: Int = 25): List<Place> {
         val l = all()
         return withContext(Dispatchers.Default) { find(l, q, max).map { it.place() } }
@@ -42,12 +45,23 @@ class CityDb(private val ctx: Context) {
             return City(f[0], f[1], f[2], lat, lon, keys)
         }
 
-        private val MARKS = Regex("[\\u064B-\\u065F\\u0670\\u0640\\u200E\\u200F'’‘`\\-]|\\p{Mn}")
-        private val SPACES = Regex("\\s+")
-
-        /** نوحّد الكتابة: أ إ آ ← ا، ة ← ه، ى ← ي، وبدون تشكيل ولا علامات */
-        fun norm(s: String): String = java.text.Normalizer.normalize(s.lowercase(Locale.ROOT).replace('أ', 'ا').replace('إ', 'ا').replace('آ', 'ا'), java.text.Normalizer.Form.NFD)
-            .replace(MARKS, "").replace('ة', 'ه').replace('ى', 'ي').replace('ı', 'i').replace(SPACES, " ").trim()
+        /** نوحّد الكتابة: أ إ آ ← ا، ة ← ه، ى ← ي، وبدون تشكيل ولا علامات. مكتوبة يدويًا عشان تجهز القائمة بسرعة */
+        fun norm(s: String): String {
+            // الحروف اللاتينية اللي عليها علامات بس تحتاج التفكيك
+            val t = if (s.any { it in '\u00C0'..'\u024F' || it in '\u1E00'..'\u1EFF' }) java.text.Normalizer.normalize(s, java.text.Normalizer.Form.NFD) else s
+            val o = StringBuilder(t.length)
+            for (c in t) when (c) {
+                'أ', 'إ', 'آ' -> o.append('ا')
+                'ة' -> o.append('ه')
+                'ى' -> o.append('ي')
+                'ؤ' -> o.append('و')
+                'ئ' -> o.append('ي')
+                'ı' -> o.append('i')
+                in '\u064B'..'\u065F', in '\u0300'..'\u036F', '\u0670', '\u0640', '\u200E', '\u200F', '\'', '’', '‘', '`', '-' -> Unit
+                else -> if (c.isWhitespace()) { if (o.isNotEmpty() && o.last() != ' ') o.append(' ') } else o.append(c.lowercaseChar())
+            }
+            return o.toString().trim()
+        }
 
         fun find(l: List<City>, q: String, max: Int): List<City> {
             val k = norm(q)

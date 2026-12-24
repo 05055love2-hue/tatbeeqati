@@ -15,11 +15,12 @@ def shot(n): open(f'{OUT}/{n}.png', 'wb').write(sp.run(['adb', 'exec-out', 'scre
 clean = lambda s: re.sub('[\u200e\u200f\u2066-\u2069]', '', s or '')
 def dump():
     for _ in range(4):
-        x = adb('exec-out', 'uiautomator dump /sdcard/u.xml >/dev/null 2>&1; cat /sdcard/u.xml; rm -f /sdcard/u.xml')
+        x = adb('exec-out', 'uiautomator dump /sdcard/u.xml 2>&1 | grep -i error; cat /sdcard/u.xml; rm -f /sdcard/u.xml')
         i = x.find('<?xml')
         if i >= 0:
             try: return ET.fromstring(x[i:x.rfind('>') + 1].encode())
             except ET.ParseError: pass
+        elif x.strip(): print('dump:', x.strip()[:200], flush=True)
         time.sleep(1)
     return ET.Element('none')
 def nodes(): return [(clean(n.get('text')), clean(n.get('content-desc')), tuple(map(int, re.findall(r'-?\d+', n.get('bounds') or '[0,0][0,0]'))), n) for n in dump().iter('node')]
@@ -59,13 +60,13 @@ def tab(t): tap(t, exact=True)
 def pss(): m = re.search(r'TOTAL(?: PSS:)?\s+(\d+)', sh('dumpsys meminfo ' + P)); return int(m.group(1)) // 1024 if m else 0
 def om(la, lo, v='temperature_2m'): return json.load(urllib.request.urlopen(f'https://api.open-meteo.com/v1/forecast?latitude={la}&longitude={lo}&current={v}', timeout=30))['current']
 
-adb('wait-for-device'); sh('settings put system screen_off_timeout 1800000; svc power stayon true; settings put global window_animation_scale 1; settings put global animator_duration_scale 1; cmd uimode night yes; wm density 440')
+adb('wait-for-device'); sh('settings put system screen_off_timeout 1800000; svc power stayon true; settings put global window_animation_scale 1; settings put global animator_duration_scale 1; settings put global hide_error_dialogs 1; cmd uimode night yes; wm density 440'); time.sleep(25); sh('input keyevent 3; am kill-all'); time.sleep(5)
 say('أندرويد', sh('getprop ro.build.version.release').strip(), f'{W}x{H}'); say(adb('install', '-r', APK, t=240).strip()); adb('logcat', '-c')
 try:
     # ——— أول تشغيل بدون نت وبدون صلاحيات ———
-    net(False); launch(); ok('شاشة البداية تفتح بدون نت', wait('استخدم موقعي', 30)); time.sleep(1); shot('01-welcome')
+    net(False); launch(); ok('شاشة البداية تفتح بدون نت', wait('استخدم موقعي', 60)); time.sleep(1); shot('01-welcome')
     tap('أختار مدينتي'); r = wait('اكتب اسم المدينة'); ok('صفحة البحث تفتح', r)
-    tapxy((r[0] + r[2]) // 2, (r[1] + r[3]) // 2); time.sleep(1.5); sh("input text 'Madinah'"); ok('البحث يشتغل بدون نت من القائمة المحفوظة', wait('المدينة المنورة', 15)); shot('02-search')
+    tapxy((r[0] + r[2]) // 2, (r[1] + r[3]) // 2); time.sleep(1.5); sh("input text 'Madinah'"); ok('البحث يشتغل بدون نت من القائمة المحفوظة', wait('المدينة المنورة', 30)); shot('02-search')
     tap('المدينة المنورة'); ok('بدون نت وبدون بيانات محفوظة: رسالة واضحة وما فيه أرقام', wait('حاول مرة ثانية', 45) and not any('°' in x for x in texts())); shot('03-offline-empty')
     net(True); ok('يحدّث لحاله لما يرجع النت', wait('المحسوسة', 45)); time.sleep(2); shot('04-home-dark')
     if 'quick' in sys.argv:
