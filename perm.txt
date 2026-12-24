@@ -1,0 +1,6 @@
+{"ok":false,"on":true,"busy":false,"failed":false}📍 المدينة المنورة
+اسمح للتطبيق بالموقع عشان يطلع طقس مكانك
+
+اسمح بالموقع
+perm      android.permission.ACCESS_FINE_LOCATION
+      android.permission.ACCESS_COARSE_LOCATION

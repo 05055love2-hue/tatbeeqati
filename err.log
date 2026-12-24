@@ -1,0 +1,179 @@
+--------- beginning of main
+--------- beginning of system
+12-24 23:38:36.878  1924  1944 E libprocessgroup: Error encountered killing process cgroup uid 99002 pid 7513: No such file or directory
+12-24 23:38:37.020  2862  3326 E EntrySyncManager: Cannot determine account name: drop request
+12-24 23:38:37.020  2862  3326 E NowController: Failed to access data from EntryProvider. ExecutionException.
+12-24 23:38:37.020  2862  3326 E NowController: java.util.concurrent.ExecutionException: com.google.android.apps.gsa.sidekick.main.h.n: Could not complete scheduled request to refresh entries. ClientErrorCode: 3
+12-24 23:38:37.020  2862  3326 E NowController: 	at com.google.common.util.concurrent.d.eA(SourceFile:85)
+12-24 23:38:37.020  2862  3326 E NowController: 	at com.google.common.util.concurrent.d.get(SourceFile:23)
+12-24 23:38:37.020  2862  3326 E NowController: 	at com.google.common.util.concurrent.l.get(SourceFile:2)
+12-24 23:38:37.020  2862  3326 E NowController: 	at com.google.android.apps.gsa.staticplugins.nowstream.b.a.be.cbB(SourceFile:49)
+12-24 23:38:37.020  2862  3326 E NowController: 	at com.google.android.apps.gsa.staticplugins.nowstream.b.a.be.cbA(SourceFile:181)
+12-24 23:38:37.020  2862  3326 E NowController: 	at com.google.android.apps.gsa.staticplugins.nowstream.b.a.bh.run(Unknown Source:2)
+12-24 23:38:37.020  2862  3326 E NowController: 	at com.google.android.apps.gsa.shared.util.concurrent.at.run(SourceFile:4)
+12-24 23:38:37.020  2862  3326 E NowController: 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:458)
+12-24 23:38:37.020  2862  3326 E NowController: 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+12-24 23:38:37.020  2862  3326 E NowController: 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:458)
+12-24 23:38:37.020  2862  3326 E NowController: 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+12-24 23:38:37.020  2862  3326 E NowController: 	at com.google.android.apps.gsa.shared.util.concurrent.b.g.run(Unknown Source:4)
+12-24 23:38:37.020  2862  3326 E NowController: 	at com.google.android.apps.gsa.shared.util.concurrent.b.aw.run(SourceFile:4)
+12-24 23:38:37.020  2862  3326 E NowController: 	at com.google.android.apps.gsa.shared.util.concurrent.b.aw.run(SourceFile:4)
+12-24 23:38:37.020  2862  3326 E NowController: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-24 23:38:37.020  2862  3326 E NowController: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-24 23:38:37.020  2862  3326 E NowController: 	at java.lang.Thread.run(Thread.java:764)
+12-24 23:38:37.020  2862  3326 E NowController: 	at com.google.android.apps.gsa.shared.util.concurrent.b.i.run(SourceFile:6)
+12-24 23:38:37.020  2862  3326 E NowController: Caused by: com.google.android.apps.gsa.sidekick.main.h.n: Could not complete scheduled request to refresh entries. ClientErrorCode: 3
+12-24 23:38:37.020  2862  3326 E NowController: 	at com.google.android.apps.gsa.staticplugins.nowstream.b.a.ar.az(Unknown Source:4)
+12-24 23:38:37.020  2862  3326 E NowController: 	at com.google.common.util.concurrent.q.ap(SourceFile:7)
+12-24 23:38:37.020  2862  3326 E NowController: 	at com.google.common.util.concurrent.p.run(SourceFile:32)
+12-24 23:38:37.020  2862  3326 E NowController: 	at com.google.common.util.concurrent.bt.execute(SourceFile:3)
+12-24 23:38:37.020  2862  3326 E NowController: 	at com.google.common.util.concurrent.d.b(SourceFile:275)
+12-24 23:38:37.020  2862  3326 E NowController: 	at com.google.common.util.concurrent.d.addListener(SourceFile:135)
+12-24 23:38:37.020  2862  3326 E NowController: 	at com.google.common.util.concurrent.p.b(SourceFile:3)
+12-24 23:38:37.020  2862  3326 E NowController: 	at com.google.android.apps.gsa.shared.util.concurrent.h.a(SourceFile:16)
+12-24 23:38:37.020  2862  3326 E NowController: 	at com.google.android.apps.gsa.shared.util.concurrent.h.a(SourceFile:13)
+12-24 23:38:37.020  2862  3326 E NowController: 	at com.google.android.apps.gsa.staticplugins.nowstream.b.a.be.cbB(SourceFile:47)
+12-24 23:38:37.020  2862  3326 E NowController: 	... 14 more
+12-24 23:38:37.447  2862  3254 E ActivityThread: Failed to find provider info for com.google.android.apps.gsa.testing.ui.audio.recorded
+12-24 23:38:37.515  2097  2560 E ModuleIdSetter: exception when setting module id
+12-24 23:38:37.515  2097  2560 E ModuleIdSetter: java.lang.IllegalStateException: Unable to get current module info in ModuleManager created with non-module Context
+12-24 23:38:37.515  2097  2560 E ModuleIdSetter: 	at com.google.android.chimera.config.ModuleManager.getCurrentModule(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+12-24 23:38:37.515  2097  2560 E ModuleIdSetter: 	at aewd.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):4)
+12-24 23:38:37.515  2097  2560 E ModuleIdSetter: 	at aewg.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):9)
+12-24 23:38:37.515  2097  2560 E ModuleIdSetter: 	at aeso.a(Unknown Source:0)
+12-24 23:38:37.515  2097  2560 E ModuleIdSetter: 	at rpm.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-24 23:38:37.515  2097  2560 E ModuleIdSetter: 	at rlv.c(:com.google.android.gms@202414023@20.24.14 (040800-319035315):1)
+12-24 23:38:37.515  2097  2560 E ModuleIdSetter: 	at rlt.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):1)
+12-24 23:38:37.515  2097  2560 E ModuleIdSetter: 	at rok.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):6)
+12-24 23:38:37.515  2097  2560 E ModuleIdSetter: 	at rok.c(:com.google.android.gms@202414023@20.24.14 (040800-319035315):6)
+12-24 23:38:37.515  2097  2560 E ModuleIdSetter: 	at rok.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):63)
+12-24 23:38:37.515  2097  2560 E ModuleIdSetter: 	at roo.handleMessage(:com.google.android.gms@202414023@20.24.14 (040800-319035315):71)
+12-24 23:38:37.515  2097  2560 E ModuleIdSetter: 	at android.os.Handler.dispatchMessage(Handler.java:102)
+12-24 23:38:37.515  2097  2560 E ModuleIdSetter: 	at aekz.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+12-24 23:38:37.515  2097  2560 E ModuleIdSetter: 	at aekz.dispatchMessage(:com.google.android.gms@202414023@20.24.14 (040800-319035315):14)
+12-24 23:38:37.515  2097  2560 E ModuleIdSetter: 	at android.os.Looper.loop(Looper.java:193)
+12-24 23:38:37.515  2097  2560 E ModuleIdSetter: 	at android.os.HandlerThread.run(HandlerThread.java:65)
+12-24 23:38:37.646  2862  3264 E PlaceStateUpdater: Received no places
+12-24 23:38:37.682  2862  3227 E PlaceStateUpdater: Received no places
+12-24 23:38:38.108  2097  2097 E BeaconBle: Missing BluetoothAdapter [CONTEXT service_id=111 ]
+12-24 23:38:38.131  2097  2097 E BeaconBle: Scan couldn't start for Places [CONTEXT service_id=111 ]
+12-24 23:38:38.160  7622  7644 E cr_VariationsUtils: Failed reading seed file "/data/user/0/sa.abunawaf.widgety.test/app_webview/variations_seed": /data/user/0/sa.abunawaf.widgety.test/app_webview/variations_seed (No such file or directory)
+12-24 23:38:38.300  7622  7658 E BluetoothAdapter: Bluetooth binder is null
+12-24 23:38:38.373  1763  1765 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-24 23:38:38.494  1763  1765 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-24 23:38:38.583  7622  7686 E eglCodecCommon: GoldfishAddressSpaceHostMemoryAllocator: ioctl_ping failed for device_type=5, ret=-1
+12-24 23:38:40.847  1924  2093 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
+12-24 23:38:50.790  1924  1940 E memtrack: Couldn't load memtrack module
+12-24 23:38:50.798  1924  1940 E memtrack: Couldn't load memtrack module
+12-24 23:38:52.409  1924  2696 E memtrack: Couldn't load memtrack module
+12-24 23:38:52.801  1763  1997 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-24 23:38:52.818  7711  7711 E eglCodecCommon: GoldfishAddressSpaceHostMemoryAllocator: ioctl_ping failed for device_type=5, ret=-1
+12-24 23:39:00.790  1924  1940 E memtrack: Couldn't load memtrack module
+12-24 23:39:00.799  1924  1940 E memtrack: Couldn't load memtrack module
+12-24 23:39:02.037  1763  2387 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-24 23:39:02.076  7719  7719 E eglCodecCommon: GoldfishAddressSpaceHostMemoryAllocator: ioctl_ping failed for device_type=5, ret=-1
+12-24 23:39:04.008  1763  1765 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-24 23:39:04.061  1763  2442 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-24 23:39:06.732  1924  2093 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
+12-24 23:39:12.788  1763  1766 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-24 23:39:12.810  7756  7756 E eglCodecCommon: GoldfishAddressSpaceHostMemoryAllocator: ioctl_ping failed for device_type=5, ret=-1
+12-24 23:39:17.388  1924  2093 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
+12-24 23:39:18.683  2862  3347 E EntrySyncManager: Cannot determine account name: drop request
+12-24 23:39:18.683  2862  3347 E NowController: Failed to access data from EntryProvider. ExecutionException.
+12-24 23:39:18.683  2862  3347 E NowController: java.util.concurrent.ExecutionException: com.google.android.apps.gsa.sidekick.main.h.n: Could not complete scheduled request to refresh entries. ClientErrorCode: 3
+12-24 23:39:18.683  2862  3347 E NowController: 	at com.google.common.util.concurrent.d.eA(SourceFile:85)
+12-24 23:39:18.683  2862  3347 E NowController: 	at com.google.common.util.concurrent.d.get(SourceFile:23)
+12-24 23:39:18.683  2862  3347 E NowController: 	at com.google.common.util.concurrent.l.get(SourceFile:2)
+12-24 23:39:18.683  2862  3347 E NowController: 	at com.google.android.apps.gsa.staticplugins.nowstream.b.a.be.cbB(SourceFile:49)
+12-24 23:39:18.683  2862  3347 E NowController: 	at com.google.android.apps.gsa.staticplugins.nowstream.b.a.be.cbA(SourceFile:181)
+12-24 23:39:18.683  2862  3347 E NowController: 	at com.google.android.apps.gsa.staticplugins.nowstream.b.a.bh.run(Unknown Source:2)
+12-24 23:39:18.683  2862  3347 E NowController: 	at com.google.android.apps.gsa.shared.util.concurrent.at.run(SourceFile:4)
+12-24 23:39:18.683  2862  3347 E NowController: 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:458)
+12-24 23:39:18.683  2862  3347 E NowController: 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+12-24 23:39:18.683  2862  3347 E NowController: 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:458)
+12-24 23:39:18.683  2862  3347 E NowController: 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+12-24 23:39:18.683  2862  3347 E NowController: 	at com.google.android.apps.gsa.shared.util.concurrent.b.g.run(Unknown Source:4)
+12-24 23:39:18.683  2862  3347 E NowController: 	at com.google.android.apps.gsa.shared.util.concurrent.b.aw.run(SourceFile:4)
+12-24 23:39:18.683  2862  3347 E NowController: 	at com.google.android.apps.gsa.shared.util.concurrent.b.aw.run(SourceFile:4)
+12-24 23:39:18.683  2862  3347 E NowController: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-24 23:39:18.683  2862  3347 E NowController: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-24 23:39:18.683  2862  3347 E NowController: 	at java.lang.Thread.run(Thread.java:764)
+12-24 23:39:18.683  2862  3347 E NowController: 	at com.google.android.apps.gsa.shared.util.concurrent.b.i.run(SourceFile:6)
+12-24 23:39:18.683  2862  3347 E NowController: Caused by: com.google.android.apps.gsa.sidekick.main.h.n: Could not complete scheduled request to refresh entries. ClientErrorCode: 3
+12-24 23:39:18.683  2862  3347 E NowController: 	at com.google.android.apps.gsa.staticplugins.nowstream.b.a.ar.az(Unknown Source:4)
+12-24 23:39:18.683  2862  3347 E NowController: 	at com.google.common.util.concurrent.q.ap(SourceFile:7)
+12-24 23:39:18.683  2862  3347 E NowController: 	at com.google.common.util.concurrent.p.run(SourceFile:32)
+12-24 23:39:18.683  2862  3347 E NowController: 	at com.google.common.util.concurrent.bt.execute(SourceFile:3)
+12-24 23:39:18.683  2862  3347 E NowController: 	at com.google.common.util.concurrent.d.b(SourceFile:275)
+12-24 23:39:18.683  2862  3347 E NowController: 	at com.google.common.util.concurrent.d.addListener(SourceFile:135)
+12-24 23:39:18.683  2862  3347 E NowController: 	at com.google.common.util.concurrent.p.b(SourceFile:3)
+12-24 23:39:18.683  2862  3347 E NowController: 	at com.google.android.apps.gsa.shared.util.concurrent.h.a(SourceFile:16)
+12-24 23:39:18.683  2862  3347 E NowController: 	at com.google.android.apps.gsa.shared.util.concurrent.h.a(SourceFile:13)
+12-24 23:39:18.683  2862  3347 E NowController: 	at com.google.android.apps.gsa.staticplugins.nowstream.b.a.be.cbB(SourceFile:47)
+12-24 23:39:18.683  2862  3347 E NowController: 	... 14 more
+12-24 23:39:19.312  2097  2560 E ModuleIdSetter: exception when setting module id
+12-24 23:39:19.312  2097  2560 E ModuleIdSetter: java.lang.IllegalStateException: Unable to get current module info in ModuleManager created with non-module Context
+12-24 23:39:19.312  2097  2560 E ModuleIdSetter: 	at com.google.android.chimera.config.ModuleManager.getCurrentModule(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+12-24 23:39:19.312  2097  2560 E ModuleIdSetter: 	at aewd.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):4)
+12-24 23:39:19.312  2097  2560 E ModuleIdSetter: 	at aewg.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):9)
+12-24 23:39:19.312  2097  2560 E ModuleIdSetter: 	at aeso.a(Unknown Source:0)
+12-24 23:39:19.312  2097  2560 E ModuleIdSetter: 	at rpm.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-24 23:39:19.312  2097  2560 E ModuleIdSetter: 	at rlv.c(:com.google.android.gms@202414023@20.24.14 (040800-319035315):1)
+12-24 23:39:19.312  2097  2560 E ModuleIdSetter: 	at rlt.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):1)
+12-24 23:39:19.312  2097  2560 E ModuleIdSetter: 	at rok.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):6)
+12-24 23:39:19.312  2097  2560 E ModuleIdSetter: 	at rok.c(:com.google.android.gms@202414023@20.24.14 (040800-319035315):6)
+12-24 23:39:19.312  2097  2560 E ModuleIdSetter: 	at rok.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):10)
+12-24 23:39:19.312  2097  2560 E ModuleIdSetter: 	at rok.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):17)
+12-24 23:39:19.312  2097  2560 E ModuleIdSetter: 	at rok.g(:com.google.android.gms@202414023@20.24.14 (040800-319035315):3)
+12-24 23:39:19.312  2097  2560 E ModuleIdSetter: 	at sdr.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+12-24 23:39:19.312  2097  2560 E ModuleIdSetter: 	at scr.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):10)
+12-24 23:39:19.312  2097  2560 E ModuleIdSetter: 	at sci.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-24 23:39:19.312  2097  2560 E ModuleIdSetter: 	at scl.handleMessage(:com.google.android.gms@202414023@20.24.14 (040800-319035315):28)
+12-24 23:39:19.312  2097  2560 E ModuleIdSetter: 	at android.os.Handler.dispatchMessage(Handler.java:106)
+12-24 23:39:19.312  2097  2560 E ModuleIdSetter: 	at aekz.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+12-24 23:39:19.312  2097  2560 E ModuleIdSetter: 	at aekz.dispatchMessage(:com.google.android.gms@202414023@20.24.14 (040800-319035315):14)
+12-24 23:39:19.312  2097  2560 E ModuleIdSetter: 	at android.os.Looper.loop(Looper.java:193)
+12-24 23:39:19.312  2097  2560 E ModuleIdSetter: 	at android.os.HandlerThread.run(HandlerThread.java:65)
+12-24 23:39:19.355  2862  3348 E ActivityThread: Failed to find provider info for com.google.android.apps.gsa.testing.ui.audio.recorded
+12-24 23:39:19.520  2862  3377 E PlaceStateUpdater: Received no places
+12-24 23:39:19.723  2862  3003 E PlaceStateUpdater: Received no places
+12-24 23:39:20.133  2862  3229 E PlaceStateUpdater: Received no places
+12-24 23:39:20.264  2097  2097 E BeaconBle: Missing BluetoothAdapter [CONTEXT service_id=111 ]
+12-24 23:39:20.428  2097  2097 E BeaconBle: Scan couldn't start for Places [CONTEXT service_id=111 ]
+12-24 23:39:24.563  2862  3348 E ActivityThread: Failed to find provider info for com.google.android.apps.gsa.testing.ui.audio.recorded
+12-24 23:39:25.587  1763  1997 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-24 23:39:25.612  7815  7815 E eglCodecCommon: GoldfishAddressSpaceHostMemoryAllocator: ioctl_ping failed for device_type=5, ret=-1
+12-24 23:39:26.911  1874  1874 E netmgr  : Failed to open QEMU pipe 'qemud:network': Invalid argument
+12-24 23:39:26.911  1874  1874 E netmgr  : WifiForwarder unable to open QEMU pipe: Invalid argument
+12-24 23:39:28.410  2097  3026 E aoob    : Phenotype API error. Event # ccoz@a541836c, EventCode: 7 [CONTEXT service_id=51 ]
+12-24 23:39:28.410  2097  3026 E aoob    : aonf: 29505: No config packages for log source, or config package not registered
+12-24 23:39:28.410  2097  3026 E aoob    : 	at aooq.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):7)
+12-24 23:39:28.410  2097  3026 E aoob    : 	at aoon.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+12-24 23:39:28.410  2097  3026 E aoob    : 	at aoob.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):91)
+12-24 23:39:28.410  2097  3026 E aoob    : 	at aoob.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):86)
+12-24 23:39:28.410  2097  3026 E aoob    : 	at aabt.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):9)
+12-24 23:39:28.410  2097  3026 E aoob    : 	at bnin.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+12-24 23:39:28.410  2097  3026 E aoob    : 	at soy.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):12)
+12-24 23:39:28.410  2097  3026 E aoob    : 	at soy.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):7)
+12-24 23:39:28.410  2097  3026 E aoob    : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-24 23:39:28.410  2097  3026 E aoob    : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-24 23:39:28.410  2097  3026 E aoob    : 	at sux.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-24 23:39:28.410  2097  3026 E aoob    : 	at java.lang.Thread.run(Thread.java:764)
+12-24 23:39:28.410  2097  3026 E AsyncOperation: serviceID=51, operation=GetExperimentTokensOperationCall
+12-24 23:39:28.410  2097  3026 E AsyncOperation: OperationException[Status{statusCode=No config packages for log source, or config package not registered, resolution=null}]
+12-24 23:39:28.410  2097  3026 E AsyncOperation: 	at aoob.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):93)
+12-24 23:39:28.410  2097  3026 E AsyncOperation: 	at aoob.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):86)
+12-24 23:39:28.410  2097  3026 E AsyncOperation: 	at aabt.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):9)
+12-24 23:39:28.410  2097  3026 E AsyncOperation: 	at bnin.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+12-24 23:39:28.410  2097  3026 E AsyncOperation: 	at soy.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):12)
+12-24 23:39:28.410  2097  3026 E AsyncOperation: 	at soy.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):7)
+12-24 23:39:28.410  2097  3026 E AsyncOperation: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-24 23:39:28.410  2097  3026 E AsyncOperation: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-24 23:39:28.410  2097  3026 E AsyncOperation: 	at sux.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-24 23:39:28.410  2097  3026 E AsyncOperation: 	at java.lang.Thread.run(Thread.java:764)
+12-24 23:39:28.489  1924  1940 E memtrack: Couldn't load memtrack module
+12-24 23:39:29.597  2862  3348 E ActivityThread: Failed to find provider info for com.google.android.apps.gsa.testing.ui.audio.recorded
+12-24 23:39:29.627  1782  1864 E storaged: getDiskStats failed with result NOT_SUPPORTED and size 0
+12-24 23:39:30.382  2444  3128 E GmsClient: unable to connect to service: com.google.android.gms.auth.key.retrieval.service.START on com.google.android.gms
+12-24 23:39:30.523  1763  1997 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-24 23:39:30.545  7878  7878 E eglCodecCommon: GoldfishAddressSpaceHostMemoryAllocator: ioctl_ping failed for device_type=5, ret=-1

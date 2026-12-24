@@ -1,0 +1,30 @@
+--------- beginning of main
+--------- beginning of system
+12-24 23:35:02.701  4748  4748 I WTEST   : FIRST 13173
+12-24 23:35:02.701  4748  4748 I WTEST   : TIME 13173
+12-24 23:35:02.701  4748  4748 I WTEST   : Ra5 OK sa.abunawaf.shell.Nk$N19
+12-24 23:35:02.701  4748  4748 I WTEST   : Ra5 OK sa.abunawaf.shell.Nk$N22
+12-24 23:35:02.702  4748  4748 I WTEST   : Ra5 OK sa.abunawaf.shell.Nk$N23
+12-24 23:35:02.702  4748  4748 I WTEST   : Ra5 OK sa.abunawaf.shell.Nk$N26
+12-24 23:35:02.702  4748  4748 I WTEST   : Ra5 OK sa.abunawaf.shell.Nk$N27
+12-24 23:35:02.702  4748  4748 I WTEST   : DONE Ra5
+12-24 23:34:48.566  1924  4195 W ActivityManager: Force removing ActivityRecord{9db297d u0 sa.abunawaf.widgety.test/sa.abunawaf.shell.TestHost t9}: app died, no saved state
+12-24 23:34:48.571  1763  2442 W SurfaceFlinger: Attempting to destroy on removed layer: AppWindowToken{cf4cc3 token=Token{ca2f072 ActivityRecord{9db297d u0 sa.abunawaf.widgety.test/sa.abunawaf.shell.TestHost t9}}}#0
+12-24 23:34:48.922  4748  4748 W af.widgety.tes: Unexpected CPU variant for X86 using defaults: x86_64
+12-24 23:34:49.305  4748  4748 W af.widgety.tes: Accessing hidden field Landroid/os/Trace;->TRACE_TAG_APP:J (light greylist, reflection)
+12-24 23:34:49.305  4748  4748 W af.widgety.tes: Accessing hidden method Landroid/os/Trace;->isTagEnabled(J)Z (light greylist, reflection)
+12-24 23:34:55.543  1924  1924 E AppWidgetServiceImpl: Widget host dead: HostId{user:0, app:10086, hostId:568, pkg:sa.abunawaf.widgety.test}
+12-24 23:34:55.543  1924  1924 E AppWidgetServiceImpl: android.os.DeadObjectException
+12-24 23:34:55.543  1924  1924 E AppWidgetServiceImpl: 	at android.os.BinderProxy.transactNative(Native Method)
+12-24 23:34:55.543  1924  1924 E AppWidgetServiceImpl: 	at android.os.BinderProxy.transact(Binder.java:1127)
+12-24 23:34:55.543  1924  1924 E AppWidgetServiceImpl: 	at com.android.internal.appwidget.IAppWidgetHost$Stub$Proxy.providersChanged(IAppWidgetHost.java:157)
+12-24 23:34:55.543  1924  1924 E AppWidgetServiceImpl: 	at com.android.server.appwidget.AppWidgetServiceImpl.handleNotifyProvidersChanged(AppWidgetServiceImpl.java:2144)
+12-24 23:34:55.543  1924  1924 E AppWidgetServiceImpl: 	at com.android.server.appwidget.AppWidgetServiceImpl.access$1800(AppWidgetServiceImpl.java:142)
+12-24 23:34:55.543  1924  1924 E AppWidgetServiceImpl: 	at com.android.server.appwidget.AppWidgetServiceImpl$CallbackHandler.handleMessage(AppWidgetServiceImpl.java:3628)
+12-24 23:34:55.543  1924  1924 E AppWidgetServiceImpl: 	at android.os.Handler.dispatchMessage(Handler.java:106)
+12-24 23:34:55.543  1924  1924 E AppWidgetServiceImpl: 	at android.os.Looper.loop(Looper.java:193)
+12-24 23:34:55.543  1924  1924 E AppWidgetServiceImpl: 	at com.android.server.SystemServer.run(SystemServer.java:454)
+12-24 23:34:55.543  1924  1924 E AppWidgetServiceImpl: 	at com.android.server.SystemServer.main(SystemServer.java:294)
+12-24 23:34:55.543  1924  1924 E AppWidgetServiceImpl: 	at java.lang.reflect.Method.invoke(Native Method)
+12-24 23:34:55.543  1924  1924 E AppWidgetServiceImpl: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:493)
+12-24 23:34:55.543  1924  1924 E AppWidgetServiceImpl: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:838)

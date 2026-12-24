@@ -1,0 +1,30 @@
+--------- beginning of system
+--------- beginning of main
+12-24 23:36:43.498  6729  6729 I WTEST   : FIRST 697
+12-24 23:36:50.006  6729  6729 I WTEST   : TIME 7204
+12-24 23:36:50.006  6729  6729 I WTEST   : Rold3 OK sa.abunawaf.shell.WCount
+12-24 23:36:50.006  6729  6729 I WTEST   : Rold3 OK sa.abunawaf.shell.WBattery
+12-24 23:36:50.006  6729  6729 I WTEST   : DONE Rold3
+12-24 23:36:42.214  1924  4591 W ActivityManager: Force removing ActivityRecord{652ed97 u0 sa.abunawaf.widgety.test/sa.abunawaf.shell.TestHost t21}: app died, no saved state
+12-24 23:36:42.518  6729  6729 W af.widgety.tes: Unexpected CPU variant for X86 using defaults: x86_64
+12-24 23:36:42.599  6729  6729 W af.widgety.tes: Accessing hidden field Landroid/os/Trace;->TRACE_TAG_APP:J (light greylist, reflection)
+12-24 23:36:42.599  6729  6729 W af.widgety.tes: Accessing hidden method Landroid/os/Trace;->isTagEnabled(J)Z (light greylist, reflection)
+12-24 23:36:43.542  1763  1765 W SurfaceFlinger: Attempting to set client state on removed layer: Splash Screen sa.abunawaf.widgety.test#0
+12-24 23:36:43.542  1763  1765 W SurfaceFlinger: Attempting to destroy on removed layer: Splash Screen sa.abunawaf.widgety.test#0
+12-24 23:36:43.557  1763  1997 W SurfaceFlinger: Attempting to set client state on removed layer: Surface(name=e3e14e8 Splash Screen sa.abunawaf.widgety.test)/@0xff5f278 - animation-leash#0
+12-24 23:36:43.557  1763  1997 W SurfaceFlinger: Attempting to destroy on removed layer: Surface(name=e3e14e8 Splash Screen sa.abunawaf.widgety.test)/@0xff5f278 - animation-leash#0
+12-24 23:36:43.594  1924  1924 E AppWidgetServiceImpl: Widget host dead: HostId{user:0, app:10086, hostId:728, pkg:sa.abunawaf.widgety.test}
+12-24 23:36:43.594  1924  1924 E AppWidgetServiceImpl: android.os.DeadObjectException
+12-24 23:36:43.594  1924  1924 E AppWidgetServiceImpl: 	at android.os.BinderProxy.transactNative(Native Method)
+12-24 23:36:43.594  1924  1924 E AppWidgetServiceImpl: 	at android.os.BinderProxy.transact(Binder.java:1127)
+12-24 23:36:43.594  1924  1924 E AppWidgetServiceImpl: 	at com.android.internal.appwidget.IAppWidgetHost$Stub$Proxy.updateAppWidget(IAppWidgetHost.java:127)
+12-24 23:36:43.594  1924  1924 E AppWidgetServiceImpl: 	at com.android.server.appwidget.AppWidgetServiceImpl.handleNotifyUpdateAppWidget(AppWidgetServiceImpl.java:2060)
+12-24 23:36:43.594  1924  1924 E AppWidgetServiceImpl: 	at com.android.server.appwidget.AppWidgetServiceImpl.access$1600(AppWidgetServiceImpl.java:142)
+12-24 23:36:43.594  1924  1924 E AppWidgetServiceImpl: 	at com.android.server.appwidget.AppWidgetServiceImpl$CallbackHandler.handleMessage(AppWidgetServiceImpl.java:3607)
+12-24 23:36:43.594  1924  1924 E AppWidgetServiceImpl: 	at android.os.Handler.dispatchMessage(Handler.java:106)
+12-24 23:36:43.594  1924  1924 E AppWidgetServiceImpl: 	at android.os.Looper.loop(Looper.java:193)
+12-24 23:36:43.594  1924  1924 E AppWidgetServiceImpl: 	at com.android.server.SystemServer.run(SystemServer.java:454)
+12-24 23:36:43.594  1924  1924 E AppWidgetServiceImpl: 	at com.android.server.SystemServer.main(SystemServer.java:294)
+12-24 23:36:43.594  1924  1924 E AppWidgetServiceImpl: 	at java.lang.reflect.Method.invoke(Native Method)
+12-24 23:36:43.594  1924  1924 E AppWidgetServiceImpl: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:493)
+12-24 23:36:43.594  1924  1924 E AppWidgetServiceImpl: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:838)

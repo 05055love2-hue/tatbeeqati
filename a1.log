@@ -1,0 +1,22 @@
+--------- beginning of main
+--------- beginning of system
+12-24 23:34:10.824  3436  3436 I WTEST   : FIRST 5055
+12-24 23:34:12.838  3436  3436 I WTEST   : TIME 7072
+12-24 23:34:12.838  3436  3436 I WTEST   : Ra1 OK sa.abunawaf.shell.Nk$N01
+12-24 23:34:12.838  3436  3436 I WTEST   : Ra1 OK sa.abunawaf.shell.Nk$N02
+12-24 23:34:12.838  3436  3436 I WTEST   : Ra1 OK sa.abunawaf.shell.Nk$N03
+12-24 23:34:12.838  3436  3436 I WTEST   : Ra1 OK sa.abunawaf.shell.Nk$N04
+12-24 23:34:12.838  3436  3436 I WTEST   : Ra1 OK sa.abunawaf.shell.Nk$N05
+12-24 23:34:12.838  3436  3436 I WTEST   : Ra1 OK sa.abunawaf.shell.Nk$N06
+12-24 23:34:12.838  3436  3436 I WTEST   : DONE Ra1
+12-24 23:34:05.212  3436  3436 W af.widgety.tes: Unexpected CPU variant for X86 using defaults: x86_64
+12-24 23:34:05.497  3436  3436 W af.widgety.tes: Accessing hidden field Landroid/os/Trace;->TRACE_TAG_APP:J (light greylist, reflection)
+12-24 23:34:05.497  3436  3436 W af.widgety.tes: Accessing hidden method Landroid/os/Trace;->isTagEnabled(J)Z (light greylist, reflection)
+12-24 23:34:08.186  1924  1938 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:sa.abunawaf.widgety.test flg=0x4000010 (has extras) } to com.android.musicfx/.Compatibility$Receiver
+12-24 23:34:08.190  1924  1941 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:sa.abunawaf.widgety.test flg=0x4000010 (has extras) } to com.google.android.gms/.games.chimera.GamesSystemBroadcastReceiverProxy
+12-24 23:34:08.190  1924  1941 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:sa.abunawaf.widgety.test flg=0x4000010 (has extras) } to com.google.android.gms/.gass.chimera.PackageChangeBroadcastReceiver
+12-24 23:34:08.190  1924  1941 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:sa.abunawaf.widgety.test flg=0x4000010 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-24 23:34:08.190  1924  1941 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:sa.abunawaf.widgety.test flg=0x4000010 (has extras) } to com.google.android.googlequicksearchbox/com.google.android.apps.gsa.googlequicksearchbox.GelStubAppWatcher
+12-24 23:34:08.190  1924  1941 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:sa.abunawaf.widgety.test flg=0x4000010 (has extras) } to com.google.android.ims/.receivers.RcsAutoStartReceiver
+12-24 23:34:09.651  2097  3826 W GCM     : Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:sa.abunawaf.widgety.test flg=0x4000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+12-24 23:34:09.651  2097  3845 W GCM     : Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:sa.abunawaf.widgety.test flg=0x4000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
