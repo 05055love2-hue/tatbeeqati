@@ -1,0 +1,27 @@
+Performing Streamed Install
+Success
+SDK 34
+✅ المحرك موصول 
+✅ المحرك ينزّل فيديو ({'state': 'done', 'title': 'Big Buck Bunny', 'mime': 'video/mp4', 'size': 61878609, 'err': ''}, '')
+✅ تيك توك صوت عن طريق المحرك ({'state': 'done', 'title': 'Scramble up ur name & I’ll try to guess it😍❤️ #foryoupage #petsoftikt..', 'mime': 'audio/mpeg', 'size': 231056, 'err': ''}, '')
+✅ الإلغاء يشتغل 
+✅ بطاقة يوتيوب تطلع من المشاركة Big Buck Bunny 60fps 4K - Official Blender Foundation Short Film | اختر الجودة ووش تبي تحمّل
+⚠️ يوتيوب ينزل ({'state': 'error', 'title': 'Big Buck Bunny 60fps 4K - Official Blender Foundation Short Film', 'mime': '', 'size': 0, 'err': 'ما قدرت أحمّله. اضغط «حدّث المحرك» وجرّب مرة ثانية'}, 'ror 403: Forbidden (caused by <HTTPError 403: Forbidden>)\nERROR: [youtube] aqz-KE-bpKQ: Failed to extract any player response; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U\n')
+⚠️ يوتيوب صوت ({'state': 'error', 'title': '', 'mime': '', 'size': 0, 'err': 'ما قدرت أحمّله. اضغط «حدّث المحرك» وجرّب مرة ثانية'}, 'ror 403: Forbidden (caused by <HTTPError 403: Forbidden>)\nERROR: [youtube] jNQXAC9IVRw: Failed to extract any player response; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U\n')
+سناب https://www.snapchat.com/spotlight/W7_EDlXWTBiXAEEniNoMPwAAYbnZsaGRwY3ZjAaKGYIpTAaKGYIBaAAAAAA اختر الجودة ووش تبي تحمّل | مقطع سناب | 🎬 فيديو ينحفظ في الصور 🎵 الصوت بس MP3
+⚠️ سناب ينزل ('https://www.snapchat.com/spotlight/W7_EDlXWTBiXAEEniNoMPwAAYbnZsaGRwY3ZjAaKGYIpTAaKGYIBaAAAAAA', ({'state': 'error', 'title': '', 'mime': '', 'size': 0, 'err': 'ما قدرت أحمّله. اضغط «حدّث المحرك» وجرّب مرة ثانية'}, '"yt-dlp --update" or "yt-dlp -U" to update.\n         To suppress this warning, add --no-update to your command/config.\nERROR: [SnapchatSpotlight] W7_EDlXWTBiXAEEniNoMPwAAYbnZsaGRwY3ZjAaKGYIpTAaKGYIBaAAAAAA: Unable to download webpage: HTTP Error 403: Forbidden (caused by <HTTPError 403: Forbidden>)\n'))
+سناب https://www.snapchat.com/spotlight لقيته ✅ اختر وش تبي تحمّل | tarajaynetvx | 🎬 حمّل الفيديو ينحفظ في الصور
+✅ سناب ينزل ('https://www.snapchat.com/spotlight', ({'state': 'done', 'title': 'tarajaynetvx-my1cl502', 'mime': 'video/mp4', 'size': 521434, 'err': ''}, ''))
+✅ التيك توك مثل قبل لقيته ✅ اختر وش تبي تحمّل
+الملفات: /sdcard/DCIM/حمّل:
+total 60952
+-rwxrwx--- 1 u0_a191 media_rw 61878609 2026-12-24 09:14 Big Buck Bunny.mp4
+-rwxrwx--- 1 u0_a191 media_rw   521434 2026-12-24 09:17 tarajaynetvx-my1cl502.mp4
+
+/sdcard/Music/حمّل:
+total 232
+-rwxrwx--- 1 u0_a191 media_rw 231056 2026-12-24 09:14 Scramble up ur name & I’ll try to guess it😍❤️ #foryoupage #petsoftikt...mp3
+
+✅ ما فيه أخطاء في الصفحة []
+✅ التطبيق ما طاح 
+النتيجة: كل الأساسيات نجحت
