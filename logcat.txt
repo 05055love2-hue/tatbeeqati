@@ -1,0 +1,178 @@
+12-24 17:13:25.689 W/GCM     ( 2119): Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:sa.abunawaf.shita flg=0x4000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+12-24 17:13:25.696 D/ImsResolver( 2245): maybeAddedImsService, packageName: sa.abunawaf.shita
+12-24 17:13:25.728 I/ChromeSync( 2449): [Sync,SyncIntentOperation] Handling the intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:sa.abunawaf.shita flg=0x4000010 cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+12-24 17:13:25.749 I/FontLog ( 2449): Package sa.abunawaf.shita has no metadata [CONTEXT service_id=132 ]
+12-24 17:13:25.754 W/GCM     ( 2119): Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:sa.abunawaf.shita flg=0x4000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+12-24 17:13:25.840 D/AndroidRuntime( 5216): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 17:13:25.913 I/ChromeSync( 2449): [Persistence,AffiliationManager] One of affiliation or grouping data for android://pr4PmzXuN_MByo6zCdJbnMnTR34EDOZRy7DyKn2txXYyFyGGBWnn3SOkBZ367jWNISnOg8Q7QN-dMNkeYzw4FA==@sa.abunawaf.shita/ was not found. Marking affiliation data as stale...
+12-24 17:13:25.938 D/AndroidRuntime( 5216): Calling main entry com.android.commands.svc.Svc
+12-24 17:13:25.941 D/AndroidRuntime( 5216): Shutting down VM
+12-24 17:13:25.954 I/AndroidRuntime( 5216): NOTE: attach of thread 'Binder:5216_2' failed
+12-24 17:13:26.106 D/AndroidRuntime( 5231): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 17:13:26.183 D/AndroidRuntime( 5231): Calling main entry com.android.commands.svc.Svc
+12-24 17:13:26.184 D/AndroidRuntime( 5231): Shutting down VM
+12-24 17:13:30.222 I/ActivityManager( 1942): START u0 {flg=0x10000000 cmp=sa.abunawaf.shita/.MainActivity} from uid 2000
+12-24 17:13:30.323 I/ActivityManager( 1942): Start proc 5358:sa.abunawaf.shita/u0a86 for activity sa.abunawaf.shita/.MainActivity
+12-24 17:13:31.016 I/.abunawaf.shit( 5358): Caused by: java.lang.ClassNotFoundException: Didn't find class "android.text.Layout$TextInclusionStrategy" on path: DexPathList[[zip file "/data/app/sa.abunawaf.shita-jcWgzGBQNJtzSV0Mt7m2fQ==/base.apk"],nativeLibraryDirectories=[/data/app/sa.abunawaf.shita-jcWgzGBQNJtzSV0Mt7m2fQ==/lib/x86_64, /data/app/sa.abunawaf.shita-jcWgzGBQNJtzSV0Mt7m2fQ==/base.apk!/lib/x86_64, /system/lib64]]
+12-24 17:13:31.027 I/.abunawaf.shit( 5358): Caused by: java.lang.ClassNotFoundException: Didn't find class "android.text.Layout$TextInclusionStrategy" on path: DexPathList[[zip file "/data/app/sa.abunawaf.shita-jcWgzGBQNJtzSV0Mt7m2fQ==/base.apk"],nativeLibraryDirectories=[/data/app/sa.abunawaf.shita-jcWgzGBQNJtzSV0Mt7m2fQ==/lib/x86_64, /data/app/sa.abunawaf.shita-jcWgzGBQNJtzSV0Mt7m2fQ==/base.apk!/lib/x86_64, /system/lib64]]
+12-24 17:13:31.038 I/.abunawaf.shit( 5358): Caused by: java.lang.ClassNotFoundException: Didn't find class "android.text.Layout$TextInclusionStrategy" on path: DexPathList[[zip file "/data/app/sa.abunawaf.shita-jcWgzGBQNJtzSV0Mt7m2fQ==/base.apk"],nativeLibraryDirectories=[/data/app/sa.abunawaf.shita-jcWgzGBQNJtzSV0Mt7m2fQ==/lib/x86_64, /data/app/sa.abunawaf.shita-jcWgzGBQNJtzSV0Mt7m2fQ==/base.apk!/lib/x86_64, /system/lib64]]
+12-24 17:13:31.068 I/chatty  ( 5358): uid=10086(sa.abunawaf.shita) identical 1 line
+12-24 17:13:31.070 I/chatty  ( 5358): uid=10086(sa.abunawaf.shita) identical 1 line
+12-24 17:13:31.967 I/ActivityManager( 1942): Displayed sa.abunawaf.shita/.MainActivity: +1s655ms
+12-24 17:13:32.197 W/SurfaceFlinger( 1781): Attempting to set client state on removed layer: Splash Screen sa.abunawaf.shita#0
+12-24 17:13:32.197 W/SurfaceFlinger( 1781): Attempting to destroy on removed layer: Splash Screen sa.abunawaf.shita#0
+12-24 17:13:32.214 D/AndroidRuntime( 5408): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 17:13:32.481 D/AndroidRuntime( 5408): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 17:13:33.570 D/AndroidRuntime( 5408): Shutting down VM
+12-24 17:13:34.981 D/AndroidRuntime( 5513): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 17:13:35.023 D/AndroidRuntime( 5513): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 17:13:35.886 D/ProfileInstaller( 5358): Installing profile for sa.abunawaf.shita
+12-24 17:13:36.054 D/AndroidRuntime( 5513): Shutting down VM
+12-24 17:13:36.169 D/AndroidRuntime( 5531): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 17:13:36.211 D/AndroidRuntime( 5531): Calling main entry com.android.commands.input.Input
+12-24 17:13:36.226 D/AndroidRuntime( 5531): Shutting down VM
+12-24 17:13:37.603 D/AndroidRuntime( 5576): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 17:13:37.645 D/AndroidRuntime( 5576): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 17:13:38.690 D/AndroidRuntime( 5576): Shutting down VM
+12-24 17:13:38.787 D/AndroidRuntime( 5593): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 17:13:38.827 D/AndroidRuntime( 5593): Calling main entry com.android.commands.input.Input
+12-24 17:13:38.843 D/AndroidRuntime( 5593): Shutting down VM
+12-24 17:13:38.969 I/LatinIme( 2919): onActivate() : EditorInfo = Package = sa.abunawaf.shita : Type = Text : Learning = Enable : Suggestion = Show : AutoCorrection = Enable : Microphone = Show : Incognito = Disable
+12-24 17:13:39.256 W/Conv2QueryExtension( 2919): Conv2Query not enabled due to current app [sa.abunawaf.shita] not in whitelist
+12-24 17:13:40.563 D/AndroidRuntime( 5613): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 17:13:40.674 D/AndroidRuntime( 5613): Calling main entry com.android.commands.input.Input
+12-24 17:13:40.694 D/ImsResolver( 2245): maybeAddedImsService, packageName: sa.abunawaf.shita
+12-24 17:13:40.701 I/Fitness ( 2119): OnPackageChangedOperation got intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package:sa.abunawaf.shita flg=0x45000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) } [CONTEXT service_id=17 ]
+12-24 17:13:42.241 D/AndroidRuntime( 5613): Shutting down VM
+12-24 17:13:42.531 D/AndroidRuntime( 5647): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 17:13:42.653 D/AndroidRuntime( 5647): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 17:13:45.908 W/BroadcastQueue( 1942): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:sa.abunawaf.shita flg=0x4000010 (has extras) } to com.android.musicfx/.Compatibility$Receiver
+12-24 17:13:45.908 W/BroadcastQueue( 1942): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:sa.abunawaf.shita flg=0x4000010 (has extras) } to com.google.android.gms/.games.chimera.GamesSystemBroadcastReceiverProxy
+12-24 17:13:45.908 W/BroadcastQueue( 1942): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:sa.abunawaf.shita flg=0x4000010 (has extras) } to com.google.android.gms/.gass.chimera.PackageChangeBroadcastReceiver
+12-24 17:13:45.909 W/BroadcastQueue( 1942): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:sa.abunawaf.shita flg=0x4000010 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-24 17:13:45.909 W/BroadcastQueue( 1942): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:sa.abunawaf.shita flg=0x4000010 (has extras) } to com.google.android.googlequicksearchbox/com.google.android.apps.gsa.googlequicksearchbox.GelStubAppWatcher
+12-24 17:13:45.909 W/BroadcastQueue( 1942): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:sa.abunawaf.shita flg=0x4000010 (has extras) } to com.google.android.ims/.receivers.RcsAutoStartReceiver
+12-24 17:13:53.094 D/AndroidRuntime( 5647): Shutting down VM
+12-24 17:13:54.297 D/AndroidRuntime( 5794): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 17:13:54.369 D/AndroidRuntime( 5794): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 17:14:04.617 D/AndroidRuntime( 5794): Shutting down VM
+12-24 17:14:05.734 D/AndroidRuntime( 5877): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 17:14:05.776 D/AndroidRuntime( 5877): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 17:14:16.133 D/AndroidRuntime( 5877): Shutting down VM
+12-24 17:14:17.262 D/AndroidRuntime( 5971): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 17:14:17.308 D/AndroidRuntime( 5971): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 17:14:27.655 D/AndroidRuntime( 5971): Shutting down VM
+12-24 17:14:29.767 D/AndroidRuntime( 6019): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 17:14:29.810 D/AndroidRuntime( 6019): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 17:14:40.182 D/AndroidRuntime( 6019): Shutting down VM
+12-24 17:14:41.319 D/AndroidRuntime( 6040): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 17:14:41.366 D/AndroidRuntime( 6040): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 17:14:51.687 D/AndroidRuntime( 6040): Shutting down VM
+12-24 17:14:52.813 D/AndroidRuntime( 6057): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 17:14:52.855 D/AndroidRuntime( 6057): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 17:15:03.201 D/AndroidRuntime( 6057): Shutting down VM
+12-24 17:15:04.312 D/AndroidRuntime( 6078): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 17:15:04.356 D/AndroidRuntime( 6078): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 17:15:14.726 D/AndroidRuntime( 6078): Shutting down VM
+12-24 17:15:16.038 D/AndroidRuntime( 6105): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 17:15:16.079 D/AndroidRuntime( 6105): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 17:15:17.095 D/AndroidRuntime( 6105): Shutting down VM
+12-24 17:15:18.257 D/AndroidRuntime( 6121): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 17:15:18.300 D/AndroidRuntime( 6121): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 17:15:19.313 D/AndroidRuntime( 6121): Shutting down VM
+12-24 17:15:20.420 D/AndroidRuntime( 6137): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 17:15:20.463 D/AndroidRuntime( 6137): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 17:15:30.750 D/AndroidRuntime( 6137): Shutting down VM
+12-24 17:15:31.854 D/AndroidRuntime( 6160): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 17:15:31.896 D/AndroidRuntime( 6160): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 17:15:42.268 D/AndroidRuntime( 6160): Shutting down VM
+12-24 17:15:44.085 D/AndroidRuntime( 6181): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 17:15:44.128 D/AndroidRuntime( 6181): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 17:15:54.294 D/AndroidRuntime( 6181): Shutting down VM
+12-24 17:15:55.409 D/AndroidRuntime( 6202): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 17:15:55.450 D/AndroidRuntime( 6202): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 17:16:05.804 D/AndroidRuntime( 6202): Shutting down VM
+12-24 17:16:06.925 D/AndroidRuntime( 6226): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 17:16:06.967 D/AndroidRuntime( 6226): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 17:16:17.326 D/AndroidRuntime( 6226): Shutting down VM
+12-24 17:16:18.433 D/AndroidRuntime( 6245): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 17:16:18.475 D/AndroidRuntime( 6245): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 17:16:28.851 D/AndroidRuntime( 6245): Shutting down VM
+12-24 17:16:30.941 D/AndroidRuntime( 6272): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 17:16:30.983 D/AndroidRuntime( 6272): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 17:16:41.356 D/AndroidRuntime( 6272): Shutting down VM
+12-24 17:16:42.499 D/AndroidRuntime( 6291): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 17:16:42.542 D/AndroidRuntime( 6291): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 17:16:52.878 D/AndroidRuntime( 6291): Shutting down VM
+12-24 17:16:53.992 D/AndroidRuntime( 6311): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 17:16:54.035 D/AndroidRuntime( 6311): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 17:17:04.391 D/AndroidRuntime( 6311): Shutting down VM
+12-24 17:17:05.512 D/AndroidRuntime( 6334): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 17:17:05.554 D/AndroidRuntime( 6334): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 17:17:06.570 D/AndroidRuntime( 6334): Shutting down VM
+12-24 17:17:07.974 D/AndroidRuntime( 6354): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 17:17:08.016 D/AndroidRuntime( 6354): Calling main entry com.android.commands.svc.Svc
+12-24 17:17:08.019 D/AndroidRuntime( 6354): Shutting down VM
+12-24 17:17:08.088 D/AndroidRuntime( 6365): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 17:17:08.128 D/AndroidRuntime( 6365): Calling main entry com.android.commands.svc.Svc
+12-24 17:17:08.131 D/AndroidRuntime( 6365): Shutting down VM
+12-24 17:17:17.210 D/AndroidRuntime( 6661): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 17:17:17.251 D/AndroidRuntime( 6661): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 17:17:27.425 D/AndroidRuntime( 6661): Shutting down VM
+12-24 17:17:28.538 D/AndroidRuntime( 6684): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 17:17:28.579 D/AndroidRuntime( 6684): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 17:17:38.943 D/AndroidRuntime( 6684): Shutting down VM
+12-24 17:17:40.055 D/AndroidRuntime( 6713): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 17:17:40.097 D/AndroidRuntime( 6713): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 17:17:41.174 D/AndroidRuntime( 6713): Shutting down VM
+12-24 17:17:42.299 D/AndroidRuntime( 6729): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 17:17:42.352 D/AndroidRuntime( 6729): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 17:17:52.474 D/AndroidRuntime( 6729): Shutting down VM
+12-24 17:17:54.284 D/AndroidRuntime( 6746): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 17:17:54.326 D/AndroidRuntime( 6746): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 17:18:04.475 D/AndroidRuntime( 6746): Shutting down VM
+12-24 17:18:05.577 D/AndroidRuntime( 6774): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 17:18:05.621 D/AndroidRuntime( 6774): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 17:18:06.633 D/AndroidRuntime( 6774): Shutting down VM
+12-24 17:18:07.741 D/AndroidRuntime( 6790): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 17:18:07.785 D/AndroidRuntime( 6790): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 17:18:18.001 D/AndroidRuntime( 6790): Shutting down VM
+12-24 17:18:19.112 D/AndroidRuntime( 6808): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 17:18:19.156 D/AndroidRuntime( 6808): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 17:18:29.508 D/AndroidRuntime( 6808): Shutting down VM
+12-24 17:18:31.611 D/AndroidRuntime( 6836): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 17:18:31.652 D/AndroidRuntime( 6836): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 17:18:42.033 D/AndroidRuntime( 6836): Shutting down VM
+12-24 17:18:43.142 D/AndroidRuntime( 6903): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 17:18:43.187 D/AndroidRuntime( 6903): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 17:18:53.558 D/AndroidRuntime( 6903): Shutting down VM
+12-24 17:18:54.676 D/AndroidRuntime( 6924): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 17:18:54.719 D/AndroidRuntime( 6924): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 17:19:05.066 D/AndroidRuntime( 6924): Shutting down VM
+12-24 17:19:06.182 D/AndroidRuntime( 6950): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 17:19:06.224 D/AndroidRuntime( 6950): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 17:19:16.581 D/AndroidRuntime( 6950): Shutting down VM
+12-24 17:19:19.903 D/AndroidRuntime( 6979): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 17:19:19.947 D/AndroidRuntime( 6979): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 17:19:30.108 D/AndroidRuntime( 6979): Shutting down VM
+12-24 17:19:31.213 D/AndroidRuntime( 7000): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 17:19:31.255 D/AndroidRuntime( 7000): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 17:19:41.630 D/AndroidRuntime( 7000): Shutting down VM
+12-24 17:19:42.777 D/AndroidRuntime( 7019): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 17:19:42.819 D/AndroidRuntime( 7019): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 17:19:53.146 D/AndroidRuntime( 7019): Shutting down VM
+12-24 17:19:54.253 D/AndroidRuntime( 7038): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 17:19:54.295 D/AndroidRuntime( 7038): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 17:20:04.672 D/AndroidRuntime( 7038): Shutting down VM
+12-24 17:20:06.014 D/AndroidRuntime( 7067): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 17:20:06.071 D/AndroidRuntime( 7067): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 17:20:16.192 D/AndroidRuntime( 7067): Shutting down VM
+12-24 17:20:17.303 D/AndroidRuntime( 7091): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 17:20:17.345 D/AndroidRuntime( 7091): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 17:20:27.693 D/AndroidRuntime( 7091): Shutting down VM
+12-24 17:20:28.805 D/AndroidRuntime( 7112): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 17:20:28.845 D/AndroidRuntime( 7112): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 17:20:39.216 D/AndroidRuntime( 7112): Shutting down VM
+12-24 17:20:40.324 D/AndroidRuntime( 7135): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 17:20:40.366 D/AndroidRuntime( 7135): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 17:20:50.725 D/AndroidRuntime( 7135): Shutting down VM
