@@ -1,0 +1,21 @@
+12-24 23:00:40.909  5193  5193 I chromium: [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
+12-24 23:00:40.917  5193  5193 I cr_BrowserStartup: Initializing chromium process, singleProcess=false
+12-24 23:00:40.932  1891  1909 I ActivityManager: Start proc 5225:com.android.chrome:sandboxed_process0/u0i1 for webview_service com.monadhif.app/org.chromium.content.app.SandboxedProcessService0
+12-24 23:00:41.069  5225  5250 I chromium: [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
+12-24 23:00:41.379  5193  5193 I chromium: [INFO:CONSOLE(500)] "Uncaught SyntaxError: Unexpected token ?", source: file:///android_asset/index.html (500)
+12-24 23:00:41.379  5193  5193 I chromium: [INFO:CONSOLE(829)] "Uncaught SyntaxError: Unexpected token ?", source: file:///android_asset/index.html (829)
+12-24 23:42:05.649  6004  6004 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-24 23:42:05.679  6004  6004 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-24 23:42:05.687  6004  6004 D AndroidRuntime: Shutting down VM
+12-24 23:58:29.291  6257  6257 I chromium: [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
+12-24 23:58:29.329  6257  6257 I cr_BrowserStartup: Initializing chromium process, singleProcess=false
+12-24 23:58:29.338  1891  1909 I ActivityManager: Start proc 6301:com.android.chrome:sandboxed_process0/u0i2 for webview_service com.monadhif.app/org.chromium.content.app.SandboxedProcessService0
+12-24 23:58:29.479  6301  6323 I chromium: [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
+12-24 23:58:29.739  6257  6257 I chromium: [INFO:CONSOLE(500)] "Uncaught SyntaxError: Unexpected token ?", source: file:///android_asset/index.html (500)
+12-24 23:58:29.739  6257  6257 I chromium: [INFO:CONSOLE(829)] "Uncaught SyntaxError: Unexpected token ?", source: file:///android_asset/index.html (829)
+12-24 23:59:18.059  6490  6490 I chromium: [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
+12-24 23:59:18.117  6490  6490 I cr_BrowserStartup: Initializing chromium process, singleProcess=false
+12-24 23:59:18.196  1891  1909 I ActivityManager: Start proc 6560:com.android.chrome:sandboxed_process0/u0i3 for webview_service com.monadhif.app/org.chromium.content.app.SandboxedProcessService0
+12-24 23:59:18.286  6560  6576 I chromium: [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
+12-24 23:59:18.569  6490  6490 I chromium: [INFO:CONSOLE(500)] "Uncaught SyntaxError: Unexpected token ?", source: file:///android_asset/index.html (500)
+12-24 23:59:18.569  6490  6490 I chromium: [INFO:CONSOLE(829)] "Uncaught SyntaxError: Unexpected token ?", source: file:///android_asset/index.html (829)

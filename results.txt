@@ -1,0 +1,38 @@
+PASS التحديث يركب فوق النسخة المنشورة  [versionCode=6 minSdk=24 targetSdk=34 ]
+FAIL t_home UnboundLocalError("cannot access local variable 'err' where it is not associated with a value")
+FAIL واتساب: الكل من الأكبر وفلتر العمر  [None None]
+FAIL الحذف ينقل للسلة  [None]
+PASS ما نحسبها توفير لين تنحذف
+PASS الاسترجاع لنفس المكان بنفس المحتوى والتاريخ
+FAIL تفضية السلة وتسجيل التوفير  [None]
+FAIL بحث المتشابهة يخلص
+FAIL t_sim TypeError('the JSON object must be str, bytes or bytearray, not NoneType')
+FAIL ضغط الصورة: أصغر وسليمة  [5776361->5776361 (4000, 3000) None]
+PASS تاريخ التصوير والموقع والاتجاه باقية
+FAIL الأصل في السلة
+PASS ترجيع الأصل يحل مكان المضغوط
+FAIL ضغط المقطع V1.mp4: 720p بصوت وكامل  [27909297->27909297 (1920, 1080)  None]
+FAIL ضغط المقطع V2.mp4: 720p بصوت وكامل  [27909297->27909297 (1920, 1080)  None]
+FAIL الأصل .mov راح للسلة
+PASS ترجيع المقاطع الأصلية
+FAIL t_cvid TypeError("argument of type 'NoneType' is not a container or iterable")
+FAIL إنشاء الخزنة
+FAIL التخبية
+FAIL الأصل اختفى والملفات مشفرة
+FAIL عرض من داخل الخزنة U11.jpg
+FAIL عرض من داخل الخزنة V1.mp4
+PASS تنقفل لحالها لما تطلع وتنمسح النسخة المفتوحة
+FAIL t_vault UnboundLocalError("cannot access local variable 'err' where it is not associated with a value")
+FAIL t_info TypeError('the JSON object must be str, bytes or bytearray, not NoneType')
+FAIL المكررة تشتغل مثل أول
+FAIL الكبيرة
+FAIL الحذف النهائي بدون سلة  [None]
+FAIL تنظيف الزايدة  [None]
+FAIL التقرير يجمع صح  [{'m': '2026-12', 'b': 0, 'n': 0, 'k': {}}]
+FAIL مفاتيح التنبيه
+FAIL زر الرجوع
+FAIL بدون أخطاء في الصفحة  [None]
+FAIL التنظيف بالخلفية يشتغل وما يلمس السلة
+FAIL t_bg UnboundLocalError("cannot access local variable 'err' where it is not associated with a value")
+PASS نسخة النشر تركب وتفتح
+PASS بدون انهيار  [[]]
