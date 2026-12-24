@@ -107,7 +107,7 @@ h3{font-size:15px;margin:18px 4px 10px;color:var(--soft);font-weight:800}
 .nav button i{font-style:normal;font-size:22px;filter:grayscale(1);opacity:.6}
 .nav button.on{color:var(--txt)}.nav button.on i{filter:none;opacity:1}
 /* نوافذ */
-.ov{position:fixed;inset:0;background:rgba(15,23,42,.45);display:none;align-items:flex-end;justify-content:center;z-index:20}
+.ov{position:fixed;top:0;right:0;bottom:0;left:0;background:rgba(15,23,42,.45);display:none;align-items:flex-end;justify-content:center;z-index:20}
 .ov.on{display:flex}
 .sheet{background:#fff;width:100%;max-width:520px;border-radius:26px 26px 0 0;padding:22px 18px 28px;text-align:center;animation:up .25s ease}
 @keyframes up{from{transform:translateY(40px)}to{transform:none}}
@@ -159,9 +159,9 @@ h3{font-size:15px;margin:18px 4px 10px;color:var(--soft);font-weight:800}
 .pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:290px;margin:0 auto;direction:ltr}
 .pad button{height:60px;border:0;border-radius:20px;background:var(--card);box-shadow:var(--sh);font-size:23px;font-weight:800;color:var(--txt)}.pad button.ok{background:var(--b);color:#fff;font-size:16px}.pad button:active{background:#e2e8f0}
 .pics{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-.pic{aspect-ratio:1;border-radius:14px;background:#e2e8f0 center/cover;position:relative;display:grid;place-items:center;font-size:30px;content-visibility:auto}
+.pic{min-height:112px;aspect-ratio:1;border-radius:14px;background:#e2e8f0 center/cover;position:relative;display:grid;place-items:center;font-size:30px;content-visibility:auto}
 .pic .chk{position:absolute;top:6px;right:6px}.pic .v{position:absolute;bottom:6px;left:6px;background:rgba(0,0,0,.65);color:#fff;border-radius:8px;font-size:11px;padding:2px 7px}
-.view{position:fixed;inset:0;background:#000;z-index:25;display:none;flex-direction:column}.view.on{display:flex}
+.view{position:fixed;top:0;right:0;bottom:0;left:0;background:#000;z-index:25;display:none;flex-direction:column}.view.on{display:flex}
 .view .m{flex:1;min-height:0;display:grid;place-items:center}.view img,.view video{max-width:100%;max-height:100%;min-height:0;object-fit:contain}
 .view .b{display:flex;gap:10px;padding:14px}.view .b button{flex:1}
 .kv{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}.kv:last-child{border:0}.kv span{color:var(--soft)}
@@ -466,6 +466,7 @@ report(){const m=[];for(let i=5;i>=0;i--){const d=new Date();d.setDate(1);d.setM
 
 // ===== أدوات =====
 const $=id=>document.getElementById(id);
+function nn(v,d){return v===undefined||v===null?d:v}
 function sz(b){b=+b||0;if(b<1024)return b+' بايت';const u=['ك.ب','م.ب','ج.ب','ت.ب'];let i=-1;do{b/=1024;i++}while(b>=1024&&i<3);return (b>=100?Math.round(b):b.toFixed(1))+' '+u[i]}
 function ago(t){if(!t)return '';const d=Math.floor((Date.now()-t)/864e5);if(d<1)return 'اليوم';if(d<2)return 'أمس';if(d<30)return 'قبل '+d+' يوم';if(d<365)return 'قبل '+Math.floor(d/30)+' شهر';return 'قبل '+Math.floor(d/365)+' سنة'}
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
@@ -497,7 +498,7 @@ function loadInfo(){
   $('ringArc').setAttribute('stroke',pct>=90?'#ef4444':'url(#rg)');
   $('stUsed').textContent=sz(used);$('stFree').textContent='فاضي '+sz(INFO.free)+' من '+sz(INFO.total);
   const rp=INFO.ramTotal?Math.round((INFO.ramTotal-INFO.ramFree)*100/INFO.ramTotal):0;$('ramPct').textContent=rp+'٪';$('ramBar').style.width=rp+'%';
-  $('batPct').textContent=(INFO.bat??'—')+'٪';$('batSub').textContent=INFO.charging?'⚡ يشحن':'البطارية';$('tmp').textContent=(INFO.temp??'—')+'°';
+  $('batPct').textContent=nn(INFO.bat,'—')+'٪';$('batSub').textContent=INFO.charging?'⚡ يشحن':'البطارية';$('tmp').textContent=nn(INFO.temp,'—')+'°';
   $('permF').textContent=INFO.files?'✅ مفعّلة':'❌ غير مفعّلة';$('permU').textContent=INFO.usage?'✅ مفعّلة':'❌ غير مفعّلة';
   $('dev').textContent=(INFO.model||'')+' • أندرويد '+(INFO.android||'');
   try{const st=JSON.parse(Nz.stats());$('freedTotal').textContent=sz(st.freed);$('lastClean').textContent=st.last?'آخر تنظيف '+ago(st.last):'ما نظّفت للحين'}catch(e){}
@@ -704,7 +705,7 @@ function paintAuto(){
   $('hours').innerHTML=[0,2,3,4,6,9,12,15,18,20,22,23].map(h=>'<button data-h="'+h+'" class="'+(h==AUTO.hour?'on':'')+'">'+hourLab(h)+'</button>').join('');
   $('apkSw').classList.toggle('on',!!AUTO.apk);$('waSw').classList.toggle('on',!!AUTO.wa);
 }
-function saveAuto(ch){Object.assign(AUTO,ch);Nz.setAuto(JSON.stringify({on:!!AUTO.on,freq:AUTO.freq||'d',hour:AUTO.hour??3,apk:!!AUTO.apk,wa:!!AUTO.wa}));paintAuto()}
+function saveAuto(ch){Object.assign(AUTO,ch);Nz.setAuto(JSON.stringify({on:!!AUTO.on,freq:AUTO.freq||'d',hour:nn(AUTO.hour,3),apk:!!AUTO.apk,wa:!!AUTO.wa}));paintAuto()}
 $('autoSw').onclick=()=>{if(!AUTO.on){loadInfo();if(!INFO.files){$('permOv').classList.add('on');return}}saveAuto({on:!AUTO.on});toast(AUTO.on?'⏰ فعّلنا التنظيف التلقائي':'وقّفنا التنظيف التلقائي')};
 $('autoMini').onclick=e=>{e.stopPropagation();$('autoSw').onclick()};
 $('freqSeg').onclick=e=>{const b=e.target.closest('button');if(b)saveAuto({freq:b.dataset.v})};
@@ -826,7 +827,7 @@ $('permList').onclick=e=>{const c=e.target.dataset.c;if(c){Nz.appSettings(c);toa
 
 // البطارية
 onShow.batS=()=>{let b={};try{b=JSON.parse(Nx.battery())}catch(e){}const H={2:'جيدة ✅',3:'حارة 🔥',4:'تالفة ❌',5:'جهد عالي ⚠️',6:'فيها خلل ⚠️',7:'باردة ❄️'},P={1:'شاحن الكهرب',2:'USB',4:'شحن لاسلكي'},hot=b.temp>=40;
-  $('bLv').textContent=(b.lv??'—')+'٪';$('bLv').style.color=b.lv<=15?'var(--red)':'';$('bBar').style.width=(b.lv||0)+'%';$('bSt').textContent=b.status===5?'مشحونة كاملة':b.status===2?'⚡ يشحن من '+(P[b.plug]||'الشاحن'):b.plug?'موصول وما يشحن':'على البطارية';
+  $('bLv').textContent=nn(b.lv,'—')+'٪';$('bLv').style.color=b.lv<=15?'var(--red)':'';$('bBar').style.width=(b.lv||0)+'%';$('bSt').textContent=b.status===5?'مشحونة كاملة':b.status===2?'⚡ يشحن من '+(P[b.plug]||'الشاحن'):b.plug?'موصول وما يشحن':'على البطارية';
   $('bInfo').innerHTML=[['الحرارة',b.temp?b.temp+'° '+(b.temp>=45?'حارة جدًا 🔥':hot?'دافية ⚠️':'طبيعية ✅'):''],['الحالة',H[b.health]||'غير معروفة'],['الجهد',b.volt?(b.volt/1000).toFixed(2)+' فولت':''],['النوع',b.tech||''],['دورات الشحن',b.cycles>0?b.cycles:'']].filter(x=>x[1]).map(x=>'<div class="kv"><span>'+x[0]+'</span><b>'+esc(x[1])+'</b></div>').join('');
   $('bTip').textContent=hot?'🔥 جوالك دافي: شيل الغطا، وأبعده عن الشمس، ووقّف الألعاب والشحن السريع لين يبرد.':'💡 عشان تعيش البطارية أكثر: خلّها بين ٢٠٪ و٨٠٪ أغلب الوقت، وأبعد الجوال عن حرارة السيارة.'};
 

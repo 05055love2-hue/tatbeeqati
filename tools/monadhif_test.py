@@ -67,7 +67,7 @@ def js(e, t=60):
             if 'exceptionDetails' in r['result']: print('JS', e[:80], r['result']['exceptionDetails'].get('exception', {}).get('description', '')[:300])
             return r['result'].get('result', {}).get('value')
 def openapp():
-    global ws; sh(f'am start -W -n {P}/.MainActivity')
+    global ws; err = 'صفحة التطبيق ما كملت'; sh(f'am start -W -n {P}/.MainActivity')
     for i in range(30):
         time.sleep(1.5)
         try:
@@ -76,7 +76,7 @@ def openapp():
             ws = websocket.create_connection(pg['webSocketDebuggerUrl'], suppress_origin=True, timeout=30)
             if js("typeof feet==='function'&&!!window.Nx"): js("window._e=[];window.onerror=(m)=>_e.push(m)"); return
         except Exception as e: err = e
-    raise RuntimeError(f'open {err}')
+    shot('open_fail'); open(out + '/log.txt', 'w').write(sh('logcat -d')[-150000:]); ok('فتح التطبيق', False, err); os._exit(0)
 def upto(e, t=60):
     for _ in range(t * 2):
         if js(e): return True
@@ -128,7 +128,7 @@ def t_vault():
     scan(); js("show('vaultS')"); time.sleep(1); shot('14pin'); pin('24680'); pin('24680'); ok('إنشاء الخزنة', upto('VOPEN', 20)); p, v = f'{S}/{C}/U11.jpg', f'{S}/{C}/V1.mp4'; h, m, hv = md(p), mt(p), md(v)
     js('vPick()'); time.sleep(3); js("PL.forEach(f=>PSEL[f.p]=['U11.jpg','V1.mp4'].includes(base(f.p)));pFoot();vAddGo()"); ok('التخبية', upto("cur==='vaultS'&&VL.length===2", 90)); z = sh(f'cd {S}/.MonadhifVault; ls -la; for f in *.mzv; do head -c 4 $f; echo; grep -c -a -E "ftypisom|U11.jpg|V1.mp4" $f; done'); print(z)
     ok('الأصل اختفى والملفات مشفرة', not ex(p) and not ex(v) and z.count('MZV1') == 2 and re.findall(r'MZV1\s+(\d+)', z) == ['0', '0']); time.sleep(1); sh('screencap -p /data/local/tmp/s.png'); shot('15vault_secure')
-    for n, q in (('U11.jpg', "document.querySelector('#vwM img')?.naturalWidth===2000"), ('V1.mp4', "document.querySelector('#vwM video')?.readyState>=1&&document.querySelector('#vwM video').videoWidth===1920")): js(f"$('vPics').querySelectorAll('.pic')[VL.findIndex(f=>f.n==='{n}')].click()"); ok('عرض من داخل الخزنة ' + n, upto(q, 30)); 
+    for n, q in (('U11.jpg', "!!document.querySelector('#vwM img')&&document.querySelector('#vwM img').naturalWidth===2000"), ('V1.mp4', "!!document.querySelector('#vwM video')&&document.querySelector('#vwM video').readyState>=1&&document.querySelector('#vwM video').videoWidth===1920")): js(f"$('vPics').querySelectorAll('.pic')[VL.findIndex(f=>f.n==='{n}')].click()"); ok('عرض من داخل الخزنة ' + n, upto(q, 30)); 
     sh('input keyevent 3'); time.sleep(4); ok('تنقفل لحالها لما تطلع وتنمسح النسخة المفتوحة', not sh(f'ls /data/data/{P}/cache/v').strip()); openapp(); ok('مقفلة بعد الرجوع', not js('VOPEN') and '"open":false' in js('Nx.vaultState()'))
     js("tab('home');show('vaultS')"); pin('1111'); ok('الرقم الغلط ما يفتح', not js('VOPEN') and 'غلط' in js("$('vP').textContent")); time.sleep(.5); shot('16wrong'); pin('24680'); ok('الرقم الصح يفتح', upto('VOPEN&&VL.length===2', 20))
     js('vChange()'); pin('24680'); pin('135790'); pin('135790'); time.sleep(2); js("tab('home');show('vaultS')"); time.sleep(1); pin('24680'); a1 = js('VOPEN'); pin('135790'); ok('تغيير الرقم السري', not a1 and upto('VOPEN&&VL.length===2', 20))

@@ -44,6 +44,7 @@ jobs:
 
   device:
     needs: build
+    timeout-minutes: 45
     runs-on: ubuntu-latest
     strategy: { fail-fast: false, matrix: { api: [28, 30, 34] } }
     steps:
