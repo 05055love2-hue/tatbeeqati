@@ -10,6 +10,10 @@ for u in ['https://www.snapchat.com/spotlight', 'https://www.snapchat.com/@djkha
     try:
         r = urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': UA, 'Accept': 'application/json,text/plain,*/*'}), timeout=30); h = r.read().decode('utf8', 'replace')
         m = re.search(r'<script id="__NEXT_DATA__"[^>]*>([\s\S]*?)</script>', h); p = json.loads(m.group(1))['props']['pageProps'] if m else {}
+        print('TAGS', re.findall(r'<script[^>]{0,160}>', h)[:12], 'next_f', h.count('__next_f'), 'contentUrl', h.count('contentUrl'), 'storyId', h.count('storyId'), 'mediaUrl', h.count('mediaUrl'), 'sc-cdn', h.count('sc-cdn'), 'og', re.findall(r'<meta[^>]+og:[^>]+>', h)[:6])
+        for w in ('contentUrl', 'storyId', 'mediaUrl', '.mp4'):
+            i = h.find(w)
+            if i > 0: print('CTX', w, repr(h[max(0, i - 300):i + 400]))
         print('==', u, r.status, r.url, len(h), list(p)); print(json.dumps({k: shape(p[k], 1) for k in p if re.search('story|spotlightFeed|highlight|userProfile', k, re.I)}, ensure_ascii=False)[:3500])
         L = (p.get('spotlightFeed') or {}).get('spotlightStories') or []
         if L:
