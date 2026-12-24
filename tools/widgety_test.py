@@ -10,12 +10,12 @@ print(subprocess.run(['adb', 'install', '-r', '-g', apk], capture_output=True, t
 sh('setprop persist.sys.timezone Asia/Riyadh; settings put global auto_time_zone 0; service call alarm 3 s16 Asia/Riyadh'); sh('cmd alarm set-timezone Asia/Riyadh')
 sh(f'appwidget grantbind --package {P} --user 0'); sh('logcat -c'); sh('wm dismiss-keyguard')
 def host(name, n, th='glass'):
-    sh('logcat -c'); sh(f'am force-stop {P}'); sh(f'am start -W -n {P}/sa.abunawaf.shell.TestHost --es n {n} --es th {th}')
+    sh('logcat -c'); sh(f'am force-stop {P}'); sh(f'am start -W -n {P}/sa.abunawaf.shell.TestHost --es n {n} --es th {th} --es run R{name}')
     for _ in range(45):
         time.sleep(1); l = sh('logcat -d -s WTEST Widgety AndroidRuntime')
-        if 'DONE' in l: break
+        if f'DONE R{name}' in l: break
     shot(name); open(f'{out}/{name}.log', 'w').write(l + sh('logcat -d *:W | grep -i -E "widget|RemoteViews|inflate" | tail -60'))
-    k = len(n.split('-')); ok(f'{name}: {l.count("OK .")+l.count("OK sa.")}/{k}', 'BAD' not in l and 'BINDFAIL' not in l and 'FATAL' not in l and ' E Widgety' not in l and l.count('OK ') == k)
+    k = len(n.split('-')); g = l.count(f'R{name} OK '); ok(f'{name}: {g}/{k}', g == k and f'R{name} BAD' not in l and 'BINDFAIL' not in l and 'FATAL' not in l and ' E Widgety' not in l)
 for a in [('a1','1-2-3-4-5-6'),('a2','7-8-9-10-11'),('a3','12-13-14-15'),('a4','16-17-20-21-18'),('a5','19-22-23-26-27'),('a6','24-25-29'),('a7','28-39'),('g1','30-31-32-33-37-38'),('g2','34-35-36-39'),('g3','40'),
           ('l1','30-31-32-33-37-38','light'),('l2','34-35-36-39','light'),('d1','30-31-32-33-37-38','dark'),('d2','34-35-36-39','dark'),('old1','o0-o1-o2-o3'),('old2','o4-o5-o6-o7'),('old3','o8-o9')]:
     try: host(*a)

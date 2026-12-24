@@ -14,6 +14,7 @@ public class TestHost extends Activity {
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
         if (getIntent().getBooleanExtra("music", false)) music();
+        run = String.valueOf(getIntent().getStringExtra("run"));
         String[] ids = getIntent().getStringExtra("n").split("-"); String th = getIntent().getStringExtra("th");
         Wg.sp(this).edit().putString("ipTheme", th == null ? "glass" : th).putString("lat", "24.47").putString("lon", "39.61").putString("city", "المدينة المنورة").commit();
         float D = getResources().getDisplayMetrics().density; int W = (int) (getResources().getDisplayMetrics().widthPixels / D);
@@ -26,12 +27,12 @@ public class TestHost extends Activity {
             if (z != 0 && col == 1) { col = 0; y += cell + 10; }
             int id = h.allocateAppWidgetId(); ComponentName cn = new ComponentName(this, old ? Wg.CLS[n] : Nw.cls(n)); Bundle o = new Bundle();
             o.putInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, w); o.putInt(AppWidgetManager.OPTION_APPWIDGET_MAX_WIDTH, w); o.putInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, hh); o.putInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT, hh);
-            if (!m.bindAppWidgetIdIfAllowed(id, cn, o)) { Log.e("WTEST", "BINDFAIL " + s); continue; }
+            if (!m.bindAppWidgetIdIfAllowed(id, cn, o)) { Log.e("WTEST", run + " BINDFAIL " + s); continue; }
             AppWidgetHostView v = h.createView(this, id, m.getAppWidgetInfo(id)); v.setAppWidget(id, m.getAppWidgetInfo(id)); v.setPadding(0, 0, 0, 0);
             FrameLayout.LayoutParams p = new FrameLayout.LayoutParams((int) (w * D), (int) (hh * D)); p.gravity = 51; p.leftMargin = (int) ((10 + (z == 0 ? col * (cell + 10) : 0)) * D); p.topMargin = (int) (y * D); f.addView(v, p);
             if (z == 0) { col++; if (col == 2) { col = 0; y += cell + 10; } } else y += hh + 10;
         }
-        t0 = System.currentTimeMillis(); f.postDelayed(new Runnable() { public void run() { long e = System.currentTimeMillis() - t0; if (e > 30000 || (e > 7000 && ready(f))) { Log.i("WTEST", "TOOK " + e); check(f); } else { ready(f); f.postDelayed(this, 500); } } }, 500);
+        t0 = System.currentTimeMillis(); f.postDelayed(new Runnable() { public void run() { long e = System.currentTimeMillis() - t0; if (e > 30000 || (e > 7000 && ready(f))) { Log.i("WTEST", "TIME " + e); check(f); } else { ready(f); f.postDelayed(this, 500); } } }, 500);
     }
     /** أغنية وهمية عشان نجرب ويدجت الموسيقى وأزراره */
     static android.media.session.MediaSession ms;
@@ -48,7 +49,7 @@ public class TestHost extends Activity {
         st(3); ms.setActive(true);
     }
     static void st(int s) { ms.setPlaybackState(new android.media.session.PlaybackState.Builder().setActions(567).setState(s, 73000, 1f).build()); }
-    long t0, first;
+    long t0, first; String run = "";
     boolean ready(FrameLayout f) {
         for (int i = 0; i < f.getChildCount(); i++) { android.view.View a = f.getChildAt(i).findViewById(R.id.art); if (a != null && ((android.widget.ImageView) a).getDrawable() == null) return false; }
         if (first == 0) { first = System.currentTimeMillis() - t0; Log.i("WTEST", "FIRST " + first); } return true;
@@ -56,7 +57,7 @@ public class TestHost extends Activity {
     void check(FrameLayout f) {
         for (int i = 0; i < f.getChildCount(); i++) { android.view.View r = ((FrameLayout) f.getChildAt(i)).getChildCount() > 0 ? ((FrameLayout) f.getChildAt(i)).getChildAt(0) : null; android.view.View a = r == null ? null : r.findViewById(R.id.art);
             boolean ok = a instanceof android.widget.ImageView && ((android.widget.ImageView) a).getDrawable() != null || r != null && a == null && !(r instanceof android.widget.TextView);
-            Log.i("WTEST", (ok ? "OK " : "BAD ") + ((AppWidgetHostView) f.getChildAt(i)).getAppWidgetInfo().provider.getShortClassName()); }
-        Log.i("WTEST", "DONE");
+            Log.i("WTEST", run + (ok ? " OK " : " BAD ") + ((AppWidgetHostView) f.getChildAt(i)).getAppWidgetInfo().provider.getShortClassName()); }
+        Log.i("WTEST", "DONE " + run);
     }
 }
