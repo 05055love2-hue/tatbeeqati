@@ -13,6 +13,7 @@ public class TestHost extends Activity {
     AppWidgetHost h;
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
+        if (getIntent().getBooleanExtra("music", false)) music();
         String[] ids = getIntent().getStringExtra("n").split("-"); String th = getIntent().getStringExtra("th");
         Wg.sp(this).edit().putString("ipTheme", th == null ? "glass" : th).putString("lat", "24.47").putString("lon", "39.61").putString("city", "المدينة المنورة").commit();
         float D = getResources().getDisplayMetrics().density; int W = (int) (getResources().getDisplayMetrics().widthPixels / D);
@@ -32,6 +33,21 @@ public class TestHost extends Activity {
         }
         f.postDelayed(() -> check(f), 9000);
     }
+    /** أغنية وهمية عشان نجرب ويدجت الموسيقى وأزراره */
+    static android.media.session.MediaSession ms;
+    void music() {
+        ms = new android.media.session.MediaSession(getApplicationContext(), "wtest");
+        android.graphics.Bitmap a = android.graphics.Bitmap.createBitmap(300, 300, android.graphics.Bitmap.Config.ARGB_8888); a.eraseColor(0xFF0E7C66);
+        ms.setMetadata(new android.media.MediaMetadata.Builder().putString("android.media.metadata.TITLE", "أغنية التجربة الطويلة جدا عشان نشوف القص").putString("android.media.metadata.ARTIST", "فنان التجربة").putLong("android.media.metadata.DURATION", 214000).putBitmap("android.media.metadata.ALBUM_ART", a).build());
+        ms.setCallback(new android.media.session.MediaSession.Callback() {
+            @Override public void onPause() { Log.i("WTEST", "CMD pause"); st(2); }
+            @Override public void onPlay() { Log.i("WTEST", "CMD play"); st(3); }
+            @Override public void onSkipToNext() { Log.i("WTEST", "CMD next"); }
+            @Override public void onSkipToPrevious() { Log.i("WTEST", "CMD prev"); }
+        }, new android.os.Handler(android.os.Looper.getMainLooper()));
+        st(3); ms.setActive(true);
+    }
+    static void st(int s) { ms.setPlaybackState(new android.media.session.PlaybackState.Builder().setActions(567).setState(s, 73000, 1f).build()); }
     void check(FrameLayout f) {
         for (int i = 0; i < f.getChildCount(); i++) { android.view.View r = ((FrameLayout) f.getChildAt(i)).getChildCount() > 0 ? ((FrameLayout) f.getChildAt(i)).getChildAt(0) : null; android.view.View a = r == null ? null : r.findViewById(R.id.art);
             boolean ok = a instanceof android.widget.ImageView && ((android.widget.ImageView) a).getDrawable() != null || r != null && a == null && !(r instanceof android.widget.TextView);

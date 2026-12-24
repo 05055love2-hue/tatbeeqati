@@ -64,8 +64,8 @@ class Na {
         case 14: sunArc(v,d); break;
         case 15: {
             String[] nm = {d.city,"لندن","نيويورك"};
-            for (i=0;i<3;i++) { boolean dy = Nw.dayAt(Nw.TZ[i]); double x = new double[]{506.6,253.3,0}[i]; String bg = i==0?"#ffd95e":i==1?"#ffb48f":"#1b2140", f = i==2?W:"#1b2140";
-                v.r(x,0,254,360,0,bg); v.t(nm[i],x+127,88,34,f,"P6",M,220); if (dy) v.sun(x+127,312,10,f); else v.moon(x+127,312,.9,i==2?"#dfe6ff":f); } break; }
+            for (i=0;i<3;i++) { boolean dy = Nw.dayAt(Nw.TZ[i]); double x = new double[]{506.6,253.3,0}[i]; String bg = Nw.cityBg(i,dy), f = dy?"#1b2140":W;
+                v.r(x,0,254,360,0,bg); v.t(nm[i],x+127,88,34,f,"P6",M,220); if (dy) v.sun(x+127,312,10,f); else v.moon(x+127,312,.9,"#dfe6ff"); } break; }
         case 16: {
             sky(v,d,440,440); boolean clear = d.code<=2; if (d.day&&clear) { v.o(340,108,96,"#24ffffff"); v.o(340,108,54,"#ffd65c"); } else if (!d.day&&clear) v.moon(340,104,2.7,"#f1f3ff");
             if (d.code!=0||!d.has) v.cloud(270,176,1.7,0xFFFFFFFF); v.cloud(90,120,.8,0xA6FFFFFF);

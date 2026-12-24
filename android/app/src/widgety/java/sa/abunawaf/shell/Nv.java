@@ -81,6 +81,7 @@ class Nv {
         Path o = new Path(); float cx = 0, cy = 0, qx = 0, qy = 0; char cmd = 'M'; int i = 0, n = d.length(); float[] a = new float[6];
         while (i < n) {
             char ch = d.charAt(i);
+            if (ch == ' ' || ch == ',') { i++; continue; }
             if (Character.isLetter(ch)) { cmd = ch; i++; if (cmd == 'Z' || cmd == 'z') { o.close(); continue; } }
             int need = "HhVv".indexOf(cmd) >= 0 ? 1 : "QqSs".indexOf(cmd) >= 0 ? 4 : "Cc".indexOf(cmd) >= 0 ? 6 : 2, k = 0;
             while (k < need) {

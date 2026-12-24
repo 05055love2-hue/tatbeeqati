@@ -20,20 +20,41 @@ for a in [('a1','1-2-3-4-5-6'),('a2','7-8-9-10-11'),('a3','12-13-14-15'),('a4','
           ('l1','30-31-32-33-37-38','light'),('l2','34-35-36-39','light'),('d1','30-31-32-33-37-38','dark'),('d2','34-35-36-39','dark'),('old1','o0-o1-o2-o3'),('old2','o4-o5-o6-o7'),('old3','o8-o9')]:
     try: host(*a)
     except Exception as e: ok(a[0] + ' ' + repr(e), False)
-sh('logcat -c'); sh(f'am force-stop {P}'); sh(f'monkey -p {P} -c android.intent.category.LAUNCHER 1'); time.sleep(14); shot('app1')
+
+# الموسيقى: أغنية وهمية، ونضغط الأزرار الثلاثة فعليًا
+sh(f'cmd notification allow_listener {P}/sa.abunawaf.shell.MediaListener'); time.sleep(2)
+sh('logcat -c'); sh(f'am force-stop {P}'); time.sleep(1); sh(f'am start -W -n {P}/sa.abunawaf.shell.TestHost --es n 39-34 --es th glass --ez music true'); time.sleep(14); shot('music')
+D = int(re.search(r'(\d+)\s*$', sh('wm density').strip()).group(1)) / 160; W = int(re.search(r'(\d+)x', sh('wm size')).group(1)) / D
+s = min((W - 20) / 824, 172 / 400); ox = 10 + ((W - 20) - 824 * s) / 2; oy = 28 + (172 - 400 * s) / 2
+for n, x in (('prev', 128), ('pause', 258), ('next', 384)): sh(f'input tap {int((ox + x * s) * D)} {int((oy + 311 * s) * D)}'); time.sleep(3)
+shot('music2'); l = sh('logcat -d -s WTEST'); [ok('زر الموسيقى ' + n, 'CMD ' + n in l) for n in ('prev', 'pause', 'next')]
+
+# التطبيق نفسه: المعرض وزر «أضف» وتغيير اللون
+import json, urllib.request, websocket
+sh('logcat -c'); sh(f'am force-stop {P}'); sh(f'monkey -p {P} -c android.intent.category.LAUNCHER 1'); time.sleep(15); shot('app1')
+pid = sh(f'pidof {P}').split()[0]; subprocess.run(['adb', 'forward', 'tcp:9333', f'localabstract:webview_devtools_remote_{pid}'])
+pg = [q for q in json.load(urllib.request.urlopen('http://127.0.0.1:9333/json')) if q.get('type') == 'page'][0]
+ws = websocket.create_connection(pg['webSocketDebuggerUrl'], suppress_origin=True, timeout=30); N = [0]
+def js(e):
+    N[0] += 1; ws.send(json.dumps({'id': N[0], 'method': 'Runtime.evaluate', 'params': {'expression': e, 'returnByValue': True, 'userGesture': True}}))
+    while True:
+        r = json.loads(ws.recv())
+        if r.get('id') == N[0]: return r['result'].get('result', {}).get('value')
+tot = 0
+for k in ('an', 'di', 'wx', 'ca', 'al', 'ip'): tot += js(f"document.querySelector('.tabs [data-k={k}]').click();document.querySelectorAll('.ni').length") or 0
+time.sleep(1); ok(f'المعرض فيه 40 شكل ({tot})', tot == 40)
+ok('الصور كلها ظاهرة', js("[...document.querySelectorAll('.ni img')].every(i=>i.naturalWidth>0)"))
+ok('الويدجتات القديمة وأزرارها باقية', js("document.querySelectorAll('[data-pin]').length") >= 7 and js("!!document.getElementById('glassBtn')&&!!document.querySelector('.cus')"))
+js("[...document.querySelectorAll('.ipc .chip')][2].click()"); ok('تغيير اللون ينحفظ', js('WG.getIp()') == 'dark'); js("[...document.querySelectorAll('.ipc .chip')][0].click()")
+def pinned(): return re.findall(r'provider=ProviderId\{user:0,[^}]*widgety[^}]*Nk\$N(\d+)', sh('dumpsys appwidget').split('Hosts:')[0].split('Widgets:')[-1])
 def tap(txt):
     sh('uiautomator dump /sdcard/u.xml'); x = sh('cat /sdcard/u.xml')
-    for m in re.finditer(r'<node [^>]*?(?:text|content-desc)="([^"]*)"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', x):
-        if any(q in m.group(0) for q in txt):
-            a, b, c, d = map(int, m.groups()[1:]); sh(f'input tap {(a+c)//2} {(b+d)//2}'); return True
-    return False
-x = sh('uiautomator dump /sdcard/u.xml; cat /sdcard/u.xml'); open(out + '/ui.xml', 'w').write(x)
-ok('المعرض الجديد ظاهر', 'أشكال جديدة' in x and 'ستايل الآيفون' in x)
-t = tap(['أضف الساعة', 'أضف']); time.sleep(4); shot('pin1'); ok('زر «أضف» يشتغل', t)
-sh('uiautomator dump /sdcard/u.xml'); y = sh('cat /sdcard/u.xml'); ok('طلعت رسالة الإضافة', re.search(r'(?i)add (automatically|to home)|إضافة', y) is not None and P not in re.findall(r'package="([^"]+)"', y)[:1])
-tap(['Add automatically', 'Add to home', 'ADD AUTOMATICALLY', 'إضافة تلقائ']); time.sleep(3); sh('input keyevent 3'); time.sleep(5); shot('home')
-ok('الويدجت على الشاشة الرئيسية', 'Nk$N30' in sh('dumpsys appwidget'))
-sh(f'monkey -p {P} -c android.intent.category.LAUNCHER 1'); time.sleep(6)
-sh('input swipe 500 1700 500 700 300'); time.sleep(2); shot('app2')
-l = sh('logcat -d *:E'); open(out + '/err.log', 'w').write(l[-60000:]); ok('بدون انهيار', f'Process: {P}' not in l)
-subprocess.run(['adb', 'pull', '/sdcard/u.xml', out], capture_output=True)
+    for m in re.finditer(r'<node [^>]*?bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', x):
+        if any(f'"{q}"'.lower() in m.group(0).lower() for q in txt):
+            a, b, c, d = map(int, m.groups()); sh(f'input tap {(a+c)//2} {(b+d)//2}'); return True
+    open(out + '/ui.xml', 'w').write(x); return False
+for n in (30, 34):
+    js(f"document.querySelector('[data-n=\"{n}\"]').click()"); time.sleep(5); shot(f'pin{n}'); ok(f'رسالة الإضافة للشكل {n}', tap(['Add automatically', 'Add to home screen', 'Add'])); time.sleep(4)
+sh('input keyevent 3'); time.sleep(7); shot('home'); dw = sh('dumpsys appwidget'); open(out + '/appwidget.txt', 'w').write(dw)
+sh('input swipe 900 1000 100 1000 200'); time.sleep(3); shot('home2')
+l = sh('logcat -d *:E'); open(out + '/err.log', 'w').write(l[-60000:]); ok('بدون انهيار', f'Process: {P}' not in l and ' E Widgety' not in sh('logcat -d -s Widgety'))

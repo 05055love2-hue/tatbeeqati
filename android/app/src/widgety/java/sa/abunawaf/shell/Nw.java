@@ -109,7 +109,7 @@ public class Nw {
             case 12: b.text(0, 205, 234, 216, "#f6f3ea", "D7", M); b.text(1, 555, 234, 216, "#f6f3ea", "D7", M); b.box(2, 46, 155, 318, 5); b.box(3, 396, 155, 318, 5); break;
             case 13: b.text(0, 40, 234, 158, "#f3e8d6", "D7", L); break;
             case 14: b.text(0, 380, 212, 110, F, "R3", M); break;
-            case 15: for (int i = 0; i < 3; i++) { String q = i == 2 ? F : "#1b2140"; int x = new int[]{633, 380, 127}[i]; b.text(i * 2, x, 210, 86, q, "D7", M); b.text(i * 2 + 1, x, 262, 27, q, "R4", M); } break;
+            case 15: for (int i = 0; i < 3; i++) { String q = dayAt(TZ[i]) ? "#1b2140" : F; int x = new int[]{633, 380, 127}[i]; b.text(i * 2, x, 210, 86, q, "D7", M); b.text(i * 2 + 1, x, 262, 27, q, "R4", M); } break;
             case 28: b.text(0, 722, 150, 150, F, "R3", RT); break;
             case 29: b.box(0, 24, 34, 292, 292); left(b, 1, d, 352, 290, 22, "#7b6f5c", L); break;
             case 37: left(b, 0, d, 364, 342, 31, th.equals("light") ? "#111318" : F, RT); break;
@@ -125,6 +125,7 @@ public class Nw {
     }
     static final String[] TZ = {null, "Europe/London", "America/New_York", "Asia/Tokyo"};
     static boolean dayAt(String tz) { Calendar k = tz == null ? Calendar.getInstance() : Calendar.getInstance(TimeZone.getTimeZone(tz)); int h = k.get(Calendar.HOUR_OF_DAY); return h >= 6 && h < 18; }
+    static String cityBg(int i, boolean day) { return day ? new String[]{"#ffd95e", "#ffb48f", "#9fd8e8"}[i] : new String[]{"#1b2140", "#2c2f63", "#432f66"}[i]; }
     static void cities(B b, String th) {
         for (int i = 0; i < 4; i++) {
             double x = i % 2 == 1 ? 108 : 292, y = i < 2 ? 96 : 276; boolean dy = dayAt(TZ[i]);
