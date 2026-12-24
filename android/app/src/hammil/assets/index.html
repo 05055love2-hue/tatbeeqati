@@ -232,6 +232,14 @@ function snapLd(html,u){
   const c=v.creator||{};
   return{t:c.alternateName||c.name||'سناب',d:v.name||v.description||'',c:[].concat(v.thumbnailUrl||'')[0],items:[{u:v.contentUrl,k:'v'}]};
 }
+/* صفحة العرض العامة للمقطع (اللي سناب يعطيها للمواقع) */
+function snapEmbed(html){
+  const d=new DOMParser().parseFromString(html||'','text/html'),v=d.querySelector('video[src]');
+  if(!v||!/^https:/.test(v.getAttribute('src')))return null;
+  const n=/\\?"username\\?":\\?"([\w.-]+)/.exec(html),t=/\\?"displayName\\?":\\?"([^"\\]+)/.exec(html);
+  return{t:(n&&n[1])||'سناب',d:(t&&t[1])||'',c:v.getAttribute('poster')||'',items:[{u:v.getAttribute('src'),k:'v'}]};
+}
+const snapId=u=>(/spotlight\/([\w-]{20,})/.exec(u)||[])[1];
 function snapFind(html,u){
   const m=/<script id="__NEXT_DATA__"[^>]*>([\s\S]*?)<\/script>/.exec(html||'');if(!m)return null;
   let p;try{p=JSON.parse(m[1]).props.pageProps}catch(e){return null}
@@ -252,7 +260,9 @@ async function engine(u){
   const s=siteOf(u);
   if(SNAP.test(u)){
     msg('أدوّر على السناب...','',true);await new Promise(r=>setTimeout(r,30));
-    const h=await get(u),f=snapLd(h,u)||snapFind(h,u);
+    if(!snapId(u))u=Dl.resolve(u)||u;
+    const id=snapId(u);let f=id?snapEmbed(await get('https://www.snapchat.com/spotlight/'+id+'/embed')):null;
+    if(!f){const h=await get(u);f=snapLd(h,u)||snapFind(h,u)}
     if(f){
       const n=f.items.length,name=safe(f.t)+'-'+Date.now().toString(36);
       card(f.t,f.d,f.c,'👻 سناب');
@@ -260,7 +270,7 @@ async function engine(u){
         :[['main','⬇️ حمّل الكل',n+' سنابات',()=>f.items.forEach((x,i)=>engGo(x.u,'file',name+'-'+(i+1)))]].concat(f.items.slice(0,20).map((x,i)=>['',(x.k==='i'?'🖼️ ':'🎬 ')+(i+1),x.k==='i'?'صورة':'فيديو',()=>engGo(x.u,'file',name+'-'+(i+1))])));
       msg('لقيته ✅ اختر وش تبي تحمّل','ok');return;
     }
-    if(!/spotlight|\/t\//.test(u)){msg('ما لقيت مقطع عام في هالرابط. السنابات الخاصة ما تنزل.','bad');return}
+    msg(id?'سناب ما عطانا هالمقطع. يمكن انحذف، جرّب بعد شوي.':'هذا مو رابط مقطع «سبوت لايت». القصص والحسابات والسنابات الخاصة ما تنزل للحين.','bad');return;
   }
   let t='مقطع '+s[1],n='',d='',c='';
   if(YT.test(u)){

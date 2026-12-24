@@ -74,7 +74,9 @@ for u in [x for x in os.environ.get('SNAPS', '').split() if x]:
     b = {j['id'] for j in jobs()}; share(u); time.sleep(12); shot('5-snap-' + str(len(b)))
     t = pg.js("$('msg').textContent+' | '+$('au').textContent+' | '+$('opts').innerText.replace(/\\n/g,' ')"); say('سناب', u, t)
     pg.js("var _b=document.querySelector('#res.show #opts .opt:nth-child(2)')||document.querySelector('#res.show #opts .main');_b&&_b.click()")
-    j = wait(b, 120); ok('سناب ينزل', j['state'] == 'done', (u, info(j)), False)
+    j = wait(b, 120); ok('سناب ينزل', j['state'] == 'done' and j['mime'] == 'video/mp4', (u, info(j)))
+ok('فك الرابط المختصر', 'youtube.com/watch' in (pg.js("Dl.resolve('https://youtu.be/jNQXAC9IVRw')") or ''))
+share('https://www.snapchat.com/add/teamsnapchat'); time.sleep(8); ok('رابط حساب سناب يعطي رسالة واضحة', 'سبوت لايت' in (pg.js("$('msg').textContent") or ''), pg.js("$('msg').textContent"), False)
 # التيك توك القديم ما تأثر
 share('https://www.tiktok.com/@scout2015/video/6718335390845095173'); time.sleep(12); shot('6-tiktok'); ok('التيك توك مثل قبل', pg.js("!!document.querySelector('#res.show')&&$('nowm').style.display===''&&!$('qual').classList.contains('show')"), pg.js("$('msg').textContent"), False)
 pg.js("$('res').classList.remove('show');scrollTo(0,600)"); time.sleep(1); shot('7-list')

@@ -44,6 +44,28 @@ public class Extra {
             return true;
         }
 
+        /** يفك الرابط المختصر (مثل snapchat.com/t/...) ويرجّع الرابط الأصلي */
+        @JavascriptInterface
+        public String resolve(String url) {
+            java.net.HttpURLConnection c = null;
+            try {
+                java.net.URL u = new java.net.URL(url);
+                for (int i = 0; i < 6; i++) {
+                    if (!u.getProtocol().startsWith("http")) break;
+                    c = (java.net.HttpURLConnection) u.openConnection();
+                    c.setInstanceFollowRedirects(false);
+                    c.setConnectTimeout(15000); c.setReadTimeout(15000);
+                    c.setRequestProperty("User-Agent", "Mozilla/5.0 (Linux; Android 12) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Mobile Safari/537.36");
+                    int code = c.getResponseCode();
+                    String to = c.getHeaderField("Location");
+                    c.disconnect();
+                    if (code < 300 || code >= 400 || to == null) break;
+                    u = new java.net.URL(u, to);
+                }
+                return u.toString();
+            } catch (Exception e) { return url; }
+        }
+
         @JavascriptInterface public String jobs() { return Jobs.json(); }
         @JavascriptInterface public void remove(String id) { Jobs.remove(id); }
         @JavascriptInterface public void clear() { Jobs.clearDone(); }
