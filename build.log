@@ -1,0 +1,104 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.11.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :cleaner:preBuild UP-TO-DATE
+> Task :cleaner:preDebugBuild UP-TO-DATE
+> Task :cleaner:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :cleaner:javaPreCompileDebug
+> Task :cleaner:generateDebugResValues
+> Task :cleaner:checkDebugAarMetadata
+> Task :cleaner:mapDebugSourceSetPaths
+> Task :cleaner:generateDebugResources
+> Task :cleaner:packageDebugResources
+> Task :cleaner:mergeDebugResources
+> Task :cleaner:createDebugCompatibleScreenManifests
+> Task :cleaner:extractDeepLinksDebug
+> Task :cleaner:parseDebugLocalResources
+> Task :cleaner:processDebugMainManifest
+> Task :cleaner:processDebugManifest
+> Task :cleaner:mergeDebugShaders
+> Task :cleaner:compileDebugShaders NO-SOURCE
+> Task :cleaner:generateDebugAssets UP-TO-DATE
+> Task :cleaner:mergeDebugAssets
+> Task :cleaner:processDebugManifestForPackage
+> Task :cleaner:compressDebugAssets
+> Task :cleaner:desugarDebugFileDependencies
+> Task :cleaner:processDebugJavaRes NO-SOURCE
+> Task :cleaner:processDebugResources
+> Task :cleaner:mergeDebugJavaResource
+
+> Task :cleaner:compileDebugJavaWithJavac
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :cleaner:dexBuilderDebug
+> Task :cleaner:mergeDebugGlobalSynthetics
+> Task :cleaner:mergeDebugStartupProfile
+> Task :cleaner:mergeDebugJniLibFolders
+> Task :cleaner:checkDebugDuplicateClasses
+> Task :cleaner:mergeDebugNativeLibs NO-SOURCE
+> Task :cleaner:stripDebugDebugSymbols NO-SOURCE
+> Task :cleaner:validateSigningDebug
+> Task :cleaner:writeDebugAppMetadata
+> Task :cleaner:writeDebugSigningConfigVersions
+> Task :cleaner:preReleaseBuild UP-TO-DATE
+> Task :cleaner:mergeLibDexDebug
+> Task :cleaner:mergeReleaseJniLibFolders
+> Task :cleaner:mergeReleaseNativeLibs NO-SOURCE
+> Task :cleaner:stripReleaseDebugSymbols NO-SOURCE
+> Task :cleaner:extractReleaseNativeSymbolTables NO-SOURCE
+> Task :cleaner:mergeReleaseNativeDebugMetadata NO-SOURCE
+> Task :cleaner:mergeProjectDexDebug
+> Task :cleaner:javaPreCompileRelease
+> Task :cleaner:checkReleaseDuplicateClasses
+> Task :cleaner:checkReleaseAarMetadata
+> Task :cleaner:generateReleaseResValues
+> Task :cleaner:mapReleaseSourceSetPaths
+> Task :cleaner:generateReleaseResources
+> Task :cleaner:packageReleaseResources
+> Task :cleaner:createReleaseCompatibleScreenManifests
+> Task :cleaner:extractDeepLinksRelease
+> Task :cleaner:processReleaseMainManifest
+> Task :cleaner:parseReleaseLocalResources
+> Task :cleaner:processReleaseManifest
+> Task :cleaner:desugarReleaseFileDependencies
+> Task :cleaner:mergeReleaseStartupProfile
+> Task :cleaner:processReleaseManifestForPackage
+> Task :cleaner:mergeReleaseResources
+> Task :cleaner:mergeExtDexDebug
+> Task :cleaner:mergeReleaseArtProfile
+> Task :cleaner:processReleaseResources
+> Task :cleaner:mergeReleaseShaders
+
+> Task :cleaner:compileReleaseJavaWithJavac
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :cleaner:dexBuilderRelease
+> Task :cleaner:mergeReleaseGlobalSynthetics
+> Task :cleaner:packageDebug
+> Task :cleaner:createDebugApkListingFileRedirect
+> Task :cleaner:assembleDebug
+> Task :cleaner:compileReleaseShaders NO-SOURCE
+> Task :cleaner:generateReleaseAssets UP-TO-DATE
+> Task :cleaner:mergeReleaseAssets
+> Task :cleaner:compressReleaseAssets
+> Task :cleaner:extractReleaseVersionControlInfo
+> Task :cleaner:processReleaseJavaRes NO-SOURCE
+> Task :cleaner:collectReleaseDependencies
+> Task :cleaner:mergeReleaseJavaResource
+> Task :cleaner:sdkReleaseDependencyData
+> Task :cleaner:validateSigningRelease
+> Task :cleaner:writeReleaseAppMetadata
+> Task :cleaner:writeReleaseSigningConfigVersions
+> Task :cleaner:optimizeReleaseResources
+> Task :cleaner:mergeExtDexRelease
+> Task :cleaner:mergeDexRelease
+> Task :cleaner:compileReleaseArtProfile
+> Task :cleaner:packageRelease
+> Task :cleaner:createReleaseApkListingFileRedirect
+> Task :cleaner:assembleRelease
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798156080906.json
+[Incubating] Problems report is available at: file:///home/runner/work/tatbeeqati/tatbeeqati/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 1m 13s
+71 actionable tasks: 71 executed
