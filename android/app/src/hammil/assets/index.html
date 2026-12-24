@@ -61,22 +61,32 @@
   .empty{color:var(--soft);font-size:14px;text-align:center;padding:18px;background:var(--card);border-radius:18px;border:1px dashed var(--line)}
   .tip{margin:22px 14px 0;color:var(--soft);font-size:13px;line-height:1.9;background:var(--card);border-radius:18px;padding:14px;border:1px solid var(--line)}
   .tip b{color:var(--text)}
+  .qual{display:none;gap:6px;padding:0 14px 10px}
+  .qual.show{display:flex}
+  .qual button{flex:1;padding:10px 4px;font-size:13px;background:#0c0c10;border:1px solid var(--line);color:var(--soft);border-radius:12px}
+  .qual button.on{color:var(--cy);border-color:var(--cy)}
+  .job{flex-wrap:wrap}
+  .job .err{color:#ff8fa3;white-space:normal}
+  .job .bar{flex-basis:100%;height:6px;border-radius:6px;background:#0c0c10;overflow:hidden}
+  .job .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--cy),var(--pk));border-radius:6px;transition:width .4s}
+  .eng{display:none;margin:12px auto 0;font-size:13px;padding:9px 16px;background:var(--card);border:1px solid var(--line);color:var(--soft)}
+  .eng.show{display:block}
 </style>
 </head>
 <body>
 <header>
   <div class="logo">⬇</div>
-  <div><h1>حمّل</h1><div class="sub">تيك توك بدون علامة مائية، وأي ملف مباشر</div></div>
+  <div><h1>حمّل</h1><div class="sub">تيك توك ويوتيوب وسناب، وأي ملف مباشر</div></div>
 </header>
 
 <div class="sites">
-  <span class="on">تيك توك</span><span class="on">بدون علامة مائية</span><span class="on">الصوت MP3</span>
+  <span class="on">تيك توك</span><span class="on">يوتيوب</span><span class="on">سناب</span><span class="on">بدون علامة مائية</span><span class="on">الصوت MP3</span>
   <span class="on">ملفات مباشرة</span>
 </div>
 
 <div class="box">
   <div class="inp">
-    <textarea id="link" placeholder="الصق رابط تيك توك أو أي ملف..."></textarea>
+    <textarea id="link" placeholder="الصق الرابط هنا..."></textarea>
     <button class="x" id="clr" title="مسح">✕</button>
   </div>
   <div class="row">
@@ -96,21 +106,25 @@
     </div>
     <div class="nowm" id="nowm">✨ بدون علامة مائية</div>
     <div class="imgs" id="imgs"></div>
+    <div class="qual" id="qual"></div>
     <div class="opts" id="opts"></div>
   </div>
 </div>
 
 <h3>آخر التحميلات <button id="clrH">مسح الكل</button></h3>
+<div class="hist" id="jobs"></div>
 <div class="hist" id="hist"></div>
+<button class="eng" id="eng">🔄 حدّث المحرك</button>
 
-<div class="tip">💡 <b>أسرع طريقة:</b> في تيك توك اضغط «مشاركة» ← «نسخ الرابط»، وافتح حمّل وبيلصقه لحاله.<br>
+<div class="tip">💡 <b>أسرع طريقة:</b> اضغط «مشاركة» ← «نسخ الرابط»، وافتح حمّل وبيلصقه لحاله.<br>
 أو من «مشاركة» اختر تطبيق «حمّل» مباشرة.<br>
-📁 الملفات تنزل في «التنزيلات» داخل مجلد «حمّل».<br>
+📁 يوتيوب وسناب تنحفظ في الصور، والباقي في «التنزيلات» داخل مجلد «حمّل».<br>
 ⚠️ حمّل لاستخدامك الشخصي، واحترم حقوق أصحاب المقاطع.</div>
 
 
 <script>
 const APP=typeof window.Android!=='undefined';
+const ENG=typeof window.Dl!=='undefined'&&Dl.ok();
 const $=id=>document.getElementById(id);
 const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -131,12 +145,13 @@ function addHist(x){const h=store.get('hist',[]);h.unshift(Object.assign({t:Date
 function ago(t){const m=Math.round((Date.now()-t)/60000);if(m<1)return 'الحين';if(m<60)return 'قبل '+m+' دقيقة';const h=Math.round(m/60);if(h<24)return 'قبل '+h+' ساعة';return 'قبل '+Math.round(h/24)+' يوم'}
 function drawHist(){
   const h=store.get('hist',[]);
+  let nj=0;try{nj=ENG?JSON.parse(Dl.jobs()).length:0}catch(e){}
   $('hist').innerHTML=h.length?h.map((x,i)=>'<div class="it">'+(x.c?'<img src="'+esc(x.c)+'" onerror="this.outerHTML=\'<div class=ph>🎬</div>\'">':'<div class="ph">'+(x.k==='a'?'🎵':x.k==='i'?'🖼️':'📄')+'</div>')+
     '<div class="t"><b>'+esc(x.n)+'</b><small>'+esc(x.l||'')+(x.t?' • '+ago(x.t):'')+'</small></div>'+
-    '<button data-i="'+i+'" title="افتح الرابط">↻</button></div>').join(''):'<div class="empty">ما حمّلت شي للحين</div>';
+    '<button data-i="'+i+'" title="افتح الرابط">↻</button></div>').join(''):nj?'':'<div class="empty">ما حمّلت شي للحين</div>';
   $('hist').querySelectorAll('button[data-i]').forEach(b=>b.onclick=()=>{const x=store.get('hist',[])[+b.dataset.i];if(x&&x.src){$('link').value=x.src;start()}});
 }
-$('clrH').onclick=()=>{store.set('hist',[]);drawHist()};
+$('clrH').onclick=()=>{store.set('hist',[]);if(ENG){Dl.clear();drawJobs()}drawHist()};
 
 /* ===== التحميل ===== */
 function dl(url,name,ref){
@@ -180,6 +195,94 @@ async function tiktok(u){
   $('res').classList.add('show');
   msg('لقيته ✅ اختر وش تبي تحمّل','ok');
 }
+
+/* ===== يوتيوب وسناب وغيرها (محرك التحميل) ===== */
+const YT=/(youtube\.com|youtu\.be)/i,SNAP=/snapchat\.com/i;
+const siteOf=u=>YT.test(u)?['▶️','يوتيوب']:SNAP.test(u)?['👻','سناب']:/instagram/i.test(u)?['📸','انستقرام']:/(\/\/|\.)(twitter|x)\.com/i.test(u)?['✖️','إكس']:/(facebook|fb\.)/i.test(u)?['📘','فيسبوك']:['🎬','مقطع'];
+function card(t,sub,cover,badge){
+  $('cov').style.display=cover?'':'none';if(cover)$('cov').src=cover;
+  $('au').textContent=t;$('ti').textContent=sub||'';$('du').textContent=badge||'';$('du').style.display=badge?'':'none';
+  $('nowm').style.display='none';$('imgs').innerHTML='';$('qual').className='qual';$('opts').innerHTML='';
+}
+function setOpts(o){
+  $('opts').innerHTML=o.map((x,i)=>'<button class="opt '+x[0]+'" data-o="'+i+'">'+esc(x[1])+'<small>'+esc(x[2])+'</small></button>').join('');
+  $('opts').querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>o[+b.dataset.o][3]());
+  $('res').classList.add('show');
+}
+function engGo(url,mode,title){
+  if(!Dl.start(url,mode,store.get('q','720'),title||'')){msg('ما بدأ التحميل، تأكد من الرابط','bad');return}
+  $('res').classList.remove('show');$('link').value='';msg('بدأ التحميل ✅ تقدر تطلع من التطبيق وهو يكمل','ok');setTimeout(drawJobs,400);
+}
+function drawQual(){
+  const q=store.get('q','720');
+  $('qual').className='qual show';
+  $('qual').innerHTML=[['480','480'],['720','720'],['1080','1080'],['best','الأعلى']].map(x=>'<button data-q="'+x[0]+'" class="'+(x[0]===q?'on':'')+'">'+x[1]+'</button>').join('');
+  $('qual').querySelectorAll('button').forEach(b=>b.onclick=()=>{store.set('q',b.dataset.q);drawQual()});
+}
+async function get(u){try{return APP&&Android.httpGet?Android.httpGet(u):await (await fetch(u)).text()}catch(e){return ''}}
+function snapFind(html,u){
+  const m=/<script id="__NEXT_DATA__"[^>]*>([\s\S]*?)<\/script>/.exec(html||'');if(!m)return null;
+  let p;try{p=JSON.parse(m[1]).props.pageProps}catch(e){return null}
+  const val=x=>x&&typeof x==='object'?(x.value||''):(x||'');
+  const L=(p.spotlightFeed&&p.spotlightFeed.spotlightStories)||[];
+  if(L.length){
+    const s=L.find(x=>{const i=val(x.story&&x.story.storyId);return i&&u.includes(i)})||(/spotlight\/\w/.test(u)?null:L[0]);
+    const v=s&&s.metadata&&s.metadata.videoMetadata;
+    if(v&&v.contentUrl){const c=v.creator&&v.creator.personCreator;return{t:(c&&c.username)||'سناب',d:v.description||v.name||'',c:v.thumbnailUrl||'',items:[{u:v.contentUrl,k:'v'}]}}
+  }
+  const st=p.story||p.highlight||{};
+  const items=(st.snapList||[]).map(x=>({u:x.snapUrls&&x.snapUrls.mediaUrl,k:+x.snapMediaType===0?'i':'v',c:val(x.snapUrls&&x.snapUrls.mediaPreviewUrl)})).filter(x=>x.u);
+  if(!items.length)return null;
+  const pr=p.userProfile&&(p.userProfile.publicProfileInfo||p.userProfile.userInfo)||{};
+  return{t:pr.title||pr.displayName||pr.username||'سناب',d:'قصة عامة',c:items[0].c||'',items};
+}
+async function engine(u){
+  const s=siteOf(u);
+  if(SNAP.test(u)){
+    msg('أدوّر على السناب...','',true);await new Promise(r=>setTimeout(r,30));
+    const f=snapFind(await get(u),u);
+    if(f){
+      const n=f.items.length,name=safe(f.t)+'-'+Date.now().toString(36);
+      card(f.t,f.d,f.c,'👻 سناب');
+      setOpts(n===1?[['main',f.items[0].k==='i'?'🖼️ حمّل الصورة':'🎬 حمّل الفيديو','ينحفظ في الصور',()=>engGo(f.items[0].u,'file',name)]]
+        :[['main','⬇️ حمّل الكل',n+' سنابات',()=>f.items.forEach((x,i)=>engGo(x.u,'file',name+'-'+(i+1)))]].concat(f.items.slice(0,20).map((x,i)=>['',(x.k==='i'?'🖼️ ':'🎬 ')+(i+1),x.k==='i'?'صورة':'فيديو',()=>engGo(x.u,'file',name+'-'+(i+1))])));
+      msg('لقيته ✅ اختر وش تبي تحمّل','ok');return;
+    }
+    if(!/spotlight|\/t\//.test(u)){msg('ما لقيت مقطع عام في هالرابط. السنابات الخاصة ما تنزل.','bad');return}
+  }
+  let t='مقطع '+s[1],n='',d='',c='';
+  if(YT.test(u)){
+    msg('أدوّر على المقطع...','',true);await new Promise(r=>setTimeout(r,30));
+    try{const j=JSON.parse(await get('https://www.youtube.com/oembed?format=json&url='+encodeURIComponent(u)));n=j.title||'';t=n||t;d=j.author_name||'';c=j.thumbnail_url||''}catch(e){}
+  }
+  card(t,d,c,s[0]+' '+s[1]);drawQual();
+  setOpts([['main','🎬 فيديو','ينحفظ في الصور',()=>engGo(u,'video',n)],['','🎵 الصوت بس','MP3',()=>engGo(u,'audio',n)]]);
+  msg('اختر الجودة ووش تبي تحمّل','ok');
+}
+let jobT=0,jobH='';
+const mb=b=>b>1048576?(b/1048576).toFixed(1)+' MB':Math.round(b/1024)+' KB';
+function drawJobs(){
+  if(!ENG)return;
+  let L=[];try{L=JSON.parse(Dl.jobs())}catch(e){}
+  const html=L.map(j=>{
+    const s=siteOf(j.url),run=j.state==='queued'||j.state==='running';
+    const st=j.state==='queued'?'بالانتظار...':j.state==='running'?(j.progress>0?j.progress+'%'+(j.eta>0?' • باقي '+fmtDur(j.eta):''):'جاري التجهيز...'):
+      j.state==='done'?'✅ '+(j.mode==='audio'?'انحفظ في الموسيقى':'انحفظ في الصور')+' • '+mb(j.size):j.state==='canceled'?'ألغيته':'⚠️ '+esc(j.err);
+    const b=(a,i,t)=>'<button data-a="'+a+'" title="'+t+'">'+i+'</button>';
+    return '<div class="it job" data-id="'+esc(j.id)+'"><div class="ph">'+(j.mode==='audio'?'🎵':j.mode==='file'?'👻':s[0])+'</div><div class="t"><b>'+esc(j.title||'مقطع '+s[1])+'</b><small class="'+(j.state==='error'?'err':'')+'">'+st+'</small></div>'+
+      (run?b('cancel','✕','إلغاء'):j.state==='done'?b('open','▶','افتح')+b('share','↗','مشاركة'):b('retry','↻','أعد')+b('remove','🗑','احذف'))+
+      (run?'<div class="bar"><i style="width:'+j.progress+'%"></i></div>':'')+'</div>'}).join('');
+  if(html!==jobH){const had=!!jobH;jobH=html;$('jobs').innerHTML=html;if(had!==!!html)drawHist()}
+  clearTimeout(jobT);if(L.some(j=>j.state==='queued'||j.state==='running'))jobT=setTimeout(drawJobs,700);
+}
+$('jobs').onclick=e=>{
+  const b=e.target.closest('button[data-a]');if(!b)return;
+  const id=b.closest('.job').dataset.id;
+  if(b.dataset.a==='retry'){const j=JSON.parse(Dl.jobs()).find(x=>x.id===id);if(j){Dl.remove(id);Dl.start(j.url,j.mode,j.quality,j.title)}}
+  else Dl[b.dataset.a](id);
+  setTimeout(drawJobs,400);
+};
+$('eng').onclick=()=>Dl.updateEngine();
 function done(t){msg(t+' ✅ تلقاه في «التنزيلات ← حمّل»','ok');toast(t)}
 
 /* ===== البداية ===== */
@@ -190,24 +293,26 @@ async function start(){
   if(!u){msg('حط رابط يبدأ بـ https','bad');return}
   busy=true;$('go').disabled=true;
   try{
-    if(TT.test(u)&&!DIRECT.test(u))await tiktok(u);
+    if(TT.test(u)&&!DIRECT.test(u)){$('cov').style.display=$('nowm').style.display='';$('qual').className='qual';await tiktok(u)}
+    else if(ENG&&OTHER.test(u)&&!DIRECT.test(u))await engine(u);
     else if(OTHER.test(u)&&!DIRECT.test(u))msg('هالموقع ما ينزّل منه للحين. حاليًا يشتغل تيك توك والروابط المباشرة، والباقي يجي في تحديث جاي إن شاء الله.','bad');
     else{const n=nameFrom(u);if(dl(u,n)){addHist({n,k:'f',l:'ملف مباشر',src:u});done('بدأ التحميل')}else msg('ما بدأ التحميل، تأكد من الرابط','bad')}
   }finally{busy=false;$('go').disabled=false}
 }
 $('go').onclick=start;
 $('clr').onclick=()=>{$('link').value='';$('res').classList.remove('show');msg('')};
-function setShared(t,auto){const u=pickUrl(t);if(!u)return false;$('link').value=u;if(auto&&TT.test(u))start();else msg('جاهز، اضغط «حمّل»','ok');return true}
+function setShared(t,auto){const u=pickUrl(t);if(!u)return false;lastClip=u;$('link').value=u;if(auto&&(TT.test(u)||(ENG&&OTHER.test(u))))start();else msg('جاهز، اضغط «حمّل»','ok');return true}
 window.onShared=t=>setShared(t,true);
 $('paste').onclick=async()=>{try{const t=await navigator.clipboard.readText();if(!setShared(t,true))msg('ما فيه رابط في الحافظة','bad')}catch(e){msg('ما قدرت ألصق، الصق بيدك في المربع','bad')}};
-$('link').addEventListener('paste',()=>setTimeout(()=>{const u=pickUrl($('link').value);if(u&&TT.test(u))start()},50));
+$('link').addEventListener('paste',()=>setTimeout(()=>{const u=pickUrl($('link').value);if(u&&(TT.test(u)||(ENG&&OTHER.test(u))))start()},50));
 /* لو نسخت رابط تيك توك وفتحت التطبيق، يلصقه لحاله */
-async function clipCheck(){try{const t=await navigator.clipboard.readText();const u=pickUrl(t);if(u&&u!==lastClip&&TT.test(u)&&!$('link').value){lastClip=u;setShared(u,true)}}catch(e){}}
+async function clipCheck(){try{const t=await navigator.clipboard.readText();const u=pickUrl(t);if(u&&u!==lastClip&&(TT.test(u)||(ENG&&OTHER.test(u)))&&!$('link').value){lastClip=u;setShared(u,true)}}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)clipCheck()});
 window.addEventListener('focus',clipCheck);
 
 if(APP){const s=Android.sharedText&&Android.sharedText();if(s)setShared(s,true);else setTimeout(clipCheck,500)}
 drawHist();
+if(ENG){$('eng').classList.add('show');drawJobs();document.addEventListener('visibilitychange',()=>{if(!document.hidden)drawJobs()})}
 </script>
 </body>
 </html>

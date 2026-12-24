@@ -1,0 +1,92 @@
+# بناء تجريبي لتطبيق «حمّل» من فروع hammil-* فقط: ما ينشر إصدار وما يوصل للناس
+# النسخة التجريبية تطبيق مستقل باسم «حمّل تجريبي»، تركب جنب النسخة الحالية وما تلمسها
+name: حمّل تجريبي
+
+on:
+  push:
+    branches: ['hammil-*']
+
+permissions:
+  contents: write
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    outputs: { snaps: '${{ steps.p.outputs.snaps }}' }
+    steps:
+      - uses: actions/checkout@v5
+      - id: p
+        run: python3 tools/snap_probe.py
+
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: '17' }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.11.1' }
+      - name: استرجاع مفتاح التوقيع (بدون إنشاء مفتاح جديد)
+        uses: actions/cache/restore@v4
+        with: { path: ~/.abunawaf-key, key: abunawaf-signing-key-v1 }
+      - name: تجهيز المفتاح
+        run: |
+          [ -f ~/.abunawaf-key/release.jks ] || { echo "::error::ما لقينا مفتاح التوقيع"; exit 1; }
+          P="$(cat ~/.abunawaf-key/pass)"; echo "::add-mask::$P"
+          echo "KEYSTORE_FILE=$HOME/.abunawaf-key/release.jks" >> $GITHUB_ENV; echo "KEYSTORE_PASS=$P" >> $GITHUB_ENV
+      - name: بناء
+        working-directory: android
+        run: |
+          echo "sdk.dir=$ANDROID_HOME" > local.properties
+          # للتجربة بس: معرّف واسم مستقلين، وبدون تحديث ذاتي ولا عدّاد تثبيت
+          sed -i "s/\['sa.abunawaf.hammil',    'حمّل', /['sa.abunawaf.hammil.test', 'حمّل تجريبي', /; s/versionName \"1.0.\${runNo}\"/versionName \"1.0.\${runNo}-test\"/" app/build.gradle
+          grep -q "hammil.test" app/build.gradle
+          M=app/src/main/java/sa/abunawaf/shell/MainActivity.java
+          sed -i 's/void checkUpdate(final boolean manual) {/&\n        if (true) return;/; s/private void pingInstall() {/&\n        if (true) return;/' $M
+          [ $(grep -c 'if (true) return;' $M) = 2 ]
+          set -o pipefail; mkdir -p ../out ../dbg
+          HAMMIL_ABIS=arm64-v8a gradle assembleHammilRelease --no-daemon --stacktrace 2>&1 | tee ../build.log
+          cp app/build/outputs/apk/hammil/release/*.apk ../out/hammil-test.apk
+          HAMMIL_ABIS=x86_64 gradle assembleHammilDebug --no-daemon 2>&1 | tail -20
+          cp app/build/outputs/apk/hammil/debug/*.apk ../dbg/app.apk
+          ls -la ../out ../dbg
+      - uses: actions/upload-artifact@v4
+        with: { name: dbg, path: dbg/ }
+      - name: حفظ النسخة في فرع منفصل
+        run: |
+          cd out && git init -q -b test-apk-hammil
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -q -m "نسخة تجربة حمّل من ${GITHUB_SHA::7}"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" test-apk-hammil
+
+  device:
+    needs: [build, probe]
+    runs-on: ubuntu-latest
+    strategy: { fail-fast: false, matrix: { api: [28, 34] } }
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with: { name: dbg, path: dbg }
+      - run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          pip install websocket-client
+      - uses: reactivecircus/android-emulator-runner@v2
+        env: { SNAPS: '${{ needs.probe.outputs.snaps }}' }
+        with:
+          api-level: ${{ matrix.api }}
+          target: google_apis
+          arch: x86_64
+          profile: pixel_4
+          ram-size: 4096M
+          disk-size: 6000M
+          cores: 3
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
+          script: python3 tools/hammil_test.py dbg/app.apk dev-${{ matrix.api }}
+      - name: حفظ النتائج
+        if: always()
+        run: |
+          cd dev-${{ matrix.api }} && git init -q -b test-results/hammil-${{ matrix.api }}
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -q -m "نتائج ${GITHUB_SHA::7}" && git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" test-results/hammil-${{ matrix.api }}

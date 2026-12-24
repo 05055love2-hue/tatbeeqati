@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <external-files-path name="dl" path="." />
+    <cache-path name="cache" path="." />
+    <!-- مشاركة وفتح المقاطع المحفوظة في الأجهزة القديمة (أندرويد 9 وأقل) -->
+    <external-path name="media" path="." />
+</paths>

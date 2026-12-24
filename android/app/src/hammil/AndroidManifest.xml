@@ -1,5 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools">
+    <!-- محرك التحميل يبي أندرويد 7 وفوق؛ الأقدم يبقى له التيك توك والروابط المباشرة مثل قبل -->
+    <uses-sdk tools:overrideLibrary="com.yausername.youtubedl_android,com.yausername.youtubedl_common,com.yausername.ffmpeg" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="28" />
     <application>
         <activity android:name="sa.abunawaf.shell.MainActivity" android:exported="true">
             <intent-filter>
@@ -8,5 +14,6 @@
                 <data android:mimeType="text/plain" />
             </intent-filter>
         </activity>
+        <service android:name="sa.abunawaf.shell.DlService" android:exported="false" android:foregroundServiceType="dataSync" />
     </application>
 </manifest>
