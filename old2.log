@@ -1,0 +1,58 @@
+--------- beginning of main
+12-24 23:35:42.574  7396  7396 I WTEST   : FIRST 682
+12-24 23:35:49.078  7396  7396 I WTEST   : TIME 7187
+12-24 23:35:49.079  7396  7396 I WTEST   : Rold2 OK sa.abunawaf.shell.WWide
+12-24 23:35:49.079  7396  7396 I WTEST   : Rold2 OK sa.abunawaf.shell.WSquare
+12-24 23:35:49.079  7396  7396 I WTEST   : Rold2 OK sa.abunawaf.shell.WBar
+12-24 23:35:49.079  7396  7396 I WTEST   : Rold2 OK sa.abunawaf.shell.WPrayer
+12-24 23:35:49.079  7396  7396 I WTEST   : DONE Rold2
+12-24 23:35:41.158   539  1280 W ActivityTaskManager: Force removing ActivityRecord{b5f9dff u0 sa.abunawaf.widgety.test/sa.abunawaf.shell.TestHost t22 f}}: app died, no saved state
+12-24 23:35:41.167   539   956 W InputManager-JNI: Input channel object '5d4c206 sa.abunawaf.widgety.test/sa.abunawaf.shell.TestHost (client)' was disposed without first being removed with the input manager!
+12-24 23:35:41.189   539  1280 W WindowManager: Failed to deliver inset control state change to w=Window{5d4c206 u0 sa.abunawaf.widgety.test/sa.abunawaf.shell.TestHost EXITING}
+12-24 23:35:41.301   539   615 W WindowManager: Exception thrown during dispatchAppVisibility Window{5d4c206 u0 sa.abunawaf.widgety.test/sa.abunawaf.shell.TestHost EXITING}
+12-24 23:35:41.305   539   615 W WindowManager: Failed to deliver inset control state change to w=Window{5d4c206 u0 sa.abunawaf.widgety.test/sa.abunawaf.shell.TestHost EXITING}
+12-24 23:35:41.438  7396  7396 W af.widgety.test: Unexpected CPU variant for x86: x86_64.
+12-24 23:35:41.438  7396  7396 W af.widgety.test: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-24 23:35:41.598  7396  7396 W ziparchive: Unable to open '/data/app/~~iBqTEOCVN8WdGCUK2iMdPw==/sa.abunawaf.widgety.test-Ie8olazbvh_OTy6Gu_r2vw==/base.dm': No such file or directory
+12-24 23:35:41.598  7396  7396 W ziparchive: Unable to open '/data/app/~~iBqTEOCVN8WdGCUK2iMdPw==/sa.abunawaf.widgety.test-Ie8olazbvh_OTy6Gu_r2vw==/base.dm': No such file or directory
+12-24 23:35:42.552   539   557 W ziparchive: Unable to open '/data/app/~~iBqTEOCVN8WdGCUK2iMdPw==/sa.abunawaf.widgety.test-Ie8olazbvh_OTy6Gu_r2vw==/base.dm': No such file or directory
+12-24 23:35:42.582   539  1279 W InputManager-JNI: Input channel object '9f67a41 Splash Screen sa.abunawaf.widgety.test (client)' was disposed without first being removed with the input manager!
+12-24 23:35:42.713   539   831 E AppWidgetServiceImpl: Widget host dead: HostId{user:0, app:10192, hostId:890, pkg:sa.abunawaf.widgety.test}
+12-24 23:35:42.713   539   831 E AppWidgetServiceImpl: android.os.DeadObjectException
+12-24 23:35:42.713   539   831 E AppWidgetServiceImpl: 	at android.os.BinderProxy.transactNative(Native Method)
+12-24 23:35:42.713   539   831 E AppWidgetServiceImpl: 	at android.os.BinderProxy.transact(BinderProxy.java:584)
+12-24 23:35:42.713   539   831 E AppWidgetServiceImpl: 	at com.android.internal.appwidget.IAppWidgetHost$Stub$Proxy.updateAppWidget(IAppWidgetHost.java:182)
+12-24 23:35:42.713   539   831 E AppWidgetServiceImpl: 	at com.android.server.appwidget.AppWidgetServiceImpl.handleNotifyUpdateAppWidget(AppWidgetServiceImpl.java:2071)
+12-24 23:35:42.713   539   831 E AppWidgetServiceImpl: 	at com.android.server.appwidget.AppWidgetServiceImpl.-$$Nest$mhandleNotifyUpdateAppWidget(AppWidgetServiceImpl.java:0)
+12-24 23:35:42.713   539   831 E AppWidgetServiceImpl: 	at com.android.server.appwidget.AppWidgetServiceImpl$CallbackHandler.handleMessage(AppWidgetServiceImpl.java:3856)
+12-24 23:35:42.713   539   831 E AppWidgetServiceImpl: 	at android.os.Handler.dispatchMessage(Handler.java:106)
+12-24 23:35:42.713   539   831 E AppWidgetServiceImpl: 	at android.os.Looper.loopOnce(Looper.java:205)
+12-24 23:35:42.713   539   831 E AppWidgetServiceImpl: 	at android.os.Looper.loop(Looper.java:294)
+12-24 23:35:42.713   539   831 E AppWidgetServiceImpl: 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-24 23:35:42.713   539   831 E AppWidgetServiceImpl: 	at com.android.server.ServiceThread.run(ServiceThread.java:46)
+12-24 23:35:42.713   539   831 E AppWidgetServiceImpl: Widget host dead: HostId{user:0, app:10192, hostId:890, pkg:sa.abunawaf.widgety.test}
+12-24 23:35:42.713   539   831 E AppWidgetServiceImpl: android.os.DeadObjectException
+12-24 23:35:42.713   539   831 E AppWidgetServiceImpl: 	at android.os.BinderProxy.transactNative(Native Method)
+12-24 23:35:42.713   539   831 E AppWidgetServiceImpl: 	at android.os.BinderProxy.transact(BinderProxy.java:584)
+12-24 23:35:42.713   539   831 E AppWidgetServiceImpl: 	at com.android.internal.appwidget.IAppWidgetHost$Stub$Proxy.updateAppWidget(IAppWidgetHost.java:182)
+12-24 23:35:42.713   539   831 E AppWidgetServiceImpl: 	at com.android.server.appwidget.AppWidgetServiceImpl.handleNotifyUpdateAppWidget(AppWidgetServiceImpl.java:2071)
+12-24 23:35:42.713   539   831 E AppWidgetServiceImpl: 	at com.android.server.appwidget.AppWidgetServiceImpl.-$$Nest$mhandleNotifyUpdateAppWidget(AppWidgetServiceImpl.java:0)
+12-24 23:35:42.713   539   831 E AppWidgetServiceImpl: 	at com.android.server.appwidget.AppWidgetServiceImpl$CallbackHandler.handleMessage(AppWidgetServiceImpl.java:3856)
+12-24 23:35:42.713   539   831 E AppWidgetServiceImpl: 	at android.os.Handler.dispatchMessage(Handler.java:106)
+12-24 23:35:42.713   539   831 E AppWidgetServiceImpl: 	at android.os.Looper.loopOnce(Looper.java:205)
+12-24 23:35:42.713   539   831 E AppWidgetServiceImpl: 	at android.os.Looper.loop(Looper.java:294)
+12-24 23:35:42.713   539   831 E AppWidgetServiceImpl: 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-24 23:35:42.713   539   831 E AppWidgetServiceImpl: 	at com.android.server.ServiceThread.run(ServiceThread.java:46)
+12-24 23:35:42.713   539   831 E AppWidgetServiceImpl: Widget host dead: HostId{user:0, app:10192, hostId:890, pkg:sa.abunawaf.widgety.test}
+12-24 23:35:42.713   539   831 E AppWidgetServiceImpl: android.os.DeadObjectException
+12-24 23:35:42.713   539   831 E AppWidgetServiceImpl: 	at android.os.BinderProxy.transactNative(Native Method)
+12-24 23:35:42.713   539   831 E AppWidgetServiceImpl: 	at android.os.BinderProxy.transact(BinderProxy.java:584)
+12-24 23:35:42.713   539   831 E AppWidgetServiceImpl: 	at com.android.internal.appwidget.IAppWidgetHost$Stub$Proxy.updateAppWidget(IAppWidgetHost.java:182)
+12-24 23:35:42.713   539   831 E AppWidgetServiceImpl: 	at com.android.server.appwidget.AppWidgetServiceImpl.handleNotifyUpdateAppWidget(AppWidgetServiceImpl.java:2071)
+12-24 23:35:42.713   539   831 E AppWidgetServiceImpl: 	at com.android.server.appwidget.AppWidgetServiceImpl.-$$Nest$mhandleNotifyUpdateAppWidget(AppWidgetServiceImpl.java:0)
+12-24 23:35:42.713   539   831 E AppWidgetServiceImpl: 	at com.android.server.appwidget.AppWidgetServiceImpl$CallbackHandler.handleMessage(AppWidgetServiceImpl.java:3856)
+12-24 23:35:42.713   539   831 E AppWidgetServiceImpl: 	at android.os.Handler.dispatchMessage(Handler.java:106)
+12-24 23:35:42.713   539   831 E AppWidgetServiceImpl: 	at android.os.Looper.loopOnce(Looper.java:205)
+12-24 23:35:42.713   539   831 E AppWidgetServiceImpl: 	at android.os.Looper.loop(Looper.java:294)
+12-24 23:35:42.713   539   831 E AppWidgetServiceImpl: 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-24 23:35:42.713   539   831 E AppWidgetServiceImpl: 	at com.android.server.ServiceThread.run(ServiceThread.java:46)

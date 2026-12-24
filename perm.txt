@@ -1,0 +1,8 @@
+{"ok":false,"on":true,"busy":false,"failed":false}📍 المدينة المنورة
+
+اسمح للتطبيق بالموقع عشان يطلع طقس مكانك
+
+اسمح بالموقعperm      android.permission.ACCESS_FINE_LOCATION
+      android.permission.ACCESS_COARSE_LOCATION
+        android.permission.ACCESS_FINE_LOCATION: granted=false, flags=[ USER_SET|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED|524288]
+        android.permission.ACCESS_COARSE_LOCATION: granted=false, flags=[ USER_SET|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]

@@ -1,0 +1,35 @@
+--------- beginning of main
+12-24 23:33:51.263  4918  4918 I WTEST   : FIRST 1226
+12-24 23:33:57.312  4918  4918 I WTEST   : TIME 7275
+12-24 23:33:57.313  4918  4918 I WTEST   : Ra3 OK sa.abunawaf.shell.Nk$N12
+12-24 23:33:57.313  4918  4918 I WTEST   : Ra3 OK sa.abunawaf.shell.Nk$N13
+12-24 23:33:57.313  4918  4918 I WTEST   : Ra3 OK sa.abunawaf.shell.Nk$N14
+12-24 23:33:57.313  4918  4918 I WTEST   : Ra3 OK sa.abunawaf.shell.Nk$N15
+12-24 23:33:57.313  4918  4918 I WTEST   : DONE Ra3
+12-24 23:33:49.026   539  2418 W ActivityTaskManager: Force removing ActivityRecord{98fe807 u0 sa.abunawaf.widgety.test/sa.abunawaf.shell.TestHost t9 f}}: app died, no saved state
+12-24 23:33:49.047   539   931 W InputManager-JNI: Input channel object '648ef5 sa.abunawaf.widgety.test/sa.abunawaf.shell.TestHost (client)' was disposed without first being removed with the input manager!
+12-24 23:33:49.052   539   931 W WindowManager: Failed to deliver inset control state change to w=Window{648ef5 u0 sa.abunawaf.widgety.test/sa.abunawaf.shell.TestHost EXITING}
+12-24 23:33:49.257  4918  4918 W af.widgety.test: Unexpected CPU variant for x86: x86_64.
+12-24 23:33:49.257  4918  4918 W af.widgety.test: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-24 23:33:49.325  1816  1816 W View    : requestLayout() improperly called by android.widget.FrameLayout{df6c082 V.E...... ......ID 0,0-1080,550 #7f0b0fee app:id/googleapp_discover_header_container} during layout: running second layout pass
+12-24 23:33:49.365  4918  4918 W ziparchive: Unable to open '/data/app/~~iBqTEOCVN8WdGCUK2iMdPw==/sa.abunawaf.widgety.test-Ie8olazbvh_OTy6Gu_r2vw==/base.dm': No such file or directory
+12-24 23:33:49.365  4918  4918 W ziparchive: Unable to open '/data/app/~~iBqTEOCVN8WdGCUK2iMdPw==/sa.abunawaf.widgety.test-Ie8olazbvh_OTy6Gu_r2vw==/base.dm': No such file or directory
+12-24 23:33:49.700   539   560 W WindowManager: Failed to deliver inset control state change to w=Window{648ef5 u0 sa.abunawaf.widgety.test/sa.abunawaf.shell.TestHost EXITING}
+12-24 23:33:49.708   539   560 W WindowManager: Failed to deliver inset control state change to w=Window{648ef5 u0 sa.abunawaf.widgety.test/sa.abunawaf.shell.TestHost EXITING}
+12-24 23:33:49.726   539  2413 W WindowManager: Exception thrown during dispatchAppVisibility Window{648ef5 u0 sa.abunawaf.widgety.test/sa.abunawaf.shell.TestHost EXITING}
+12-24 23:33:50.509   539   557 W ziparchive: Unable to open '/data/app/~~iBqTEOCVN8WdGCUK2iMdPw==/sa.abunawaf.widgety.test-Ie8olazbvh_OTy6Gu_r2vw==/base.dm': No such file or directory
+12-24 23:33:50.561   539   956 W InputManager-JNI: Input channel object '7fc5b4d Splash Screen sa.abunawaf.widgety.test (client)' was disposed without first being removed with the input manager!
+12-24 23:33:50.718   539   831 E AppWidgetServiceImpl: Widget host dead: HostId{user:0, app:10192, hostId:284, pkg:sa.abunawaf.widgety.test}
+12-24 23:33:50.718   539   831 E AppWidgetServiceImpl: android.os.DeadObjectException
+12-24 23:33:50.718   539   831 E AppWidgetServiceImpl: 	at android.os.BinderProxy.transactNative(Native Method)
+12-24 23:33:50.718   539   831 E AppWidgetServiceImpl: 	at android.os.BinderProxy.transact(BinderProxy.java:584)
+12-24 23:33:50.718   539   831 E AppWidgetServiceImpl: 	at com.android.internal.appwidget.IAppWidgetHost$Stub$Proxy.updateAppWidget(IAppWidgetHost.java:182)
+12-24 23:33:50.718   539   831 E AppWidgetServiceImpl: 	at com.android.server.appwidget.AppWidgetServiceImpl.handleNotifyUpdateAppWidget(AppWidgetServiceImpl.java:2071)
+12-24 23:33:50.718   539   831 E AppWidgetServiceImpl: 	at com.android.server.appwidget.AppWidgetServiceImpl.-$$Nest$mhandleNotifyUpdateAppWidget(AppWidgetServiceImpl.java:0)
+12-24 23:33:50.718   539   831 E AppWidgetServiceImpl: 	at com.android.server.appwidget.AppWidgetServiceImpl$CallbackHandler.handleMessage(AppWidgetServiceImpl.java:3856)
+12-24 23:33:50.718   539   831 E AppWidgetServiceImpl: 	at android.os.Handler.dispatchMessage(Handler.java:106)
+12-24 23:33:50.718   539   831 E AppWidgetServiceImpl: 	at android.os.Looper.loopOnce(Looper.java:205)
+12-24 23:33:50.718   539   831 E AppWidgetServiceImpl: 	at android.os.Looper.loop(Looper.java:294)
+12-24 23:33:50.718   539   831 E AppWidgetServiceImpl: 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-24 23:33:50.718   539   831 E AppWidgetServiceImpl: 	at com.android.server.ServiceThread.run(ServiceThread.java:46)
+12-24 23:33:57.202  4227  4227 W BatteryWidgetPhenotypeCommitListener: Phenotype flag updated = true

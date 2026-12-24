@@ -1,0 +1,30 @@
+--------- beginning of main
+12-24 23:34:44.427  6643  6643 I WTEST   : FIRST 1017
+12-24 23:34:50.430  6643  6643 I WTEST   : TIME 7020
+12-24 23:34:50.430  6643  6643 I WTEST   : Rg2 OK sa.abunawaf.shell.Nk$N34
+12-24 23:34:50.430  6643  6643 I WTEST   : Rg2 OK sa.abunawaf.shell.Nk$N35
+12-24 23:34:50.430  6643  6643 I WTEST   : Rg2 OK sa.abunawaf.shell.Nk$N36
+12-24 23:34:50.430  6643  6643 I WTEST   : Rg2 OK sa.abunawaf.shell.Nk$N39
+12-24 23:34:50.430  6643  6643 I WTEST   : DONE Rg2
+12-24 23:34:42.744   539  2434 W ActivityTaskManager: Force removing ActivityRecord{39b5773 u0 sa.abunawaf.widgety.test/sa.abunawaf.shell.TestHost t15 f}}: app died, no saved state
+12-24 23:34:42.838   539  2411 W InputManager-JNI: Input channel object 'c0c0d8 sa.abunawaf.widgety.test/sa.abunawaf.shell.TestHost (client)' was disposed without first being removed with the input manager!
+12-24 23:34:42.942   539  2022 W WindowManager: Exception thrown during dispatchAppVisibility Window{c0c0d8 u0 sa.abunawaf.widgety.test/sa.abunawaf.shell.TestHost EXITING}
+12-24 23:34:43.022  6643  6643 W af.widgety.test: Unexpected CPU variant for x86: x86_64.
+12-24 23:34:43.022  6643  6643 W af.widgety.test: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-24 23:34:43.107  6643  6643 W ziparchive: Unable to open '/data/app/~~iBqTEOCVN8WdGCUK2iMdPw==/sa.abunawaf.widgety.test-Ie8olazbvh_OTy6Gu_r2vw==/base.dm': No such file or directory
+12-24 23:34:43.107  6643  6643 W ziparchive: Unable to open '/data/app/~~iBqTEOCVN8WdGCUK2iMdPw==/sa.abunawaf.widgety.test-Ie8olazbvh_OTy6Gu_r2vw==/base.dm': No such file or directory
+12-24 23:34:43.755   539   557 W ziparchive: Unable to open '/data/app/~~iBqTEOCVN8WdGCUK2iMdPw==/sa.abunawaf.widgety.test-Ie8olazbvh_OTy6Gu_r2vw==/base.dm': No such file or directory
+12-24 23:34:43.779   539  2429 W InputManager-JNI: Input channel object 'f2af6c8 Splash Screen sa.abunawaf.widgety.test (client)' was disposed without first being removed with the input manager!
+12-24 23:34:44.133   539   831 E AppWidgetServiceImpl: Widget host dead: HostId{user:0, app:10192, hostId:998, pkg:sa.abunawaf.widgety.test}
+12-24 23:34:44.133   539   831 E AppWidgetServiceImpl: android.os.DeadObjectException
+12-24 23:34:44.133   539   831 E AppWidgetServiceImpl: 	at android.os.BinderProxy.transactNative(Native Method)
+12-24 23:34:44.133   539   831 E AppWidgetServiceImpl: 	at android.os.BinderProxy.transact(BinderProxy.java:584)
+12-24 23:34:44.133   539   831 E AppWidgetServiceImpl: 	at com.android.internal.appwidget.IAppWidgetHost$Stub$Proxy.updateAppWidget(IAppWidgetHost.java:182)
+12-24 23:34:44.133   539   831 E AppWidgetServiceImpl: 	at com.android.server.appwidget.AppWidgetServiceImpl.handleNotifyUpdateAppWidget(AppWidgetServiceImpl.java:2071)
+12-24 23:34:44.133   539   831 E AppWidgetServiceImpl: 	at com.android.server.appwidget.AppWidgetServiceImpl.-$$Nest$mhandleNotifyUpdateAppWidget(AppWidgetServiceImpl.java:0)
+12-24 23:34:44.133   539   831 E AppWidgetServiceImpl: 	at com.android.server.appwidget.AppWidgetServiceImpl$CallbackHandler.handleMessage(AppWidgetServiceImpl.java:3856)
+12-24 23:34:44.133   539   831 E AppWidgetServiceImpl: 	at android.os.Handler.dispatchMessage(Handler.java:106)
+12-24 23:34:44.133   539   831 E AppWidgetServiceImpl: 	at android.os.Looper.loopOnce(Looper.java:205)
+12-24 23:34:44.133   539   831 E AppWidgetServiceImpl: 	at android.os.Looper.loop(Looper.java:294)
+12-24 23:34:44.133   539   831 E AppWidgetServiceImpl: 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-24 23:34:44.133   539   831 E AppWidgetServiceImpl: 	at com.android.server.ServiceThread.run(ServiceThread.java:46)

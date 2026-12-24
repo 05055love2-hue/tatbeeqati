@@ -1,0 +1,18 @@
+--------- beginning of main
+12-24 23:37:42.661  8274  8274 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 1.714 s for first_image_paint 1.11 s
+12-24 23:37:42.924   415   415 E BpTransactionCompletedListener: Failed to transact (-32)
+12-24 23:37:43.548  8472  8472 E ocessService0:0: Not starting debugger since process cannot load the jdwp agent.
+12-24 23:37:43.584  8441  8491 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-24 23:37:43.585  8441  8485 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/sa.abunawaf.widgety.test/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+12-24 23:37:43.585  8441  8485 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+--------- beginning of system
+12-24 23:37:46.907   539  3627 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
+12-24 23:38:01.314  1133  2004 E OpenGLRenderer: Unable to match the desired swap behavior.
+12-24 23:38:01.329  1133  2004 E FrameEvents: updateAcquireFence: Did not find frame.
+12-24 23:38:13.345   539  3627 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
+12-24 23:38:14.226  1133  2004 E OpenGLRenderer: Unable to match the desired swap behavior.
+12-24 23:38:14.232  1133  2004 E FrameEvents: updateAcquireFence: Did not find frame.
+12-24 23:38:26.451   539  3627 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
+12-24 23:38:28.956   539  8692 E GnssPsdsDownloader: No Long-Term PSDS servers were specified in the GnssConfiguration
+12-24 23:38:32.885   539   601 E SettingsToPropertiesMapper: key=persist.device_config.storage_native_boot.transcode_compat_manifest value=com.yelp.android,0,com.yy.biu,0,com.groupme.android,0,air.tv.douyu.android,0,com.baidu.mbaby,0,com.vlocker.locker,0,com.znxh.hyhuo,0,com.yixia.xiaokaxiu,0 exceeds system property max length.
+12-24 23:38:33.235   539   539 E DeviceConfig: Parsing int failed for location_mode

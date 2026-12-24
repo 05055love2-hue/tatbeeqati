@@ -1,0 +1,33 @@
+--------- beginning of main
+12-24 23:34:35.815  6514  6514 I WTEST   : FIRST 1114
+12-24 23:34:41.901  6514  6514 I WTEST   : TIME 7200
+12-24 23:34:41.901  6514  6514 I WTEST   : Rg1 OK sa.abunawaf.shell.Nk$N30
+12-24 23:34:41.901  6514  6514 I WTEST   : Rg1 OK sa.abunawaf.shell.Nk$N31
+12-24 23:34:41.901  6514  6514 I WTEST   : Rg1 OK sa.abunawaf.shell.Nk$N32
+12-24 23:34:41.901  6514  6514 I WTEST   : Rg1 OK sa.abunawaf.shell.Nk$N33
+12-24 23:34:41.901  6514  6514 I WTEST   : Rg1 OK sa.abunawaf.shell.Nk$N37
+12-24 23:34:41.901  6514  6514 I WTEST   : Rg1 OK sa.abunawaf.shell.Nk$N38
+12-24 23:34:41.901  6514  6514 I WTEST   : DONE Rg1
+12-24 23:34:34.205   539  2019 W ActivityTaskManager: Force removing ActivityRecord{bbc72d9 u0 sa.abunawaf.widgety.test/sa.abunawaf.shell.TestHost t14 f}}: app died, no saved state
+12-24 23:34:34.220   539  2020 W InputManager-JNI: Input channel object 'c045be0 sa.abunawaf.widgety.test/sa.abunawaf.shell.TestHost (client)' was disposed without first being removed with the input manager!
+12-24 23:34:34.231   539  2019 W WindowManager: Failed to deliver inset control state change to w=Window{c045be0 u0 sa.abunawaf.widgety.test/sa.abunawaf.shell.TestHost EXITING}
+12-24 23:34:34.389   539  1984 W WindowManager: Exception thrown during dispatchAppVisibility Window{c045be0 u0 sa.abunawaf.widgety.test/sa.abunawaf.shell.TestHost EXITING}
+12-24 23:34:34.492  6514  6514 W af.widgety.test: Unexpected CPU variant for x86: x86_64.
+12-24 23:34:34.492  6514  6514 W af.widgety.test: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-24 23:34:34.605  6514  6514 W ziparchive: Unable to open '/data/app/~~iBqTEOCVN8WdGCUK2iMdPw==/sa.abunawaf.widgety.test-Ie8olazbvh_OTy6Gu_r2vw==/base.dm': No such file or directory
+12-24 23:34:34.605  6514  6514 W ziparchive: Unable to open '/data/app/~~iBqTEOCVN8WdGCUK2iMdPw==/sa.abunawaf.widgety.test-Ie8olazbvh_OTy6Gu_r2vw==/base.dm': No such file or directory
+12-24 23:34:34.960   539   557 W ziparchive: Unable to open '/data/app/~~iBqTEOCVN8WdGCUK2iMdPw==/sa.abunawaf.widgety.test-Ie8olazbvh_OTy6Gu_r2vw==/base.dm': No such file or directory
+12-24 23:34:34.975   539  2052 W InputManager-JNI: Input channel object 'ac9f7cf Splash Screen sa.abunawaf.widgety.test (client)' was disposed without first being removed with the input manager!
+12-24 23:34:35.191   539   831 E AppWidgetServiceImpl: Widget host dead: HostId{user:0, app:10192, hostId:1030, pkg:sa.abunawaf.widgety.test}
+12-24 23:34:35.191   539   831 E AppWidgetServiceImpl: android.os.DeadObjectException
+12-24 23:34:35.191   539   831 E AppWidgetServiceImpl: 	at android.os.BinderProxy.transactNative(Native Method)
+12-24 23:34:35.191   539   831 E AppWidgetServiceImpl: 	at android.os.BinderProxy.transact(BinderProxy.java:584)
+12-24 23:34:35.191   539   831 E AppWidgetServiceImpl: 	at com.android.internal.appwidget.IAppWidgetHost$Stub$Proxy.updateAppWidget(IAppWidgetHost.java:182)
+12-24 23:34:35.191   539   831 E AppWidgetServiceImpl: 	at com.android.server.appwidget.AppWidgetServiceImpl.handleNotifyUpdateAppWidget(AppWidgetServiceImpl.java:2071)
+12-24 23:34:35.191   539   831 E AppWidgetServiceImpl: 	at com.android.server.appwidget.AppWidgetServiceImpl.-$$Nest$mhandleNotifyUpdateAppWidget(AppWidgetServiceImpl.java:0)
+12-24 23:34:35.191   539   831 E AppWidgetServiceImpl: 	at com.android.server.appwidget.AppWidgetServiceImpl$CallbackHandler.handleMessage(AppWidgetServiceImpl.java:3856)
+12-24 23:34:35.191   539   831 E AppWidgetServiceImpl: 	at android.os.Handler.dispatchMessage(Handler.java:106)
+12-24 23:34:35.191   539   831 E AppWidgetServiceImpl: 	at android.os.Looper.loopOnce(Looper.java:205)
+12-24 23:34:35.191   539   831 E AppWidgetServiceImpl: 	at android.os.Looper.loop(Looper.java:294)
+12-24 23:34:35.191   539   831 E AppWidgetServiceImpl: 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-24 23:34:35.191   539   831 E AppWidgetServiceImpl: 	at com.android.server.ServiceThread.run(ServiceThread.java:46)
