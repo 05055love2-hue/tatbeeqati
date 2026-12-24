@@ -31,7 +31,13 @@ class Page:
             r = json.loads(s.ws.recv())
             if r.get('method') == 'Runtime.exceptionThrown': s.errs.append(json.dumps(r['params'])[:400])
             if r.get('id') == me: return r.get('result', {})
-    def js(s, e): return s.cmd('Runtime.evaluate', expression=e, returnByValue=True).get('result', {}).get('value')
+    def js(s, e):
+        try: return s.cmd('Runtime.evaluate', expression=e, returnByValue=True).get('result', {}).get('value')
+        except Exception as x:
+            say('⚠️ انقطعت الصفحة:', repr(x)[:120], 'pid', sh('pidof ' + P).strip()); shot('lost-%d' % s.n)
+            say(adb('logcat', '-b', 'crash', '-d', '-t', '60')[-4000:]); say(sh("dumpsys activity exit-info " + P)[:2500])
+            say(sh("logcat -d -t 4000 | grep -iE 'lowmemorykiller|hammil|chromium.*(crash|fatal)|WebViewZygote|Process .*died|am_kill|Killing' | tail -40")); open(OUT + '/logcat-lost.txt', 'w').write(adb('logcat', '-d', '-t', '4000'))
+            sh(f'am start -W -n {P}/sa.abunawaf.shell.MainActivity'); time.sleep(6); s.__init__(); return s.cmd('Runtime.evaluate', expression=e, returnByValue=True).get('result', {}).get('value')
 def jobs(): return json.loads(pg.js('Dl.jobs()') or '[]')
 def wait(before, t=300):
     e = time.time() + t; mx = 0
