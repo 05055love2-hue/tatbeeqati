@@ -90,8 +90,7 @@
     { k: 'apps', n: 'التطبيقات', re: /تطبيقات|\bapps\b/i, ic: I('<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>') },
     { k: 'bt', n: 'بلوتوث', re: /بلوتوث|bluetooth/i, ic: I('<path d="M7 7l10 10-5 5V2l5 5L7 17"/>') },
     { k: 'music', n: 'الموسيقى', re: /موسيق|أغاني|اغاني|الوسائط|سبوتيفاي|music|media|spotify/i, ic: I('<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>') },
-    { k: 'nav', n: 'خرائط', re: /خرائط|الملاحة|ملاحة|ويز|maps|navigation|waze/i, ic: I('<path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>') },
-    { k: 'recent', n: 'المفتوحة', re: /المفتوحة|الأخيرة|running|recent/i, ic: I('<rect x="8" y="3" width="13" height="13" rx="2"/><path d="M16 21H5a2 2 0 0 1-2-2V8"/>') }
+    { k: 'nav', n: 'خرائط', re: /خرائط|الملاحة|ملاحة|ويز|maps|navigation|waze/i, ic: I('<path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>') }
   ];
   function ls(k, d) { try { var v = localStorage.getItem('L_' + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }
   function lsSet(k, v) { try { localStorage.setItem('L_' + k, JSON.stringify(v)); } catch (e) {} }
@@ -174,14 +173,13 @@
       bar = document.createElement('div'); bar.id = 'lnSz';
       bar.style.cssText = 'position:fixed;left:50%;bottom:10px;transform:translateX(-50%);z-index:2147483003;display:none;align-items:center;gap:8px;direction:rtl;font:700 15px sans-serif;color:#fff;background:rgba(14,20,34,.92);border:1px solid rgba(255,255,255,.22);border-radius:26px;padding:6px 10px;box-shadow:0 6px 24px rgba(0,0,0,.45)';
       var bs = 'width:40px;height:40px;border-radius:20px;border:0;background:#2a3753;color:#fff;font:800 22px sans-serif;line-height:40px;padding:0';
-      bar.innerHTML = '<span style="white-space:nowrap;padding:0 4px">حجم الأيقونات</span><button data-z="-1" style="' + bs + '">−</button><input type="range" min="0.6" max="2" step="0.1" style="width:180px;accent-color:#0a84ff"><button data-z="1" style="' + bs + '">+</button><b style="min-width:46px;text-align:center"></b><button data-run style="height:40px;border-radius:20px;border:0;background:#0a84ff;color:#fff;font:700 15px sans-serif;padding:0 14px;white-space:nowrap">المفتوحة</button><button data-ico style="height:40px;border-radius:20px;border:0;background:#2a3753;color:#fff;font:700 15px sans-serif;padding:0 14px;white-space:nowrap">أشكال الأيقونات</button>';
+      bar.innerHTML = '<span style="white-space:nowrap;padding:0 4px">حجم الأيقونات</span><button data-z="-1" style="' + bs + '">−</button><input type="range" min="0.6" max="2" step="0.1" style="width:180px;accent-color:#0a84ff"><button data-z="1" style="' + bs + '">+</button><b style="min-width:46px;text-align:center"></b><button data-ico style="height:40px;border-radius:20px;border:0;background:#2a3753;color:#fff;font:700 15px sans-serif;padding:0 14px;white-space:nowrap">أشكال الأيقونات</button>';
       document.body.appendChild(bar);
       var rg = bar.querySelector('input');
       var set = function (v) { v = Math.round(Math.min(2, Math.max(0.6, v)) * 10) / 10; lsSet('iconScale', v); rg.value = v; bar.querySelector('b').textContent = Math.round(v * 100) + '%'; applySize(); };
       rg.oninput = function () { set(+rg.value); };
       bar.querySelectorAll('[data-z]').forEach(function (b) { b.onclick = function (e) { e.stopPropagation(); set(isz() + 0.1 * +b.dataset.z); }; });
       bar.querySelector('[data-ico]').onclick = function (e) { e.stopPropagation(); if (window.LNICO) LNICO.open(); };
-      bar.querySelector('[data-run]').onclick = function (e) { e.stopPropagation(); recents(); };
       ['click', 'pointerdown', 'pointerup', 'touchstart'].forEach(function (t) { bar.addEventListener(t, function (e) { e.stopPropagation(); }); });
       bar._set = set;
       var mini = document.createElement('button'); mini.id = 'lnSzMini';

@@ -495,11 +495,11 @@ const ico=(d,c,w,fill)=>'<svg width="'+(w||22)+'" height="'+(w||22)+'" viewBox="
 
 /* الإعدادات المحفوظة */
 let S={bmwClock:st.get('bmwClock','analog'),bmwView:st.get('bmwView','clock'),theme:st.get('theme',''),fmt:st.get('fmt','12'),lim:st.get('lim',120),dock:st.get('dock',null)};
-const DEF_DOCK=[{k:'apps',n:'التطبيقات'},{k:'bt',n:'بلوتوث'},{k:'music',n:'الموسيقى'},{k:'nav',n:'خرائط'},{k:'recent',n:'المفتوحة'}];
+const DEF_DOCK=[{k:'apps',n:'التطبيقات'},{k:'bt',n:'بلوتوث'},{k:'music',n:'الموسيقى'},{k:'nav',n:'خرائط'}];
 /* الشريط اللي تحت صار في كل الواجهات: التطبيقات، بلوتوث، الموسيقى، خرائط */
 if(!S.dock||st.get('dockV',0)<2){S.dock=DEF_DOCK.map(d=>({...d}));st.set('dock',S.dock);st.set('dockV',2)}
-/* زر «المفتوحة» (التطبيقات اللي بالخلفية) ينضاف للشريط مرة وحدة */
-if(st.get('dockV',0)<3){if(!S.dock.some(d=>d.k==='recent'))S.dock.push({k:'recent',n:'المفتوحة'});st.set('dock',S.dock);st.set('dockV',3)}
+/* زر «المفتوحة» انشال نهائي (طلب أبو نواف)، حتى من الشريط المحفوظ عند السايق */
+if(S.dock.some(d=>d.k==='recent')){S.dock=S.dock.filter(d=>d.k!=='recent');st.set('dock',S.dock)}
 /* «التطبيقات» يبقى دايم في الشريط: لانشراتي صار داخله، ومنه تنفتح الإعدادات والاشتراك */
 if(!S.dock.some(d=>d.k==='apps')){S.dock.unshift({k:'apps',n:'التطبيقات'});st.set('dock',S.dock)}
 

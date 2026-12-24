@@ -46,7 +46,7 @@
   }
 
   /* ===== أزرار الواجهة نفسها: شريط التطبيقات في كل واجهة ياخذ الشكل المختار ===== */
-  var K = null, BN = [['maps', 'خرائط', 'Maps'], ['phone', 'الهاتف', 'Phone'], ['music', 'الموسيقى', 'Music'], ['bt', 'بلوتوث', 'Bluetooth'], ['yt', 'يوتيوب', 'YouTube'], ['radio', 'الراديو', 'Radio'], ['set', 'الإعدادات', 'Settings'], ['apps', 'التطبيقات', 'Apps'], ['recent', 'المفتوحة', 'Running'], ['files', 'الملفات', 'Files'], ['cam', 'الكاميرا', 'Camera'], ['web', 'المتصفح', 'Browser'],
+  var K = null, BN = [['maps', 'خرائط', 'Maps'], ['phone', 'الهاتف', 'Phone'], ['music', 'الموسيقى', 'Music'], ['bt', 'بلوتوث', 'Bluetooth'], ['yt', 'يوتيوب', 'YouTube'], ['radio', 'الراديو', 'Radio'], ['set', 'الإعدادات', 'Settings'], ['apps', 'التطبيقات', 'Apps'], ['files', 'الملفات', 'Files'], ['cam', 'الكاميرا', 'Camera'], ['web', 'المتصفح', 'Browser'],
     /* أزرار الواجهات الخاصة: لها رسمات بنفس ستايل الباقي، عشان ما يبقى زر شكله غير */
     ['car', 'القيادة', 'Driving'], ['home', 'الرئيسية', 'Home'], ['salati', 'الصلاة', 'Prayer'], ['wx', 'الطقس', 'Weather'], ['sport', 'رياضي', 'Sport'], ['earth', 'الأرض', 'Earth'], ['taq', 'شاشة سودا', 'Black screen'], ['look', 'شكل الواجهة', 'Look'], ['add', 'أضف', 'Add']];
   var GO = { nav: 'maps', maps: 'maps', phone: 'phone', music: 'music', media: 'music', bt: 'bt', yt: 'yt', radio: 'radio', set: 'set', settings: 'set', apps: 'apps', all: 'apps', files: 'files', map: 'maps', recent: 'recent', sys: 'set', q: '', web: 'web', cam: 'cam', drive: 'car', car: 'car', home: 'home', today: 'salati', wx: 'wx', sport: 'sport' };

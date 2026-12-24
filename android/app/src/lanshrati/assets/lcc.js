@@ -67,8 +67,7 @@
     '<button class="lcc-tl" type="button" data-c="sleep">' + IC.moon + '<span>' + t('سبات الشاشة', 'Sleep') + '</span></button>' +
     '<div class="lcc-sl"><span>🔆</span><input type="range" min="5" max="100" step="1" data-c="br" aria-label="' + t('الإضاءة', 'Brightness') + '"></div>' +
     '<div class="lcc-sl"><span>🔊</span><button class="lcc-vb" type="button" data-v="-1" aria-label="' + t('الصوت أقل', 'Volume down') + '">−</button><div style="flex:1;text-align:center;font-weight:700">' + t('الصوت', 'Volume') + '</div><button class="lcc-vb" type="button" data-v="1" aria-label="' + t('الصوت أعلى', 'Volume up') + '">+</button></div>' +
-    '<button class="lcc-tl" type="button" data-c="apps">' + IC.grid + '<span>' + t('كل التطبيقات', 'All apps') + '</span></button>' +
-    '<button class="lcc-tl" type="button" data-c="recent">' + IC.stack + '<span>' + t('المفتوحة', 'Open apps') + '</span></button>' +
+    '<button class="lcc-tl" type="button" data-c="apps" style="grid-column:span 2">' + IC.grid + '<span>' + t('كل التطبيقات', 'All apps') + '</span></button>' +
     '<button class="lcc-tl" type="button" data-c="set">' + IC.gear + '<span>' + t('الإعدادات', 'Settings') + '</span></button>' +
     '<button class="lcc-tl" type="button" data-c="dev">' + IC.sun + '<span>' + t('إعدادات الشاشة', 'System') + '</span></button>' +
     '</div><div class="lcc-gp"></div></div>';

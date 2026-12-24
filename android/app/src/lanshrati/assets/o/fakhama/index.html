@@ -742,10 +742,8 @@ const findPkg=re=>apps().find(a=>re.test(a.pkg+' '+a.n));
 function openApp(a){if(!a){toast('التطبيق مو موجود في الشاشة');return}if(NATIVE){if(Native.open(a.pkg))toast('يفتح '+a.n+'…');else toast('ما قدرت أفتحه');return}toast('يفتح '+a.n+' (داخل التطبيق)')}
 function appEl(a,cls){const b=document.createElement('button');b.className='ag'+(cls?' '+cls:'');b.innerHTML='<i>'+(a.img?'<img src="'+a.img+'" alt="" decoding="async">':(a.e||'📱'))+'</i><span></span>';b.lastChild.textContent=a.n;return b}
 function drawGrid(){const g=$('agrid');g.innerHTML='';let fav=[];try{fav=JSON.parse(store.get('fav','[]'))}catch(e){}
-  let L=fav.map(p=>apps().find(a=>a.pkg===p)).filter(Boolean);
-  if(!L.length)L=apps().filter(a=>!/settings|إعدادات|launcher/i.test(a.pkg+a.n)).slice(0,7);
-  /* لانشراتي أول وحدة دايم في البطاقة، حتى لو السايق مختار مفضلته */
-  const me=apps().find(a=>a.pkg==='sa.abunawaf.lanshrati');if(me)L=[me].concat(L.filter(a=>a!==me));
+  let L=fav.map(p=>apps().find(a=>a.pkg===p)).filter(a=>a&&a.pkg!=='sa.abunawaf.lanshrati'); /* لانشراتي في «الكل» (تطبيقات الجهاز)، مو في بطاقة الواجهة */
+  if(!L.length)L=apps().filter(a=>!/settings|إعدادات|launcher|abunawaf\.lanshrati/i.test(a.pkg+a.n)).slice(0,7);
   L.slice(0,7).forEach(a=>{const b=appEl(a);b.onclick=()=>openApp(a);g.appendChild(b)});
   const al=appEl({n:'الكل',e:ic('grid')},'all');al.onclick=openAll;g.appendChild(al)}
 function openAll(){$('aq').value='';drawAll();$('allOv').classList.add('show')}
@@ -755,7 +753,7 @@ function drawAll(){const q=$('aq').value.trim().toLowerCase(),L=$('alla'),AL=app
   L.innerHTML='';L._n=AL.length;L._b=1;
   AL.forEach(a=>{const b=appEl(a);b._nm=a.n.toLowerCase();let t,long=false;
     b.onpointerdown=()=>{long=false;t=setTimeout(()=>{long=true;let f=[];try{f=JSON.parse(store.get('fav','[]'))}catch(e){}
-      if(!f.length)f=[...$('agrid').querySelectorAll('.ag:not(.all)')].map((x,i)=>apps().filter(a=>!/settings|إعدادات|launcher/i.test(a.pkg+a.n))[i]).filter(Boolean).map(a=>a.pkg);
+      if(!f.length)f=[...$('agrid').querySelectorAll('.ag:not(.all)')].map((x,i)=>apps().filter(a=>!/settings|إعدادات|launcher|abunawaf\.lanshrati/i.test(a.pkg+a.n))[i]).filter(Boolean).map(a=>a.pkg);
       if(f.includes(a.pkg)){toast(a.n+' موجود في بطاقة التطبيقات');return}f.unshift(a.pkg);f=f.slice(0,7);f=f.filter(p=>p!=='sa.abunawaf.lanshrati');store.set('fav',JSON.stringify(f));drawGrid();toast('انضاف '+a.n+' لبطاقة التطبيقات')},650)};
     b.onpointerup=b.onpointerleave=()=>clearTimeout(t);b.oncontextmenu=e=>e.preventDefault();
     b.onclick=()=>{if(long)return;$('allOv').classList.remove('show');openApp(a)};L.appendChild(b)});
