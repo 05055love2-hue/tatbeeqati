@@ -1,0 +1,11 @@
+<resources>
+    <color name="night">#07122B</color>
+    <style name="Theme.Shita" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/night</item>
+    </style>
+    <style name="Theme.Shita.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/night</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_launcher_fg</item>
+        <item name="postSplashScreenTheme">@style/Theme.Shita</item>
+    </style>
+</resources>
