@@ -710,7 +710,8 @@ let CUR=0;
 function markCur(){const r=rail.getBoundingClientRect(),mid=r.left+r.width/2;let best=0,bd=1e9;
   cards.forEach((c,i)=>{const b=c.getBoundingClientRect(),d=Math.abs(b.left+b.width/2-mid);if(d<bd){bd=d;best=i}});
   /* أول وآخر بطاقة تلصق على طرف الشاشة (بدل ما يبقى نصها فاضي): إذا وصلنا الطرف نختارها */
-  {const sl=Math.abs(rail.scrollLeft),mx=rail.scrollWidth-rail.clientWidth;if(mx>2){if(sl<2&&(_want===0||_want===-2))best=0;else if(sl>mx-2&&(_want===cards.length-1||_want===-2))best=cards.length-1}}
+  /* نقيس من مكان البطاقة نفسها: شاشات أندرويد 9 تحسب التمرير بالعكس، فكانت آخر بطاقة (التطبيقات) ما تتفعّل وزر «الكل» ما يستجيب */
+  {const z=cards.length-1,mx=rail.scrollWidth-rail.clientWidth;if(mx>2){const f=cards[0].getBoundingClientRect(),l=cards[z].getBoundingClientRect();if(f.right<=r.right+2&&(_want===0||_want===-2))best=0;else if(l.left>=r.left-2&&(_want===z||_want===-2))best=z}}
   if(best===CUR&&cards[best].classList.contains('cur'))return;CUR=best;
   cards.forEach((c,i)=>c.classList.toggle('cur',i===best));
   [...$('dots').children].forEach((d,i)=>d.classList.toggle('on',i===best));
@@ -727,7 +728,7 @@ let _want=-1;rail.addEventListener('pointerdown',()=>{_want=-2},{passive:true});
   /* لو البطاقة بعيدة (أكثر من وحدة) نقفز لها على طول بدل التمرير الطويل — التمرير الطويل يخلّي شاشة السيارة تفضى ثانية وهي ترسم البطاقات */
   const far=c!==cards[CUR]; /* أي ضغطة من الأيقونات تقفز للبطاقة على طول */
   if(far&&smooth!==false){rail.classList.remove('jmp');void rail.offsetWidth;rail.classList.add('jmp')}
-  rail.scrollTo({left:c.offsetLeft-(rail.clientWidth-c.offsetWidth)/2,behavior:(smooth===false||far)?'auto':'smooth'})}
+  rail.scrollTo({left:c.offsetLeft-(rail.clientWidth-c.offsetWidth)/2,behavior:(smooth===false||far)?'auto':'smooth'});setTimeout(markCur,80)}
 cards.forEach(c=>c.addEventListener('click',e=>{if(!c.classList.contains('cur')){e.stopPropagation();e.preventDefault();goCard(c.dataset.k)}},true));
 document.querySelectorAll('#dk [data-go]').forEach(b=>b.onclick=()=>goCard(b.dataset.go));
 let _rw=innerWidth;addEventListener('resize',()=>{if(Math.abs(innerWidth-_rw)<4)return;_rw=innerWidth;goCard(cards[CUR].dataset.k,false)});
