@@ -31,7 +31,7 @@ public class TestHost extends Activity {
             FrameLayout.LayoutParams p = new FrameLayout.LayoutParams((int) (w * D), (int) (hh * D)); p.gravity = 51; p.leftMargin = (int) ((10 + (z == 0 ? col * (cell + 10) : 0)) * D); p.topMargin = (int) (y * D); f.addView(v, p);
             if (z == 0) { col++; if (col == 2) { col = 0; y += cell + 10; } } else y += hh + 10;
         }
-        f.postDelayed(() -> check(f), 9000);
+        t0 = System.currentTimeMillis(); f.postDelayed(new Runnable() { public void run() { long e = System.currentTimeMillis() - t0; if (e > 30000 || (e > 7000 && ready(f))) { Log.i("WTEST", "TOOK " + e); check(f); } else { ready(f); f.postDelayed(this, 500); } } }, 500);
     }
     /** أغنية وهمية عشان نجرب ويدجت الموسيقى وأزراره */
     static android.media.session.MediaSession ms;
@@ -48,6 +48,11 @@ public class TestHost extends Activity {
         st(3); ms.setActive(true);
     }
     static void st(int s) { ms.setPlaybackState(new android.media.session.PlaybackState.Builder().setActions(567).setState(s, 73000, 1f).build()); }
+    long t0, first;
+    boolean ready(FrameLayout f) {
+        for (int i = 0; i < f.getChildCount(); i++) { android.view.View a = f.getChildAt(i).findViewById(R.id.art); if (a != null && ((android.widget.ImageView) a).getDrawable() == null) return false; }
+        if (first == 0) { first = System.currentTimeMillis() - t0; Log.i("WTEST", "FIRST " + first); } return true;
+    }
     void check(FrameLayout f) {
         for (int i = 0; i < f.getChildCount(); i++) { android.view.View r = ((FrameLayout) f.getChildAt(i)).getChildCount() > 0 ? ((FrameLayout) f.getChildAt(i)).getChildAt(0) : null; android.view.View a = r == null ? null : r.findViewById(R.id.art);
             boolean ok = a instanceof android.widget.ImageView && ((android.widget.ImageView) a).getDrawable() != null || r != null && a == null && !(r instanceof android.widget.TextView);

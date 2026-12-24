@@ -11,7 +11,7 @@ sh('setprop persist.sys.timezone Asia/Riyadh; settings put global auto_time_zone
 sh(f'appwidget grantbind --package {P} --user 0'); sh('logcat -c'); sh('wm dismiss-keyguard')
 def host(name, n, th='glass'):
     sh('logcat -c'); sh(f'am force-stop {P}'); sh(f'am start -W -n {P}/sa.abunawaf.shell.TestHost --es n {n} --es th {th}')
-    for _ in range(30):
+    for _ in range(45):
         time.sleep(1); l = sh('logcat -d -s WTEST Widgety AndroidRuntime')
         if 'DONE' in l: break
     shot(name); open(f'{out}/{name}.log', 'w').write(l + sh('logcat -d *:W | grep -i -E "widget|RemoteViews|inflate" | tail -60'))
@@ -54,7 +54,7 @@ def tap(txt):
             a, b, c, d = map(int, m.groups()); sh(f'input tap {(a+c)//2} {(b+d)//2}'); return True
     open(out + '/ui.xml', 'w').write(x); return False
 for n in (30, 34):
-    js(f"document.querySelector('[data-n=\"{n}\"]').click()"); time.sleep(5); shot(f'pin{n}'); ok(f'رسالة الإضافة للشكل {n}', tap(['Add automatically', 'Add to home screen', 'Add'])); time.sleep(4)
-sh('input keyevent 3'); time.sleep(7); shot('home'); dw = sh('dumpsys appwidget'); open(out + '/appwidget.txt', 'w').write(dw)
-sh('input swipe 900 1000 100 1000 200'); time.sleep(3); shot('home2')
+    js(f"document.querySelector('[data-n=\"{n}\"]').click()"); time.sleep(5); shot(f'pin{n}'); ok(f'رسالة الإضافة للشكل {n}', tap(['Add automatically']) or tap(['Add to home screen'])); time.sleep(4)
+sh('input keyevent 3'); time.sleep(7); shot('home'); x = sh('uiautomator dump /sdcard/u.xml; cat /sdcard/u.xml'); open(out + '/homeui.xml', 'w').write(x)
+sh('input swipe 900 1000 100 1000 200'); time.sleep(3); shot('home2'); x += sh('uiautomator dump /sdcard/u.xml; cat /sdcard/u.xml'); open(out + '/homeui.xml', 'w').write(x); ok('الويدجتان على الشاشة الرئيسية', x.count('widgety.test:id/art"') >= 2)
 l = sh('logcat -d *:E'); open(out + '/err.log', 'w').write(l[-60000:]); ok('بدون انهيار', f'Process: {P}' not in l and ' E Widgety' not in sh('logcat -d -s Widgety'))
