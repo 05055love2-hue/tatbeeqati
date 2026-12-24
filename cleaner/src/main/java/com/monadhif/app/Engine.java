@@ -105,6 +105,7 @@ public class Engine {
         String path = d.getAbsolutePath();
         String rel = path.length() > root.length() ? path.substring(root.length() + 1) : "";
         String relL = rel.toLowerCase(Locale.ROOT);
+        if (relL.startsWith(".monadhif")) return false; // السلة والخزنة ما نلمسها
         if (relL.equals("android/data") || relL.equals("android/obb") || relL.startsWith("android/data/") || relL.startsWith("android/obb/")) return false;
         if (d.isFile()) { file(d, relL, now); return false; }
         File[] kids = d.listFiles();
@@ -134,9 +135,10 @@ public class Engine {
         if (s >= 50L * 1024 * 1024) large.add(x);
 
         // واتساب
-        int wi = relL.indexOf("whatsapp/media/");
+        String wr = relL.replace("whatsapp business", "whatsapp"); // واتساب أعمال بعد
+        int wi = wr.indexOf("whatsapp/media/");
         if (wi >= 0) {
-            String sub = relL.substring(wi + 15);
+            String sub = wr.substring(wi + 15);
             String g = sub.startsWith(".statuses") ? "statuses"
                 : sub.startsWith("whatsapp images") ? "images"
                 : sub.startsWith("whatsapp video") ? "videos"
@@ -257,6 +259,19 @@ public class Engine {
         if (kind.startsWith("g:")) return arr(groups.get(kind.substring(2)), 3000);
         if (kind.startsWith("wa:")) return arr(wa.get(kind.substring(3)), 3000);
         switch (kind) {
+            case "waall": {
+                List<F> l = new ArrayList<>();
+                for (String k : new String[]{"images", "videos", "voice", "audio", "docs", "gifs", "statuses"}) if (wa.get(k) != null) l.addAll(wa.get(k));
+                return arr(l, 5000);
+            }
+            case "media": {
+                List<F> l = new ArrayList<>();
+                for (F f : all) { String c = cat(ext(f.p)); if (c.equals("images") || c.equals("videos")) l.add(f); }
+                Collections.sort(l, (a, b) -> Long.compare(b.m, a.m));
+                JSONArray a = new JSONArray();
+                for (int i = 0; i < l.size() && i < 1500; i++) a.put(l.get(i).json());
+                return a;
+            }
             case "large": return arr(large, 300);
             case "old": return arr(oldDownloads, 2000);
             case "shots": return arr(screenshots, 3000);

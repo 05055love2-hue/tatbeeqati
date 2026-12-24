@@ -48,7 +48,8 @@ public class MainActivity extends Activity {
     WebView web;
     final Handler ui = new Handler(Looper.getMainLooper());
     volatile Engine eng = null;
-    volatile boolean busy = false;
+    volatile boolean busy = false, shown = false;
+    More more;
 
     @Override
     protected void onCreate(Bundle b) {
@@ -66,7 +67,13 @@ public class MainActivity extends Activity {
         s.setAllowFileAccess(true);
         s.setTextZoom(100);
         web.setWebChromeClient(new WebChromeClient());
-        web.setWebViewClient(new WebViewClient());
+        web.setWebViewClient(new WebViewClient() {
+            @Override public android.webkit.WebResourceResponse shouldInterceptRequest(WebView v, android.webkit.WebResourceRequest r) { return More.intercept(r.getUrl()); }
+        });
+        if ((getApplicationInfo().flags & ApplicationInfo.FLAG_DEBUGGABLE) != 0) WebView.setWebContentsDebuggingEnabled(true);
+        more = new More(this);
+        web.addJavascriptInterface(more, "Nx");
+        more.start();
         web.addJavascriptInterface(new Bridge(), "Nz");
         web.addJavascriptInterface(new Updater.JS(this, "monadhif"), "AppUpd");
         web.loadUrl("file:///android_asset/index.html");
@@ -79,6 +86,13 @@ public class MainActivity extends Activity {
         super.onResume();
         js("window.onResumeApp&&onResumeApp()");
     }
+
+    @Override
+    protected void onStart() { super.onStart(); shown = true; }
+
+    /** الخزنة تنقفل لحالها أول ما تطلع من التطبيق */
+    @Override
+    protected void onStop() { super.onStop(); shown = false; if (more != null) more.lockVault(); }
 
     void js(String code) { ui.post(() -> { try { web.evaluateJavascript(code, null); } catch (Exception ignored) {} }); }
 
@@ -239,8 +253,8 @@ public class MainActivity extends Activity {
                 if (!media.isEmpty()) {
                     try { MediaScannerConnection.scanFile(MainActivity.this, media.toArray(new String[0]), null, null); } catch (Exception ignored) {}
                 }
-                long total = getSharedPreferences("nz", 0).getLong("freed", 0) + freed;
-                getSharedPreferences("nz", 0).edit().putLong("freed", total).putLong("lastClean", System.currentTimeMillis()).apply();
+                Hist.add(MainActivity.this, Hist.kind, freed, n);
+                getSharedPreferences("nz", 0).edit().putLong("lastClean", System.currentTimeMillis()).apply();
                 getSharedPreferences("nz", 0).edit().putLong("lastFreed", freed).apply();
                 CleanWidget.updateAll(MainActivity.this);
                 js("window.onDeleted&&onDeleted(" + freed + "," + n + ")");
@@ -288,6 +302,7 @@ public class MainActivity extends Activity {
                             o.put("last", u == null ? 0 : u.getLastTimeUsed());
                         }
                         try { o.put("installed", pm.getPackageInfo(ai.packageName, 0).firstInstallTime); } catch (Exception ignored) {}
+                        o.put("open", pm.getLaunchIntentForPackage(ai.packageName) != null);
                         a.put(o);
                     }
                     js("window.onApps&&onApps(" + a.toString() + "," + usage + ")");

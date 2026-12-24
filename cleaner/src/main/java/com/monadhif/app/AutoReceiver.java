@@ -39,6 +39,7 @@ public class AutoReceiver extends BroadcastReceiver {
         } else {
             // بعد تشغيل الجوال نرجع نجدول
             AutoClean.schedule(c);
+            DailyJob.schedule(c);
             CleanWidget.updateAll(c);
         }
     }

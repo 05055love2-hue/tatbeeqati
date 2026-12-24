@@ -135,13 +135,49 @@ h3{font-size:15px;margin:18px 4px 10px;color:var(--soft);font-weight:800}
 .wprev .wr{width:70px;height:70px;border-radius:50%;border:7px solid #fff;display:grid;place-items:center;font-weight:900;font-size:17px;flex:none;box-shadow:inset 0 0 0 0 transparent}
 .wprev b{display:block;font-size:15px}.wprev span{display:block;font-size:12.5px;opacity:.95}.wprev small{display:block;font-size:11px;opacity:.8}
 .wprev i{display:inline-block;font-style:normal;background:#fff;color:#0f766e;font-weight:800;font-size:12px;border-radius:12px;padding:4px 12px;margin-top:6px}
+/* ===== نسخة 2.0 ===== */
+.fi{content-visibility:auto;contain-intrinsic-size:auto 65px}
+.chips{display:flex;gap:8px;overflow-x:auto;margin:0 -16px 12px;padding:0 16px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;border:0;border-radius:14px;padding:9px 14px;font-size:13px;font-weight:800;background:var(--card);color:var(--soft);box-shadow:var(--sh)}
+.chips button.on{background:var(--txt);color:#fff}
+.sub{color:var(--soft);font-size:13px;margin:-6px 4px 12px;line-height:1.7}
+.foot .two{display:flex;gap:10px}.foot .two button{flex:1}.foot button.ok{background:linear-gradient(135deg,var(--a),var(--b));box-shadow:0 10px 26px rgba(16,185,129,.3)}
+.foot button.lite{background:#fff;color:#b91c1c;box-shadow:var(--sh)}
+.donut{display:flex;align-items:center;gap:16px}.donut svg{flex:none}.leg{flex:1;min-width:0}
+.leg div{display:flex;align-items:center;gap:8px;font-size:12.5px;padding:3px 0}.leg i{width:10px;height:10px;border-radius:4px;flex:none}.leg span{flex:1;color:var(--soft)}.leg b{white-space:nowrap}
+.sims{display:flex;gap:10px;overflow-x:auto;padding:0 14px 14px}
+.sim{flex:none;width:118px;border-radius:16px;overflow:hidden;background:#f8fafc;border:3px solid transparent;position:relative}
+.sim .im{height:118px;background:#e2e8f0 center/cover;display:grid;place-items:center;font-size:34px}
+.sim span{display:block;font-size:11px;color:var(--soft);padding:6px 8px;text-align:center;font-weight:700}
+.sim .chk{position:absolute;top:7px;right:7px}.sim .bst{position:absolute;top:7px;left:7px;background:#065f46;color:#fff;font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:9px}
+.sim.del{border-color:#fca5a5}.sim.keep{border-color:var(--b)}
+.lv{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.lv button{border:2px solid var(--line);background:#fff;border-radius:16px;padding:12px 4px;font-size:13.5px;font-weight:900;color:var(--txt)}.lv small{display:block;font-size:11px;color:var(--soft);font-weight:700;margin-top:3px}
+.lv button.on{border-color:var(--b);background:#f0fdf4}
+.pins{text-align:center;padding-top:14px}.pins .lk{font-size:54px}.pins h2{margin:8px 0 4px;font-size:20px}.pins p{color:var(--soft);font-size:13.5px;line-height:1.8;margin:0 14px;min-height:48px}
+.dots{display:flex;gap:12px;justify-content:center;margin:16px 0;height:16px}.dots i{width:14px;height:14px;border-radius:50%;border:2px solid #94a3b8}.dots i.on{background:var(--b);border-color:var(--b)}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:290px;margin:0 auto;direction:ltr}
+.pad button{height:60px;border:0;border-radius:20px;background:var(--card);box-shadow:var(--sh);font-size:23px;font-weight:800;color:var(--txt)}.pad button.ok{background:var(--b);color:#fff;font-size:16px}.pad button:active{background:#e2e8f0}
+.pics{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.pic{aspect-ratio:1;border-radius:14px;background:#e2e8f0 center/cover;position:relative;display:grid;place-items:center;font-size:30px;content-visibility:auto}
+.pic .chk{position:absolute;top:6px;right:6px}.pic .v{position:absolute;bottom:6px;left:6px;background:rgba(0,0,0,.65);color:#fff;border-radius:8px;font-size:11px;padding:2px 7px}
+.view{position:fixed;inset:0;background:#000;z-index:25;display:none;flex-direction:column}.view.on{display:flex}
+.view .m{flex:1;min-height:0;display:grid;place-items:center}.view img,.view video{max-width:100%;max-height:100%;min-height:0;object-fit:contain}
+.view .b{display:flex;gap:10px;padding:14px}.view .b button{flex:1}
+.kv{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}.kv:last-child{border:0}.kv span{color:var(--soft)}
+.big2{text-align:center}.big2 .n{font-size:42px;font-weight:900;color:var(--b)}.big2 p{margin:2px 0 0;color:var(--soft);font-size:13px}
+.cols{display:flex;align-items:flex-end;gap:10px;height:150px;margin-top:10px}.cols div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center;font-size:11px;color:var(--soft);font-weight:700}
+.cols i{display:block;border-radius:9px 9px 4px 4px;background:#cbd5e1;margin:4px 0;min-height:4px}.cols .now i{background:linear-gradient(var(--a),var(--b))}
+.lnk{border:0;background:none;color:#b91c1c;font-weight:800;font-size:13.5px;margin-top:14px;padding:8px}
+.pt{display:inline-block;font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:9px;background:#e0f2fe;color:#0369a1;margin-inline-end:4px}.pt.r{background:#fee2e2;color:#b91c1c}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
 <!-- ===== الرئيسية ===== -->
 <section class="scr on" id="home">
-  <div class="top"><div class="lg">🧹</div><div><b>منظّف</b><small>برمجة أبو نواف</small></div><div class="sp"></div><button class="ib" onclick="show('settings')">⚙️</button></div>
+  <div class="top"><div class="lg">🧹</div><div><b>منظّف</b><small>برمجة أبو نواف • نسخة 2.0</small></div><div class="sp"></div><button class="ib" onclick="show('settings')">⚙️</button></div>
   <div class="card ring">
     <svg width="112" height="112" viewBox="0 0 112 112"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0ea5e9"/><stop offset="1" stop-color="#10b981"/></linearGradient></defs>
       <circle cx="56" cy="56" r="46" fill="none" stroke="#e8edf4" stroke-width="12"/>
@@ -151,8 +187,8 @@ h3{font-size:15px;margin:18px 4px 10px;color:var(--soft);font-weight:800}
   </div>
   <div class="mini">
     <div onclick="show('boostS')"><i>🧠</i><b id="ramPct">—</b><span>الذاكرة</span><div class="bar"><i id="ramBar" style="width:0"></i></div></div>
-    <div><i>🔋</i><b id="batPct">—</b><span id="batSub">البطارية</span></div>
-    <div><i>🌡️</i><b id="tmp">—</b><span>الحرارة</span></div>
+    <div onclick="show('batS')"><i>🔋</i><b id="batPct">—</b><span id="batSub">البطارية</span></div>
+    <div onclick="show('batS')"><i>🌡️</i><b id="tmp">—</b><span>الحرارة</span></div>
   </div>
   <button class="scan" id="scanBtn" onclick="startScan()"><span>🔍</span><span>فحص ذكي<small>يدوّر كل الملفات الزايدة في جوالك</small></span></button>
   <div class="card res" id="resCard" style="display:none"><div class="n" id="resN">0</div><p id="resP">ملفات زايدة تقدر تحذفها</p><button class="go" onclick="show('junk')">نظّف ›</button></div>
@@ -168,8 +204,22 @@ h3{font-size:15px;margin:18px 4px 10px;color:var(--soft);font-weight:800}
     <button class="tool" onclick="show('apps')"><i class="c8">📱</i><b>التطبيقات</b><small></small></button>
     <button class="tool" onclick="show('boostS')"><i class="c5">🚀</i><b>تسريع</b><small></small></button>
   </div>
-  <div class="card" style="margin-top:12px;display:flex;align-items:center;gap:12px"><div style="font-size:30px">🏆</div><div style="flex:1"><b style="font-size:14px">نظّفت لين الحين</b><div style="font-size:12px;color:var(--soft)" id="lastClean">ما نظّفت للحين</div></div><b style="font-size:20px;color:var(--b)" id="freedTotal">0</b></div>
-  <p class="credit">منظّف • برمجة أبو نواف</p>
+  <h3>فضّ مساحة أكثر</h3>
+  <div class="tools">
+    <button class="tool" onclick="needScan('sim')"><i class="c7">🌄</i><b>صور متشابهة</b><small id="tSim"></small></button>
+    <button class="tool" onclick="needScan('cmp')"><i class="c1">🗜️</i><b>ضغط الصور والمقاطع</b><small></small></button>
+    <button class="tool" onclick="needScan('apk')"><i class="c2">📦</i><b>ملفات التثبيت</b><small id="tApk"></small></button>
+    <button class="tool" onclick="show('trashS')"><i class="c5">♻️</i><b>سلة المحذوفات</b><small id="tTrash"></small></button>
+  </div>
+  <h3>حماية ومعلومات</h3>
+  <div class="tools">
+    <button class="tool" onclick="show('vaultS')"><i class="c4">🔐</i><b>خزنة الصور</b><small></small></button>
+    <button class="tool" onclick="show('permS')"><i class="c6">🕵️</i><b>مين يشوفك؟</b><small></small></button>
+    <button class="tool" onclick="show('batS')"><i class="c3">🔋</i><b>البطارية</b><small></small></button>
+    <button class="tool" onclick="show('repS')"><i class="c8">📊</i><b>التقرير</b><small></small></button>
+  </div>
+  <div class="card" onclick="show('repS')" style="margin-top:12px;display:flex;align-items:center;gap:12px"><div style="font-size:30px">🏆</div><div style="flex:1"><b style="font-size:14px">نظّفت لين الحين</b><div style="font-size:12px;color:var(--soft)" id="lastClean">ما نظّفت للحين</div></div><b style="font-size:20px;color:var(--b)" id="freedTotal">0</b></div>
+  <p class="credit">منظّف • برمجة أبو نواف • نسخة 2.0</p>
 </section>
 
 <!-- ===== الملفات الزايدة ===== -->
@@ -182,6 +232,7 @@ h3{font-size:15px;margin:18px 4px 10px;color:var(--soft);font-weight:800}
 <section class="scr" id="files">
   <div class="hd"><button class="back" onclick="goBack()">→</button><b id="fTitle">الملفات</b><small id="fSel"></small></div>
   <p id="fNote" style="color:var(--soft);font-size:13px;margin:-6px 4px 10px;line-height:1.7"></p>
+  <div class="chips" id="fAge"><button data-v="0" class="on">الكل</button><button data-v="30">أقدم من شهر</button><button data-v="90">٣ شهور</button><button data-v="180">٦ شهور</button><button data-v="365">سنة</button></div>
   <button class="selall" id="fAll"><span class="chk"></span>تحديد الكل</button>
   <div class="grp open" id="fBox"><div class="gl" id="fList" style="max-height:none"></div></div>
 </section>
@@ -196,12 +247,14 @@ h3{font-size:15px;margin:18px 4px 10px;color:var(--soft);font-weight:800}
 <!-- ===== واتساب ===== -->
 <section class="scr" id="waS">
   <div class="hd"><button class="back" onclick="goBack()">→</button><b>تنظيف واتساب</b><small id="waTot"></small></div>
+  <button class="scan" id="waAll" onclick="openList('waall','كل ملفات واتساب','مرتبة من الأكبر. اختر العمر، وحدد اللي ما تبيه. الحذف من الجوال بس، ما يأثر على المحادثات.',false)"><span>🧹</span><span>شوف الكل من الأكبر<small>واختر القديم بس بضغطة</small></span></button>
   <div class="cats" id="waList"></div>
 </section>
 
 <!-- ===== الملفات (تصنيف) ===== -->
 <section class="scr" id="storage">
   <div class="top"><div class="lg">📁</div><div><b>الملفات</b><small>وش ماخذ مساحة جوالك</small></div></div>
+  <div class="card" id="donutCard"><b style="font-size:15px">وش ماخذ مساحة جوالك</b><div class="donut" id="donut" style="margin-top:12px"></div></div>
   <div class="card"><b style="font-size:15px">المساحة حسب النوع</b><div class="stack" id="stack"></div><span id="stackSub" style="font-size:12px;color:var(--soft)"></span></div>
   <div class="cats" id="catList"></div>
   <h3>ترتيب سريع</h3>
@@ -218,6 +271,8 @@ h3{font-size:15px;margin:18px 4px 10px;color:var(--soft);font-weight:800}
   <div class="top"><div class="lg">📱</div><div><b>التطبيقات</b><small id="appsSub">تطبيقاتك وحجمها</small></div></div>
   <div class="note" id="usageNote" style="display:none">عشان تشوف حجم كل تطبيق وكاشه، وآخر مرة استخدمته، فعّل <b>«الوصول لبيانات الاستخدام»</b> لتطبيق منظّف.<br><button class="go" onclick="Nz.askUsage()">فعّل الحين</button></div>
   <div class="seg" id="appSort"><button class="on" data-k="size">الأكبر</button><button data-k="cache">أكثر كاش</button><button data-k="unused">ما تستخدمها</button></div>
+  <div class="chips" id="unDays" style="display:none"><button data-v="30" class="on">من شهر</button><button data-v="60">من شهرين</button><button data-v="90">من ٣ شهور</button></div>
+  <div class="note" id="unNote" style="display:none"></div>
   <div id="appList"><div class="empty"><i>⏳</i>جاري التحميل…</div></div>
 </section>
 
@@ -260,6 +315,8 @@ h3{font-size:15px;margin:18px 4px 10px;color:var(--soft);font-weight:800}
   <div class="hd"><button class="back" onclick="goBack()">→</button><b>الإعدادات</b></div>
   <div class="card">
     <div class="setrow"><div><b>تذكير أسبوعي</b><span>يذكّرك تنظّف جوالك كل أسبوع</span></div><button class="sw" id="remSw"></button></div>
+    <div class="setrow"><div><b>تنبيه امتلاء الذاكرة</b><span>إذا وصل المستخدم ٩٠٪ من المساحة</span></div><button class="sw" id="fullSw"></button></div>
+    <div class="setrow"><div><b>تقرير الشهر</b><span>أول كل شهر نقول لك كم وفّرت</span></div><button class="sw" id="repSw"></button></div>
   </div>
   <div class="card">
     <div class="setrow"><div><b>صلاحية الملفات</b><span id="permF"></span></div><button class="go gray" onclick="Nz.askFiles()">افتح</button></div>
@@ -267,13 +324,85 @@ h3{font-size:15px;margin:18px 4px 10px;color:var(--soft);font-weight:800}
   </div>
   <div class="card" style="font-size:13px;color:var(--soft);line-height:1.9">
     <b style="color:var(--txt);font-size:14px">عن التطبيق</b><br>
-    منظّف ما يحذف أي شي بدون ما تختاره وتأكد. ما يرسل بياناتك لأي مكان، وكل شي يصير داخل جوالك.<br>
+    منظّف ما يحذف صورك ولا ملفاتك بدون ما تختارها وتأكد، واللي تحذفه يبقى في السلة ٣٠ يوم. ما يرسل بياناتك لأي مكان، وكل شي يصير داخل جوالك.<br>
     <span id="dev"></span><br>برمجة أبو نواف
     <button class="go" style="display:block;width:100%;margin-top:12px" onclick="if(window.AppUpd)AppUpd.check();else alert('زر التحقق من التحديث يشتغل داخل التطبيق')">🔄 التحقق من التحديث</button>
   </div>
 </section>
 
+<!-- ===== المتشابهة ===== -->
+<section class="scr" id="simS">
+  <div class="hd"><button class="back" onclick="goBack()">→</button><b>صور متشابهة</b><small id="mSel"></small></div>
+  <p class="sub">نقترح الأوضح ونحدد الباقي. اضغط على أي صورة عشان تغيّر الاختيار، والمحذوف يروح للسلة.</p>
+  <div id="simList"></div>
+</section>
+
+<!-- ===== الضغط ===== -->
+<section class="scr" id="cmpS">
+  <div class="hd"><button class="back" onclick="goBack()">→</button><b>ضغط الصور والمقاطع</b></div>
+  <div class="seg" id="cmpSeg"><button class="on" data-v="i">🖼️ الصور</button><button data-v="v">🎬 المقاطع</button></div>
+  <div class="card"><b style="font-size:14px">قوة الضغط</b><div class="lv" id="cmpLv"></div>
+    <div class="setrow"><div><b>خلّ الأصل في السلة ٣٠ يوم</b><span>المساحة تفضى كاملة لما تنحذف من السلة</span></div><button class="sw on" id="cmpKeep"></button></div></div>
+  <button class="selall" id="cAll"><span class="chk"></span>تحديد الكل</button>
+  <div class="grp open"><div class="gl" id="cList" style="max-height:none"></div></div>
+</section>
+
+<!-- ===== السلة ===== -->
+<section class="scr" id="trashS">
+  <div class="hd"><button class="back" onclick="goBack()">→</button><b>سلة المحذوفات</b><small id="tTot"></small></div>
+  <p class="sub">الملفات تبقى هنا ٣٠ يوم وبعدها تنحذف لحالها. وهي في السلة لسا ماخذة مساحة.</p>
+  <button class="selall" id="tAll"><span class="chk"></span>تحديد الكل</button>
+  <div class="grp open"><div class="gl" id="tList" style="max-height:none"></div></div>
+</section>
+
+<!-- ===== الخزنة ===== -->
+<section class="scr" id="vaultS">
+  <div class="hd"><button class="back" onclick="goBack()">→</button><b>خزنة الصور</b><small id="vCnt"></small></div>
+  <div class="pins" id="vPin"><div class="lk">🔐</div><h2 id="vH"></h2><p id="vP"></p><div class="dots" id="vDots"></div><div class="pad" id="vPad"></div></div>
+  <div id="vIn" style="display:none">
+    <button class="scan" onclick="vPick()">➕ أضف صور ومقاطع</button>
+    <div class="pics" id="vPics"></div>
+    <div class="note" style="margin-top:14px">⚠️ لو نسيت الرقم السري ما فيه أي طريقة ترجّع الصور. ولا تحذف المجلد المخفي <b dir="ltr">.MonadhifVault</b> من جوالك.</div>
+    <button class="go gray" style="width:100%" onclick="vChange()">غيّر الرقم السري</button>
+  </div>
+</section>
+<section class="scr" id="vPickS">
+  <div class="hd"><button class="back" onclick="goBack()">→</button><b>اختر للخزنة</b><small id="pSel"></small></div>
+  <p class="sub">تنتقل للخزنة مشفّرة، وتختفي من الاستديو.</p>
+  <div class="pics" id="pPics"></div>
+</section>
+
+<!-- ===== الصلاحيات ===== -->
+<section class="scr" id="permS">
+  <div class="hd"><button class="back" onclick="goBack()">→</button><b>مين يشوفك؟</b></div>
+  <p class="sub">التطبيقات اللي سمحت لها. لو فيه تطبيق ما له داعي، اضغط «إدارة» وشيل الإذن.</p>
+  <div class="seg" id="permSeg"><button class="on" data-v="cam">📷 الكاميرا</button><button data-v="mic">🎤 المايك</button><button data-v="loc">📍 الموقع</button></div>
+  <div id="permList"></div>
+</section>
+
+<!-- ===== البطارية ===== -->
+<section class="scr" id="batS">
+  <div class="hd"><button class="back" onclick="goBack()">→</button><b>البطارية</b></div>
+  <div class="card big2"><div class="n" id="bLv"></div><p id="bSt"></p><div class="bar" style="height:12px;margin-top:14px"><i id="bBar"></i></div></div>
+  <div class="card" id="bInfo"></div>
+  <div class="note" id="bTip"></div>
+  <button class="go" style="width:100%" onclick="Nx.batterySettings()">وش التطبيقات اللي تصرفها؟</button>
+</section>
+
+<!-- ===== التقرير ===== -->
+<section class="scr" id="repS">
+  <div class="hd"><button class="back" onclick="goBack()">→</button><b>التقرير</b></div>
+  <div class="card big2"><p>وفّرت هذا الشهر</p><div class="n" id="rNow"></div><p id="rSub"></p></div>
+  <div class="card"><b style="font-size:14px">آخر ٦ شهور</b><div class="cols" id="rCols"></div></div>
+  <div class="card" id="rKinds"></div>
+</section>
+
+<div class="view" id="view"><div class="m" id="vwM"></div><div class="b"><button class="go gray" onclick="vClose()">إغلاق</button><button class="go" id="vwOut">رجّعها للاستديو</button><button class="go red" id="vwDel">احذف</button></div></div>
+
 <div class="foot" id="foot"><button id="delBtn" onclick="askDelete()">احذف</button></div>
+<div class="foot" id="footC"><button class="ok" id="cmpBtn" onclick="cmpGo()"></button></div>
+<div class="foot" id="footT"><div class="two"><button class="ok" id="tBack" onclick="tRestore()">رجّعها</button><button id="tDel" onclick="tPurge()">احذف نهائي</button></div></div>
+<div class="foot" id="footV"><button class="ok" id="pBtn" onclick="vAddGo()"></button></div>
 
 <nav class="nav">
   <button class="on" data-s="home" onclick="tab('home')"><i>🏠</i>الرئيسية</button>
@@ -287,10 +416,11 @@ h3{font-size:15px;margin:18px 4px 10px;color:var(--soft);font-weight:800}
   <p>عشان منظّف يقدر يفحص جوالك ويلقى الملفات الزايدة، فعّل <b>«السماح بإدارة كل الملفات»</b> في الصفحة اللي بتفتح، وارجع.<br>ما نحذف أي شي إلا اللي تختاره أنت.</p>
   <div class="row"><button class="go gray" onclick="closeOv()">بعدين</button><button class="go" onclick="Nz.askFiles();closeOv()">فعّل الحين</button></div></div></div>
 <div class="ov" id="scanOv"><div class="sheet"><div class="em" id="scanEm">🔍</div><h2 id="scanH">جاري الفحص…</h2>
-  <div class="prog"><i id="scanBar"></i></div><p id="scanTxt" style="direction:ltr;font-size:12px;margin:0">&nbsp;</p></div></div>
+  <div class="prog"><i id="scanBar"></i></div><p id="scanTxt" style="direction:ltr;font-size:12px;margin:0">&nbsp;</p><button class="lnk" id="scanStop" style="display:none" onclick="Nx.cancel();this.textContent='جاري الإيقاف…'">وقّف</button></div></div>
 <div class="ov" id="delOv"><div class="sheet"><div class="em">🗑️</div><h2 id="delH">تحذف الملفات؟</h2>
   <p id="delP"></p>
-  <div class="row"><button class="go gray" onclick="closeOv()">لا</button><button class="go red" id="delGo">احذف</button></div></div></div>
+  <div class="row"><button class="go gray" onclick="closeOv()">لا</button><button class="go red" id="delGo">احذف</button></div><button class="lnk" id="delHard">احذف نهائي بدون سلة</button></div></div>
+<div class="ov" id="askOv"><div class="sheet"><div class="em" id="askE"></div><h2 id="askH"></h2><p id="askP"></p><div class="row"><button class="go gray" onclick="closeOv()">لا</button><button class="go" id="askGo"></button></div></div></div>
 <div class="ov" id="doneOv"><div class="sheet"><div class="em">✨</div><h2 id="doneH">تم!</h2><p id="doneP"></p><button class="go" style="width:100%" onclick="closeOv()">تمام</button></div></div>
 <div class="toast" id="toast"></div>
 
@@ -324,6 +454,16 @@ if(DEMO){
   };
 }
 
+
+// جسر تجريبي للمميزات الجديدة (للمعاينة برا التطبيق)
+if(DEMO&&!window.Nx){const T=Date.now(),D=864e5,f=(n,d,s,m,x)=>Object.assign({p:'/storage/emulated/0/'+d+'/'+n,s:s,m:T-m*D},x||{});let tr=[{id:'a.jpg',t:T-3*D,k:'wa',...f('IMG-22.jpg','WhatsApp Images',3.1e6,90)},{id:'b.mp4',t:T-27*D,k:'files',...f('رحلة البر.mp4','DCIM/Camera',640e6,200)}],vo=[{id:'1',n:'a.jpg',t:''},{id:'2',n:'b.mp4',t:''},{id:'3',n:'c.jpg',t:''}],made=false,op=false;const L=(g,ms)=>setTimeout(g,ms||150);
+window.Nx={mark(){},cancel(){},trash:()=>JSON.stringify({dir:'/x',now:T,list:tr}),trashPut(j){L(()=>onTrashed(5e6,JSON.parse(j).length,[]))},trashRestore(j){const a=JSON.parse(j);tr=tr.filter(x=>!a.includes(x.id));L(()=>onRestored(a.length))},trashPurge(j){tr=j=='all'?[]:tr.filter(x=>!JSON.parse(j).includes(x.id));L(()=>onPurged(643e6,2))},
+similar(){L(()=>onSimilar([[f('IMG_1.jpg','DCIM/Camera',4.1e6,3,{w:4000,h:3000}),f('IMG_2.jpg','DCIM/Camera',3.9e6,3,{w:4000,h:3000}),f('IMG_3.jpg','DCIM/Camera',3.8e6,3,{w:4000,h:3000})],[f('IMG_9.jpg','DCIM/Camera',5e6,40,{w:4000,h:3000}),f('IMG-9.jpg','WhatsApp Images',.3e6,39,{w:1600,h:1200})]]),500)},
+cmpList(t){L(()=>onCmpList(t,t=='v'?[f('VID_1.mp4','DCIM/Camera',820e6,30,{w:1920,h:1080,d:380000,e:[243e6,124e6,63e6]}),f('VID_2.mp4','DCIM/Camera',210e6,60,{w:1080,h:1920,d:95000,e:[61e6,31e6,16e6]})]:Array.from({length:6},(_,i)=>f('IMG_'+i+'.jpg','DCIM/Camera',(7-i)*1e6,i*9))))},compress(j){const n=JSON.parse(j).length;L(()=>onCmpDone(30e6,9e6,n,0,''),500)},
+vaultState:()=>JSON.stringify({made,open:op,wait:0}),vaultMake(){made=op=true;L(()=>onVault(0))},vaultOpen(p){op=p=='1234';L(()=>onVault(op?0:-1))},vaultChange(){L(()=>onVaultPin(0))},vaultLock(){op=false},vaultList(){L(()=>onVaultList(vo))},vaultAdd(j){L(()=>onVaultAdded(JSON.parse(j).length,0))},vaultView(){L(()=>onVaultView('x.jpg'))},vaultViewEnd(){},vaultOut(){L(()=>onVaultOut(1,false))},
+perms(){L(()=>onPerms([{pkg:'a',n:'Snapchat',cam:true,mic:true,loc:true,back:true},{pkg:'b',n:'واتساب',cam:true,mic:true},{pkg:'c',n:'خرائط',loc:true,back:false,sys:true}]))},battery:()=>JSON.stringify({lv:76,temp:33.5,volt:4120,status:3,plug:0,health:2,tech:'Li-ion',cycles:212}),batterySettings(){},
+report(){const m=[];for(let i=5;i>=0;i--){const d=new Date();d.setDate(1);d.setMonth(d.getMonth()-i);m.push({m:d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'),b:[0,.4e9,1.1e9,.7e9,1.9e9,3.2e9][5-i],n:40,k:{junk:1.2e9,wa:1.1e9,photos:.6e9,compress:.3e9}})}return JSON.stringify({months:m,total:7.3e9})},opt:()=>true,setOpt(){},appsBytes:()=>31e9}}
+
 // ===== أدوات =====
 const $=id=>document.getElementById(id);
 function sz(b){b=+b||0;if(b<1024)return b+' بايت';const u=['ك.ب','م.ب','ج.ب','ت.ب'];let i=-1;do{b/=1024;i++}while(b>=1024&&i<3);return (b>=100?Math.round(b):b.toFixed(1))+' '+u[i]}
@@ -334,15 +474,16 @@ function dir(p){const a=p.replace('/storage/emulated/0/','').split('/');a.pop();
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2400)}
 const IMG=/\.(jpe?g|png|webp|gif|heic|bmp)$/i, VID=/\.(mp4|mkv|3gp|mov|webm|avi)$/i, AUD=/\.(mp3|m4a|aac|ogg|opus|wav|amr|flac)$/i;
 function icon(p){return IMG.test(p)?'🖼️':VID.test(p)?'🎬':AUD.test(p)?'🎵':/\.apk$/i.test(p)?'📦':/\.(pdf|docx?|xlsx?|pptx?|txt)$/i.test(p)?'📄':/\.(zip|rar|7z)$/i.test(p)?'🗜️':'📃'}
-function thumb(p){return (IMG.test(p)&&!DEMO)?' style="background-image:url(\'file://'+encodeURI(p)+'\')"':''}
+function turl(p){return 'https://nz.local/t?p='+encodeURIComponent(p).replace(/[()']/g,c=>'%'+c.charCodeAt(0).toString(16))}
+function thumb(p){return ((IMG.test(p)||VID.test(p))&&!DEMO)?' style="background-image:url(\''+turl(p)+'\')"':''}
 
 // ===== التنقل =====
 let stack=['home'],cur='home';
 function show(id,push=true){document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id));if(push&&cur!==id)stack.push(id);cur=id;window.scrollTo(0,0);
   document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.s===id));
-  $('foot').classList.toggle('on',['junk','files','dupsS'].includes(id));if(onShow[id])onShow[id]();updFoot()}
+  $('foot').classList.toggle('on',['junk','files','dupsS','simS'].includes(id));feet(id);if(onShow[id])onShow[id]();updFoot()}
 function tab(id){stack=['home'];if(id!=='home')stack.push(id);show(id,false)}
-function goBack(){if(document.querySelector('.ov.on')){closeOv();return true}if(stack.length<=1)return false;stack.pop();show(stack[stack.length-1],false);return true}
+function goBack(){if($('view').classList.contains('on')){vClose();return true}if($('scanOv').classList.contains('on'))return true;if(document.querySelector('.ov.on')){closeOv();return true}if(stack.length<=1)return false;stack.pop();show(stack[stack.length-1],false);return true}
 window.goBack=goBack;
 function closeOv(){document.querySelectorAll('.ov').forEach(o=>o.classList.remove('on'))}
 const onShow={};
@@ -361,7 +502,7 @@ function loadInfo(){
   $('dev').textContent=(INFO.model||'')+' • أندرويد '+(INFO.android||'');
   try{const st=JSON.parse(Nz.stats());$('freedTotal').textContent=sz(st.freed);$('lastClean').textContent=st.last?'آخر تنظيف '+ago(st.last):'ما نظّفت للحين'}catch(e){}
 }
-window.onResumeApp=()=>{loadInfo();if(cur==='apps')loadApps()};
+window.onResumeApp=()=>{loadInfo();if(cur==='apps')loadApps();if(cur==='permS')Nx.perms();if(cur==='batS')onShow.batS()};
 
 function startScan(){
   loadInfo();
@@ -377,7 +518,7 @@ function paintSum(){
   $('resP').textContent=SUM.junk?'ملفات زايدة تقدر تحذفها بأمان':'جوالك نظيف 👌 ما فيه ملفات زايدة';
   $('tJunk').textContent=sz(SUM.junk);$('tLarge').textContent=SUM.large.n?SUM.large.n+' ملف':'';
   let wa=0;for(const k in SUM.wa)wa+=SUM.wa[k].s;$('tWa').textContent=wa?sz(wa):'';
-  $('tShots').textContent=SUM.shots.n?sz(SUM.shots.s):'';$('tOld').textContent=SUM.old.n?sz(SUM.old.s):'';
+  $('tShots').textContent=SUM.shots.n?sz(SUM.shots.s):'';$('tOld').textContent=SUM.old.n?sz(SUM.old.s):'';const ap=SUM.groups.apk;$('tApk').textContent=ap&&ap.n?sz(ap.s):'';
   paintCats();
 }
 function needScan(k){
@@ -390,6 +531,9 @@ function openTool(k){
   if(k==='junk')show('junk');
   else if(k==='dups')startDups();
   else if(k==='wa')show('waS');
+  else if(k==='sim')startSim();
+  else if(k==='cmp')show('cmpS');
+  else if(k==='apk')openList('g:apk','ملفات التثبيت','ملفات APK. بعد ما يتثبّت التطبيق ما تحتاجها.',false);
   else if(k==='large')openList('large','الملفات الكبيرة','الملفات اللي أكبر من ٥٠ ميقا. شيّك عليها قبل الحذف، لأنها ممكن تكون مهمة.',false);
   else if(k==='shots')openList('shots','لقطات الشاشة','كل لقطات الشاشة اللي في جوالك.',false);
   else if(k==='old')openList('old','تنزيلات قديمة','ملفات في مجلد التنزيلات صار لها أكثر من ٣ شهور.',false);
@@ -424,11 +568,13 @@ function paintGroup(d,k){
 }
 
 // ===== قائمة عامة =====
-let LSEL={},LFILES=[];
+let LSEL={},LFILES=[],LALL=[],LKIND='',LAGE=0;
 function openList(kind,title,note,sel){
-  LFILES=JSON.parse(Nz.list(kind));LSEL={};LFILES.forEach(f=>LSEL[f.p]=sel);
+  LALL=LFILES=JSON.parse(Nz.list(kind));LKIND=kind;LAGE=0;$('fAge').style.display=kind==='old'?'none':'flex';ageOn();LSEL={};LFILES.forEach(f=>LSEL[f.p]=sel);
   $('fTitle').textContent=title;$('fNote').textContent=note;show('files');paintList();
 }
+function ageOn(){$('fAge').querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.v===LAGE))}
+$('fAge').onclick=e=>{const b=e.target.closest('button');if(!b)return;LAGE=+b.dataset.v;ageOn();LFILES=LAGE?LALL.filter(f=>Date.now()-f.m>LAGE*864e5):LALL;LSEL={};paintList()};
 function paintList(){
   const l=$('fList');
   if(!LFILES.length){l.innerHTML='<div class="empty"><i>✨</i>ما فيه ملفات هنا</div>';$('fAll').style.display='none';updFoot();return}
@@ -469,6 +615,7 @@ onShow.waS=()=>{
 // ===== تصنيف المساحة =====
 const CT={videos:['🎬','الفيديو','#0ea5e9','c1'],images:['🖼️','الصور','#10b981','c2'],audio:['🎵','الصوتيات','#f59e0b','c3'],docs:['📄','المستندات','#8b5cf6','c4'],archives:['🗜️','المضغوطة','#ec4899','c7'],apks:['📦','ملفات APK','#ef4444','c5'],other:['📁','غيرها','#94a3b8','c8']};
 function paintCats(){
+  paintDonut();
   if(!SUM){$('catList').innerHTML='<div class="empty" style="grid-column:1/-1"><i>🔍</i>سوّ فحص من الرئيسية عشان نعرض لك وش ماخذ المساحة<br><br><button class="go" onclick="tab(\'home\');startScan()">افحص الحين</button></div>';return}
   let tot=0;for(const k in CT)tot+=(SUM.cats[k]||{s:0}).s;
   $('stack').innerHTML=Object.keys(CT).map(k=>'<i style="width:'+((SUM.cats[k]||{s:0}).s*100/Math.max(1,tot))+'%;background:'+CT[k][2]+'"></i>').join('');
@@ -479,6 +626,7 @@ onShow.storage=paintCats;
 
 // ===== التطبيقات =====
 let APPS=[],USAGE=false,ASORT='size';
+let UND=30;$('unDays').onclick=e=>{const b=e.target.closest('button');if(!b)return;UND=+b.dataset.v;$('unDays').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));paintApps()};
 function loadApps(){Nz.apps()}
 onShow.apps=()=>{if(!APPS.length)loadApps()};
 window.onApps=(a,u)=>{APPS=a;USAGE=u;$('usageNote').style.display=u?'none':'block';paintApps()};
@@ -488,10 +636,12 @@ function paintApps(){
   let l=APPS.slice();
   if(ASORT==='size')l.sort((a,b)=>tot(b)-tot(a));
   else if(ASORT==='cache')l.sort((a,b)=>(b.cache||0)-(a.cache||0));
-  else l=l.filter(a=>a.last!==undefined).sort((a,b)=>(a.last||0)-(b.last||0));
+  else{const lim=Date.now()-UND*864e5;l=l.filter(a=>a.last!==undefined&&a.last<lim&&(a.installed||0)<lim&&a.open!==false).sort((a,b)=>tot(b)-tot(a))}
+  const un=ASORT==='unused'&&USAGE;$('unDays').style.display=un?'flex':'none';$('unNote').style.display=un&&l.length?'block':'none';
+  if(un)$('unNote').innerHTML='عندك <b>'+l.length+'</b> تطبيق ما فتحتها، ماخذة <b>'+sz(l.reduce((x,a)=>x+tot(a),0))+'</b>.';
   $('appsSub').textContent=APPS.length+' تطبيق';
   if(ASORT==='unused'&&!USAGE){$('appList').innerHTML='<div class="empty"><i>🔒</i>فعّل «بيانات الاستخدام» عشان نعرف وش التطبيقات اللي ما تستخدمها</div>';return}
-  $('appList').innerHTML=l.map(a=>'<div class="app"><img src="'+(a.icon||'')+'" onerror="this.style.visibility=\'hidden\'"><div class="t"><b>'+esc(a.n)+'</b><span>'+sz(tot(a))+(a.cache?' • كاش '+sz(a.cache):'')+(a.last!==undefined?' • '+(a.last?'آخر استخدام '+ago(a.last):'ما استخدمته'):'')+'</span></div><div class="bt">'+(a.cache?'<button class="c" data-c="'+a.pkg+'">الكاش</button>':'')+'<button class="u" data-u="'+a.pkg+'">حذف</button></div></div>').join('')||'<div class="empty">ما فيه تطبيقات</div>';
+  $('appList').innerHTML=l.map(a=>'<div class="app"><img src="'+(a.icon||'')+'" onerror="this.style.visibility=\'hidden\'"><div class="t"><b>'+esc(a.n)+'</b><span>'+sz(tot(a))+(a.cache?' • كاش '+sz(a.cache):'')+(a.last!==undefined?' • '+(a.last?'آخر استخدام '+ago(a.last):'ما استخدمته'):'')+'</span></div><div class="bt">'+(a.cache?'<button class="c" data-c="'+a.pkg+'">الكاش</button>':'')+'<button class="u" data-u="'+a.pkg+'">حذف</button></div></div>').join('')||(un?'<div class="empty"><i>👌</i>كل تطبيقاتك تستخدمها</div>':'<div class="empty">ما فيه تطبيقات</div>');
 }
 $('appList').onclick=e=>{const u=e.target.dataset.u,c=e.target.dataset.c;if(u){Nz.uninstall(u);APPS=[];setTimeout(loadApps,4000)}if(c){Nz.appSettings(c);toast('اضغط «التخزين» ثم «مسح ذاكرة التخزين المؤقت»')}};
 
@@ -505,29 +655,35 @@ window.onBoost=(b,n)=>{setTimeout(()=>{$('rocket').classList.remove('fly');$('bo
 function selected(){
   if(cur==='junk')return Object.keys(JSEL).filter(p=>JSEL[p]).map(p=>{for(const k in JFILES){const f=JFILES[k].find(x=>x.p===p);if(f)return f}return {p:p,s:0}});
   if(cur==='files')return LFILES.filter(f=>LSEL[f.p]);
+  if(cur==='simS'){const r=[];MGR.forEach(g=>g.forEach(f=>{if(MSEL[f.p])r.push(f)}));return r}
   if(cur==='dupsS'){const r=[];DGR.forEach(g=>g.forEach(f=>{if(DSEL[f.p])r.push(f)}));return r}
   return [];
 }
 function updFoot(){
-  if(!['junk','files','dupsS'].includes(cur))return;
+  if(!['junk','files','dupsS','simS'].includes(cur))return;
   const s=selected(),t=s.reduce((a,f)=>a+f.s,0);
   $('delBtn').disabled=!s.length;$('delBtn').textContent=s.length?'🗑️ احذف '+s.length+' • '+sz(t):'اختر ملفات للحذف';
-  const lab=s.length?sz(t)+' محدد':'';['junkSel','fSel','dSel'].forEach(id=>$(id).textContent=lab);
+  const lab=s.length?sz(t)+' محدد':'';['junkSel','fSel','dSel','mSel'].forEach(id=>$(id).textContent=lab);
 }
 function askDelete(){
   const s=selected(),t=s.reduce((a,f)=>a+f.s,0);if(!s.length)return;
-  $('delH').textContent='تحذف '+s.length+' ملف؟';$('delP').innerHTML='بتفضّي <b>'+sz(t)+'</b>.<br>الملفات تنحذف نهائيًا وما ترجع.';
-  $('delGo').onclick=()=>{closeOv();$('scanEm').textContent='🗑️';$('scanH').textContent='جاري الحذف…';$('scanBar').style.width='0';$('scanTxt').innerHTML='&nbsp;';$('scanOv').classList.add('on');
-    Nz.delete(JSON.stringify(s.map(f=>f.p)))};
+  $('delH').textContent='تحذف '+s.length+' ملف؟';const bin=cur!=='junk',kind=cur==='junk'?'junk':cur==='simS'||cur==='dupsS'?'photos':LKIND.startsWith('wa')?'wa':'files';
+  $('delP').innerHTML=bin?'حجمها <b>'+sz(t)+'</b>.<br>تروح للسلة، وتقدر ترجّعها خلال ٣٠ يوم.':'بتفضّي <b>'+sz(t)+'</b>.<br>الملفات تنحذف نهائيًا وما ترجع.';
+  $('delGo').textContent=bin?'انقلها للسلة':'احذف';$('delHard').style.display=bin?'inline-block':'none';
+  const go=hard=>{closeOv();Nx.mark(kind);$('scanEm').textContent='🗑️';$('scanH').textContent='جاري الحذف…';$('scanBar').style.width='0';$('scanTxt').innerHTML='&nbsp;';$('scanOv').classList.add('on');
+    const j=JSON.stringify(s.map(f=>f.p));hard?Nz.delete(j):Nx.trashPut(j,kind)};
+  $('delGo').onclick=()=>go(!bin);$('delHard').onclick=()=>ask('⚠️','تحذفها نهائيًا؟','ما تروح للسلة، وما فيه طريقة ترجّعها.','احذف نهائي',()=>go(true),1);
   $('delOv').classList.add('on');
 }
 window.onDelProg=p=>{$('scanBar').style.width=p+'%'};
-window.onDeleted=(b,n)=>{closeOv();$('doneH').textContent='✨ نظّفنا '+sz(b);$('doneP').textContent='حذفنا '+n+' ملف، وجوالك صار أخف.';$('doneOv').classList.add('on');
+window.onDeleted=(b,n)=>{closeOv();$('doneH').textContent='✨ نظّفنا '+sz(b);$('doneP').textContent='حذفنا '+n+' ملف، وجوالك صار أخف.';$('doneOv').classList.add('on');afterGone()};
+function afterGone(){
   try{SUM=JSON.parse(Nz.summary())||SUM}catch(e){}
   if(cur==='junk')buildJunk();
-  if(cur==='files'){LFILES=LFILES.filter(f=>!LSEL[f.p]);LSEL={};paintList()}
+  if(cur==='files'){LALL=LALL.filter(f=>!LSEL[f.p]);LFILES=LFILES.filter(f=>!LSEL[f.p]);LSEL={};paintList()}
+  if(cur==='simS'){MGR=MGR.map(g=>g.filter(f=>!MSEL[f.p])).filter(g=>g.length>1);MSEL={};MGR.forEach(g=>g.forEach((f,i)=>MSEL[f.p]=i>0));paintSim()}
   if(cur==='dupsS'){DGR=DGR.map(g=>g.filter(f=>!DSEL[f.p])).filter(g=>g.length>1);DSEL={};DGR.forEach(g=>g.forEach((f,i)=>DSEL[f.p]=i>0));paintDups()}
-  paintSum();loadInfo()};
+  paintSum();loadInfo()}
 
 // ===== الإعدادات =====
 (function(){const s=$('remSw');let on=true;try{on=Nz.getRemind()}catch(e){}s.classList.toggle('on',on);s.onclick=()=>{on=!on;s.classList.toggle('on',on);Nz.setRemind(on);toast(on?'بنذكّرك كل أسبوع':'وقّفنا التذكير')}})();
@@ -557,6 +713,151 @@ $('apkSw').onclick=()=>saveAuto({apk:!AUTO.apk});$('waSw').onclick=()=>saveAuto(
 function bgClean(){loadInfo();if(!INFO.files){$('permOv').classList.add('on');return}Nz.cleanNow();toast('🧹 بدأ التنظيف بالخلفية، بيجيك إشعار لما يخلص')}
 onShow.autoS=paintAuto;
 paintAuto();
+</script>
+<script>
+// ===== مميزات نسخة 2.0 • برمجة أبو نواف =====
+function feet(id){$('footC').classList.toggle('on',id==='cmpS');$('footT').classList.toggle('on',id==='trashS'&&TR.length>0);$('footV').classList.toggle('on',id==='vPickS');
+  if(VOPEN&&!['vaultS','vPickS'].includes(id))vLocked(true)}
+function ask(e,h,p,b,go,red){closeOv();$('askE').textContent=e;$('askH').textContent=h;$('askP').innerHTML=p;const g=$('askGo');g.textContent=b;g.classList.toggle('red',!!red);g.onclick=()=>{closeOv();go()};$('askOv').classList.add('on')}
+function wait(e,h,stop){closeOv();$('scanEm').textContent=e;$('scanH').textContent=h;$('scanBar').style.width='0';$('scanTxt').innerHTML='&nbsp;';$('scanStop').style.display=stop?'inline-block':'none';$('scanStop').textContent='وقّف';$('scanOv').classList.add('on')}
+function doneBox(h,p){closeOv();$('doneH').textContent=h;$('doneP').innerHTML=p;$('doneOv').classList.add('on')}
+const _close=closeOv;closeOv=function(){_close();$('scanStop').style.display='none'};
+function files_(n){return n===1?'ملف واحد':n===2?'ملفين':n<=10?n+' ملفات':n+' ملف'}
+
+// السلة
+let TR=[],TSEL={};
+function loadTrash(){let o={list:[]};try{o=JSON.parse(Nx.trash())}catch(e){}TR=o.list||[];TR.sort((a,b)=>b.t-a.t);TDIR=o.dir;$('tTrash').textContent=TR.length?sz(TR.reduce((a,f)=>a+f.s,0)):''}
+let TDIR='';
+onShow.trashS=()=>{TSEL={};loadTrash();paintTrash()};
+function paintTrash(){
+  $('tTot').textContent=TR.length?sz(TR.reduce((a,f)=>a+f.s,0)):'';$('tAll').style.display=TR.length?'flex':'none';$('footT').classList.toggle('on',cur==='trashS'&&TR.length>0);
+  $('tList').innerHTML=TR.map((f,i)=>{const d=Math.max(0,30-Math.floor((Date.now()-f.t)/864e5)),q=TDIR+'/'+f.id;return '<div class="fi" data-i="'+i+'"><span class="chk'+(TSEL[f.id]?' on':'')+'"></span><span class="th"'+thumb(q)+'>'+((IMG.test(q)||VID.test(q))&&!DEMO?'':icon(f.p))+'</span><div class="t"><b>'+esc(base(f.p))+'</b><span>'+(f.k==='compress'?'الأصل قبل الضغط • ':'')+(d?'باقي '+d+' يوم':'ينحذف اليوم')+'</span></div><span class="sz">'+sz(f.s)+'</span></div>'}).join('')||'<div class="empty"><i>♻️</i>السلة فاضية</div>';
+  const n=TR.filter(f=>TSEL[f.id]).length;$('tAll').querySelector('.chk').classList.toggle('on',n>0&&n===TR.length);$('tBack').disabled=!n;$('tBack').textContent=n?'↩️ رجّع '+n:'↩️ رجّعها';$('tDel').textContent=n?'🗑️ احذف '+n:'🗑️ فضّ السلة';
+}
+$('tList').onclick=e=>{const r=e.target.closest('.fi[data-i]');if(!r)return;const f=TR[+r.dataset.i];TSEL[f.id]=!TSEL[f.id];paintTrash()};
+$('tAll').onclick=()=>{const all=TR.every(f=>TSEL[f.id]);TR.forEach(f=>TSEL[f.id]=!all);paintTrash()};
+const tIds=()=>TR.filter(f=>TSEL[f.id]).map(f=>f.id);
+function tRestore(){wait('↩️','نرجّع الملفات…');Nx.trashRestore(JSON.stringify(tIds()))}
+window.onRestored=n=>{closeOv();toast('رجّعنا '+files_(n)+' لمكانها. افحص مرة ثانية عشان تطلع في القوائم');onShow.trashS()};
+function tPurge(){const i=tIds();ask('🗑️',i.length?'تحذف '+files_(i.length)+' نهائيًا؟':'تفضّي السلة كلها؟','ما فيه طريقة ترجّعها بعدها.','احذف نهائي',()=>{wait('🗑️','جاري الحذف…');Nx.trashPurge(i.length?JSON.stringify(i):'all')},1)}
+window.onPurged=(b,n)=>{doneBox('✨ فضّينا '+sz(b),'حذفنا '+files_(n)+' نهائيًا.');loadInfo();loadTrash();if(cur==='trashS')onShow.trashS()};
+window.onTrashed=(b,n,bad)=>{
+  bad.forEach(p=>{[JSEL,LSEL,DSEL,MSEL].forEach(o=>o[p]=false)});
+  doneBox(n?'♻️ نقلنا '+files_(n)+' للسلة':'ما قدرنا ننقلها',(n?'حجمها <b>'+sz(b)+'</b>. ترجّعها متى ما تبي خلال ٣٠ يوم، والمساحة تفضى لما تنحذف من السلة.<br><button class="lnk" onclick="closeOv();show(\'trashS\')">افتح السلة</button>':'')+(bad.length?'<br>'+files_(bad.length)+' ما قدرنا ننقلها، وباقية مكانها.':''));
+  afterGone();loadTrash()};
+
+// المتشابهة
+var MGR=[],MSEL={};
+function startSim(){wait('🌄','ندوّر الصور المتشابهة…',1);$('scanTxt').textContent='أول مرة تاخذ وقت لو صورك كثيرة';$('scanTxt').style.direction='rtl';Nx.similar()}
+window.onSimilar=g=>{closeOv();if(!g){toast('وقّفنا البحث');return}MGR=g;MSEL={};g.forEach(x=>x.forEach((f,i)=>MSEL[f.p]=i>0));show('simS');paintSim()};
+function paintSim(){
+  let w=0;MGR.forEach(g=>g.forEach((f,i)=>{if(i)w+=f.s}));$('tSim').textContent=w?sz(w):'';
+  $('simList').innerHTML=MGR.map((g,gi)=>'<div class="grp"><div class="gh"><div class="t"><b>'+(g.length===2?'صورتين':g.length+' صور')+'</b><span>'+ago(g[0].m)+'</span></div><span class="sz">'+sz(g.reduce((a,f)=>a+(MSEL[f.p]?f.s:0),0))+'</span></div><div class="sims">'+g.map((f,i)=>'<div class="sim '+(MSEL[f.p]?'del':'keep')+'" data-g="'+gi+'" data-i="'+i+'"><div class="im"'+thumb(f.p)+'>'+(DEMO?'🖼️':'')+'</div><span class="chk'+(MSEL[f.p]?' on':'')+'" style="padding:0"></span>'+(i?'':'<span class="bst">⭐ الأوضح</span>')+'<span>'+f.w+'×'+f.h+' • '+sz(f.s)+'</span></div>').join('')+'</div></div>').join('')||'<div class="empty"><i>✨</i>ما لقينا صور متشابهة</div>';updFoot();
+}
+$('simList').onclick=e=>{const r=e.target.closest('.sim');if(!r)return;const g=MGR[+r.dataset.g],f=g[+r.dataset.i];if(!MSEL[f.p]&&g.filter(x=>!MSEL[x.p]).length<=1){toast('لازم تخلي صورة وحدة على الأقل');return}
+  const x=document.querySelectorAll('.sims')[+r.dataset.g].scrollLeft;MSEL[f.p]=!MSEL[f.p];paintSim();document.querySelectorAll('.sims')[+r.dataset.g].scrollLeft=x};
+
+// الضغط
+let CT_='i',CL=[],CSEL={},CLV=1,CKEEP=true;
+const LV={i:[['خفيف','جودة عالية'],['متوسط','ينصح فيه'],['قوي','للإرسال']],v:[['خفيف','1080p'],['متوسط','720p'],['قوي','480p']]};
+onShow.cmpS=()=>loadCmp();
+function loadCmp(){CL=[];CSEL={};paintLv();$('cAll').style.display='none';$('cList').innerHTML='<div class="empty"><i>⏳</i>جاري التحميل…</div>';cBtn();Nx.cmpList(CT_)}
+function paintLv(){$('cmpLv').innerHTML=LV[CT_].map((l,i)=>'<button class="'+(i===CLV?'on':'')+'" data-i="'+i+'">'+l[0]+'<small>'+l[1]+'</small></button>').join('')}
+$('cmpLv').onclick=e=>{const b=e.target.closest('button');if(!b)return;CLV=+b.dataset.i;CL.forEach(f=>{if(!cOk(f))CSEL[f.p]=false});paintLv();paintCmp()};
+$('cmpSeg').onclick=e=>{const b=e.target.closest('button');if(!b||b.dataset.v===CT_)return;CT_=b.dataset.v;$('cmpSeg').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));loadCmp()};
+$('cmpKeep').onclick=()=>{CKEEP=!CKEEP;$('cmpKeep').classList.toggle('on',CKEEP)};
+const cOk=f=>!f.e||f.e[CLV]<f.s*.85;
+window.onCmpList=(t,l)=>{if(t!==CT_)return;CL=l;paintCmp()};
+function paintCmp(){
+  $('cAll').style.display=CL.length?'flex':'none';
+  $('cList').innerHTML=CL.map((f,i)=>'<div class="fi" data-i="'+i+'"'+(cOk(f)?'':' style="opacity:.5"')+'><span class="chk'+(CSEL[f.p]?' on':'')+'"></span><span class="th"'+thumb(f.p)+'>'+(DEMO?icon(f.p):'')+'</span><div class="t"><b>'+esc(base(f.p))+'</b><span>'+(f.e?(cOk(f)?'يصير تقريبًا '+sz(f.e[CLV]):'صغير أصلًا على هذي القوة'):esc(dir(f.p))+' • '+ago(f.m))+'</span></div><span class="sz">'+sz(f.s)+'</span></div>').join('')||'<div class="empty"><i>👌</i>'+(CT_==='v'?'ما فيه مقاطع كبيرة تحتاج ضغط':'ما فيه صور كبيرة تحتاج ضغط')+'</div>';
+  const ok=CL.filter(cOk);$('cAll').querySelector('.chk').classList.toggle('on',ok.length>0&&ok.every(f=>CSEL[f.p]));cBtn()}
+function cBtn(){const s=CL.filter(f=>CSEL[f.p]);$('cmpBtn').disabled=!s.length;$('cmpBtn').textContent=s.length?'🗜️ اضغط '+files_(s.length)+' • '+sz(s.reduce((a,f)=>a+f.s,0)):'اختر ملفات للضغط'}
+$('cList').onclick=e=>{const r=e.target.closest('.fi[data-i]');if(!r)return;const f=CL[+r.dataset.i];if(!cOk(f)){toast('ما بيصغر على هذي القوة');return}CSEL[f.p]=!CSEL[f.p];r.querySelector('.chk').classList.toggle('on',CSEL[f.p]);cBtn();const ok=CL.filter(cOk);$('cAll').querySelector('.chk').classList.toggle('on',ok.every(x=>CSEL[x.p]))};
+$('cAll').onclick=()=>{const ok=CL.filter(cOk),all=ok.every(f=>CSEL[f.p]);ok.forEach(f=>CSEL[f.p]=!all);paintCmp()};
+function cmpGo(){const s=CL.filter(f=>CSEL[f.p]);if(!s.length)return;ask('🗜️','نضغط '+files_(s.length)+'؟','الجودة تقل شوي حسب القوة اللي اخترتها. '+(CKEEP?'الأصل يبقى في السلة ٣٠ يوم.':'<b>الأصل ينحذف وما يرجع.</b>')+(CT_==='v'?'<br>خلّ التطبيق مفتوح لين يخلص.':''),'اضغطها',()=>{wait('🗜️','جاري الضغط…',1);Nx.compress(JSON.stringify(s.map(f=>f.p)),CT_,CLV,CKEEP)},!CKEEP)}
+window.onCmp=(i,n,p)=>{$('scanBar').style.width=(i*100+p)/n+'%';$('scanTxt').style.direction='rtl';$('scanTxt').textContent=(i+1)+' من '+n+(p?' • '+p+'٪':'')};
+window.onCmpDone=(b,a,ok,skip,why)=>{doneBox(ok?'🗜️ صغّرنا '+files_(ok):'ما تغيّر شي',(ok?'من '+sz(b)+' إلى <b>'+sz(a)+'</b>.'+(CKEEP?'<br>الأصل في السلة، ولو عجبتك النتيجة فضّها وتكسب <b>'+sz(b-a)+'</b>.':''):'')+(skip?'<br>'+files_(skip)+' تركناها مثل ما هي لأن الضغط ما يفيدها.':'')+(why==='space'?'<br>⚠️ وقفنا لأن المساحة الفاضية ما تكفي.':why==='stop'?'<br>وقّفنا الباقي.':''));
+  try{SUM=JSON.parse(Nz.summary())||SUM}catch(e){}paintSum();loadInfo();loadTrash();if(cur==='cmpS')loadCmp()};
+
+// الخزنة
+let VOPEN=false,VSTEP='',PIN='',PIN1='',VL=[],PL=[],PSEL={};
+$('vPad').innerHTML=[1,2,3,4,5,6,7,8,9,'⌫',0,'تم'].map(k=>'<button data-k="'+k+'"'+(k==='تم'?' class="ok"':'')+'>'+k+'</button>').join('');
+onShow.vaultS=()=>{loadInfo();if(VOPEN){vShow();return}if(!INFO.files){$('permOv').classList.add('on')}let s={};try{s=JSON.parse(Nx.vaultState())}catch(e){}vStep(s.made?'open':'new',s.wait>0?'محاولات كثيرة غلط. انتظر '+s.wait+' ثانية.':'')};
+function vStep(k,msg){VSTEP=k;PIN='';$('vPin').style.display='block';$('vIn').style.display='none';$('vCnt').textContent='';
+  const T={new:['اختر رقم سري','من ٤ إلى ٨ أرقام، وكل ما طال كان أقوى. احفظه زين: لو نسيته ما ترجع الصور.'],again:['اكتبه مرة ثانية','عشان نتأكد إنك حافظه.'],open:['الخزنة مقفلة','اكتب رقمك السري.'],old:['الرقم الحالي','اكتب رقمك السري الحالي.'],chg:['الرقم الجديد','من ٤ إلى ٨ أرقام.'],chg2:['اكتب الجديد مرة ثانية','عشان نتأكد.'],busy:['لحظة…','']}[k];
+  $('vH').textContent=T[0];$('vP').textContent=msg||T[1];vDots()}
+function vDots(){$('vDots').innerHTML=Array.from({length:Math.max(4,PIN.length)},(_,i)=>'<i class="'+(i<PIN.length?'on':'')+'"></i>').join('')}
+let PIN0='';
+$('vPad').onclick=e=>{const b=e.target.closest('button');if(!b||VSTEP==='busy')return;const k=b.dataset.k;if(k==='⌫')PIN=PIN.slice(0,-1);else if(k==='تم'){vEnter();return}else if(PIN.length<8)PIN+=k;vDots()};
+function vEnter(){if(PIN.length<4){toast('أقل شي ٤ أرقام');return}const p=PIN;
+  if(VSTEP==='new'){PIN1=p;vStep('again')}
+  else if(VSTEP==='again'){if(p!==PIN1){vStep('new','الرقمين مو نفس بعض، جرّب من جديد.');return}vStep('busy');Nx.vaultMake(p)}
+  else if(VSTEP==='open'){vStep('busy');Nx.vaultOpen(p)}
+  else if(VSTEP==='old'){PIN0=p;vStep('chg')}
+  else if(VSTEP==='chg'){PIN1=p;vStep('chg2')}
+  else if(VSTEP==='chg2'){if(p!==PIN1){vStep('chg','الرقمين مو نفس بعض.');return}vStep('busy');Nx.vaultChange(PIN0,p)}}
+window.onVault=r=>{if(cur!=='vaultS'){Nx.vaultLock();return}PIN=PIN1='';if(r===0){VOPEN=true;vShow()}else if(r===-2)vStep(JSON.parse(Nx.vaultState()).made?'open':'new','ما قدرنا نفتح الخزنة. تأكد من صلاحية الملفات.');else vStep('open',r===-1?'الرقم غلط، جرّب مرة ثانية.':'محاولات كثيرة غلط. انتظر '+r+' ثانية.')};
+window.onVaultPin=r=>{PIN0=PIN1='';if(r===0){toast('✅ تغيّر الرقم السري');vShow()}else{vShow();toast(r===-1?'الرقم الحالي غلط':r>0?'انتظر '+r+' ثانية':'ما تغيّر الرقم')}};
+function vShow(){$('vPin').style.display='none';$('vIn').style.display='block';Nx.vaultList()}
+function vLocked(tell){VOPEN=false;VL=[];$('vPics').innerHTML='';$('view').classList.remove('on');$('vwM').innerHTML='';if(tell)Nx.vaultLock()}
+window.onVaultLocked=()=>{const was=VOPEN;vLocked(false);if(!was)return;closeOv();if(cur==='vPickS')goBack();else if(cur==='vaultS')onShow.vaultS()};
+window.onVaultList=l=>{if(!VOPEN)return;VL=l.sort((a,b)=>(b.a||0)-(a.a||0));$('vCnt').textContent=l.length?l.length+' ملف':'';$('vPics').innerHTML=l.map((f,i)=>'<div class="pic" data-i="'+i+'"'+(f.t?' style="background-image:url('+f.t+')"':'')+'>'+(f.t?'':VID.test(f.n)?'🎬':'🖼️')+(VID.test(f.n)?'<span class="v">▶</span>':'')+'</div>').join('')||'<div class="empty" style="grid-column:1/-1"><i>🖼️</i>الخزنة فاضية</div>'};
+$('vPics').onclick=e=>{const r=e.target.closest('.pic');if(!r)return;const f=VL[+r.dataset.i];wait('🔓','نفتحها…');window._vf=f;Nx.vaultView(f.id)};
+window.onVaultView=u=>{closeOv();if(!VOPEN){Nx.vaultViewEnd();return}const f=window._vf;if(!u){toast('ما قدرنا نفتح الملف');return}$('vwM').innerHTML=VID.test(f.n)?'<video controls autoplay playsinline src="'+u+'"></video>':'<img src="'+u+'">';$('view').classList.add('on');
+  $('vwOut').onclick=()=>{vClose();wait('↩️','نرجّعها…');Nx.vaultOut(JSON.stringify([f.id]),false)};$('vwDel').onclick=()=>ask('🗑️','تحذفها نهائيًا؟','ما تروح للسلة، وما فيه طريقة ترجّعها.','احذف نهائي',()=>{vClose();Nx.vaultOut(JSON.stringify([f.id]),true)},1)};
+function vClose(){$('view').classList.remove('on');$('vwM').innerHTML='';Nx.vaultViewEnd()}
+window.onVaultOut=(n,d)=>{closeOv();toast(!n?'ما قدرنا، جرّب مرة ثانية':d?'انحذفت':'رجعت للاستديو في مكانها الأول');if(VOPEN)Nx.vaultList()};
+function vChange(){vStep('old')}
+function vPick(){if(!Nz.scanned()){toast('سوّ فحص أول من الرئيسية');return}PL=JSON.parse(Nz.list('media'));PSEL={};$('pPics').innerHTML=PL.map((f,i)=>'<div class="pic" data-i="'+i+'"'+thumb(f.p)+'><span class="chk"></span>'+(VID.test(f.p)?'<span class="v">▶</span>':'')+'</div>').join('')||'<div class="empty" style="grid-column:1/-1"><i>🖼️</i>ما لقينا صور</div>';show('vPickS');pFoot()}
+function pFoot(){const s=PL.filter(f=>PSEL[f.p]);$('pBtn').disabled=!s.length;$('pBtn').textContent=s.length?'🔐 خبّ '+files_(s.length):'اختر صور';$('pSel').textContent=s.length?sz(s.reduce((a,f)=>a+f.s,0)):''}
+$('pPics').onclick=e=>{const r=e.target.closest('.pic');if(!r)return;const f=PL[+r.dataset.i];PSEL[f.p]=!PSEL[f.p];r.querySelector('.chk').classList.toggle('on',PSEL[f.p]);pFoot()};
+function vAddGo(){const s=PL.filter(f=>PSEL[f.p]).map(f=>f.p);if(!s.length)return;wait('🔐','نشفّرها ونخبيها…');Nx.vaultAdd(JSON.stringify(s))}
+window.onVaultAdded=(n,b)=>{closeOv();toast('🔐 خبينا '+files_(n)+(b?'، و'+files_(b)+' ما قدرنا':''));try{SUM=JSON.parse(Nz.summary())||SUM}catch(e){}paintSum();if(cur==='vPickS')goBack()};
+
+// الصلاحيات
+let PR=null,PK='cam';
+onShow.permS=()=>{if(!PR)$('permList').innerHTML='<div class="empty"><i>⏳</i>جاري التحميل…</div>';Nx.perms()};
+window.onPerms=l=>{PR=l;paintPerm()};
+$('permSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;PK=b.dataset.v;$('permSeg').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));paintPerm()};
+function paintPerm(){if(!PR)return;const l=PR.filter(a=>a[PK]).sort((a,b)=>(b.back&&PK==='loc'?1:0)-(a.back&&PK==='loc'?1:0)||(a.sys?1:0)-(b.sys?1:0)||a.n.localeCompare(b.n));
+  $('permList').innerHTML=l.map(a=>'<div class="app"><img src="'+(a.icon||'')+'" onerror="this.style.visibility=\'hidden\'"><div class="t"><b>'+esc(a.n)+'</b>'+(PK==='loc'&&a.back?'<span class="pt r">طول الوقت</span>':'<span class="pt">مسموح</span>')+(a.sys?'<span class="pt">من النظام</span>':'')+'</div><div class="bt"><button class="c" data-c="'+esc(a.pkg)+'">إدارة</button></div></div>').join('')||'<div class="empty"><i>🛡️</i>ما فيه تطبيقات عندها هذا الإذن</div>'}
+$('permList').onclick=e=>{const c=e.target.dataset.c;if(c){Nz.appSettings(c);toast('اضغط «الأذونات» وغيّر اللي تبيه')}};
+
+// البطارية
+onShow.batS=()=>{let b={};try{b=JSON.parse(Nx.battery())}catch(e){}const H={2:'جيدة ✅',3:'حارة 🔥',4:'تالفة ❌',5:'جهد عالي ⚠️',6:'فيها خلل ⚠️',7:'باردة ❄️'},P={1:'شاحن الكهرب',2:'USB',4:'شحن لاسلكي'},hot=b.temp>=40;
+  $('bLv').textContent=(b.lv??'—')+'٪';$('bLv').style.color=b.lv<=15?'var(--red)':'';$('bBar').style.width=(b.lv||0)+'%';$('bSt').textContent=b.status===5?'مشحونة كاملة':b.status===2?'⚡ يشحن من '+(P[b.plug]||'الشاحن'):b.plug?'موصول وما يشحن':'على البطارية';
+  $('bInfo').innerHTML=[['الحرارة',b.temp?b.temp+'° '+(b.temp>=45?'حارة جدًا 🔥':hot?'دافية ⚠️':'طبيعية ✅'):''],['الحالة',H[b.health]||'غير معروفة'],['الجهد',b.volt?(b.volt/1000).toFixed(2)+' فولت':''],['النوع',b.tech||''],['دورات الشحن',b.cycles>0?b.cycles:'']].filter(x=>x[1]).map(x=>'<div class="kv"><span>'+x[0]+'</span><b>'+esc(x[1])+'</b></div>').join('');
+  $('bTip').textContent=hot?'🔥 جوالك دافي: شيل الغطا، وأبعده عن الشمس، ووقّف الألعاب والشحن السريع لين يبرد.':'💡 عشان تعيش البطارية أكثر: خلّها بين ٢٠٪ و٨٠٪ أغلب الوقت، وأبعد الجوال عن حرارة السيارة.'};
+
+// التقرير
+const KN={junk:['🗑️','ملفات زايدة'],wa:['💬','واتساب'],photos:['🌄','صور مكررة ومتشابهة'],files:['📦','ملفات ثانية'],compress:['🗜️','ضغط']};
+onShow.repS=()=>{let r={months:[],total:0};try{r=JSON.parse(Nx.report())}catch(e){}const m=r.months,n=m[m.length-1]||{b:0,n:0,k:{}},mx=Math.max(1,...m.map(x=>x.b));
+  $('rNow').textContent=sz(n.b);$('rSub').textContent=(n.n?'من '+files_(n.n)+' • ':'')+'والمجموع من أول ما ركّبته '+sz(r.total);
+  $('rCols').innerHTML=m.map((x,i)=>{const d=new Date(x.m+'-15T12:00:00');return '<div class="'+(i===m.length-1?'now':'')+'">'+(x.b?sz(x.b):'')+'<i style="height:'+Math.round(x.b*66/mx)+'%"></i>'+d.toLocaleDateString('ar-SA-u-ca-gregory',{month:'short'})+'</div>'}).join('');
+  const k=Object.keys(n.k||{}).filter(x=>n.k[x]>0).sort((a,b)=>n.k[b]-n.k[a]);$('rKinds').innerHTML='<b style="font-size:14px">من وين وفّرت؟</b>'+(k.map(x=>'<div class="kv"><span>'+(KN[x]||KN.files).join(' ')+'</span><b>'+sz(n.k[x])+'</b></div>').join('')||'<div class="empty">ما وفّرت شي هذا الشهر للحين. سوّ فحص ونظّف</div>')};
+
+// رسمة المساحة كاملة
+function paintDonut(){const tot=INFO.total||0,free=INFO.free||0;if(!tot){$('donutCard').style.display='none';return}
+  let ap=-1;try{ap=Nx.appsBytes()}catch(e){}const c=k=>SUM&&SUM.cats[k]?SUM.cats[k].s:0,used=tot-free;
+  let P=SUM?[['الفيديو','#0ea5e9',c('videos')],['الصور','#10b981',c('images')],['الصوتيات','#f59e0b',c('audio')],['ملفات ثانية','#8b5cf6',c('docs')+c('archives')+c('apks')+c('other')]]:[];
+  let s=P.reduce((a,x)=>a+x[2],0);if(ap>0){ap=Math.min(ap,Math.max(0,used-s));P.push(['التطبيقات','#ec4899',ap]);s+=ap}
+  P.push([ap>0?'النظام':SUM?'التطبيقات والنظام':'مستخدم','#94a3b8',Math.max(0,used-s)]);P.push(['فاضي','#e2e8f0',free]);P=P.filter(x=>x[2]>0);
+  const R=46,C=2*Math.PI*R,sum=P.reduce((a,x)=>a+x[2],0);let o=0;
+  $('donut').innerHTML='<svg width="124" height="124" viewBox="0 0 124 124">'+P.map(x=>{const l=x[2]/sum*C,h='<circle cx="62" cy="62" r="'+R+'" fill="none" stroke="'+x[1]+'" stroke-width="18" stroke-dasharray="'+Math.max(0,l-1.5)+' '+C+'" stroke-dashoffset="'+(-o)+'" transform="rotate(-90 62 62)"/>';o+=l;return h}).join('')+'<text x="62" y="60" text-anchor="middle" font-size="19" font-weight="900" fill="#0f172a">'+Math.round(used*100/tot)+'٪</text><text x="62" y="76" text-anchor="middle" font-size="10.5" font-weight="700" fill="#64748b">مستخدم</text></svg><div class="leg">'+P.map(x=>'<div><i style="background:'+x[1]+'"></i><span>'+x[0]+'</span><b>'+sz(x[2])+'</b></div>').join('')+'</div>'}
+
+for(const [id,k] of [['fullSw','full'],['repSw','rep']]){const s=$(id);let on=true;try{on=Nx.opt(k)}catch(e){}s.classList.toggle('on',on);s.onclick=()=>{on=!on;s.classList.toggle('on',on);Nx.setOpt(k,on)}}
+loadTrash();
+</script>
+<script>
+// عدّاد التثبيت: منظّف يقول للموقع «أنا مثبّت» مرة باليوم • برمجة أبو نواف
+(function(){try{
+  var d=new Date().toISOString().slice(0,10);if(localStorage.getItem('pingDay')===d)return;
+  var id=localStorage.getItem('devId');
+  if(!id){var ab='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';id='';for(var i=0;i<10;i++)id+=ab[Math.floor(Math.random()*32)];localStorage.setItem('devId',id)}
+  fetch('https://tatbeeqati-app.pages.dev/api/ping',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({dev:id,app:'monadhif',ver:"2.0"})})
+    .then(function(r){if(r.ok)localStorage.setItem('pingDay',d)}).catch(function(){});
+}catch(e){}})();
 </script>
 </body>
 </html>

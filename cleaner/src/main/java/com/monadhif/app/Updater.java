@@ -20,7 +20,7 @@ import org.json.JSONObject;
 
 /** يشيّك إذا فيه نسخة أحدث، وينزّلها ويحدّث التطبيق من داخله — برمجة أبو نواف */
 public class Updater {
-    static final String BASE = "https://github.com/05055love2-hue/tatbeeqati/releases/latest/download/";
+    static final String BASE = "https://tatbeeqati-app.pages.dev/old-apps-updxxxxxxxxxxxxxxxxxxxxxxxx/";
 
     public static void check(final Activity a, final String key) {
         final SharedPreferences p = a.getSharedPreferences("updater", 0);

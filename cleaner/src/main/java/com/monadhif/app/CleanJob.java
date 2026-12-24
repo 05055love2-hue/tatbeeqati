@@ -47,7 +47,8 @@ public class CleanJob extends JobService {
                     List<Engine.F> dirs = e.groups.get("emptydir");
                     if (dirs != null) for (Engine.F f : dirs) { File x = new File(f.p); String[] k = x.list(); if (k != null && k.length == 0 && x.delete()) n++; }
                     if (!media.isEmpty()) try { MediaScannerConnection.scanFile(this, media.toArray(new String[0]), null, null); } catch (Exception ignored) {}
-                    sp.edit().putLong("freed", sp.getLong("freed", 0) + freed).putLong("lastClean", now).putLong("lastFreed", freed)
+                    Hist.add(this, "junk", freed, n);
+                    sp.edit().putLong("lastClean", now).putLong("lastFreed", freed)
                         .putLong(auto ? "lastAuto" : "lastNow", now).apply();
                     if (!auto || freed > 0)
                         notifyMsg("✨ نظّفنا " + CleanWidget.sz(freed), (auto ? "تنظيف تلقائي: " : "") + "حذفنا " + n + " ملف زايد، وجوالك صار أخف");
