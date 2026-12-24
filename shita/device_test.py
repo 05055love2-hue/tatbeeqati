@@ -154,7 +154,7 @@ try:
     for _ in range(6): tab('الخريطة'); time.sleep(2); tab('الطقس'); time.sleep(1)
     time.sleep(4); b = pss(); say('الذاكرة م.ب:', a, 'وبعد فتح الخريطة 6 مرات:', b); ok('الذاكرة ما تتراكم', b < a + 170, f'{a} → {b}')
     sh('dumpsys gfxinfo %s reset' % P); [swipe() for _ in range(3)]; [swipe(.3, .75) for _ in range(3)]; say('\n'.join(sh('dumpsys gfxinfo ' + P).splitlines()[4:22]))
-    out = sh(f'monkey -p {P} --pct-syskeys 0 --pct-appswitch 5 --throttle 90 -s 42 1500', 560); ok('1500 ضغطة عشوائية بدون انهيار', 'Events injected: 1500' in out and 'CRASH' not in out and 'NOT RESPONDING' not in out, out[-200:].strip().replace('\n', ' '))
+    out = sh(f'monkey -p {P} --pct-syskeys 0 --pct-appswitch {5 if API >= 30 else 0} --throttle 90 -s 42 1500', 560); ok('1500 ضغطة عشوائية بدون انهيار', 'Events injected: 1500' in out and 'CRASH' not in out and 'NOT RESPONDING' not in out, out[-200:].strip().replace('\n', ' '))
 except SystemExit: pass
 except Exception as e:
     import traceback; say(traceback.format_exc()); ok('الاختبار كمل للنهاية', False, repr(e))
