@@ -1,0 +1,38 @@
+Performing Streamed Install
+Success
+SDK 28
+✅ المحرك موصول 
+✅ المحرك ينزّل فيديو ({'state': 'done', 'title': 'Big Buck Bunny', 'mime': 'video/mp4', 'size': 61878609, 'err': ''}, '')
+✅ تيك توك صوت عن طريق المحرك ({'state': 'done', 'title': 'Scramble up ur name & I’ll try to guess it😍❤️ #foryoupage #petsoftikt..', 'mime': 'audio/mpeg', 'size': 173696, 'err': ''}, '')
+✅ الإلغاء يشتغل (0, ('canceled', 0, 0))
+✅ بطاقة يوتيوب تطلع من المشاركة Big Buck Bunny 60fps 4K - Official Blender Foundation Short Film | اختر الجودة ووش تبي تحمّل
+⚠️ يوتيوب ينزل ({'state': 'error', 'title': 'Big Buck Bunny 60fps 4K - Official Blender Foundation Short Film', 'mime': '', 'size': 0, 'err': 'يوتيوب رفض التحميل من شبكتك الحين. جرّب بعد شوي أو غيّر الشبكة'}, 'from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n')
+⚠️ يوتيوب صوت ({'state': 'error', 'title': '', 'mime': '', 'size': 0, 'err': 'يوتيوب رفض التحميل من شبكتك الحين. جرّب بعد شوي أو غيّر الشبكة'}, 'from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n')
+سناب https://www.snapchat.com/@blueeyedtjxx/spotlight/W7_EDlXWTBiXAEEniNoMPwAAYbnZsaGRwY3ZjAaKGYIpTAaKGYIBaAAAAAA لقيته ✅ اختر وش تبي تحمّل | tarajaynetvx | 🎬 حمّل الفيديو ينحفظ في الصور 
+✅ سناب ينزل ('https://www.snapchat.com/@blueeyedtjxx/spotlight/W7_EDlXWTBiXAEEniNoMPwAAYbnZsaGRwY3ZjAaKGYIpTAaKGYIBaAAAAAA', ({'state': 'done', 'title': 'tarajaynetvx-my1lp3x3', 'mime': 'video/mp4', 'size': 521434, 'err': ''}, ''))
+سناب https://www.snapchat.com/spotlight/W7_EDlXWTBiXAEEniNoMPwAAYZGlja2dkbGRiAaJf3VvNAaJf3SYaAAAAAA?share_id=x لقيته ✅ اختر وش تبي تحمّل | jazzpreetbs | 🎬 حمّل الفيديو ينحفظ في الصور 
+✅ سناب ينزل ('https://www.snapchat.com/spotlight/W7_EDlXWTBiXAEEniNoMPwAAYZGlja2dkbGRiAaJf3VvNAaJf3SYaAAAAAA?share_id=x', ({'state': 'done', 'title': 'jazzpreetbs-my1lpe98', 'mime': 'video/mp4', 'size': 814753, 'err': ''}, ''))
+سناب https://www.snapchat.com/spotlight/W7_EDlXWTBiXAEEniNoMPwAAYYXpwaXp5bWpsAZ_PjPNVAZ_PjOwpAAAAAw لقيته ✅ اختر وش تبي تحمّل | moulayeelmehdi1 | 🎬 حمّل الفيديو ينحفظ في الصور 
+✅ سناب ينزل ('https://www.snapchat.com/spotlight/W7_EDlXWTBiXAEEniNoMPwAAYYXpwaXp5bWpsAZ_PjPNVAZ_PjOwpAAAAAw', ({'state': 'done', 'title': 'moulayeelmehdi1-my1lpolu', 'mime': 'video/mp4', 'size': 1416463, 'err': ''}, ''))
+✅ فك الرابط المختصر 
+قصة https://www.snapchat.com/@djkhaled305 سناب ما يسمح بفتح القصص داخل التطبيق. مقاطع «سبوت لايت» تنزل عادي. | moulayeelmehdi1 | 🎬 حمّل الفيديوينحفظ في الصور
+✅ قصة سناب: تنزل أو يوضح إن سناب رفض سناب ما يسمح بفتح القصص داخل التطبيق. مقاطع «سبوت لايت» تنزل عادي.
+✅ التيك توك مثل قبل لقيته ✅ اختر وش تبي تحمّل
+الملفات: /sdcard/DCIM/حمّل:
+total 63132
+drwxrwx--x 2 root sdcard_rw     4096 2026-12-24 13:32 .
+drwxrwx--x 3 root sdcard_rw     4096 2026-12-24 13:31 ..
+-rw-rw---- 1 root sdcard_rw 61878609 2026-12-24 13:31 Big Buck Bunny.mp4
+-rw-rw---- 1 root sdcard_rw   814753 2026-12-24 13:32 jazzpreetbs-my1lpe98.mp4
+-rw-rw---- 1 root sdcard_rw  1416463 2026-12-24 13:32 moulayeelmehdi1-my1lpolu.mp4
+-rw-rw---- 1 root sdcard_rw   521434 2026-12-24 13:31 tarajaynetvx-my1lp3x3.mp4
+
+/sdcard/Music/حمّل:
+total 180
+drwxrwx--x 2 root sdcard_rw   4096 2026-12-24 13:31 .
+drwxrwx--x 3 root sdcard_rw   4096 2026-12-24 13:31 ..
+-rw-rw---- 1 root sdcard_rw 173696 2026-12-24 13:31 Scramble up ur name & I’ll try to guess it😍❤️ #foryoupage #petsoftikt...mp3
+
+✅ ما فيه أخطاء في الصفحة []
+✅ التطبيق ما طاح 
+النتيجة: كل الأساسيات نجحت
