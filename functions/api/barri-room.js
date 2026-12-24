@@ -8,6 +8,7 @@ const cleanDev = v => String(v || '').toUpperCase().replace(/[^A-Z0-9]/g, '').sl
 async function ready(db) {
   await db.prepare('CREATE TABLE IF NOT EXISTS room_members(code TEXT, dev TEXT, name TEXT, lat REAL, lon REAL, t INTEGER, PRIMARY KEY(code, dev))').run();
   await db.prepare('CREATE TABLE IF NOT EXISTS room_events(id INTEGER PRIMARY KEY AUTOINCREMENT, code TEXT, dev TEXT, name TEXT, kind TEXT, lat REAL, lon REAL, audio TEXT, t INTEGER)').run();
+  await (await import('../../lib/indexes.js')).ensureIndexes(db); // فهرس: أحداث الغرفة تنقرا لغرفتها بس
 }
 const num = v => (isFinite(Number(v)) && v !== null && v !== '' ? Number(v) : null);
 
