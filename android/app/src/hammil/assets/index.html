@@ -220,6 +220,17 @@ function drawQual(){
   $('qual').querySelectorAll('button').forEach(b=>b.onclick=()=>{store.set('q',b.dataset.q);drawQual()});
 }
 async function get(u){try{return APP&&Android.httpGet?Android.httpGet(u):await (await fetch(u)).text()}catch(e){return ''}}
+/* سناب غيّر صفحته: المقطع صار داخل بيانات ld+json، ولو ما لقيناه نجرب الشكل القديم */
+function snapLd(html,u){
+  const id=(/spotlight\/(\w{8,})/.exec(u)||[])[1],V=[];
+  for(const m of (html||'').matchAll(/<script[^>]*application\/ld\+json[^>]*>([\s\S]*?)<\/script>/g)){
+    let o;try{o=JSON.parse(m[1])}catch(e){continue}
+    [].concat(o['@graph']||o).forEach(x=>{if(x&&x['@type']==='VideoObject'&&x.contentUrl)V.push(x)});
+  }
+  const v=id?V.find(x=>((x.embedUrl||'')+(x.url||'')).includes(id)):V[0];if(!v)return null;
+  const c=v.creator||{};
+  return{t:c.alternateName||c.name||'سناب',d:v.name||v.description||'',c:[].concat(v.thumbnailUrl||'')[0],items:[{u:v.contentUrl,k:'v'}]};
+}
 function snapFind(html,u){
   const m=/<script id="__NEXT_DATA__"[^>]*>([\s\S]*?)<\/script>/.exec(html||'');if(!m)return null;
   let p;try{p=JSON.parse(m[1]).props.pageProps}catch(e){return null}
@@ -240,7 +251,7 @@ async function engine(u){
   const s=siteOf(u);
   if(SNAP.test(u)){
     msg('أدوّر على السناب...','',true);await new Promise(r=>setTimeout(r,30));
-    const f=snapFind(await get(u),u);
+    const h=await get(u),f=snapLd(h,u)||snapFind(h,u);
     if(f){
       const n=f.items.length,name=safe(f.t)+'-'+Date.now().toString(36);
       card(f.t,f.d,f.c,'👻 سناب');
