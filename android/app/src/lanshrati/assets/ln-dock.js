@@ -1,4 +1,5 @@
-/* لانشراتي: زر «لانشراتي» ثابت في الشريط اللي تحت، مثل أي تطبيق • برمجة أبو نواف */
+/* لانشراتي: صار تطبيق داخل صفحة التطبيقات (طلب أبو نواف)، وما له زر على أي واجهة.
+   زره القديم يبقى مخفي في الشريط لأن باقي أزرار الشريط تنبني على مكانه وشكله • برمجة أبو نواف */
 (function () {
   if (window.__lnDock) return; window.__lnDock = 1;
   /* الأوامر الصوتية في كل الواجهات */
@@ -33,6 +34,8 @@
   }
   var setUrl = location.pathname.indexOf('/o/') >= 0 ? '../../index.html#set' : 'index.html#set';
   function go(e) { if (e) { e.preventDefault(); e.stopPropagation(); } if (location.pathname.indexOf('/o/') < 0 && /(^|\/)index\.html$/.test(location.pathname) && typeof openSet === 'function') { try { var t = document.getElementById('themeOv'); if (t) t.classList.remove('show'); } catch (x) {} openSet(); return; } location.href = setUrl; }
+  window.lnOpen = function () { var o = document.getElementById('appsOv'); if (o) o.classList.remove('show'); go(); };  /* ينادَى لما يضغط «لانشراتي» من صفحة التطبيقات */
+  var hs = document.createElement('style'); hs.textContent = '[data-lnbtn]{display:none!important}'; document.head.appendChild(hs);
   function items(el) { return [].filter.call(el.children, function (c) { return c.tagName === 'BUTTON' || c.tagName === 'A' || c.getAttribute('onclick') || (c.dataset && (c.dataset.go || c.dataset.pg || c.dataset.dock !== undefined)); }); }
   /* ننسخ الزر برسمته الأصلية، مو بالأيقونة اللي لبّسناه */
   function copy(x) { var c = x.cloneNode(true); if (window.LNICO && LNICO.clean) LNICO.clean(c); return c; }
@@ -43,7 +46,7 @@
       if (el.offsetParent === null) return;
       var r = el.getBoundingClientRect();
       if (r.width < W * 0.4 || r.bottom < H - 150 || r.bottom > H + 20 || r.top < H * 0.45 || r.height > 180 || r.height < 30) return;
-      var n = items(el).length; if (n >= 4 && n > bn) { bn = n; best = el; }
+      var n = items(el).length; if (n >= 4 && n > bn && !/ترجيع|تقديم/.test(el.textContent) && shown(el)) { bn = n; best = el; }
     });
     return best;
   }
@@ -53,7 +56,7 @@
     if (last) last.nodeValue = 'لانشراتي'; else b.appendChild(document.createTextNode('لانشراتي'));
   }
   function add() {
-    if (document.querySelector('[data-lnbtn]')) { shortcuts(); cap(); return true; }
+    if (document.querySelector('[data-lnbtn]')) { shortcuts(); cap(); needApps(); return true; }
     var d = findDock(); if (!d) return false;
     var list = items(d), real = list.filter(function (x) { return x.textContent.indexOf('أضف') < 0 && x.textContent.indexOf('Add') < 0 && +getComputedStyle(x).opacity > 0.9; });
     var src = (real.length ? real : list)[(real.length ? real : list).length - 1], b = copy(src);
@@ -72,13 +75,13 @@
     d.appendChild(b);
     fitDock(d);
     var p = document.getElementById('lnPill'); if (p) p.remove();
-    shortcuts(); cap();
+    shortcuts(); cap(); needApps();
     return true;
   }
 
   /* أزرار ثابتة في كل الواجهات: التطبيقات، بلوتوث، الموسيقى، خرائط (إذا مو موجودة أصلاً) */
   function fitDock(d) {
-    var cs = getComputedStyle(d), n = items(d).filter(function (x) { return x.style.display !== 'none'; }).length;
+    var cs = getComputedStyle(d), n = items(d).filter(function (x) { return getComputedStyle(x).display !== 'none'; }).length;
     if (cs.display.indexOf('grid') >= 0) { var cols = cs.gridTemplateColumns.split(' ').length; if (n > cols || (d.style.getPropertyValue('grid-template-columns') && n !== cols)) d.style.setProperty('grid-template-columns', 'repeat(' + n + ',minmax(0,1fr))', 'important'); }
     else if (cs.display.indexOf('flex') >= 0) { d.style.flexWrap = 'nowrap'; items(d).forEach(function (x) { x.style.minWidth = '0'; }); }
   }
@@ -356,6 +359,23 @@
     });
     if (changed) fitDock(d);
   }
+  function make(c, ln) {
+    var b = copy(ln); b.removeAttribute('data-lnbtn'); b.setAttribute('data-lnsc', c.k);
+    var sv = b.querySelector('svg'); if (sv) { var s = document.createElement('span'); s.innerHTML = c.ic; var nv = s.firstChild; var cl = sv.getAttribute('class'); if (cl) nv.setAttribute('class', cl); nv.setAttribute('width', sv.getAttribute('width') || 26); nv.setAttribute('height', sv.getAttribute('height') || 26); sv.parentNode.replaceChild(nv, sv); }
+    var w = document.createTreeWalker(b, NodeFilter.SHOW_TEXT), t, last = null; while ((t = w.nextNode())) if (t.nodeValue.trim()) last = t; if (last) last.nodeValue = c.n;
+    var f = function (e) { e.preventDefault(); e.stopPropagation(); run(c.k); };
+    b.addEventListener('click', f, true); b.addEventListener('pointerup', function (e) { e.stopPropagation(); }, true);
+    return b;
+  }
+  /* لانشراتي ما ينوصل له إلا من صفحة التطبيقات: لو شال المستخدم زر «التطبيقات» من شريطه نرجّعه، عشان ما ينقفل عليه */
+  function needApps() {
+    var ln = document.querySelector('[data-lnbtn]'); if (!ln || window.ED) return;
+    var d = ln.parentNode;
+    if (d.querySelector('[data-lnsc=apps],[data-go=apps],[data-id=all],[data-pg=pApps],[data-tgt=apps],.tile.all')) return;
+    try { if (typeof S !== 'undefined' && S && S.dock && d.querySelector('[data-dock]') && S.dock.some(function (a) { return a.k === 'apps'; })) return; } catch (e) {}
+    if (items(d).some(function (x) { return x !== ln && SC[0].re.test(x.textContent); })) return;
+    d.insertBefore(make(SC[0], ln), ln); fitDock(d);
+  }
   function shortcuts() {
     if (window.__lnDockFixed) return;  /* واجهة محددة أزرار شريطها (مثل المنظر: خمسة بس) */
     if (!/\/o\//.test(location.pathname) && /\/index\.html$/.test(location.pathname)) return; /* الواجهات الأساسية لها شريطها الخاص */
@@ -364,20 +384,20 @@
     var added = false;
     SC.forEach(function (c) {
       if (d.querySelector('[data-lnsc="' + c.k + '"]') || c.re.test(txt)) return;
-      var b = copy(ln); b.removeAttribute('data-lnbtn'); b.setAttribute('data-lnsc', c.k);
-      var sv = b.querySelector('svg'); if (sv) { var s = document.createElement('span'); s.innerHTML = c.ic; var nv = s.firstChild; var cl = sv.getAttribute('class'); if (cl) nv.setAttribute('class', cl); nv.setAttribute('width', sv.getAttribute('width') || 26); nv.setAttribute('height', sv.getAttribute('height') || 26); sv.parentNode.replaceChild(nv, sv); }
-      var w = document.createTreeWalker(b, NodeFilter.SHOW_TEXT), t, last = null; while ((t = w.nextNode())) if (t.nodeValue.trim()) last = t; if (last) last.nodeValue = c.n;
-      var f = function (e) { e.preventDefault(); e.stopPropagation(); run(c.k); };
-      b.addEventListener('click', f, true); b.addEventListener('pointerup', function (e) { e.stopPropagation(); }, true);
+      var b = make(c, ln);
       d.insertBefore(b, ln); added = true;
     });
     if (added) fitDock(d);
   }
+  /* واجهة شريطها فاضي أو قليل وما فيها زر «التطبيقات»: زر صغير يفتح التطبيقات، عشان دايم فيه طريق للانشراتي */
+  function appsShown() {
+    return [].some.call(document.querySelectorAll('button,a,.tap,[onclick]'), function (e) { return /^(كل )?التطبيقات$|^(all )?apps$/i.test(e.textContent.trim()) && shown(e); });
+  }
   function pill() {
-    if (document.getElementById('lnPill') || document.querySelector('[data-lnbtn]')) return;
+    if (document.getElementById('lnPill') || document.querySelector('[data-lnbtn]') || appsShown()) return;
     var p = document.createElement('button'); p.id = 'lnPill';
     p.style.cssText = 'position:fixed;left:8px;bottom:8px;z-index:2147483001;display:flex;align-items:center;gap:6px;font:700 14px sans-serif;color:#fff;background:rgba(10,20,40,.75);border:1px solid rgba(255,255,255,.25);border-radius:16px;padding:6px 12px';
-    p.innerHTML = LOGO.replace('width="26" height="26"', 'width="20" height="20"') + 'لانشراتي'; p.onclick = go; document.body.appendChild(p);
+    p.innerHTML = SC[0].ic.replace('width="26" height="26"', 'width="20" height="20"') + 'التطبيقات'; p.onclick = function () { run('apps'); }; document.body.appendChild(p);
     /* يختار زاوية فاضية ما فيها زر، عشان ما يغطي أزرار الواجهة */
     setTimeout(function () {
       var pw = p.offsetWidth, ph = p.offsetHeight, W = innerWidth, H = innerHeight, best = null, bs = 1e9;

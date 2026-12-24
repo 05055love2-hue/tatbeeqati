@@ -192,6 +192,7 @@ final class IconSet {
         {"photos", "photos", "mobileslideshow", "gallery", "الصور"}, {"files", "files", "documentsapp", "filemanager", "الملفات"}, {"set", "settings", "preferences", "الاعدادات"},
         {"maps", "maps", "applemaps", "googlemaps", "الخرائط"}, {"mail", "mail", "mobilemail", "email", "gmail"}, {"store", "appstore", "playstore", "googleplay"}, {"music", "music", "applemusic", "الموسيقي", "الموسيقى"},
         {"note", "notes", "mobilenotes", "keep"}, {"web", "safari", "mobilesafari", "browser"}, {"rec", "voicememos", "recorder"}, {"video", "videos", "tv", "appletv", "video"}, {"radio", "radio", "fm"}, {"bt", "bluetooth"},
+        {"wx", "weather", "الطقس"}, {"home", "home", "applehome"},
     };
     private static final String[][] APPS = {
         {"com.whatsapp", "whatsapp", "netwhatsappwhatsapp"}, {"com.whatsapp.w4b", "whatsappbusiness", "whatsapp"}, {"com.google.android.youtube", "youtube"}, {"com.google.android.apps.youtube.music", "youtubemusic"},

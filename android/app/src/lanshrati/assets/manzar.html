@@ -463,7 +463,7 @@ const CAT=[
 CAT.push({id:'all',n:'التطبيقات',bg:'linear-gradient(160deg,#8e7bff,#5b3fd6)',i:'grid',act:'all'});
 I.grid='<path d="M3 3h8v8H3zM13 3h8v8h-8zM3 13h8v8H3zM13 13h8v8h-8z" fill="#fff"/>';
 const byId=Object.fromEntries(CAT.map(c=>[c.id,c]));
-window.__lnDockFixed=1; /* الشريط خمسة بس: أربعة تختارها وزر لانشراتي */
+window.__lnDockFixed=1; /* الشريط أربعة تختارها بس */
 let DEVM=sto.get('devm',{});
 const getApp=id=>id.startsWith('p:')?DEVM[id]:byId[id];
 const VERS=[
@@ -480,6 +480,8 @@ const vObj=()=>VERS.find(v=>v.id===ytPick)||(ytPick&&DEVM['p:'+ytPick]?{id:ytPic
 const vName=()=>{const v=vObj();return v?v.n:''};
 let mine=sto.get('apps',null);if(!Array.isArray(mine)||!mine.length)mine=['maps','yt','bt','all'];
 mine=mine.filter(getApp).slice(0,4);
+/* «التطبيقات» يبقى دايم: لانشراتي داخله */
+if(!mine.includes('all'))mine=mine.slice(0,3).concat('all');
 const icHtml=c=>c.img?`<span class="ic"><img src="${c.img}" alt=""></span>`:`<span class="ic" style="background:${c.bg||'#456'}"><svg viewBox="0 0 24 24">${I[c.i]||I.globe}</svg></span>`;
 const esc=t=>String(t).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const tile=(id,extra='',noVb)=>{const c=getApp(id);const vb=id==='yt'&&ytPick&&!noVb?`<span class="vb">${esc(vName())}</span>`:'';
@@ -518,7 +520,7 @@ function renderSheet(){grid.innerHTML=CAT.map(c=>tile(c.id,`aria-pressed="${mine
 function openSheet(){renderSheet();sheet.hidden=false;
   if(APP&&!DEV){dgrid.innerHTML='<div class="snote">لحظة، أجيب تطبيقات شاشتك…</div>';setTimeout(()=>{try{DEV=JSON.parse(Android.listApps())}catch(e){DEV=[]}renderSheet()},50)}}
 $('dockEdit').addEventListener('click',openSheet);
-function toggle(id){if(mine.includes(id))mine=mine.filter(x=>x!==id);else{if(mine.length>=4){say('الشريط ياخذ 4، شيل واحد أول');return}mine.push(id)}renderSheet()}
+function toggle(id){if(id==='all'&&mine.includes(id)){say('زر التطبيقات يبقى، لأن لانشراتي داخله');return}if(mine.includes(id))mine=mine.filter(x=>x!==id);else{if(mine.length>=4){say('الشريط ياخذ 4، شيل واحد أول');return}mine.push(id)}renderSheet()}
 [grid,dgrid].forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('.app');if(b)toggle(b.dataset.id)}));
 $('done').addEventListener('click',()=>{sheet.hidden=true;const keep={};mine.forEach(id=>{if(id.startsWith('p:'))keep[id]=DEVM[id]});DEVM=Object.assign(DEVM,keep);
   const small={};Object.keys(DEVM).forEach(k=>{if(mine.includes(k)||k==='p:'+ytPick)small[k]=DEVM[k]});sto.set('devm',small);sto.set('apps',mine);renderDock()});

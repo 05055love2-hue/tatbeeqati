@@ -353,6 +353,7 @@ public class Compat {
         }
 
         boolean launch(String pkg) {
+            if (((MainActivity) act).openSelf(pkg)) return true;
             try {
                 Intent c = MainActivity.compIntent(pkg);
                 if (c != null) { act.startActivity(c); return true; }

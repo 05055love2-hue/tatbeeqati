@@ -500,6 +500,8 @@ const DEF_DOCK=[{k:'apps',n:'التطبيقات'},{k:'bt',n:'بلوتوث'},{k:'
 if(!S.dock||st.get('dockV',0)<2){S.dock=DEF_DOCK.map(d=>({...d}));st.set('dock',S.dock);st.set('dockV',2)}
 /* زر «المفتوحة» (التطبيقات اللي بالخلفية) ينضاف للشريط مرة وحدة */
 if(st.get('dockV',0)<3){if(!S.dock.some(d=>d.k==='recent'))S.dock.push({k:'recent',n:'المفتوحة'});st.set('dock',S.dock);st.set('dockV',3)}
+/* «التطبيقات» يبقى دايم في الشريط: لانشراتي صار داخله، ومنه تنفتح الإعدادات والاشتراك */
+if(!S.dock.some(d=>d.k==='apps')){S.dock.unshift({k:'apps',n:'التطبيقات'});st.set('dock',S.dock)}
 
 /* ========== الثيمات ========== */
 const dockTpl=(cls,itemFn)=>'<div class="dock '+cls+'">'+S.dock.map((a,i)=>itemFn(a,i)).join('')+'</div>';
@@ -1413,7 +1415,7 @@ function edDraw(){const lay=$('edL');lay.innerHTML='';if(!ED)return;const L=EDS[
   // أزرار الشريط اللي تحت: ✕ تشيل التطبيق، والضغط على التطبيق يبدّله
   $('screen').querySelectorAll('[data-dock]').forEach((d,i)=>{const r=d.getBoundingClientRect();if(!r.width)return;
     const x=document.createElement('button');x.className='edX';x.textContent='✕';x.style.left=((r.left-sr.left)/fx-6)+'px';x.style.top=((r.top-sr.top)/fy-8)+'px';
-    x.onclick=()=>{if(S.dock.length<=1){toast('لازم يبقى تطبيق واحد على الأقل');return}S.dock.splice(i,1);st.set('dock',S.dock);render();toast('شلت «'+(d.textContent||'').trim()+'»')};lay.appendChild(x);
+    x.onclick=()=>{if(S.dock.length<=1){toast('لازم يبقى تطبيق واحد على الأقل');return}if(S.dock[i].k==='apps'){toast('زر التطبيقات يبقى، لأن لانشراتي داخله');return}S.dock.splice(i,1);st.set('dock',S.dock);render();toast('شلت «'+(d.textContent||'').trim()+'»')};lay.appendChild(x);
     const sw=document.createElement('button');sw.className='edSw';sw.textContent='بدّل';sw.style.cssText='left:'+((r.left-sr.left)/fx+r.width/fx/2-26)+'px;top:'+((r.top-sr.top)/fy+r.height/fy-14)+'px';
     sw.onclick=()=>pickFor(i);lay.appendChild(sw)})}
 function edDrag(ev,k,box,mode){ev.preventDefault();const {fx,fy}=stageXY(),e=edGet(),v=e[k]||{x:0,y:0,s:1},x0=ev.clientX,y0=ev.clientY,v0={x:v.x||0,y:v.y||0,s:v.s||1};
