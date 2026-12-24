@@ -235,6 +235,7 @@ public class DlService extends Service {
         if (s.contains("private") || s.contains("login") || s.contains("log in") || s.contains("sign in")) return "المقطع خاص أو يحتاج تسجيل دخول";
         if (s.contains("resolve host") || s.contains("network") || s.contains("timed out") || s.contains("name resolution")) return "تأكد من الإنترنت وجرّب مرة ثانية";
         if (s.contains("http error 404") || s.contains("video unavailable")) return "المقطع محذوف أو الرابط غلط";
+        if (s.contains("http error 403") || s.contains("http error 429")) return "الموقع رفض التحميل الحين. جرّب بعد شوي أو غيّر الشبكة";
         if (s.contains("no space")) return "ما فيه مساحة كافية في الجوال";
         return "ما قدرت أحمّله. اضغط «حدّث المحرك» وجرّب مرة ثانية";
     }

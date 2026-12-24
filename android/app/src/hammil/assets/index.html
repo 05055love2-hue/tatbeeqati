@@ -223,7 +223,8 @@ async function get(u){try{return APP&&Android.httpGet?Android.httpGet(u):await (
 /* سناب غيّر صفحته: المقطع صار داخل بيانات ld+json، ولو ما لقيناه نجرب الشكل القديم */
 function snapLd(html,u){
   const id=(/spotlight\/(\w{8,})/.exec(u)||[])[1],V=[];
-  for(const m of (html||'').matchAll(/<script[^>]*application\/ld\+json[^>]*>([\s\S]*?)<\/script>/g)){
+  const R=/<script[^>]*application\/ld\+json[^>]*>([\s\S]*?)<\/script>/g;let m;
+  while((m=R.exec(html||''))){
     let o;try{o=JSON.parse(m[1])}catch(e){continue}
     [].concat(o['@graph']||o).forEach(x=>{if(x&&x['@type']==='VideoObject'&&x.contentUrl)V.push(x)});
   }
