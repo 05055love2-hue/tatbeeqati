@@ -19,6 +19,8 @@ import java.util.List;
 
 /** يحدد مكان الجوال من نظام أندرويد نفسه، عشان الطقس والصلاة يكونون لمكانك • برمجة أبو نواف */
 class Loc {
+    /** أكثر من كذا (متر) يعني المكان تقريبي مرة (من النت أو VPN)، فننتظر أدق منه */
+    static final float ROUGH = 5000;
     static volatile Location got; static volatile boolean busy, failed;
 
     static boolean allowed(Context c) {
@@ -43,12 +45,12 @@ class Loc {
     }
     /** يبدأ التحديد: آخر مكان معروف لو جديد، وإلا يسأل الجوال (بحد أقصى 20 ثانية) */
     @SuppressWarnings("MissingPermission")
-    static void start(final Context c) {
+    static void start(final Context c, boolean fresh) {
         if (busy) return;
         got = null; failed = false;
         if (!allowed(c) || !on(c)) { failed = true; return; }
         final Location l0 = last(c);
-        if (l0 != null && System.currentTimeMillis() - l0.getTime() < 10 * 60_000L) { got = l0; return; }
+        if (!fresh && l0 != null && l0.getAccuracy() <= ROUGH && System.currentTimeMillis() - l0.getTime() < 10 * 60_000L) { got = l0; return; }
         busy = true;
         final Handler h = new Handler(Looper.getMainLooper());
         h.post(() -> {
@@ -57,7 +59,7 @@ class Loc {
             for (String p : new String[]{"fused", LocationManager.NETWORK_PROVIDER, LocationManager.GPS_PROVIDER}) try {
                 if (!m.getAllProviders().contains(p) || !m.isProviderEnabled(p)) continue;
                 LocationListener x = new LocationListener() {
-                    @Override public void onLocationChanged(Location l) { if (!busy || l == null) return; got = l; end.run(); }
+                    @Override public void onLocationChanged(Location l) { if (!busy || l == null) return; if (got == null || l.getAccuracy() < got.getAccuracy()) got = l; if (l.getAccuracy() <= ROUGH) end.run(); }
                     @Override public void onStatusChanged(String s, int i, Bundle b) {}
                     @Override public void onProviderEnabled(String s) {}
                     @Override public void onProviderDisabled(String s) {}

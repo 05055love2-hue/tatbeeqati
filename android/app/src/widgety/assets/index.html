@@ -644,7 +644,7 @@ async function locNative(tap){
     }
     if(!s.ok){locSay('perm');return await wxSaved()}
     if(!s.on){locSay('off');return await wxSaved()}
-    locSay('wait'); WG.locStart(); s=st();
+    locSay('wait'); WG.locStart(!!tap); s=st();
     for(let i=0;i<48&&(s.busy||(s.lat==null&&!s.failed));i++){await nap(500);s=st()}
     if(s.lat!=null){try{await wxHere(s.lat,s.lon);return locSay('ok')}catch(e){return locSay('net')}}
     locSay('fail'); await wxSaved();
@@ -672,7 +672,7 @@ function locSay(k){
     const t0=Date.now(); if(k==='perm'){WG.locAsk();await nap(1500);let ok=false;try{ok=JSON.parse(WG.locState()).ok}catch(e){}
       if(!ok&&!document.hidden&&document.hasFocus()){hint('اختر «الأذونات» ثم «الموقع» واسمح به');WG.openAppInfo();return}
       for(let i=0;i<40&&!ok;i++){await nap(700);try{ok=JSON.parse(WG.locState()).ok}catch(e){}}}
-    locNative(false)};
+    locNative(true)};
 })();
 function paintWx(){
   const code=WX?WX.code:null, day=WX?WX.day:true;

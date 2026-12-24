@@ -84,7 +84,7 @@ public class Extra {
 
         /* مكان الجوال */
         @JavascriptInterface public void locAsk() { Loc.ask(a); }
-        @JavascriptInterface public void locStart() { Loc.start(a.getApplicationContext()); }
+        @JavascriptInterface public void locStart(boolean fresh) { Loc.start(a.getApplicationContext(), fresh); }
         @JavascriptInterface public String locState() { return Loc.state(a.getApplicationContext()); }
         @JavascriptInterface public void locSettings() {
             try { a.startActivity(new Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS)); } catch (Exception ignored) {}

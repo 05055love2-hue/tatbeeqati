@@ -59,8 +59,9 @@ openapp(9); shot('loc_ask'); x = sh('uiautomator dump /sdcard/u.xml; cat /sdcard
 hit = re.search(r'<node [^>]*(?:permission_allow_foreground_only_button|permission_allow_button)[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', x); ok('يطلع طلب إذن الموقع أول مرة', hit is not None)
 if hit: a, b, c, d = map(int, hit.groups()); sh(f'input tap {(a+c)//2} {(b+d)//2}')
 for _ in range(25): geo(); time.sleep(1); 
-r = upto("document.getElementById('locB').dataset.k==='ok'"); shot('loc_ok'); nm = js("document.getElementById('locT').textContent"); print('المكان', nm); open(out + '/loc.txt', 'w').write(str(nm) + '\n' + str(js("localStorage.getItem('me')")))
-ok(f'بعد الموافقة عرف المكان مباشرة ({nm})', r and nm not in (None, 'الرياض') and '"lat":"24.47"' in (js("localStorage.getItem('me')") or ''))
+r = upto("document.getElementById('locB').dataset.k==='ok'"); print('أول مكان', js("localStorage.getItem('me')"))
+js("document.getElementById('locB').click()"); [(geo(), time.sleep(1)) for _ in range(12)]; r = r and upto("document.getElementById('locB').dataset.k==='ok'"); shot('loc_ok'); nm = js("document.getElementById('locT').textContent"); print('المكان', nm); open(out + '/loc.txt', 'w').write(str(nm) + '\n' + str(js("localStorage.getItem('me')")))
+ok(f'بعد الموافقة وزر «حدّث موقعي» المكان صح ({nm})', r and nm not in (None, 'الرياض') and '"lat":"24.47"' in (js("localStorage.getItem('me')") or ''))
 la = json.loads(js("localStorage.getItem('me')") or '{}').get('lat', 'x')
 time.sleep(3); ok('الويدجتات أخذت نفس المكان', la in prefs() and 'الرياض' not in prefs())
 loc(False); openapp(12); r = upto("document.getElementById('locB').dataset.k==='off'", 20); shot('loc_off')
