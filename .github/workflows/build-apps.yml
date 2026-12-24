@@ -3,7 +3,7 @@ name: بناء التطبيقات
 on:
   push:
     branches: [main]
-    paths: ['android/**', '.github/workflows/build-apps.yml', 'recovered/salati/**', 'recovered/monadhif/**', 'tools/oldapp.py', 'old-apps-updxxxxxxxxxxxxxxxxxxxxxxxx/**']
+    paths: ['android/**', '.github/workflows/build-apps.yml', 'recovered/salati/**', 'cleaner/**', 'tools/oldapp.py', 'old-apps-updxxxxxxxxxxxxxxxxxxxxxxxx/**']
   workflow_dispatch:
 
 permissions:
@@ -96,6 +96,11 @@ jobs:
           set -o pipefail
           gradle assembleRelease --no-daemon --stacktrace 2>&1 | tee ../build.log
 
+      - name: بناء منظّف
+        run: |
+          set -o pipefail
+          gradle :cleaner:assembleRelease --no-daemon --stacktrace 2>&1 | tee -a build.log
+
       - name: تجهيز الملفات
         run: |
           mkdir -p out
@@ -108,11 +113,13 @@ jobs:
           done
           # النسخ الأصلية من التطبيقات القديمة (مثل ما كانت بالضبط)
           cp original-apks/*.apk out/
-          # صلاتي ومنظّف: نفس التطبيقات الأصلية بكل مميزاتها، بصفحة فيها عدّاد التثبيت، وتحديثها صار من حساب أبو نواف الجديد
+          # منظّف: من نسخة 2.0 ينبني من مجلد cleaner (بنفس المعرّف ونفس المفتاح، فيركب فوق القديم)
+          cp cleaner/build/outputs/apk/release/cleaner-release.apk out/monadhif.apk
+          # صلاتي: نفس التطبيق الأصلي بكل مميزاته، بصفحة فيها عدّاد التثبيت، وتحديثه صار من حساب أبو نواف الجديد
           # (رقم إصدار كل واحد في old-apps-upd.../versions.json: ارفعه كل ما تغيّرت صفحته عشان يجيهم التحديث)
           BT="$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)"
           VJ=old-apps-updxxxxxxxxxxxxxxxxxxxxxxxx/versions.json
-          for a in salati monadhif; do
+          for a in salati; do
             rm -rf /tmp/re && mkdir -p /tmp/re/assets && cp original-apks/$a.apk /tmp/re/in.apk
             cp recovered/$a/index.html /tmp/re/assets/index.html
             code=$(python3 -c "import json;print(json.load(open('$VJ'))['$a']['code'])")

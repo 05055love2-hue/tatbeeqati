@@ -113,7 +113,7 @@ public class Compress {
         final boolean[] ok = {false}; final Transformer[] tr = {null}; final int[] pct = {0};
         a.ui.post(() -> {
             try {
-                tr[0] = new Transformer.Builder(a).setVideoMimeType(MimeTypes.VIDEO_H264)
+                tr[0] = new Transformer.Builder(a).setVideoMimeType(MimeTypes.VIDEO_H264).setMaxDelayBetweenMuxerSamplesMs(90000)
                     .setEncoderFactory(new DefaultEncoderFactory.Builder(a).setRequestedVideoEncoderSettings(new VideoEncoderSettings.Builder().setBitrate(rate).build()).build())
                     .addListener(new Transformer.Listener() {
                         @Override public void onCompleted(Composition c, ExportResult r) { ok[0] = true; done.countDown(); }
