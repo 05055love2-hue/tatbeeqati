@@ -82,6 +82,14 @@ public class Extra {
             try { a.startActivity(new Intent("android.settings.ACTION_NOTIFICATION_LISTENER_SETTINGS")); } catch (Exception ignored) {}
         }
 
+        /* مكان الجوال */
+        @JavascriptInterface public void locAsk() { Loc.ask(a); }
+        @JavascriptInterface public void locStart(boolean fresh) { Loc.start(a.getApplicationContext(), fresh); }
+        @JavascriptInterface public String locState() { return Loc.state(a.getApplicationContext()); }
+        @JavascriptInterface public void locSettings() {
+            try { a.startActivity(new Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS)); } catch (Exception ignored) {}
+        }
+
         /** الطقس والمكان من الواجهة */
         @JavascriptInterface
         public void saveWx(String json) {
