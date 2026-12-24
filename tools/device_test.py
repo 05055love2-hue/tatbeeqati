@@ -69,6 +69,13 @@ ok('ما فيه زر لانشراتي على الواجهة', pg.js(VIS) == 0, p
 pg.js("localStorage.setItem('L_theme','\"fakhama\"');location.replace('https://appassets.androidplatform.net/assets/o/fakhama/index.html')"); time.sleep(9); shot('self-2'); ok('فخامة بدون زر لانشراتي', pg.js(VIS) == 0, pg.js(VIS)); pg.js("Native.open(JSON.parse(Native.getApps()).find(a=>a.pkg.split('/')[0]==='%s').pkg)" % P); time.sleep(7); shot('self-3'); ok('لانشراتي يفتح من تطبيقات فخامة', pg.js("!!document.querySelector('#setOv.show')"))
 pg.js("localStorage.setItem('L_theme','\"darbi\"');location.replace('https://appassets.androidplatform.net/assets/index.html')"); time.sleep(7)
 pg.js('openSet()'); time.sleep(1.5); shot('settings'); sh('input keyevent 4'); time.sleep(1); ok('الرجوع يقفل الإعدادات', not pg.js("!!document.querySelector('.ov.show')"))
+# أزرار الواجهات الخاصة (القيادة، الرئيسية...) تاخذ أيقونة من نفس الشكل المختار
+for st in ('glass', 'soft'):
+    pg.js("ICO.setPack('in:%s')" % st); time.sleep(14); kk = json.loads(pg.js("JSON.stringify(Object.keys(JSON.parse(ICO.kinds())))") or '[]'); ok('رسمات الأزرار الخاصة ' + st, all(x in kk for x in ('car', 'home', 'salati', 'wx', 'sport', 'earth', 'taq', 'look', 'add', '_tile')), kk)
+    for k, u in (('fakhama', 'o/fakhama/index.html'), ('byd', 'byd.html'), ('hadi', 'hadi.html')):
+        pg.js("localStorage.setItem('L_theme',%s);location.replace('https://appassets.androidplatform.net/assets/%s')" % (json.dumps(json.dumps(k)), u)); time.sleep(9); shot('st-%s-%s' % (st, k))
+        lf = pg.js("[...document.querySelectorAll('[data-icok]')].filter(b=>b.getBoundingClientRect().width>5&&(b.dataset.icok==='_t'||!b.dataset.icok)&&!b.querySelector('img:not([data-icod])')).map(b=>b.textContent.trim()).join('|')"); ok('ما بقى زر بدون أيقونة %s %s' % (st, k), lf == '' and pg.js("document.querySelectorAll('[data-icod]').length") > 4, lf)
+pg.js("ICO.setPack('')"); time.sleep(10); pg.js("localStorage.setItem('L_theme','\"darbi\"');location.replace('https://appassets.androidplatform.net/assets/index.html')"); time.sleep(7)
 # ---------- أشكال الأيقونات: حزمة وهمية وصورة لتطبيق ----------
 if os.path.exists('dbg/testpack.apk'):
     IM = """(p,x,y)=>new Promise(r=>{const a=JSON.parse(Android.listApps()).find(a=>a.pkg.split('/')[0]===p);if(!a)return r('مو موجود');const i=new Image();i.onload=()=>{const c=document.createElement('canvas');c.width=c.height=96;const g=c.getContext('2d');g.drawImage(i,0,0,96,96);r([...g.getImageData(48,48,1,1).data].join())};i.src=a.img})"""
