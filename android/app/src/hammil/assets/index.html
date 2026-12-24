@@ -259,11 +259,12 @@ function snapStory(html){
 let snapWant='';
 function browseSnap(u){
   snapWant=u;msg('أفتح صفحة سناب وأجيب السنابة...','',true);
-  Dl.browse(u,'(function(){var r=('+snapStory+')(document.documentElement.outerHTML);return r?JSON.stringify(r):null})()');
+  Dl.browse(u,'(function(){if(document.body&&/^Forbidden$/.test(document.body.innerText.trim()))return JSON.stringify({no:1});var r=('+snapStory+')(document.documentElement.outerHTML);return r?JSON.stringify(r):null})()');
 }
 window.onSnapPage=r=>{
   let f=null;try{f=r&&JSON.parse(r)}catch(e){}
   if(f&&f.items&&f.items.length)showStory(f,snapWant);
+  else if(f&&f.no)msg('سناب ما يسمح بفتح القصص داخل التطبيق. مقاطع «سبوت لايت» تنزل عادي.','bad');
   else msg('ما لقيت سنابة عامة في هالرابط. يمكن القصة انتهت أو خاصة.','bad');
 };
 function showStory(f,u){

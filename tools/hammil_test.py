@@ -81,13 +81,15 @@ for u in [x for x in os.environ.get('SNAPS', '').split() if x]:
     pg.js("var _b=document.querySelector('#res.show #opts .opt:nth-child(2)')||document.querySelector('#res.show #opts .main');_b&&_b.click()")
     j = wait(b, 120); ok('سناب ينزل', j['state'] == 'done' and j['mime'] == 'video/mp4', (u, info(j)))
 ok('فك الرابط المختصر', 'youtube.com/watch' in (pg.js("Dl.resolve('https://youtu.be/jNQXAC9IVRw')") or ''))
-for u, must in (('https://snapchat.com/t/pZyerWaY', True), ('https://www.snapchat.com/@djkhaled305', False)):
+for u, must in (('https://snapchat.com/t/pZyerWaY', False), ('https://www.snapchat.com/@djkhaled305', False)):
     b = {j['id'] for j in jobs()}; share(u); time.sleep(5); shot('8-browse-%d' % len(b))
     for _ in range(40):
         m = pg.js("$('msg').textContent") or ''
         if '...' not in m: break
         time.sleep(1)
     time.sleep(2); shot('9-story-%d' % len(b)); say('قصة', u, m, '|', pg.js("$('au').textContent+' | '+$('opts').innerText.replace(/\\n/g,' ').slice(0,300)"))
+    ok('قصة سناب: تنزل أو يوضح إن سناب رفض', 'لقيته' in m or 'ما عادت موجودة' in m or 'ما يسمح' in m, m)
+    if 'ما يسمح' in m: continue
     pg.js("var _v=[...document.querySelectorAll('#res.show #opts .opt')];(_v.find(x=>/🎬/.test(x.innerText))||_v[0]||{click(){}}).click()"); j = wait(b, 90); ok('سنابة من قصة عامة', j['state'] == 'done', (u, info(j)), must)
 # التيك توك القديم ما تأثر
 share('https://www.tiktok.com/@scout2015/video/6718335390845095173'); time.sleep(12); shot('6-tiktok'); ok('التيك توك مثل قبل', pg.js("!!document.querySelector('#res.show')&&$('nowm').style.display===''&&!$('qual').classList.contains('show')"), pg.js("$('msg').textContent"), False)
