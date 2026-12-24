@@ -1,0 +1,55 @@
+12-24 23:51:37.926 I/chromium( 5391): [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
+12-24 23:51:37.932 I/cr_BrowserStartup( 5391): Initializing chromium process, singleProcess=false
+12-24 23:51:37.941 I/ActivityManager( 1893): Start proc 5420:com.android.chrome:sandboxed_process0/u0i1 for webview_service com.monadhif.app/org.chromium.content.app.SandboxedProcessService0
+12-24 23:51:38.050 I/chromium( 5420): [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
+12-24 23:52:11.510 I/TransformerInternal( 5391): Init a81de8c [AndroidXMedia3/1.4.1] [generic_x86_64, Android SDK built for x86_64, Google, 28]
+12-24 23:52:46.928 I/TransformerInternal( 5391): Release a81de8c [AndroidXMedia3/1.4.1] [generic_x86_64, Android SDK built for x86_64, Google, 28] [media3.common, media3.transformer, media3.exoplayer, media3.decoder, media3.datasource, media3.extractor, media3.effect]
+12-24 23:52:46.996 I/TransformerInternal( 5391): Init e4bed54 [AndroidXMedia3/1.4.1] [generic_x86_64, Android SDK built for x86_64, Google, 28]
+12-24 23:53:24.208 I/TransformerInternal( 5391): Release e4bed54 [AndroidXMedia3/1.4.1] [generic_x86_64, Android SDK built for x86_64, Google, 28] [media3.common, media3.transformer, media3.exoplayer, media3.decoder, media3.datasource, media3.extractor, media3.effect]
+12-24 23:53:56.496 I/TransformerInternal( 5391): Init e4ea725 [AndroidXMedia3/1.4.1] [generic_x86_64, Android SDK built for x86_64, Google, 28]
+12-24 23:53:59.763 I/TransformerInternal( 5391): Release e4ea725 [AndroidXMedia3/1.4.1] [generic_x86_64, Android SDK built for x86_64, Google, 28] [media3.common, media3.transformer, media3.exoplayer, media3.decoder, media3.datasource, media3.extractor, media3.effect]
+12-24 23:54:44.608 I/chromium( 9043): [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
+12-24 23:54:44.614 I/ActivityManager( 1893): Start proc 9080:com.android.chrome:webview_service/u0a72 for service com.android.chrome/org.chromium.android_webview.services.VariationsSeedServer
+12-24 23:54:44.635 I/cr_BrowserStartup( 9043): Initializing chromium process, singleProcess=false
+12-24 23:54:44.654 I/ActivityManager( 1893): Start proc 9105:com.android.chrome:sandboxed_process0/u0i2 for webview_service com.monadhif.app/org.chromium.content.app.SandboxedProcessService0
+12-24 23:54:44.903 I/chromium( 9105): [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
+12-24 23:55:08.223 I/chromium( 9257): [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
+12-24 23:55:08.229 I/cr_BrowserStartup( 9257): Initializing chromium process, singleProcess=false
+12-24 23:55:08.237 I/chromium( 9257): [INFO:aw_field_trial_creator.cc(54)] First-WebView-Experiment not found
+12-24 23:55:08.239 I/ActivityManager( 1893): Start proc 9281:com.android.chrome:sandboxed_process0/u0i3 for webview_service com.monadhif.app/org.chromium.content.app.SandboxedProcessService0
+12-24 23:55:08.382 I/chromium( 9281): [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
+12-24 23:55:15.626 I/chromium( 9350): [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
+12-24 23:55:15.660 I/cr_BrowserStartup( 9350): Initializing chromium process, singleProcess=false
+12-24 23:55:15.675 I/ActivityManager( 1893): Start proc 9374:com.android.chrome:sandboxed_process0/u0i4 for webview_service com.monadhif.app/org.chromium.content.app.SandboxedProcessService0
+12-24 23:55:15.701 I/chromium( 9350): [INFO:aw_field_trial_creator.cc(54)] First-WebView-Experiment not found
+12-24 23:55:16.090 I/chromium( 9374): [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
+12-24 23:55:24.505 I/chromium( 9448): [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
+12-24 23:55:24.511 I/cr_BrowserStartup( 9448): Initializing chromium process, singleProcess=false
+12-24 23:55:24.520 I/chromium( 9448): [INFO:aw_field_trial_creator.cc(54)] First-WebView-Experiment not found
+12-24 23:55:24.522 I/ActivityManager( 1893): Start proc 9473:com.android.chrome:sandboxed_process0/u0i5 for webview_service com.monadhif.app/org.chromium.content.app.SandboxedProcessService0
+12-24 23:55:24.649 I/chromium( 9473): [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
+12-24 23:55:37.367 I/chromium( 9555): [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
+12-24 23:55:37.374 I/cr_BrowserStartup( 9555): Initializing chromium process, singleProcess=false
+12-24 23:55:37.382 I/ActivityManager( 1893): Start proc 9580:com.android.chrome:sandboxed_process0/u0i6 for webview_service com.monadhif.app/org.chromium.content.app.SandboxedProcessService0
+12-24 23:55:37.383 I/chromium( 9555): [INFO:aw_field_trial_creator.cc(54)] First-WebView-Experiment not found
+12-24 23:55:37.702 I/chromium( 9580): [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
+12-24 23:55:50.379 I/chromium( 9658): [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
+12-24 23:55:50.412 I/cr_BrowserStartup( 9658): Initializing chromium process, singleProcess=false
+12-24 23:55:50.439 I/ActivityManager( 1893): Start proc 9689:com.android.chrome:sandboxed_process0/u0i7 for webview_service com.monadhif.app/org.chromium.content.app.SandboxedProcessService0
+12-24 23:55:50.445 I/chromium( 9658): [INFO:aw_field_trial_creator.cc(54)] First-WebView-Experiment not found
+12-24 23:55:50.670 I/chromium( 9689): [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
+12-24 23:56:04.587 I/chromium( 9767): [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
+12-24 23:56:04.637 I/cr_BrowserStartup( 9767): Initializing chromium process, singleProcess=false
+12-24 23:56:04.652 I/ActivityManager( 1893): Start proc 9792:com.android.chrome:sandboxed_process0/u0i8 for webview_service com.monadhif.app/org.chromium.content.app.SandboxedProcessService0
+12-24 23:56:04.654 I/chromium( 9767): [INFO:aw_field_trial_creator.cc(54)] First-WebView-Experiment not found
+12-24 23:56:04.808 I/chromium( 9792): [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
+12-24 23:56:35.666 I/chromium( 9941): [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
+12-24 23:56:35.672 I/cr_BrowserStartup( 9941): Initializing chromium process, singleProcess=false
+12-24 23:56:35.680 I/chromium( 9941): [INFO:aw_field_trial_creator.cc(54)] First-WebView-Experiment not found
+12-24 23:56:35.681 I/ActivityManager( 1893): Start proc 9965:com.android.chrome:sandboxed_process0/u0i9 for webview_service com.monadhif.app/org.chromium.content.app.SandboxedProcessService0
+12-24 23:56:35.843 I/chromium( 9965): [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
+12-24 23:56:56.801 I/chromium(10086): [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
+12-24 23:56:56.823 I/cr_BrowserStartup(10086): Initializing chromium process, singleProcess=false
+12-24 23:56:56.824 I/ActivityManager( 1893): Start proc 10119:com.android.chrome:sandboxed_process0/u0i10 for webview_service com.monadhif.app/org.chromium.content.app.SandboxedProcessService0
+12-24 23:56:56.830 I/chromium(10086): [INFO:aw_field_trial_creator.cc(54)] First-WebView-Experiment not found
+12-24 23:56:57.081 I/chromium(10119): [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
