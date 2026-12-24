@@ -34,6 +34,7 @@ object Updater {
     val state: StateFlow<UpdateState> = _state
     private var sha = ""
     private var size = 0L
+    private var lastTry = 0L
 
     private fun busy() = _state.value.let { it is UpdateState.Checking || it is UpdateState.Downloading || it is UpdateState.Installing }
 
@@ -41,10 +42,11 @@ object Updater {
         if (busy()) return
         val sp = c.getSharedPreferences("upd", Context.MODE_PRIVATE)
         val now = System.currentTimeMillis()
-        if (!manual && (now - sp.getLong("at", 0) < EVERY || _state.value is UpdateState.Available)) return
+        if (!manual && (now - sp.getLong("at", 0) < EVERY || now - lastTry < 30 * 60_000L || _state.value is UpdateState.Available)) return
+        lastTry = now
         if (manual) _state.value = UpdateState.Checking
         scope.launch {
-            _state.value = try {
+            val r = try {
                 val o = JSONObject(Net.get(BASE + "version.json", 100_000))
                 sp.edit().putLong("at", now).apply()
                 if (o.getInt("code") > BuildConfig.VERSION_CODE) {
@@ -55,6 +57,8 @@ object Updater {
                 if (!manual) UpdateState.Idle
                 else UpdateState.Failed(if (e is WxError.Offline) e.message!! else "ما قدرت أتحقق من التحديث الحين")
             }
+            // الفحص التلقائي ما يمسح نتيجة فحص طلبه المستخدم بنفسه
+            if (manual || r is UpdateState.Available || _state.value is UpdateState.Idle) _state.value = r
         }
     }
 

@@ -154,10 +154,11 @@ try:
     for _ in range(6): tab('الخريطة'); time.sleep(2); tab('الطقس'); time.sleep(1)
     time.sleep(4); b = pss(); say('الذاكرة م.ب:', a, 'وبعد فتح الخريطة 6 مرات:', b); ok('الذاكرة ما تتراكم', b < a + 170, f'{a} → {b}')
     sh('dumpsys gfxinfo %s reset' % P); [swipe() for _ in range(3)]; [swipe(.3, .75) for _ in range(3)]; say('\n'.join(sh('dumpsys gfxinfo ' + P).splitlines()[4:22]))
-    out = sh(f'monkey -p {P} --pct-syskeys 0 --pct-appswitch 5 --throttle 90 -s 42 1500', 400); ok('1500 ضغطة عشوائية بدون انهيار', 'Events injected: 1500' in out and 'CRASH' not in out and 'NOT RESPONDING' not in out, out[-200:].strip().replace('\n', ' '))
+    out = sh(f'monkey -p {P} --pct-syskeys 0 --pct-appswitch 5 --throttle 90 -s 42 1500', 560); ok('1500 ضغطة عشوائية بدون انهيار', 'Events injected: 1500' in out and 'CRASH' not in out and 'NOT RESPONDING' not in out, out[-200:].strip().replace('\n', ' '))
 except SystemExit: pass
 except Exception as e:
     import traceback; say(traceback.format_exc()); ok('الاختبار كمل للنهاية', False, repr(e))
+adb('root'); time.sleep(4); adb('wait-for-device'); tr = sh('cat /data/anr/* 2>/dev/null', 60); i = tr.find('Cmd line: ' + P); open(f'{OUT}/anr.txt', 'w').write(tr[max(0, i - 300):i + 60000] if i >= 0 else 'none')
 lc = adb('logcat', '-d', '-v', 'time', t=120); open(f'{OUT}/logcat.txt', 'w').write('\n'.join(l for l in lc.splitlines() if P in l or 'AndroidRuntime' in l or 'Mbgl' in l or 'StrictMode' in l)[-150000:])
 cr = re.findall(r'FATAL EXCEPTION.*\n.*Process: ' + re.escape(P) + r'.*\n(?:.*\n){0,12}', lc); ok('ما فيه أي انهيار في السجل', not cr and 'ANR in ' + P not in lc, '\n'.join(cr)[:3000])
 bad = [n for n, v in RES if not v]; say(f'\nالنتيجة: {len(RES) - len(bad)} من {len(RES)}'); say('الفاشل:', bad); LOG.close(); sys.exit(1 if bad else 0)

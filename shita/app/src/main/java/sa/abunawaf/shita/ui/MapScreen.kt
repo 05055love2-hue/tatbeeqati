@@ -231,14 +231,14 @@ fun MapScreen(title: String, layers: List<Layer>, back: (() -> Unit)?, vm: MainV
             AndroidView({ mv }, Modifier.fillMaxSize().semantics { contentDescription = "خريطة تفاعلية" })
             map?.let { m -> if (style != null) Names(m, names) { moves } }
             Legend(layer, fmt, Modifier.align(Alignment.TopStart).padding(10.dp))
-            Column(Modifier.align(Alignment.CenterEnd).padding(10.dp).clip(RoundedCornerShape(16.dp)).background(p.sheet.copy(alpha = .92f))) {
+            Column(Modifier.align(Alignment.CenterEnd).padding(10.dp).clip(RoundedCornerShape(16.dp)).background(p.sheet.copy(alpha = .97f))) {
                 ZoomBtn(R.drawable.ic_add, "تكبير") { map?.animateCamera(CameraUpdateFactory.zoomIn(), 250) }
                 ZoomBtn(R.drawable.ic_remove, "تصغير") { map?.animateCamera(CameraUpdateFactory.zoomOut(), 250) }
                 IconBtn(R.drawable.ic_locate, "موقعي على الخريطة", enabled = !s.locating) {
                     if (place.isCurrent) map?.animateCamera(CameraUpdateFactory.newLatLngZoom(LatLng(place.lat, place.lon), 8.0), 600) else locate()
                 }
             }
-            if (loading || (style == null && !failed)) Row(Modifier.align(Alignment.TopEnd).padding(10.dp).clip(RoundedCornerShape(14.dp)).background(p.sheet.copy(alpha = .92f)).padding(10.dp, 6.dp), verticalAlignment = Alignment.CenterVertically) {
+            if (loading || (style == null && !failed)) Row(Modifier.align(Alignment.TopEnd).padding(10.dp).clip(RoundedCornerShape(14.dp)).background(p.sheet.copy(alpha = .97f)).padding(10.dp, 6.dp), verticalAlignment = Alignment.CenterVertically) {
                 CircularProgressIndicator(Modifier.size(16.dp), p.ice, 2.dp); Spacer(Modifier.width(8.dp)); Dim(if (style == null) "نحمّل الخريطة" else "نحمّل الطبقة", size = 12)
             }
             if (failed) Box(Modifier.fillMaxSize().background(p.sheet.copy(alpha = .95f)), Alignment.Center) {
@@ -246,7 +246,7 @@ fun MapScreen(title: String, layers: List<Layer>, back: (() -> Unit)?, vm: MainV
             }
             Column(Modifier.align(Alignment.BottomCenter).widthIn(max = MAX_W).fillMaxWidth().padding(10.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 tap?.let { t -> g?.uv(t.latitude, t.longitude)?.let { (u, w) -> TapCard(g, h, u, w, fmt, { tap = null }) { vm.choosePoint(t.latitude, t.longitude) { nav.home() } } } }
-                Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(p.sheet.copy(alpha = .93f)).padding(horizontal = 10.dp, vertical = 4.dp)) {
+                Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(p.sheet.copy(alpha = .97f)).padding(horizontal = 10.dp, vertical = 4.dp)) {
                     if (err != null) Row(verticalAlignment = Alignment.CenterVertically) { Dim("الطبقة ما تحمّلت: $err", Modifier.weight(1f)); IconBtn(R.drawable.ic_refresh, "إعادة تحميل الطبقة") { reload++ } }
                     else if (g != null && hours > 1) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -288,7 +288,7 @@ private fun MapLife(v: MapView) {
 private fun TapCard(g: Grid, h: Int, u: Double, w: Double, fmt: Fmt, close: () -> Unit, open: () -> Unit) {
     val p = LocalPal.current
     val (ws, wd) = g.windAt(h, u, w)
-    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(p.sheet.copy(alpha = .96f)).padding(12.dp)) {
+    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(p.sheet.copy(alpha = .98f)).padding(12.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) { Strong("المكان اللي ضغطته", Modifier.weight(1f), 15); IconBtn(R.drawable.ic_close, "إغلاق", onClick = close) }
         Dim("الحرارة ${fmt.temp(g.at(Layer.TEMP, h, u, w).toDouble())}، المطر ${fmt.mm(g.at(Layer.RAIN, h, u, w).toDouble())}، الغيوم ${fmt.pct(g.at(Layer.CLOUD, h, u, w).toDouble())}، الرياح ${fmt.wind(ws.toDouble())} ${Fmt.dir(wd.toDouble())}", size = 14)
         Gap(8); MainBtn("افتح طقس هذا المكان", modifier = Modifier.fillMaxWidth(), onClick = open)
@@ -304,7 +304,7 @@ private fun Legend(l: Layer, fmt: Fmt, m: Modifier) {
         Layer.TEMP -> fmt.temp(x.toDouble()); Layer.WIND -> fmt.windNum(x.toDouble()); else -> if (x < 1 && x > 0) "$x" else "${x.toInt()}"
     }
     val unit = when (l) { Layer.WIND -> fmt.s.wind.short; Layer.TEMP -> if (fmt.s.temp == sa.abunawaf.shita.data.TempUnit.F) "°ف" else "°م"; else -> l.unit }
-    Column(m.clip(RoundedCornerShape(14.dp)).background(p.sheet.copy(alpha = .92f)).padding(10.dp, 7.dp).semantics { contentDescription = "مفتاح ألوان ${l.label}" }) {
+    Column(m.clip(RoundedCornerShape(14.dp)).background(p.sheet.copy(alpha = .97f)).padding(10.dp, 7.dp).semantics { contentDescription = "مفتاح ألوان ${l.label}" }) {
         Dim("${l.label}، $unit", size = 11)
         st.reversed().forEach { (x, c) ->
             Row(verticalAlignment = Alignment.CenterVertically) {

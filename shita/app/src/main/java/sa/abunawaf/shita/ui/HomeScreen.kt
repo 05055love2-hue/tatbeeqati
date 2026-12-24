@@ -22,6 +22,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -30,6 +31,8 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Text
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -91,6 +94,10 @@ fun HomeScreen(vm: MainViewModel, s: UiState, fmt: Fmt, now: Long, nav: Nav) {
     val f = s.forecast
     val place = s.place ?: return
     val locate = rememberLocate(vm)
+    val list = rememberLazyListState()
+    // مدينة جديدة: نبدأ من أعلى الصفحة
+    var shown by rememberSaveable { mutableStateOf(place.id) }
+    LaunchedEffect(place.id) { if (shown != place.id) { shown = place.id; list.scrollToItem(0) } }
     if (f != null) WeatherFx(Wmo.sky(f.current.code), f.current.isDay, f.current.code in setOf(55, 65, 67, 75, 82, 86, 96, 99), s.settings.effects)
     Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.statusBars), horizontalAlignment = Alignment.CenterHorizontally) {
         Row(Modifier.widthIn(max = MAX_W).fillMaxWidth().heightIn(min = 60.dp).padding(horizontal = 6.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -107,7 +114,7 @@ fun HomeScreen(vm: MainViewModel, s: UiState, fmt: Fmt, now: Long, nav: Nav) {
             IconBtn(R.drawable.ic_bell, "التنبيهات") { nav.go(Go.ALERTS) }
         }
         PullToRefreshBox(s.loading, vm::refresh, Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
-            LazyColumn(Modifier.widthIn(max = MAX_W).fillMaxSize(), contentPadding = PaddingValues(16.dp, 0.dp, 16.dp, 28.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            LazyColumn(Modifier.widthIn(max = MAX_W).fillMaxSize(), list, contentPadding = PaddingValues(16.dp, 0.dp, 16.dp, 28.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 item { UpdateBanner() }
                 if (f == null) {
                     item { if (s.error != null) Note(R.drawable.ic_offline, s.error, "ما عندنا بيانات محفوظة لهذي المدينة. اتصل بالإنترنت وجرّب مرة ثانية", "حاول مرة ثانية", s.loading, vm::refresh) else Loading("نجيب طقس ${place.name}…") }
