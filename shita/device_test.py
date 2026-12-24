@@ -60,7 +60,7 @@ def tab(t): tap(t, exact=True)
 def pss(): m = re.search(r'TOTAL(?: PSS:)?\s+(\d+)', sh('dumpsys meminfo ' + P)); return int(m.group(1)) // 1024 if m else 0
 def om(la, lo, v='temperature_2m'): return json.load(urllib.request.urlopen(f'https://api.open-meteo.com/v1/forecast?latitude={la}&longitude={lo}&current={v}', timeout=30))['current']
 
-adb('wait-for-device'); sh('settings put system screen_off_timeout 1800000; svc power stayon true; settings put global window_animation_scale 1; settings put global animator_duration_scale 1; settings put global hide_error_dialogs 1; cmd uimode night yes; wm density 440'); time.sleep(25); sh('input keyevent 3; am kill-all'); time.sleep(5)
+adb('wait-for-device'); sh('settings put system screen_off_timeout 1800000; svc power stayon true; settings put global window_animation_scale 1; settings put global animator_duration_scale 1; settings put global hide_error_dialogs 1; cmd uimode night yes; wm density 440'); sh('settings put global animator_duration_scale 0') if API < 30 else None; time.sleep(25); sh('input keyevent 3; am kill-all'); time.sleep(5)
 say('أندرويد', sh('getprop ro.build.version.release').strip(), f'{W}x{H}'); say(adb('install', '-r', APK, t=240).strip()); adb('logcat', '-c')
 try:
     # ——— أول تشغيل بدون نت وبدون صلاحيات ———

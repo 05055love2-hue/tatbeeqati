@@ -116,6 +116,13 @@ class CoreTest {
         assertNull(CityDb.near(cities, 0.0, -30.0, 60.0))
     }
 
+    @Test fun mapLabelsDoNotCrowd() {
+        val b = Box(20.0, 34.0, 32.0, 46.0)
+        val l = CityDb.spread(cities, b, 26)
+        assertTrue(l.any { it.ar == "جدة" }); assertTrue(l.size in 8..26)
+        for (i in l.indices) for (k in 0 until i) assertTrue(kotlin.math.abs(l[i].lon - l[k].lon) >= 12 * .2 || kotlin.math.abs(l[i].lat - l[k].lat) >= 12 * .05)
+    }
+
     private fun grid(): Grid {
         val b = Box(20.0, 40.0, 30.0, 50.0)
         val (la, lo) = Grid.points(b, 2, 2)

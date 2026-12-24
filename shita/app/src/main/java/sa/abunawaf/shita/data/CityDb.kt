@@ -29,6 +29,12 @@ class CityDb(private val ctx: Context) {
         return withContext(Dispatchers.Default) { find(l, q, max).map { it.place() } }
     }
 
+    /** أكبر المدن في المنطقة الظاهرة، متباعدة عشان أسماؤها ما تتداخل على الخريطة */
+    suspend fun labels(b: Box, max: Int = 26): List<City> {
+        val l = all()
+        return withContext(Dispatchers.Default) { spread(l, b, max) }
+    }
+
     /** أقرب مدينة معروفة للإحداثيات: نعرف اسم مكانك من داخل الجوال بدون ما نرسل موقعك لأحد */
     suspend fun nearest(lat: Double, lon: Double, maxKm: Double = 60.0): City? {
         val l = all()
@@ -78,6 +84,17 @@ class CityDb(private val ctx: Context) {
             // القائمة مرتبة أصلًا بعدد السكان، والترتيب ثابت
             return l.asSequence().map { it to (if (it.keys.isEmpty()) 9 else rank(it)) }.filter { it.second < 9 }
                 .sortedBy { it.second }.take(max).map { it.first }.toList()
+        }
+
+        fun spread(l: List<City>, b: Box, max: Int): List<City> {
+            val out = ArrayList<City>()
+            for (c in l) { // مرتبة من الأكبر للأصغر
+                if (c.ar.isEmpty() || c.lat !in b.south..b.north || c.lon !in b.west..b.east) continue
+                if (out.any { kotlin.math.abs(it.lon - c.lon) < b.w * .2 && kotlin.math.abs(it.lat - c.lat) < b.h * .05 }) continue
+                out += c
+                if (out.size >= max) break
+            }
+            return out
         }
 
         fun near(l: List<City>, lat: Double, lon: Double, maxKm: Double): City? {

@@ -5,6 +5,8 @@ import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.Path
 import android.graphics.RectF
+import android.graphics.Typeface
+import androidx.core.content.res.ResourcesCompat
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -66,9 +68,15 @@ import org.maplibre.android.maps.Style
 import org.maplibre.android.style.layers.CircleLayer
 import org.maplibre.android.style.layers.PropertyFactory
 import org.maplibre.android.style.layers.RasterLayer
+import org.maplibre.android.style.layers.SymbolLayer
+import org.maplibre.android.style.expressions.Expression
 import org.maplibre.android.style.sources.GeoJsonSource
 import org.maplibre.android.style.sources.ImageSource
+import org.maplibre.geojson.Feature
+import org.maplibre.geojson.FeatureCollection
 import org.maplibre.geojson.Point
+import sa.abunawaf.shita.App
+import sa.abunawaf.shita.data.CityDb
 import sa.abunawaf.shita.MainViewModel
 import sa.abunawaf.shita.R
 import sa.abunawaf.shita.UiState
@@ -168,6 +176,17 @@ fun MapScreen(title: String, layers: List<Layer>, back: (() -> Unit)?, vm: MainV
         val cur = m.cameraPosition.target
         if (cur != null && cur.distanceTo(LatLng(place.lat, place.lon)) > 3000) m.animateCamera(CameraUpdateFactory.newLatLngZoom(LatLng(place.lat, place.lon), maxOf(m.cameraPosition.zoom, 5.2)), 700)
         tap = null
+    }
+    // أسماء المدن من قائمتنا العربية وبخط التطبيق
+    val face = remember { ResourcesCompat.getFont(c, R.font.plex_semibold) }
+    val cities = (c.applicationContext as App).cities
+    LaunchedEffect(style, view) {
+        val st = style ?: return@LaunchedEffect; val v = view ?: return@LaunchedEffect
+        delay(150)
+        val l = cities.labels(v)
+        val den = c.resources.displayMetrics.density
+        val img = withContext(Dispatchers.Default) { l.map { it.ar }.distinct().associateWith { label(it, face, den, p.dark) } }
+        if (st === style) runCatching { names(st, l, img) }
     }
     LaunchedEffect(style, place.id) { style?.let { pin(it, place.lat, place.lon, p.dark) } }
 
@@ -306,6 +325,33 @@ private fun pin(st: Style, lat: Double, lon: Double, dark: Boolean) = runCatchin
         st.addSource(GeoJsonSource(PIN, Point.fromLngLat(lon, lat)))
         st.addLayer(CircleLayer(PIN, PIN).withProperties(PropertyFactory.circleRadius(7f), PropertyFactory.circleColor(if (dark) "#FFCB7D" else "#B8322A"), PropertyFactory.circleStrokeWidth(3f), PropertyFactory.circleStrokeColor("#FFFFFF")))
     }
+}
+
+private const val NAMES = "names"
+
+private fun label(t: String, face: Typeface?, den: Float, dark: Boolean): Bitmap {
+    val f = Paint(Paint.ANTI_ALIAS_FLAG).apply { textSize = 13.5f * den; typeface = face; color = if (dark) 0xFFFFFFFF.toInt() else 0xFF0A1B38.toInt(); textAlign = Paint.Align.CENTER }
+    val h = Paint(f).apply { style = Paint.Style.STROKE; strokeWidth = 3.2f * den; strokeJoin = Paint.Join.ROUND; color = if (dark) 0xE6081629.toInt() else 0xF2FFFFFF.toInt() }
+    val w = f.measureText(t) + 10 * den
+    // الاسم فوق، ونقطة المدينة في منتصف الصورة بالضبط
+    val half = 24 * den
+    val b = Bitmap.createBitmap(w.toInt().coerceAtLeast(1), (half * 2).toInt(), Bitmap.Config.ARGB_8888)
+    b.density = (den * 160).toInt()
+    val c = Canvas(b)
+    val y = half - 8 * den
+    c.drawText(t, w / 2, y, h); c.drawText(t, w / 2, y, f)
+    c.drawCircle(w / 2, half, 3.4f * den, Paint(h).apply { style = Paint.Style.FILL }); c.drawCircle(w / 2, half, 2.1f * den, Paint(f))
+    return b
+}
+
+private fun names(st: Style, l: List<CityDb.City>, img: Map<String, Bitmap>) {
+    img.forEach { (k, v) -> if (st.getImage("n_$k") == null) st.addImage("n_$k", v) }
+    val fc = FeatureCollection.fromFeatures(l.map { x -> Feature.fromGeometry(Point.fromLngLat(x.lon, x.lat)).apply { addStringProperty("i", "n_${x.ar}") } })
+    val s = st.getSourceAs<GeoJsonSource>(NAMES)
+    if (s != null) { s.setGeoJson(fc); return }
+    st.addSource(GeoJsonSource(NAMES, fc))
+    val y = SymbolLayer(NAMES, NAMES).withProperties(PropertyFactory.iconImage(Expression.get("i")), PropertyFactory.iconAllowOverlap(true), PropertyFactory.iconIgnorePlacement(true))
+    if (st.getLayer(PIN) != null) st.addLayerBelow(y, PIN) else st.addLayer(y)
 }
 
 private fun overlay(st: Style, b: GeoBox, bmp: Bitmap) {
