@@ -1,0 +1,129 @@
+12-24 23:51:42.470 I/ActivityManager(  536): Start proc 5291:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i1 for  {com.monadhif.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-24 23:51:42.517 I/cr_WebViewApkApp( 5291): Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-24 23:51:42.543 E/chromium( 5244): [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-24 23:51:42.547 E/chromium( 5244): [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.monadhif.app/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-24 23:51:42.547 E/chromium( 5244): [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-24 23:51:55.019 W/MediaProvider( 1642): Database update failed while renaming /storage/emulated/0/.MonadhifTrash/index.json.new
+12-24 23:51:57.394 W/MediaProvider( 1642): Database update failed while renaming /storage/emulated/0/.MonadhifTrash/index.json.new
+12-24 23:51:57.905 W/MediaProvider( 1642): Database update failed while renaming /storage/emulated/0/.MonadhifTrash/index.json.new
+12-24 23:51:57.907 E/StorageManager( 1642): Failed to open /storage/emulated/0/.MonadhifTrash/index.json.new to set project id.: No such file or directory
+12-24 23:51:57.907 W/MediaProvider( 1642): Failed to update quota type for /storage/emulated/0/.MonadhifTrash/index.json.new
+12-24 23:51:57.907 W/MediaProvider( 1642): java.io.IOException: Failed to update quota type for /storage/emulated/0/.MonadhifTrash/index.json.new
+12-24 23:52:03.178 W/MediaProvider( 1642): Database update failed while renaming /storage/emulated/0/.MonadhifTrash/index.json.new
+12-24 23:52:03.220 W/MediaProvider( 1642): Database update failed while renaming /storage/emulated/0/.MonadhifTrash/index.json.new
+12-24 23:52:03.708 W/MediaProvider( 1642): Database update failed while renaming /storage/emulated/0/.MonadhifTrash/index.json.new
+12-24 23:52:03.714 E/BitmapFactory( 5244): Unable to decode stream: java.io.FileNotFoundException: /storage/emulated/0/.MonadhifTrash/my27uiqq_l1c58__IMG-B.jpg: open failed: ENOENT (No such file or directory)
+12-24 23:52:03.714 E/BitmapFactory( 5244): Unable to decode stream: java.io.FileNotFoundException: /storage/emulated/0/.MonadhifTrash/my27uiqp_cjw3f3__A3.jpg: open failed: ENOENT (No such file or directory)
+12-24 23:52:03.715 E/BitmapFactory( 5244): Unable to decode stream: java.io.FileNotFoundException: /storage/emulated/0/.MonadhifTrash/my27uiqq_l1c58__IMG-B.jpg: open failed: ENOENT (No such file or directory)
+12-24 23:52:03.715 E/BitmapFactory( 5244): Unable to decode stream: java.io.FileNotFoundException: /storage/emulated/0/.MonadhifTrash/my27uiqp_37g71m__A2.jpg: open failed: ENOENT (No such file or directory)
+12-24 23:52:03.716 E/BitmapFactory( 5244): Unable to decode stream: java.io.FileNotFoundException: /storage/emulated/0/.MonadhifTrash/my27uiqp_37g71m__A2.jpg: open failed: ENOENT (No such file or directory)
+12-24 23:52:03.716 E/BitmapFactory( 5244): Unable to decode stream: java.io.FileNotFoundException: /storage/emulated/0/.MonadhifTrash/my27uiqp_cjw3f3__A3.jpg: open failed: ENOENT (No such file or directory)
+12-24 23:52:08.371 W/MediaProvider( 1642): Database update failed while renaming /storage/emulated/0/.MonadhifTrash/index.json.new
+12-24 23:52:08.844 W/MediaProvider( 1642): Database update failed while renaming /storage/emulated/0/.MonadhifTrash/my27umr2_dyjz2a__BIG.jpg
+12-24 23:52:08.857 W/MediaProvider( 1642): Database update failed while renaming /storage/emulated/0/.MonadhifTrash/index.json.new
+12-24 23:52:08.859 E/StorageManager( 1642): Failed to open /storage/emulated/0/.MonadhifTrash/index.json.new to set project id.: No such file or directory
+12-24 23:52:08.860 W/MediaProvider( 1642): Failed to update quota type for /storage/emulated/0/.MonadhifTrash/index.json.new
+12-24 23:52:08.860 W/MediaProvider( 1642): java.io.IOException: Failed to update quota type for /storage/emulated/0/.MonadhifTrash/index.json.new
+12-24 23:52:08.860 E/BitmapFactory( 5244): Unable to decode stream: java.io.FileNotFoundException: /storage/emulated/0/.MonadhifTrash/my27umr2_dyjz2a__BIG.jpg: open failed: ENOENT (No such file or directory)
+12-24 23:52:08.861 E/BitmapFactory( 5244): Unable to decode stream: java.io.FileNotFoundException: /storage/emulated/0/.MonadhifTrash/my27umr2_dyjz2a__BIG.jpg: open failed: ENOENT (No such file or directory)
+12-24 23:52:12.773 I/TransformerInternal( 5244): Init c3cb575 [AndroidXMedia3/1.4.1] [emu64xa, sdk_gphone64_x86_64, Google, 34]
+12-24 23:52:19.854 W/cr_Auth ( 2714): 	at lU0.b(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:47)
+12-24 23:52:19.854 W/cr_Auth ( 2714): 	at RS0.p(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:8)
+12-24 23:52:19.854 W/cr_Auth ( 2714): 	at CR0.a(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:20)
+12-24 23:52:19.854 W/cr_Auth ( 2714): 	at n3.b(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:5)
+12-24 23:52:19.854 W/cr_Auth ( 2714): 	at Ji.call(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:10)
+12-24 23:52:19.854 W/cr_Auth ( 2714): 	at Ki.run(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:26)
+12-24 23:52:19.854 W/cr_Auth ( 2714): 	at LJ2.run(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:5)
+12-24 23:52:19.854 W/cr_Auth ( 2714): 	at fj3.f(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:64)
+12-24 23:52:19.854 W/cr_Auth ( 2714): 	at dj3.run(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:3)
+12-24 23:52:19.854 W/cr_Auth ( 2714): 	at TK.run(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:8)
+12-24 23:52:33.659 I/TransformerInternal( 5244): Release c3cb575 [AndroidXMedia3/1.4.1] [emu64xa, sdk_gphone64_x86_64, Google, 34] [media3.common, media3.transformer, media3.exoplayer, media3.decoder, media3.datasource, media3.extractor, media3.effect]
+12-24 23:52:33.696 W/MediaProvider( 1642): Database update failed while renaming /storage/emulated/0/.MonadhifTrash/index.json.new
+12-24 23:52:33.711 I/TransformerInternal( 5244): Init fbdd437 [AndroidXMedia3/1.4.1] [emu64xa, sdk_gphone64_x86_64, Google, 34]
+12-24 23:52:47.269 I/TransformerInternal( 5244): Release fbdd437 [AndroidXMedia3/1.4.1] [emu64xa, sdk_gphone64_x86_64, Google, 34] [media3.common, media3.transformer, media3.exoplayer, media3.decoder, media3.datasource, media3.extractor, media3.effect]
+12-24 23:52:47.309 W/MediaProvider( 1642): Database update failed while renaming /storage/emulated/0/.MonadhifTrash/index.json.new
+12-24 23:52:48.092 W/ThumbnailUtils( 5244): 	at I9.a(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:79)
+12-24 23:52:48.092 W/ThumbnailUtils( 5244): 	at org.chromium.android_webview.AwContentsBackgroundThreadClient.shouldInterceptRequestFromNative(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:15)
+12-24 23:52:48.092 W/ThumbnailUtils( 5244): Caused by: java.lang.IllegalArgumentException: /storage/emulated/0/.MonadhifTrash/my27v6aj_erqrqz__V2.mov does not exist
+12-24 23:52:48.099 W/MediaProvider( 1642): Database update failed while renaming /storage/emulated/0/.MonadhifTrash/my27vgsl_5kbh0f__V1.mp4
+12-24 23:52:48.109 W/MediaProvider( 1642): Database update failed while renaming /storage/emulated/0/.MonadhifTrash/index.json.new
+12-24 23:53:18.707 I/TransformerInternal( 5244): Init c3f9388 [AndroidXMedia3/1.4.1] [emu64xa, sdk_gphone64_x86_64, Google, 34]
+12-24 23:53:21.933 I/TransformerInternal( 5244): Release c3f9388 [AndroidXMedia3/1.4.1] [emu64xa, sdk_gphone64_x86_64, Google, 34] [media3.common, media3.transformer, media3.exoplayer, media3.decoder, media3.datasource, media3.extractor, media3.effect]
+12-24 23:53:54.245 W/MediaProvider( 1642): Database update failed while renaming /storage/emulated/0/.MonadhifVault/key.json.new
+12-24 23:54:07.471 I/ActivityManager(  536): Killing 5291:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i1 (adj 0): isolated not needed
+12-24 23:54:07.883 I/MediaProvider( 1642): Invalidating LocalCallingIdentity cache for package com.monadhif.app. Reason: owner_package_changed:/storage/emulated/0/.MonadhifTrash/.nomedia
+12-24 23:54:08.387 I/ActivityManager(  536): Start proc 7746:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i2 for  {com.monadhif.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-24 23:54:08.413 I/cr_WebViewApkApp( 7746): Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-24 23:54:08.418 E/chromium( 7709): [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.monadhif.app/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-24 23:54:08.418 E/chromium( 7709): [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-24 23:54:08.418 E/chromium( 7709): [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.monadhif.app/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+12-24 23:54:08.418 E/chromium( 7709): [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-24 23:54:25.791 W/ActivityManager(  536): Exception when unbinding service com.monadhif.app/org.chromium.content.app.SandboxedProcessService0:0
+12-24 23:54:25.792 I/ActivityManager(  536): Killing 7746:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i2 (adj 900): isolated not needed
+12-24 23:54:27.291 E/chromium( 7905): [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-24 23:54:27.295 I/ActivityManager(  536): Start proc 7936:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i3 for  {com.monadhif.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-24 23:54:27.300 I/cr_WebViewApkApp( 7936): Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-24 23:54:32.091 I/ActivityManager(  536): Killing 7936:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i3 (adj 0): isolated not needed
+12-24 23:54:33.402 I/ActivityManager(  536): Start proc 8049:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i4 for  {com.monadhif.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-24 23:54:33.412 I/cr_WebViewApkApp( 8049): Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-24 23:54:33.434 E/chromium( 8019): [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.monadhif.app/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+12-24 23:54:33.434 E/chromium( 8019): [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-24 23:54:33.434 E/chromium( 8019): [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-24 23:54:35.668 W/MediaProvider( 1642): Database update failed while renaming /storage/emulated/0/.MonadhifTrash/index.json.new
+12-24 23:54:36.057 I/ActivityManager(  536): Killing 8049:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i4 (adj 0): isolated not needed
+12-24 23:54:37.454 I/ActivityManager(  536): Start proc 8159:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i5 for  {com.monadhif.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-24 23:54:37.467 I/cr_WebViewApkApp( 8159): Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-24 23:54:37.487 E/chromium( 8129): [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.monadhif.app/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+12-24 23:54:37.487 E/chromium( 8129): [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.monadhif.app/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-24 23:54:37.487 E/chromium( 8129): [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-24 23:54:37.487 E/chromium( 8129): [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-24 23:54:40.421 W/MediaProvider( 1642): Database update failed while renaming /storage/emulated/0/.MonadhifTrash/index.json.new
+12-24 23:54:42.493 W/MediaProvider( 1642): Database update failed while renaming /storage/emulated/0/.MonadhifTrash/index.json.new
+12-24 23:54:42.765 W/MediaProvider( 1642): Database update failed while renaming /storage/emulated/0/.MonadhifTrash/index.json.new
+12-24 23:54:42.947 W/MediaProvider( 1642): Database update failed while renaming /storage/emulated/0/.MonadhifTrash/index.json.new
+12-24 23:54:43.367 I/ActivityManager(  536): Killing 8159:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i5 (adj 0): isolated not needed
+12-24 23:54:44.719 I/ActivityManager(  536): Start proc 8285:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i6 for  {com.monadhif.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-24 23:54:44.726 I/cr_WebViewApkApp( 8285): Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-24 23:54:48.716 W/MediaProvider( 1642): Database update failed while renaming /storage/emulated/0/.MonadhifTrash/my27xxo7_6wvyv4__A1.jpg
+12-24 23:54:48.720 W/MediaProvider( 1642): Database update failed while renaming /storage/emulated/0/.MonadhifTrash/my27xxvq_10i7fr__BIG.jpg
+12-24 23:54:48.724 W/MediaProvider( 1642): Database update failed while renaming /storage/emulated/0/.MonadhifTrash/my27xy0t_9f5zxm__B.jpg
+12-24 23:54:48.729 W/MediaProvider( 1642): Database update failed while renaming /storage/emulated/0/.MonadhifTrash/index.json.new
+12-24 23:54:51.047 W/MediaProvider( 1642): Database update failed while renaming /storage/emulated/0/.MonadhifTrash/index.json.new
+12-24 23:54:51.228 W/MediaProvider( 1642): Database update failed while renaming /storage/emulated/0/.MonadhifTrash/index.json.new
+12-24 23:54:51.388 W/MediaProvider( 1642): Database update failed while renaming /storage/emulated/0/.MonadhifTrash/index.json.new
+12-24 23:54:52.861 I/ActivityManager(  536): Killing 8285:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i6 (adj 0): isolated not needed
+12-24 23:54:54.286 I/ActivityManager(  536): Start proc 8417:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i7 for  {com.monadhif.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-24 23:54:54.295 I/cr_WebViewApkApp( 8417): Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-24 23:54:54.326 E/chromium( 8386): [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.monadhif.app/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-24 23:54:54.326 E/chromium( 8386): [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-24 23:55:00.464 W/MediaProvider( 1642): Database update failed while renaming /storage/emulated/0/.MonadhifTrash/my27y49v_9sqegw__A1.jpg
+12-24 23:55:00.467 W/MediaProvider( 1642): Database update failed while renaming /storage/emulated/0/.MonadhifTrash/my27y4ev_8946z5__BIG.jpg
+12-24 23:55:00.471 W/MediaProvider( 1642): Database update failed while renaming /storage/emulated/0/.MonadhifTrash/my27y4jc_e2w3rq__B.jpg
+12-24 23:55:00.476 W/MediaProvider( 1642): Database update failed while renaming /storage/emulated/0/.MonadhifTrash/index.json.new
+12-24 23:55:00.478 E/StorageManager( 1642): Failed to open /storage/emulated/0/.MonadhifTrash/index.json.new to set project id.: No such file or directory
+12-24 23:55:00.478 W/MediaProvider( 1642): Failed to update quota type for /storage/emulated/0/.MonadhifTrash/index.json.new
+12-24 23:55:00.478 W/MediaProvider( 1642): java.io.IOException: Failed to update quota type for /storage/emulated/0/.MonadhifTrash/index.json.new
+12-24 23:55:02.859 W/MediaProvider( 1642): Database update failed while renaming /storage/emulated/0/.MonadhifTrash/index.json.new
+12-24 23:55:03.031 W/MediaProvider( 1642): Database update failed while renaming /storage/emulated/0/.MonadhifTrash/index.json.new
+12-24 23:55:03.187 W/MediaProvider( 1642): Database update failed while renaming /storage/emulated/0/.MonadhifTrash/index.json.new
+12-24 23:55:05.557 I/ActivityManager(  536): Killing 8417:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i7 (adj 0): isolated not needed
+12-24 23:55:06.899 I/ActivityManager(  536): Start proc 8540:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i8 for  {com.monadhif.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-24 23:55:06.914 E/chromium( 8508): [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-24 23:55:06.915 E/chromium( 8508): [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-24 23:55:06.920 I/cr_WebViewApkApp( 8540): Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-24 23:55:10.901 W/MediaProvider( 1642): Database update failed while renaming /storage/emulated/0/.MonadhifTrash/my27yddz_ef7at7__A1.jpg
+12-24 23:55:10.904 W/MediaProvider( 1642): Database update failed while renaming /storage/emulated/0/.MonadhifTrash/my27ydiq_f5dhgi__BIG.jpg
+12-24 23:55:10.907 W/MediaProvider( 1642): Database update failed while renaming /storage/emulated/0/.MonadhifTrash/my27ydn2_60dp13__B.jpg
+12-24 23:55:10.912 W/MediaProvider( 1642): Database update failed while renaming /storage/emulated/0/.MonadhifTrash/index.json.new
+12-24 23:55:10.913 E/StorageManager( 1642): Failed to open /storage/emulated/0/.MonadhifTrash/index.json.new to set project id.: No such file or directory
+12-24 23:55:10.914 W/MediaProvider( 1642): Failed to update quota type for /storage/emulated/0/.MonadhifTrash/index.json.new
+12-24 23:55:10.914 W/MediaProvider( 1642): java.io.IOException: Failed to update quota type for /storage/emulated/0/.MonadhifTrash/index.json.new
+12-24 23:55:32.629 I/ActivityManager(  536): Killing 8540:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i8 (adj 0): isolated not needed
+12-24 23:55:33.922 I/ActivityManager(  536): Start proc 8742:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i9 for  {com.monadhif.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-24 23:55:33.929 I/cr_WebViewApkApp( 8742): Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-24 23:55:34.056 W/MediaProvider( 1642): Database update failed while renaming /storage/emulated/0/.MonadhifTrash/index.json.new
+12-24 23:55:52.430 I/ActivityManager(  536): Killing 8742:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i9 (adj 0): isolated not needed
+12-24 23:55:54.558 I/ActivityManager(  536): Start proc 8942:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i10 for  {com.monadhif.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-24 23:55:54.583 E/chromium( 8900): [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.monadhif.app/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-24 23:55:54.589 E/chromium( 8900): [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-24 23:55:54.610 I/cr_WebViewApkApp( 8942): Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
