@@ -114,7 +114,7 @@ object Ramp {
     /** القيمة ← لون ARGB */
     fun stops(l: Layer): List<Pair<Float, Long>> = when (l) {
         Layer.RAIN -> listOf(0f to 0x0066B8FFL, 0.1f to 0x5566B8FFL, 0.5f to 0xAA3D8BFFL, 2f to 0xC82456D6L, 5f to 0xD87A3FE0L, 10f to 0xE6D63FB0L, 20f to 0xF0FF5A5AL)
-        Layer.CLOUD -> listOf(0f to 0x00FFFFFFL, 20f to 0x1EDCE6F0L, 50f to 0x78D5E0ECL, 80f to 0xB4C3D0DEL, 100f to 0xD2AEBDCEL)
+        Layer.CLOUD -> listOf(0f to 0x00FFFFFFL, 20f to 0x1EDCE6F0L, 50f to 0x78D5E0ECL, 80f to 0x96C3D0DEL, 100f to 0xB4AEBDCEL)
         Layer.WIND -> listOf(0f to 0x3C5FA8D3L, 15f to 0x8C5FC7C0L, 30f to 0xAA8BCB5AL, 45f to 0xBEF0B63CL, 60f to 0xCDF0743CL, 90f to 0xDCD03A6EL)
         Layer.TEMP -> listOf(-20f to 0xB45A3FA8L, -5f to 0xAA3D6BE0L, 5f to 0xA04CB4F0L, 15f to 0x966FD3B0L, 25f to 0xA0E8D35AL, 35f to 0xAAF08C3CL, 45f to 0xB9D03434L)
     }

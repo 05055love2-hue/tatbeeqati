@@ -1,5 +1,6 @@
 package sa.abunawaf.shita.ui
 
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Typography
@@ -53,7 +54,7 @@ fun palette(sky: Sky, day: Boolean, dark: Boolean): Pal {
         Sky.THUNDER -> listOf(0xB3B9D4L, 0xD0D4E5L, 0xEDEFF6L)
     }
     return if (dark) Pal(true, c(g[0]), c(g[1]), c(g[2]), Color.White, Color(0xFFC3D1E2), Color(0x24FFFFFF), Color(0x2EDCE8F5),
-        Color(0xFFA9D3FA), Color(0xFFFFCB7D), Color(0x55081730), Color(0x8C050E20), Color(0xFF10233F), Color(0xFF07122B))
+        Color(0xFFA9D3FA), Color(0xFFFFCB7D), Color(0x5C5A86BA), Color(0xBF1B3D68), Color(0xFF10233F), Color(0xFF07122B))
     else Pal(false, c(g[0]), c(g[1]), c(g[2]), Color(0xFF0A1B38), Color(0xFF41546F), Color(0xB3FFFFFF), Color(0x330A2A55),
         Color(0xFF14569B), Color(0xFF8F5200), Color(0x33426A96), Color(0x59355C88), Color(0xFFFDFEFF), Color.White)
 }
@@ -73,7 +74,7 @@ fun ShitaTheme(p: Pal, content: @Composable () -> Unit) {
     MaterialTheme(colorScheme = scheme, typography = type) {
         CompositionLocalProvider(
             LocalLayoutDirection provides LayoutDirection.Rtl, LocalPal provides p,
-            LocalTextStyle provides TextStyle(fontFamily = Plex, fontSize = 15.sp, lineHeight = 23.sp, color = p.ink), content = content,
+            LocalTextStyle provides TextStyle(fontFamily = Plex, fontSize = 15.sp, lineHeight = 23.sp), LocalContentColor provides p.ink, content = content,
         )
     }
 }

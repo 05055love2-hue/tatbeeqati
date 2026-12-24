@@ -9,7 +9,7 @@ def adb(*a, t=90):
 def sh(c, t=90): return adb('shell', c, t=t)
 def ok(n, v, i=''):
     RES.append((n, bool(v))); say('✅' if v else '❌', n, i)
-    if not v: shot('fail-%02d' % len(RES)); say('   على الشاشة:', ' | '.join(texts())[:600])
+    if not v: shot('fail-%02d' % len(RES)); say('   على الشاشة:', ' | '.join(texts())[:1500])
     return v
 def shot(n): open(f'{OUT}/{n}.png', 'wb').write(sp.run(['adb', 'exec-out', 'screencap', '-p'], capture_output=True, timeout=60).stdout)
 clean = lambda s: re.sub('[\u200e\u200f\u2066-\u2069]', '', s or '')
@@ -59,7 +59,7 @@ def tab(t): tap(t, exact=True)
 def pss(): m = re.search(r'TOTAL(?: PSS:)?\s+(\d+)', sh('dumpsys meminfo ' + P)); return int(m.group(1)) // 1024 if m else 0
 def om(la, lo, v='temperature_2m'): return json.load(urllib.request.urlopen(f'https://api.open-meteo.com/v1/forecast?latitude={la}&longitude={lo}&current={v}', timeout=30))['current']
 
-adb('wait-for-device'); sh('settings put system screen_off_timeout 1800000; svc power stayon true; settings put global window_animation_scale 1; settings put global animator_duration_scale 1; cmd uimode night yes')
+adb('wait-for-device'); sh('settings put system screen_off_timeout 1800000; svc power stayon true; settings put global window_animation_scale 1; settings put global animator_duration_scale 1; cmd uimode night yes; wm density 440')
 say('أندرويد', sh('getprop ro.build.version.release').strip(), f'{W}x{H}'); say(adb('install', '-r', APK, t=240).strip()); adb('logcat', '-c')
 try:
     # ——— أول تشغيل بدون نت وبدون صلاحيات ———
@@ -68,6 +68,8 @@ try:
     tapxy((r[0] + r[2]) // 2, (r[1] + r[3]) // 2); time.sleep(1.5); sh("input text 'Madinah'"); ok('البحث يشتغل بدون نت من القائمة المحفوظة', wait('المدينة المنورة', 15)); shot('02-search')
     tap('المدينة المنورة'); ok('بدون نت وبدون بيانات محفوظة: رسالة واضحة وما فيه أرقام', wait('حاول مرة ثانية', 45) and not any('°' in x for x in texts())); shot('03-offline-empty')
     net(True); ok('يحدّث لحاله لما يرجع النت', wait('المحسوسة', 45)); time.sleep(2); shot('04-home-dark')
+    if 'quick' in sys.argv:
+        tab('الخريطة'); wait('الساعة المعروضة', 60); time.sleep(15); shot('q1'); tap('أمطار', exact=True); time.sleep(3); shot('q2'); tap('تكبير', exact=True); tap('تكبير', exact=True); time.sleep(8); shot('q3'); tab('الإعدادات'); tap('نهاري', exact=True); tab('الطقس'); time.sleep(2); shot('q4'); tab('الخريطة'); time.sleep(12); shot('q5'); raise SystemExit
     # ——— البيانات حقيقية؟ ———
     big = [x for x in texts() if re.fullmatch(r'-?\d+°', x)][0]; real = om(24.47, 39.61)
     ok('الحرارة المعروضة نفس مصدر الطقس', abs(int(big[:-1]) - real['temperature_2m']) <= 1.6, f'التطبيق {big} والمصدر {real["temperature_2m"]}')
@@ -116,11 +118,11 @@ try:
     tap('الرياح القوية', exact=True); ok('تعطيل تنبيه', not find('سرعة التنبيه')); tap('رجوع', exact=True)
     # ——— الإعدادات ———
     tab('الإعدادات'); ok('الإعدادات', wait('وحدة الحرارة')); shot('28-settings'); tap('نهاري', exact=True); time.sleep(1.5); shot('29-settings-light'); tap('فهرنهايت'); tap('متر/ثانية'); tab('الطقس'); time.sleep(1); v = [x for x in texts() if re.fullmatch(r'-?\d+°', x)][0]; ok('فهرنهايت يتغير فعلًا', int(v[:-1]) > 33, v); shot('30-home-light'); ok('متر/ثانية', seek('م/ث')); shot('31-home-light2')
-    tab('الإعدادات'); tap('مئوية'); tap('كم/ساعة'); stap('مؤثرات المطر'); stap('معلومات التطبيق'); ok('معلومات التطبيق', wait('برمجة أبو نواف')); shot('32-about'); tap('تحقق من التحديث'); ok('التحقق من التحديث يرد', wait('عندك آخر نسخة', 25) or find('ما قدرت أتحقق') or find('ركّب التحديث'), [x for x in texts() if 'نسخة' in x or 'أتحقق' in x or 'ركّب' in x]); back(); stap('مسح البيانات المحفوظة'); ok('مسح البيانات', wait('انمسحت', 6)); time.sleep(5)
+    tab('الإعدادات'); tap('مئوية'); tap('كم/ساعة'); stap('مؤثرات المطر'); stap('معلومات التطبيق'); ok('معلومات التطبيق', wait('برمجة أبو نواف')); shot('32-about'); tap('تحقق من التحديث'); ok('التحقق من التحديث يرد', wait('عندك آخر نسخة', 25) or find('ما قدرت أتحقق') or find('ركّب التحديث'), [x for x in texts() if 'نسخة' in x or 'أتحقق' in x or 'ركّب' in x]); back(); r = seek('مسح البيانات المحفوظة'); tapxy((r[0] + r[2]) // 2, (r[1] + r[3]) // 2); ok('مسح البيانات', find('انمسحت') or find('انمسحت')); time.sleep(5)
     # ——— قطع النت مع بيانات محفوظة ———
     tab('الطقس'); wait('المحسوسة', 30); time.sleep(2); net(False); sh('am force-stop ' + P); launch(); ok('آخر بيانات تنعرض بدون نت', wait('المحسوسة', 20))
     for _ in range(3): swipe(.3, .8)
-    ok('تنبيه إن البيانات محفوظة', wait('بيانات محفوظة', 40)); shot('33-offline-cached'); tab('الخريطة'); ok('الخريطة بدون نت: رسالة وزر محاولة', wait('ما تحمّلت', 60)); shot('34-map-offline'); net(True); (tap('حاول مرة ثانية', 3) or tap('إعادة تحميل الطبقة', 3)); ok('الخريطة ترجع مع النت', wait('الساعة المعروضة', 60)); tab('الطقس')
+    ok('تنبيه إن البيانات محفوظة', wait('بيانات محفوظة', 40)); shot('33-offline-cached'); tab('الخريطة'); ok('الخريطة بدون نت: رسالة وزر محاولة', wait('ما تحمّلت', 60)); shot('34-map-offline'); net(True); ok('الخريطة ترجع لحالها مع النت', wait('الساعة المعروضة', 90) and not find('ما تحمّلت')); time.sleep(6); shot('35-map-back'); tab('الطقس')
     # ——— الضغط المتكرر والرجوع ———
     r = find('التنبيهات', True)
     if r: sh(' & '.join([f'input tap {(r[0]+r[2])//2} {(r[1]+r[3])//2}'] * 5) + ' & wait')
@@ -133,7 +135,7 @@ try:
         if nm in ('tablet', 'land') and API < 33: continue
         sh(f'wm size {sz}; wm density {den}; settings put system font_scale {fs}'); time.sleep(5); W, H = map(int, sz.split('x')); launch(); wait('المحسوسة', 20) or tab('الطقس'); time.sleep(1); shot(f'40-{nm}-home'); ns = nodes(); out = [a for a, b, q, n in ns if a and n.get('package') == P and (q[0] < 0 or q[2] > W) and '°' not in a]; ok(f'مقاس {nm}: ما فيه نص خارج الشاشة', alive() and find('المحسوسة', ns=ns), out[:4])
         tab('الأيام'); time.sleep(1); shot(f'41-{nm}-days'); tab('الإعدادات'); time.sleep(1); shot(f'42-{nm}-settings'); tab('الخريطة'); time.sleep(6); shot(f'43-{nm}-map'); tab('الطقس')
-    sh('wm size reset; wm density reset; settings put system font_scale 1.0'); time.sleep(4); W, H = map(int, re.findall(r'(\d+)x(\d+)', sh('wm size'))[-1])
+    sh('wm size reset; wm density 440; settings put system font_scale 1.0'); time.sleep(4); W, H = map(int, re.findall(r'(\d+)x(\d+)', sh('wm size'))[-1])
     # ——— الأداء ———
     sh('am force-stop ' + P); ts = []
     for _ in range(3):
@@ -143,6 +145,7 @@ try:
     time.sleep(4); b = pss(); say('الذاكرة م.ب:', a, 'وبعد فتح الخريطة 6 مرات:', b); ok('الذاكرة ما تتراكم', b < a + 170, f'{a} → {b}')
     sh('dumpsys gfxinfo %s reset' % P); [swipe() for _ in range(3)]; [swipe(.3, .75) for _ in range(3)]; say('\n'.join(sh('dumpsys gfxinfo ' + P).splitlines()[4:22]))
     out = sh(f'monkey -p {P} --pct-syskeys 0 --pct-appswitch 5 --throttle 90 -s 42 1500', 400); ok('1500 ضغطة عشوائية بدون انهيار', 'Events injected: 1500' in out and 'CRASH' not in out and 'NOT RESPONDING' not in out, out[-200:].strip().replace('\n', ' '))
+except SystemExit: pass
 except Exception as e:
     import traceback; say(traceback.format_exc()); ok('الاختبار كمل للنهاية', False, repr(e))
 lc = adb('logcat', '-d', '-v', 'time', t=120); open(f'{OUT}/logcat.txt', 'w').write('\n'.join(l for l in lc.splitlines() if P in l or 'AndroidRuntime' in l or 'Mbgl' in l or 'StrictMode' in l)[-150000:])

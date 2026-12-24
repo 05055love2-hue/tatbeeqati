@@ -56,6 +56,9 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     /** رسالة قصيرة تطلع أسفل الشاشة */
     val message = MutableStateFlow<String?>(null)
 
+    /** يزيد كل ما رجع النت، عشان الخريطة تعيد المحاولة لحالها */
+    val online = MutableStateFlow(0)
+
     private var loadJob: Job? = null
     private var searchJob: Job? = null
     private var lastTry = 0L
@@ -63,7 +66,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     private val net = object : ConnectivityManager.NetworkCallback() {
         // رجع النت: نحدّث لحالنا إذا كنا نعرض بيانات محفوظة
         override fun onAvailable(network: Network) {
-            viewModelScope.launch { delay(1200); if (_ui.value.offline || _ui.value.error != null) refresh() }
+            viewModelScope.launch { delay(1200); online.value++; if (_ui.value.offline || _ui.value.error != null) refresh() }
         }
     }
 

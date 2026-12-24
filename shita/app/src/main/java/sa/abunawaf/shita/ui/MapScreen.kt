@@ -48,10 +48,12 @@ import androidx.compose.ui.viewinterop.AndroidView
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
+import org.json.JSONObject
 import org.maplibre.android.MapLibre
 import org.maplibre.android.camera.CameraPosition
 import org.maplibre.android.camera.CameraUpdateFactory
@@ -61,11 +63,9 @@ import org.maplibre.android.maps.MapLibreMap
 import org.maplibre.android.maps.MapLibreMapOptions
 import org.maplibre.android.maps.MapView
 import org.maplibre.android.maps.Style
-import org.maplibre.android.style.expressions.Expression
 import org.maplibre.android.style.layers.CircleLayer
 import org.maplibre.android.style.layers.PropertyFactory
 import org.maplibre.android.style.layers.RasterLayer
-import org.maplibre.android.style.layers.SymbolLayer
 import org.maplibre.android.style.sources.GeoJsonSource
 import org.maplibre.android.style.sources.ImageSource
 import org.maplibre.geojson.Point
@@ -76,12 +76,23 @@ import sa.abunawaf.shita.data.Box as GeoBox
 import sa.abunawaf.shita.data.Fmt
 import sa.abunawaf.shita.data.Grid
 import sa.abunawaf.shita.data.Layer
+import sa.abunawaf.shita.data.Net
 import sa.abunawaf.shita.data.Ramp
+import kotlin.math.roundToInt
 
 private const val WX = "wx"
 private const val PIN = "pin"
 
-private fun styleUrl(dark: Boolean) = "https://tiles.openfreemap.org/styles/" + if (dark) "dark" else "positron"
+/** خريطتنا بألوان التطبيق وأسماء عربية، فوق بيانات OpenFreeMap. نتأكد أول إن الخدمة ترد. */
+private suspend fun styleJson(c: android.content.Context, dark: Boolean): String {
+    val t = JSONObject(Net.get("https://tiles.openfreemap.org/planet", 400_000))
+    val src = JSONObject().put("type", "vector").put("tiles", t.getJSONArray("tiles")).put("minzoom", 0).put("maxzoom", t.optInt("maxzoom", 14))
+    val colors = if (dark) mapOf("BG" to "#163054", "WATER" to "#081629", "ROAD" to "#A9C4E2", "LINE" to "#D5E4F4", "TEXT" to "#FFFFFF", "HALO" to "#081629")
+    else mapOf("BG" to "#EDF1F5", "WATER" to "#B9D0E4", "ROAD" to "#6F87A3", "LINE" to "#2F4A6B", "TEXT" to "#0A1B38", "HALO" to "#FFFFFF")
+    var s = withContext(Dispatchers.IO) { c.assets.open("map.json").bufferedReader().use { it.readText() } }
+    colors.forEach { (k, v) -> s = s.replace("@$k", v) }
+    return s.replace("\"@SRC\"", src.toString())
+}
 
 /** آخر الشبكات اللي حمّلناها، عشان ما نعيد التحميل مع كل حركة */
 private object GridCache {
@@ -110,6 +121,9 @@ fun MapScreen(title: String, layers: List<Layer>, back: (() -> Unit)?, vm: MainV
     var reload by remember { mutableIntStateOf(0) }
     var tap by remember { mutableStateOf<LatLng?>(null) }
     val locate = rememberLocate(vm)
+    val online by vm.online.collectAsStateWithLifecycle()
+    // رجع النت: نكمل اللي ما تحمّل بدون ما يضغط المستخدم
+    LaunchedEffect(online) { if (online > 0) { if (failed) tries++; if (err != null) reload++ } }
 
     val mv = remember {
         MapLibre.getInstance(c)
@@ -127,8 +141,10 @@ fun MapScreen(title: String, layers: List<Layer>, back: (() -> Unit)?, vm: MainV
     DisposableEffect(mv) {
         val bad = MapView.OnDidFailLoadingMapListener { if (style == null) failed = true }
         mv.addOnDidFailLoadingMapListener(bad)
+        mv.contentDescription = "خريطة تفاعلية"
         mv.getMapAsync { m ->
             map = m
+            mv.contentDescription = "خريطة تفاعلية"
             m.uiSettings.isAttributionEnabled = false; m.uiSettings.isLogoEnabled = false
             m.addOnCameraIdleListener { view = visible(m) }
             m.addOnMapClickListener { tap = it; true }
@@ -140,7 +156,8 @@ fun MapScreen(title: String, layers: List<Layer>, back: (() -> Unit)?, vm: MainV
     LaunchedEffect(map, p.dark, tries) {
         val m = map ?: return@LaunchedEffect
         failed = false; style = null
-        m.setStyle(Style.Builder().fromUri(styleUrl(p.dark))) { st -> arabic(st); style = st; failed = false; view = visible(m) }
+        val json = try { styleJson(c, p.dark) } catch (e: CancellationException) { throw e } catch (e: Exception) { failed = true; return@LaunchedEffect }
+        m.setStyle(Style.Builder().fromJson(json)) { st -> style = st; failed = false; view = visible(m) }
         delay(25_000)
         if (style == null) failed = true
     }
@@ -213,7 +230,7 @@ fun MapScreen(title: String, layers: List<Layer>, back: (() -> Unit)?, vm: MainV
                     else if (g != null && hours > 1) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             IconBtn(if (playing) R.drawable.ic_pause else R.drawable.ic_play, if (playing) "إيقاف" else "تشغيل") { playing = !playing }
-                            Slider(h.toFloat(), { playing = false; hour = it.toInt() }, Modifier.weight(1f).semantics { contentDescription = "الساعة المعروضة" }, valueRange = 0f..(hours - 1).toFloat())
+                            Slider(h.toFloat(), { val n = it.roundToInt(); if (n != h) { playing = false; hour = n } }, Modifier.weight(1f).semantics { contentDescription = "الساعة المعروضة" }, valueRange = 0f..(hours - 1).toFloat())
                             Text(if (h == 0) "الحين" else "${fmt.day(g.times[h], g.times[0]).let { if (it == "اليوم") "" else "$it " }}${fmt.hour(g.times[h])}", Modifier.widthIn(min = 74.dp).padding(start = 8.dp), fontSize = 13.sp, maxLines = 1)
                         }
                     }
@@ -283,11 +300,6 @@ private fun around(v: GeoBox): GeoBox {
     return GeoBox((v.south - dh).coerceAtLeast(-84.0), v.west - dw, (v.north + dh).coerceAtMost(84.0), v.east + dw)
 }
 
-private fun arabic(st: Style) = st.layers.filterIsInstance<SymbolLayer>().forEach { l ->
-    if (l.sourceLayer in setOf("place", "water_name", "transportation_name", "waterway") && !l.id.contains("shield"))
-        runCatching { l.setProperties(PropertyFactory.textField(Expression.coalesce(Expression.get("name:ar"), Expression.get("name")))) }
-}
-
 private fun pin(st: Style, lat: Double, lon: Double, dark: Boolean) = runCatching {
     val s = st.getSourceAs<GeoJsonSource>(PIN)
     if (s != null) s.setGeoJson(Point.fromLngLat(lon, lat)) else {
@@ -302,8 +314,8 @@ private fun overlay(st: Style, b: GeoBox, bmp: Bitmap) {
     if (s != null) { s.setCoordinates(q); s.setImage(bmp); return }
     st.addSource(ImageSource(WX, q, bmp))
     val l = RasterLayer(WX, WX).withProperties(PropertyFactory.rasterFadeDuration(0f))
-    val label = st.layers.firstOrNull { it is SymbolLayer }?.id
-    if (label != null) st.addLayerBelow(l, label) else st.addLayer(l)
+    // تحت الطرق والحدود والأسماء
+    if (st.getLayer("road") != null) st.addLayerBelow(l, "road") else st.addLayer(l)
 }
 
 private const val W = 160

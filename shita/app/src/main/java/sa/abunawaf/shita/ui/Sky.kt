@@ -124,7 +124,7 @@ fun Ridge(modifier: Modifier, snow: Boolean) {
         }
         drawPath(path(far, true), Brush.verticalGradient(listOf(p.ridgeFar, p.ridgeFar, Color.Transparent)))
         drawPath(path(near, true), Brush.verticalGradient(listOf(p.ridgeNear, p.ridgeNear, Color.Transparent), size.height * .4f, size.height))
-        val edge = if (snow) Color.White else p.ink.copy(alpha = .16f)
+        val edge = if (snow) Color.White else p.ink.copy(alpha = .3f)
         val w = if (snow) 4.dp.toPx() else 1.dp.toPx()
         drawPath(path(far, false), edge.copy(alpha = edge.alpha * .6f), style = androidx.compose.ui.graphics.drawscope.Stroke(w * .7f, join = androidx.compose.ui.graphics.StrokeJoin.Round))
         drawPath(path(near, false), edge, style = androidx.compose.ui.graphics.drawscope.Stroke(w, join = androidx.compose.ui.graphics.StrokeJoin.Round))

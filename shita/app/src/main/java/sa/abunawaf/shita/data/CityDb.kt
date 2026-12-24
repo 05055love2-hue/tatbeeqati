@@ -80,7 +80,8 @@ class CityDb(private val ctx: Context) {
             return best
         }
 
-        fun country(cc: String): String = Locale("", cc).getDisplayCountry(Locale("ar")).ifBlank { cc }
+        private val AR = Locale.forLanguageTag("ar")
+        fun country(cc: String): String = runCatching { Locale.Builder().setRegion(cc).build().getDisplayCountry(AR) }.getOrDefault("").ifBlank { cc }
     }
 }
 
