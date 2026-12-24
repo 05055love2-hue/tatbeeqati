@@ -1,0 +1,69 @@
+total 34320
+drwxr-xr-x  2 runner runner     4096 Dec 24 18:38 .
+drwxr-xr-x 42 runner runner     4096 Dec 24 18:38 ..
+-rw-r--r--  1 runner runner    20053 Dec 24 18:38 build.log
+-rw-r--r--  1 runner runner        0 Dec 24 18:38 info.txt
+-rw-r--r--  1 runner runner 12857469 Dec 24 18:37 shita-play.aab
+-rw-r--r--  1 runner runner 22249922 Dec 24 18:37 shita.apk
+package: name='sa.abunawaf.shita' versionCode='2' versionName='1.0.0' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
+minSdkVersion:'24'
+targetSdkVersion:'36'
+uses-permission: name='android.permission.REQUEST_INSTALL_PACKAGES'
+uses-permission: name='android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION'
+uses-permission: name='android.permission.INTERNET'
+uses-permission: name='android.permission.ACCESS_NETWORK_STATE'
+uses-permission: name='android.permission.ACCESS_COARSE_LOCATION'
+uses-permission: name='android.permission.POST_NOTIFICATIONS'
+uses-permission: name='android.permission.WAKE_LOCK'
+uses-permission: name='android.permission.RECEIVE_BOOT_COMPLETED'
+uses-permission: name='android.permission.FOREGROUND_SERVICE'
+uses-permission: name='sa.abunawaf.shita.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'
+application-label:'الشتاء'
+application-icon-120:'res/BW.xml'
+application-icon-160:'res/BW.xml'
+application-icon-240:'res/BW.xml'
+application-icon-320:'res/BW.xml'
+application-icon-480:'res/BW.xml'
+application-icon-640:'res/BW.xml'
+application-icon-65534:'res/BW.xml'
+application: label='الشتاء' icon='res/BW.xml'
+launchable-activity: name='sa.abunawaf.shita.MainActivity'  label='' icon=''
+feature-group: label=''
+  uses-feature-not-required: name='android.hardware.location'
+  uses-feature-not-required: name='android.hardware.wifi'
+  uses-feature: name='android.hardware.faketouch'
+  uses-implied-feature: name='android.hardware.faketouch' reason='default feature for all apps'
+main
+other-receivers
+other-services
+supports-screens: 'small' 'normal' 'large' 'xlarge'
+supports-any-density: 'true'
+locales: '--_--' 'af' 'am' 'ar' 'as' 'az' 'be' 'bg' 'bn' 'bs' 'ca' 'cs' 'da' 'de' 'el' 'en-AU' 'en-CA' 'en-GB' 'en-IN' 'en-XC' 'es' 'es-US' 'et' 'eu' 'fa' 'fi' 'fr' 'fr-CA' 'gl' 'gu' 'he' 'hi' 'hr' 'hu' 'hy' 'in' 'is' 'it' 'iw' 'ja' 'ka' 'kk' 'km' 'kn' 'ko' 'ky' 'lo' 'lt' 'lv' 'mk' 'ml' 'mn' 'mr' 'ms' 'my' 'nb' 'ne' 'nl' 'or' 'pa' 'pl' 'pt' 'pt-BR' 'pt-PT' 'ro' 'ru' 'si' 'sk' 'sl' 'sq' 'sr' 'sr-Latn' 'sv' 'sw' 'ta' 'te' 'th' 'tl' 'tr' 'uk' 'ur' 'uz' 'vi' 'zh-CN' 'zh-HK' 'zh-TW' 'zu'
+densities: '120' '160' '240' '320' '480' '640' '65534'
+native-code: 'arm64-v8a' 'armeabi-v7a'
+V2 Signer: certificate DN: CN=Abu Nawaf, O=Abu Nawaf Apps, C=SA
+V2 Signer: certificate SHA-256 digest: 97516e43e9063c5a50231bbd67c76e26d06b847f3d6ee24f8ec44b9735af8e9d
+V2 Signer: certificate SHA-1 digest: 6433d293c0bed5020fbfefec5333df3203c1eb32
+V2 Signer: certificate MD5 digest: 05117f9da883d67db1c5660d5a01c959
+Verifying alignment of shita.apk (4)...
+ 1540096 lib/arm64-v8a/libandroidx.graphics.path.so (OK)
+ 1556480 lib/arm64-v8a/libmaplibre.so (OK)
+12599296 lib/armeabi-v7a/libandroidx.graphics.path.so (OK)
+12615680 lib/armeabi-v7a/libmaplibre.so (OK)
+Verification successful
+
+jar verified.
+
+/tmp/so/lib/armeabi-v7a/libandroidx.graphics.path.so 0x4000 
+/tmp/so/lib/armeabi-v7a/libmaplibre.so 0x1000 
+/tmp/so/lib/arm64-v8a/libandroidx.graphics.path.so 0x4000 
+/tmp/so/lib/arm64-v8a/libmaplibre.so 0x4000 
+#android.permission.BIND_JOB_SERVICE(
+%android.permission.FOREGROUND_SERVICE(
+%android.permission.POST_NOTIFICATIONS(
+'android.permission.ACCESS_NETWORK_STATE(
+)android.permission.ACCESS_COARSE_LOCATION(
+)android.permission.RECEIVE_BOOT_COMPLETED(
+android.permission.DUMP(
+android.permission.INTERNET(
+android.permission.WAKE_LOCK(

@@ -1,0 +1,393 @@
+
+Welcome to Gradle 8.14.3!
+
+Here are the highlights of this release:
+ - Java 24 support
+ - GraalVM Native Image toolchain selection
+ - Enhancements to test reporting
+ - Build Authoring improvements
+
+For more details see https://docs.gradle.org/8.14.3/release-notes.html
+
+Starting a Gradle Daemon (subsequent builds will be faster)
+> Task :app:buildKotlinToolingMetadata
+> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDirectReleaseBuild UP-TO-DATE
+> Task :app:generateDirectReleaseBuildConfig
+> Task :app:generateDirectReleaseResValues
+> Task :app:checkDirectReleaseAarMetadata
+> Task :app:mapDirectReleaseSourceSetPaths
+> Task :app:generateDirectReleaseResources
+> Task :app:packageDirectReleaseResources
+> Task :app:mergeDirectReleaseResources
+> Task :app:createDirectReleaseCompatibleScreenManifests
+> Task :app:extractDeepLinksDirectRelease
+> Task :app:parseDirectReleaseLocalResources
+> Task :app:processDirectReleaseMainManifest
+> Task :app:processDirectReleaseManifest
+> Task :app:processDirectReleaseManifestForPackage
+> Task :app:javaPreCompileDirectRelease
+> Task :app:preDirectReleaseUnitTestBuild UP-TO-DATE
+> Task :app:javaPreCompileDirectReleaseUnitTest FROM-CACHE
+> Task :app:prePlayReleaseBuild UP-TO-DATE
+> Task :app:generatePlayReleaseBuildConfig
+> Task :app:generatePlayReleaseResValues FROM-CACHE
+> Task :app:checkPlayReleaseAarMetadata
+> Task :app:mapPlayReleaseSourceSetPaths
+> Task :app:generatePlayReleaseResources
+> Task :app:processDirectReleaseResources
+> Task :app:mergePlayReleaseResources
+> Task :app:packagePlayReleaseResources
+> Task :app:parsePlayReleaseLocalResources FROM-CACHE
+> Task :app:createPlayReleaseCompatibleScreenManifests
+> Task :app:extractDeepLinksPlayRelease FROM-CACHE
+> Task :app:processPlayReleaseMainManifest
+> Task :app:processPlayReleaseManifest
+> Task :app:javaPreCompilePlayRelease FROM-CACHE
+> Task :app:extractProguardFiles
+> Task :app:prePlayReleaseUnitTestBuild UP-TO-DATE
+> Task :app:mergeDirectReleaseJniLibFolders
+> Task :app:mergeDirectReleaseNativeLibs
+> Task :app:processPlayReleaseManifestForPackage
+> Task :app:checkDirectReleaseDuplicateClasses
+> Task :app:mergeDirectReleaseArtProfile
+> Task :app:mergeDirectReleaseStartupProfile
+> Task :app:mergeDirectReleaseShaders
+> Task :app:compileDirectReleaseShaders NO-SOURCE
+> Task :app:generateDirectReleaseAssets UP-TO-DATE
+
+> Task :app:stripDirectReleaseDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so, libmaplibre.so. Run with --info option to learn more.
+
+> Task :app:processPlayReleaseResources
+> Task :app:mergeDirectReleaseAssets
+> Task :app:extractDirectReleaseNativeSymbolTables
+> Task :app:mergeDirectReleaseNativeDebugMetadata NO-SOURCE
+> Task :app:extractDirectReleaseVersionControlInfo
+> Task :app:collectDirectReleaseDependencies
+> Task :app:compressDirectReleaseAssets
+> Task :app:sdkDirectReleaseDependencyData
+> Task :app:validateSigningDirectRelease
+> Task :app:writeDirectReleaseAppMetadata
+> Task :app:writeDirectReleaseSigningConfigVersions
+> Task :app:extractPlayReleaseVersionControlInfo
+> Task :app:mergePlayReleaseShaders
+> Task :app:compilePlayReleaseShaders NO-SOURCE
+> Task :app:generatePlayReleaseAssets UP-TO-DATE
+> Task :app:mergePlayReleaseAssets
+> Task :app:mergePlayReleaseArtProfile
+> Task :app:mergePlayReleaseStartupProfile
+> Task :app:checkPlayReleaseDuplicateClasses
+> Task :app:mergePlayReleaseJniLibFolders
+> Task :app:writePlayReleaseAppMetadata
+> Task :app:collectPlayReleaseDependencies
+> Task :app:configurePlayReleaseDependencies
+> Task :app:parsePlayReleaseIntegrityConfig
+> Task :app:validateSigningPlayRelease
+> Task :app:mergePlayReleaseNativeLibs
+
+> Task :app:stripPlayReleaseDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so, libmaplibre.so. Run with --info option to learn more.
+
+> Task :app:extractPlayReleaseNativeSymbolTables FROM-CACHE
+> Task :app:compileDirectReleaseKotlin
+> Task :app:compilePlayReleaseKotlin
+> Task :app:compilePlayReleaseJavaWithJavac
+> Task :app:compileDirectReleaseJavaWithJavac
+> Task :app:bundleDirectReleaseClassesToCompileJar
+> Task :app:processDirectReleaseJavaRes
+> Task :app:bundleDirectReleaseClassesToRuntimeJar
+> Task :app:compileDirectReleaseUnitTestKotlin
+> Task :app:generatePlayReleaseLintReportModel
+> Task :app:compileDirectReleaseUnitTestJavaWithJavac NO-SOURCE
+> Task :app:processDirectReleaseUnitTestJavaRes
+> Task :app:testDirectReleaseUnitTest
+> Task :app:bundlePlayReleaseClassesToCompileJar
+> Task :app:generatePlayReleaseUnitTestLintModel
+> Task :app:mergeDirectReleaseGeneratedProguardFiles
+> Task :app:expandDirectReleaseArtProfileWildcards
+> Task :app:mergeDirectReleaseJavaResource
+> Task :app:expandPlayReleaseArtProfileWildcards
+> Task :app:mergePlayReleaseGeneratedProguardFiles
+> Task :app:processPlayReleaseJavaRes
+> Task :app:mergePlayReleaseJavaResource
+> Task :app:lintAnalyzePlayReleaseUnitTest
+> Task :app:lintAnalyzePlayRelease
+> Task :app:minifyDirectReleaseWithR8
+
+> Task :app:lintReportPlayRelease
+Wrote HTML report to file:///home/runner/work/tatbeeqati/tatbeeqati/shita/app/build/reports/lint-results-playRelease.html
+
+> Task :app:lintPlayRelease
+/home/runner/work/tatbeeqati/tatbeeqati/shita/app/src/main/java/sa/abunawaf/shita/ui/Charts.kt:49: Warning: Modifier parameter should be the first optional parameter [ModifierParameter from androidx.compose.ui]
+fun HourRibbon(hours: List<Hour>, fmt: Fmt, nowSec: Long, metric: Metric = Metric.TEMP, modifier: Modifier = Modifier) {
+                                                                                        ~~~~~~~~
+/home/runner/work/tatbeeqati/tatbeeqati/shita/app/src/main/java/sa/abunawaf/shita/ui/MapScreen.kt:300: Warning: Modifier parameter should be named modifier [ModifierParameter from androidx.compose.ui]
+private fun Legend(l: Layer, fmt: Fmt, m: Modifier) {
+                                       ~
+/home/runner/work/tatbeeqati/tatbeeqati/shita/app/src/main/java/sa/abunawaf/shita/ui/Parts.kt:180: Warning: Modifier parameter should be the first optional parameter [ModifierParameter from androidx.compose.ui]
+fun MainBtn(text: String, icon: Int? = null, modifier: Modifier = Modifier, enabled: Boolean = true, busy: Boolean = false, onClick: () -> Unit) =
+                                             ~~~~~~~~
+/home/runner/work/tatbeeqati/tatbeeqati/shita/app/src/main/java/sa/abunawaf/shita/ui/Parts.kt:188: Warning: Modifier parameter should be the first optional parameter [ModifierParameter from androidx.compose.ui]
+fun SideBtn(text: String, icon: Int? = null, modifier: Modifier = Modifier, enabled: Boolean = true, onClick: () -> Unit) =
+                                             ~~~~~~~~
+
+   Explanation for issues of type "ModifierParameter":
+   The first (or only) Modifier parameter in a Composable function should
+   follow the following rules:
+   - Be named modifier
+   - Have a type of Modifier
+   - Either have no default value, or have a default value of Modifier
+   - If optional, be the first optional parameter in the parameter list
+
+   Vendor: Jetpack Compose
+   Identifier: androidx.compose.ui
+   Feedback: https://issuetracker.google.com/issues/new?component=612128
+
+/home/runner/work/tatbeeqati/tatbeeqati/shita/app/build.gradle.kts:22: Warning: Missing x86_64 ABI support for ChromeOS [ChromeOsAbiSupport]
+        ndk { abiFilters += ((project.findProperty("abis") as String?) ?: "arm64-v8a,armeabi-v7a").split(",") }
+                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "ChromeOsAbiSupport":
+   To properly support ChromeOS, your Android application should have an x86
+   and/or x86_64 binary as part of the build configuration. To fix the issue,
+   ensure your files are properly optimized for ARM; the binary translator
+   will then ensure compatibility with x86. Alternatively, add an abiSplit for
+   x86 within your build.gradle file and create the required x86
+   dependencies.
+
+   https://developer.android.com/ndk/guides/abis
+
+/home/runner/work/tatbeeqati/tatbeeqati/shita/app/src/main/java/sa/abunawaf/shita/ui/ForecastScreens.kt:144: Hint: Prefer mutableIntStateOf instead of mutableStateOf [AutoboxingStateCreation from androidx.compose.runtime]
+    var open by rememberSaveable { mutableStateOf(-1) }
+                                   ~~~~~~~~~~~~~~
+
+   Explanation for issues of type "AutoboxingStateCreation":
+   Calling mutableStateOf<T>() when T is either backed by a primitive type on
+   the JVM or is a value class results in a state implementation that requires
+   all state values to be boxed. This usually causes an additional allocation
+   for each state write, and adds some additional work to auto-unbox values
+   when reading the value of the state. Instead, prefer to use a specialized
+   primitive state implementation for Int, Long, Float, and Double when the
+   state does not need to track null values and does not override the default
+   SnapshotMutationPolicy. See mutableIntStateOf(), mutableLongStateOf(),
+   mutableFloatStateOf(), and mutableDoubleStateOf() for more information.
+
+   Vendor: Jetpack Compose
+   Identifier: androidx.compose.runtime
+   Feedback: https://issuetracker.google.com/issues/new?component=612128
+
+/home/runner/work/tatbeeqati/tatbeeqati/shita/app/src/main/java/sa/abunawaf/shita/ui/MapScreen.kt:338: Warning: Use the KTX function createBitmap instead? [UseKtx]
+    val b = Bitmap.createBitmap(w.toInt().coerceAtLeast(1), (half * 2).toInt(), Bitmap.Config.ARGB_8888)
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/tatbeeqati/tatbeeqati/shita/app/src/main/java/sa/abunawaf/shita/ui/MapScreen.kt:377: Warning: Use the KTX function createBitmap instead? [UseKtx]
+    val out = Bitmap.createBitmap(W * k, H * k, Bitmap.Config.ARGB_8888)
+              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/tatbeeqati/tatbeeqati/shita/app/src/main/java/sa/abunawaf/shita/ui/MapScreen.kt:387: Warning: Use the KTX extension function Canvas.withTranslation instead? [UseKtx]
+        c.save(); c.translate((u * out.width).toFloat(), (w * out.height).toFloat()); c.rotate(d + 180f)
+        ~~~~~~~~
+/home/runner/work/tatbeeqati/tatbeeqati/shita/app/src/main/java/sa/abunawaf/shita/ui/MoreScreens.kt:50: Warning: Use the KTX extension function String.toUri instead? [UseKtx]
+private fun appSettings(c: Context) = Intent(Sys.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:${c.packageName}"))
+                                                                                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/tatbeeqati/tatbeeqati/shita/app/src/main/java/sa/abunawaf/shita/ui/MoreScreens.kt:52: Warning: Use the KTX extension function String.toUri instead? [UseKtx]
+private fun web(u: String) = Intent(Intent.ACTION_VIEW, Uri.parse(u))
+                                                        ~~~~~~~~~~~~
+
+   Explanation for issues of type "UseKtx":
+   The Android KTX libraries decorates the Android platform SDK as well as
+   various libraries with more convenient extension functions available from
+   Kotlin, allowing you to use default parameters, named parameters, and
+   more.
+
+   Available options:
+
+   **remove-defaults** (default is true):
+   Whether to skip arguments that match the defaults provided by the extension.
+
+   Extensions often provide default values for some of the parameters. For example:
+   ```kotlin
+   fun Path.readLines(charset: Charset = Charsets.UTF_8): List<String> { return Files.readAllLines(this, charset) }
+   ```
+   This lint check will by default automatically omit parameters that match the default, so if your code was calling
+
+   ```kotlin
+   Files.readAllLines(file, Charset.UTF_8)
+   ```
+   lint would replace this with
+   ```kotlin
+   file.readLines()
+   ```
+   rather than
+
+   ```kotlin
+   file.readLines(Charset.UTF_8
+   ```
+   You can turn this behavior off using this option.
+
+   To configure this option, use a `lint.xml` file with an <option> like this:
+
+   ```xml
+   <lint>
+       <issue id="UseKtx">
+           <option name="remove-defaults" value="true" />
+       </issue>
+   </lint>
+   ```
+
+   **require-present** (default is true):
+   Whether to only offer extensions already available.
+
+   This option lets you only have lint suggest extension replacements if those extensions are already available on the class path (in other words, you're already depending on the library containing the extension method.)
+
+   To configure this option, use a `lint.xml` file with an <option> like this:
+
+   ```xml
+   <lint>
+       <issue id="UseKtx">
+           <option name="require-present" value="true" />
+       </issue>
+   </lint>
+   ```
+
+0 errors, 10 warnings, 1 hint
+
+
+> Task :app:convertShrunkResourcesToBinaryDirectRelease
+> Task :app:compileDirectReleaseArtProfile
+> Task :app:optimizeDirectReleaseResources
+> Task :app:packageDirectRelease
+> Task :app:createDirectReleaseApkListingFileRedirect
+> Task :app:assembleDirectRelease
+> Task :app:minifyPlayReleaseWithR8
+> Task :app:buildPlayReleasePreBundle
+> Task :app:compilePlayReleaseArtProfile
+> Task :app:packagePlayReleaseBundle
+> Task :app:signPlayReleaseBundle
+> Task :app:producePlayReleaseBundleIdeListingFile
+> Task :app:createPlayReleaseBundleListingFileRedirect
+> Task :app:bundlePlayRelease
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798137206712.json
+
+[Incubating] Problems report is available at: file:///home/runner/work/tatbeeqati/tatbeeqati/shita/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 4m 14s
+101 actionable tasks: 95 executed, 6 from cache
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDirectReleaseBuild UP-TO-DATE
+> Task :app:mergeDirectReleaseJniLibFolders UP-TO-DATE
+> Task :app:mergeDirectReleaseNativeLibs UP-TO-DATE
+> Task :app:stripDirectReleaseDebugSymbols UP-TO-DATE
+> Task :app:extractDirectReleaseNativeSymbolTables UP-TO-DATE
+> Task :app:mergeDirectReleaseNativeDebugMetadata NO-SOURCE
+> Task :app:buildKotlinToolingMetadata UP-TO-DATE
+> Task :app:checkDirectReleaseDuplicateClasses UP-TO-DATE
+> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :app:generateDirectReleaseBuildConfig UP-TO-DATE
+> Task :app:checkDirectReleaseAarMetadata UP-TO-DATE
+> Task :app:generateDirectReleaseResValues UP-TO-DATE
+> Task :app:mapDirectReleaseSourceSetPaths UP-TO-DATE
+> Task :app:generateDirectReleaseResources UP-TO-DATE
+> Task :app:mergeDirectReleaseResources UP-TO-DATE
+> Task :app:packageDirectReleaseResources UP-TO-DATE
+> Task :app:parseDirectReleaseLocalResources UP-TO-DATE
+> Task :app:createDirectReleaseCompatibleScreenManifests UP-TO-DATE
+> Task :app:extractDeepLinksDirectRelease UP-TO-DATE
+> Task :app:processDirectReleaseMainManifest UP-TO-DATE
+> Task :app:processDirectReleaseManifest UP-TO-DATE
+> Task :app:processDirectReleaseManifestForPackage UP-TO-DATE
+> Task :app:processDirectReleaseResources UP-TO-DATE
+> Task :app:compileDirectReleaseKotlin UP-TO-DATE
+> Task :app:javaPreCompileDirectRelease UP-TO-DATE
+> Task :app:compileDirectReleaseJavaWithJavac UP-TO-DATE
+> Task :app:mergeDirectReleaseArtProfile UP-TO-DATE
+> Task :app:expandDirectReleaseArtProfileWildcards UP-TO-DATE
+> Task :app:extractProguardFiles UP-TO-DATE
+> Task :app:mergeDirectReleaseGeneratedProguardFiles UP-TO-DATE
+> Task :app:processDirectReleaseJavaRes UP-TO-DATE
+> Task :app:mergeDirectReleaseJavaResource UP-TO-DATE
+> Task :app:mergeDirectReleaseStartupProfile UP-TO-DATE
+> Task :app:minifyDirectReleaseWithR8 UP-TO-DATE
+> Task :app:compileDirectReleaseArtProfile UP-TO-DATE
+> Task :app:mergeDirectReleaseShaders UP-TO-DATE
+> Task :app:compileDirectReleaseShaders NO-SOURCE
+> Task :app:generateDirectReleaseAssets UP-TO-DATE
+> Task :app:mergeDirectReleaseAssets UP-TO-DATE
+> Task :app:compressDirectReleaseAssets UP-TO-DATE
+> Task :app:extractDirectReleaseVersionControlInfo UP-TO-DATE
+> Task :app:convertShrunkResourcesToBinaryDirectRelease UP-TO-DATE
+> Task :app:optimizeDirectReleaseResources UP-TO-DATE
+> Task :app:collectDirectReleaseDependencies UP-TO-DATE
+> Task :app:sdkDirectReleaseDependencyData UP-TO-DATE
+> Task :app:validateSigningDirectRelease UP-TO-DATE
+> Task :app:writeDirectReleaseAppMetadata UP-TO-DATE
+> Task :app:writeDirectReleaseSigningConfigVersions UP-TO-DATE
+> Task :app:packageDirectRelease
+> Task :app:createDirectReleaseApkListingFileRedirect UP-TO-DATE
+> Task :app:assembleDirectRelease
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798137455387.json
+
+BUILD SUCCESSFUL in 1s
+45 actionable tasks: 1 executed, 44 up-to-date
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDirectReleaseBuild UP-TO-DATE
+> Task :app:mergeDirectReleaseJniLibFolders UP-TO-DATE
+> Task :app:mergeDirectReleaseNativeLibs UP-TO-DATE
+> Task :app:stripDirectReleaseDebugSymbols UP-TO-DATE
+> Task :app:extractDirectReleaseNativeSymbolTables UP-TO-DATE
+> Task :app:mergeDirectReleaseNativeDebugMetadata NO-SOURCE
+> Task :app:buildKotlinToolingMetadata UP-TO-DATE
+> Task :app:checkDirectReleaseDuplicateClasses UP-TO-DATE
+> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :app:generateDirectReleaseBuildConfig
+> Task :app:checkDirectReleaseAarMetadata UP-TO-DATE
+> Task :app:generateDirectReleaseResValues UP-TO-DATE
+> Task :app:mapDirectReleaseSourceSetPaths UP-TO-DATE
+> Task :app:generateDirectReleaseResources UP-TO-DATE
+> Task :app:mergeDirectReleaseResources UP-TO-DATE
+> Task :app:packageDirectReleaseResources UP-TO-DATE
+> Task :app:parseDirectReleaseLocalResources UP-TO-DATE
+> Task :app:createDirectReleaseCompatibleScreenManifests
+> Task :app:extractDeepLinksDirectRelease UP-TO-DATE
+> Task :app:processDirectReleaseMainManifest
+> Task :app:processDirectReleaseManifest
+> Task :app:javaPreCompileDirectRelease UP-TO-DATE
+> Task :app:mergeDirectReleaseArtProfile UP-TO-DATE
+> Task :app:extractProguardFiles UP-TO-DATE
+> Task :app:mergeDirectReleaseStartupProfile UP-TO-DATE
+> Task :app:mergeDirectReleaseShaders UP-TO-DATE
+> Task :app:compileDirectReleaseShaders NO-SOURCE
+> Task :app:generateDirectReleaseAssets UP-TO-DATE
+> Task :app:mergeDirectReleaseAssets UP-TO-DATE
+> Task :app:compressDirectReleaseAssets UP-TO-DATE
+> Task :app:extractDirectReleaseVersionControlInfo UP-TO-DATE
+> Task :app:collectDirectReleaseDependencies UP-TO-DATE
+> Task :app:sdkDirectReleaseDependencyData UP-TO-DATE
+> Task :app:validateSigningDirectRelease UP-TO-DATE
+> Task :app:writeDirectReleaseAppMetadata UP-TO-DATE
+> Task :app:writeDirectReleaseSigningConfigVersions UP-TO-DATE
+> Task :app:processDirectReleaseManifestForPackage
+> Task :app:processDirectReleaseResources
+> Task :app:compileDirectReleaseKotlin
+> Task :app:compileDirectReleaseJavaWithJavac
+> Task :app:mergeDirectReleaseGeneratedProguardFiles UP-TO-DATE
+> Task :app:processDirectReleaseJavaRes UP-TO-DATE
+> Task :app:mergeDirectReleaseJavaResource UP-TO-DATE
+> Task :app:expandDirectReleaseArtProfileWildcards
+> Task :app:minifyDirectReleaseWithR8
+> Task :app:compileDirectReleaseArtProfile
+> Task :app:convertShrunkResourcesToBinaryDirectRelease
+> Task :app:optimizeDirectReleaseResources
+> Task :app:packageDirectRelease
+> Task :app:createDirectReleaseApkListingFileRedirect
+> Task :app:assembleDirectRelease
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798137457024.json
+
+BUILD SUCCESSFUL in 35s
+45 actionable tasks: 15 executed, 30 up-to-date

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="sa.abunawaf.shita.CoreTest" tests="15" skipped="0" failures="0" errors="0" timestamp="2026-12-24T18:35:05.169Z" hostname="runnervmee2he" time="0.888">
+  <properties/>
+  <testcase name="locationIsRounded" classname="sa.abunawaf.shita.CoreTest" time="0.029"/>
+  <testcase name="parsesAndKeepsMissingAsMissing" classname="sa.abunawaf.shita.CoreTest" time="0.039"/>
+  <testcase name="mapLabelsDoNotCrowd" classname="sa.abunawaf.shita.CoreTest" time="0.235"/>
+  <testcase name="noAlertsWhenOffOrFromOldData" classname="sa.abunawaf.shita.CoreTest" time="0.023"/>
+  <testcase name="colors" classname="sa.abunawaf.shita.CoreTest" time="0.002"/>
+  <testcase name="cityDataIsSane" classname="sa.abunawaf.shita.CoreTest" time="0.173"/>
+  <testcase name="gridInterpolatesRealValuesOnly" classname="sa.abunawaf.shita.CoreTest" time="0.01"/>
+  <testcase name="coldAndWindAlerts" classname="sa.abunawaf.shita.CoreTest" time="0.003"/>
+  <testcase name="rejectsBadAnswers" classname="sa.abunawaf.shita.CoreTest" time="0.001"/>
+  <testcase name="rainAlertNeedsBothChanceAndAmount" classname="sa.abunawaf.shita.CoreTest" time="0.003"/>
+  <testcase name="units" classname="sa.abunawaf.shita.CoreTest" time="0.002"/>
+  <testcase name="timesFollowTheCityNotThePhone" classname="sa.abunawaf.shita.CoreTest" time="0.002"/>
+  <testcase name="arabicSearchForgivesSpelling" classname="sa.abunawaf.shita.CoreTest" time="0.263"/>
+  <testcase name="hoursStartAtTheCurrentHour" classname="sa.abunawaf.shita.CoreTest" time="0.003"/>
+  <testcase name="nearestCity" classname="sa.abunawaf.shita.CoreTest" time="0.095"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
