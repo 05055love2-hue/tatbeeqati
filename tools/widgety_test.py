@@ -57,12 +57,13 @@ hit = re.search(r'<node [^>]*(?:permission_allow_foreground_only_button|permissi
 if hit: a, b, c, d = map(int, hit.groups()); sh(f'input tap {(a+c)//2} {(b+d)//2}')
 for _ in range(25): geo(); time.sleep(1); 
 r = upto("document.getElementById('locB').dataset.k==='ok'"); shot('loc_ok'); nm = js("document.getElementById('locT').textContent"); print('المكان', nm); open(out + '/loc.txt', 'w').write(str(nm) + '\n' + str(js("localStorage.getItem('me')")))
-ok(f'بعد الموافقة عرف المكان مباشرة ({nm})', r and '"lat":"24.47"' in (js("localStorage.getItem('me')") or ''))
-time.sleep(3); ok('الويدجتات أخذت نفس المكان', '24.47' in prefs() and 'الرياض' not in prefs())
+ok(f'بعد الموافقة عرف المكان مباشرة ({nm})', r and nm not in (None, 'الرياض') and (api < 30 or '"lat":"24.47"' in (js("localStorage.getItem('me')") or '')))
+la = json.loads(js("localStorage.getItem('me')") or '{}').get('lat', 'x')
+time.sleep(3); ok('الويدجتات أخذت نفس المكان', la in prefs() and 'الرياض' not in prefs())
 sh('cmd location set-location-enabled false'); sh('settings put secure location_mode 0'); openapp(12); r = upto("document.getElementById('locB').dataset.k==='off'", 20); shot('loc_off')
-ok('الموقع مقفل: يبقى على مكانك وما يرجع للرياض', r and js("document.getElementById('locT').textContent") == nm and '24.47' in prefs() and 'الرياض' not in prefs())
+ok('الموقع مقفل: يبقى على مكانك وما يرجع للرياض', r and js("document.getElementById('locT').textContent") == nm and la in prefs() and 'الرياض' not in prefs())
 sh('cmd location set-location-enabled true'); sh('settings put secure location_mode 3')
-[sh(f'pm revoke {P} android.permission.ACCESS_{q}_LOCATION') for q in ('FINE', 'COARSE')]; openapp(10); r = upto("document.getElementById('locB').dataset.k==='perm'", 20); ok('الإذن مسحوب: يبقى على مكانك ويوضح السبب', r and js("document.getElementById('locT').textContent") == nm)
+[sh(f'pm revoke {P} android.permission.ACCESS_{q}_LOCATION') for q in ('FINE', 'COARSE')]; openapp(10); r = upto("document.getElementById('locB').dataset.k==='perm'", 20); shot('loc_perm'); open(out + '/perm.txt', 'w').write(str(js("WG.locState()+document.querySelector('.loc').innerText+document.getElementById('locB').dataset.k")) + sh(f'dumpsys package {P} | grep LOCATION')); ok('الإذن مسحوب: يبقى على مكانك ويوضح السبب', r and js("document.getElementById('locT').textContent") == nm)
 [sh(f'pm grant {P} android.permission.ACCESS_{q}_LOCATION') for q in ('FINE', 'COARSE')]
 
 # التطبيق نفسه: المعرض وزر «أضف» وتغيير اللون

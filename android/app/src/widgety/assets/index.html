@@ -611,7 +611,7 @@ let WX=null; const RIYADH={lat:24.71,lon:46.68,n:'الرياض'};
 try{WX=JSON.parse(store.get('wx','null'))}catch(e){}
 async function wxFetch(lat,lon,name){
   const u='https://api.open-meteo.com/v1/forecast?latitude='+lat+'&longitude='+lon+'&current=temperature_2m,weather_code,is_day&hourly=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=2';
-  const d=await (await fetch(u)).json(); if(!d.current)throw 0;
+  const d=await (await tfetch(u,15000)).json(); if(!d.current)throw 0;
   const now=Date.now(); const hours=[];
   d.hourly.time.forEach((t,i)=>{const dt=new Date(t); if(dt.getTime()<now||hours.length>=4)return; if(dt.getHours()%3!==0)return; const h=dt.getHours(); hours.push({t:(h%12||12)+(h<12?'ص':'م'),d:Math.round(d.hourly.temperature_2m[i])+'°'})});
   WX={t:Math.round(d.current.temperature_2m),code:d.current.weather_code,day:!!d.current.is_day,hi:Math.round(d.daily.temperature_2m_max[0]),lo:Math.round(d.daily.temperature_2m_min[0]),city:name,hours,at:now};
@@ -619,16 +619,18 @@ async function wxFetch(lat,lon,name){
   if(window.WG&&WG.saveWx)WG.saveWx(JSON.stringify({lat:String(lat),lon:String(lon),city:name,t:WX.t,code:WX.code,day:WX.day,hi:WX.hi,lo:WX.lo}));
 }
 async function placeName(lat,lon){
-  try{const r=await (await fetch('https://api.bigdatacloud.net/data/reverse-geocode-client?latitude='+lat+'&longitude='+lon+'&localityLanguage=ar')).json(); return r.city||r.locality||r.principalSubdivision||'مكانك'}catch(e){return 'مكانك'}
+  try{const r=await (await tfetch('https://api.bigdatacloud.net/data/reverse-geocode-client?latitude='+lat+'&longitude='+lon+'&localityLanguage=ar',7000)).json(); return r.city||r.locality||r.principalSubdivision||'مكانك'}catch(e){return 'مكانك'}
 }
 /* آخر مكان حقيقي عرفناه: ما نرجع للرياض أبدًا إذا عندنا مكانك */
 let ME=null;try{ME=JSON.parse(store.get('me','null'))}catch(e){}
 async function wxHere(lat0,lon0){
   const lat=(+lat0).toFixed(2),lon=(+lon0).toFixed(2);
   let name=store.get('pl|'+lat+lon,''); if(!name){name=await placeName(lat,lon);if(name!=='مكانك')store.set('pl|'+lat+lon,name)}
-  ME={lat,lon,name};store.set('me',JSON.stringify(ME)); await wxFetch(lat,lon,name);
+  ME={lat,lon,name};store.set('me',JSON.stringify(ME)); locSay('ok');
+  if(window.WG&&WG.saveWx)WG.saveWx(JSON.stringify({lat,lon,city:name})); await wxFetch(lat,lon,name);
 }
 function wxSaved(){return (ME?wxFetch(ME.lat,ME.lon,ME.name):wxFetch(RIYADH.lat,RIYADH.lon,RIYADH.n)).catch(()=>{})}
+const tfetch=(u,ms)=>{const c=window.AbortController?new AbortController():null,k=c&&setTimeout(()=>c.abort(),ms);return fetch(u,c?{signal:c.signal}:{}).finally(()=>clearTimeout(k))};
 const nap=ms=>new Promise(r=>setTimeout(r,ms));
 let locBusy=false;
 async function locNative(tap){
@@ -640,12 +642,12 @@ async function locNative(tap){
       store.set('locAsked','1'); locSay('wait'); WG.locAsk();
       for(let i=0;i<(tap?20:60)&&!s.ok;i++){await nap(1000);s=st()}
     }
-    if(!s.ok){await wxSaved();return locSay('perm')}
-    if(!s.on){await wxSaved();return locSay('off')}
+    if(!s.ok){locSay('perm');return await wxSaved()}
+    if(!s.on){locSay('off');return await wxSaved()}
     locSay('wait'); WG.locStart(); s=st();
     for(let i=0;i<48&&(s.busy||(s.lat==null&&!s.failed));i++){await nap(500);s=st()}
     if(s.lat!=null){try{await wxHere(s.lat,s.lon);return locSay('ok')}catch(e){return locSay('net')}}
-    await wxSaved(); locSay('fail');
+    locSay('fail'); await wxSaved();
   }finally{locBusy=false}
 }
 function wxUpdate(){
