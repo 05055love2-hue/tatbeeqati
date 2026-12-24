@@ -1,0 +1,1033 @@
+12-24 15:48:41.195 D/ImsResolver( 1994): maybeAddedImsService, packageName: sa.abunawaf.shita
+12-24 15:48:41.722 W/GCM     ( 1833): Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:sa.abunawaf.shita flg=0x4000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+12-24 15:48:41.731 W/GCM     ( 1833): Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:sa.abunawaf.shita flg=0x4000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+12-24 15:48:42.591 I/ChromeSync( 2174): [Sync,SyncIntentOperation] Handling the intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:sa.abunawaf.shita flg=0x4000010 cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+12-24 15:48:42.616 I/FontLog ( 2174): Package sa.abunawaf.shita has no metadata [CONTEXT service_id=132 ]
+12-24 15:48:42.965 I/ChromeSync( 2174): [Persistence,AffiliationManager] One of affiliation or grouping data for android://pr4PmzXuN_MByo6zCdJbnMnTR34EDOZRy7DyKn2txXYyFyGGBWnn3SOkBZ367jWNISnOg8Q7QN-dMNkeYzw4FA==@sa.abunawaf.shita/ was not found. Marking affiliation data as stale...
+12-24 15:48:46.537 E/AndroidRuntime( 4337): *** FATAL EXCEPTION IN SYSTEM PROCESS: main
+12-24 15:48:46.537 E/AndroidRuntime( 4337): java.lang.SecurityException: WifiService: Neither user 2000 nor current process has android.permission.CHANGE_WIFI_STATE.
+12-24 15:48:46.537 E/AndroidRuntime( 4337): 	at android.os.Parcel.readException(Parcel.java:1943)
+12-24 15:48:46.537 E/AndroidRuntime( 4337): 	at android.os.Parcel.readException(Parcel.java:1889)
+12-24 15:48:46.537 E/AndroidRuntime( 4337): 	at android.net.wifi.IWifiManager$Stub$Proxy.setWifiEnabled(IWifiManager.java:1263)
+12-24 15:48:46.537 E/AndroidRuntime( 4337): 	at com.android.commands.svc.WifiCommand.run(WifiCommand.java:55)
+12-24 15:48:46.537 E/AndroidRuntime( 4337): 	at com.android.commands.svc.Svc.main(Svc.java:41)
+12-24 15:48:46.537 E/AndroidRuntime( 4337): 	at com.android.internal.os.RuntimeInit.nativeFinishInit(Native Method)
+12-24 15:48:46.537 E/AndroidRuntime( 4337): 	at com.android.internal.os.RuntimeInit.main(RuntimeInit.java:284)
+12-24 15:48:46.537 E/AndroidRuntime( 4337): Error reporting crash
+12-24 15:48:46.537 E/AndroidRuntime( 4337): java.lang.RuntimeException: Bad file descriptor
+12-24 15:48:46.537 E/AndroidRuntime( 4337): 	at android.os.BinderProxy.transactNative(Native Method)
+12-24 15:48:46.537 E/AndroidRuntime( 4337): 	at android.os.BinderProxy.transact(Binder.java:748)
+12-24 15:48:46.537 E/AndroidRuntime( 4337): 	at android.os.ServiceManagerProxy.getService(ServiceManagerNative.java:123)
+12-24 15:48:46.537 E/AndroidRuntime( 4337): 	at android.os.ServiceManager.getService(ServiceManager.java:56)
+12-24 15:48:46.537 E/AndroidRuntime( 4337): 	at android.app.ActivityManager$1.create(ActivityManager.java:4214)
+12-24 15:48:46.537 E/AndroidRuntime( 4337): 	at android.app.ActivityManager$1.create(ActivityManager.java:4212)
+12-24 15:48:46.537 E/AndroidRuntime( 4337): 	at android.util.Singleton.get(Singleton.java:34)
+12-24 15:48:46.537 E/AndroidRuntime( 4337): 	at android.app.ActivityManager.getService(ActivityManager.java:4207)
+12-24 15:48:46.537 E/AndroidRuntime( 4337): 	at com.android.internal.os.RuntimeInit$KillApplicationHandler.uncaughtException(RuntimeInit.java:115)
+12-24 15:48:46.537 E/AndroidRuntime( 4337): 	at java.lang.ThreadGroup.uncaughtException(ThreadGroup.java:1068)
+12-24 15:48:46.537 E/AndroidRuntime( 4337): 	at java.lang.ThreadGroup.uncaughtException(ThreadGroup.java:1063)
+12-24 15:48:46.537 E/AndroidRuntime( 4337): 	at java.lang.Thread.dispatchUncaughtException(Thread.java:1953)
+12-24 15:48:56.327 I/ActivityManager( 1708): START u0 {flg=0x10000000 cmp=sa.abunawaf.shita/.MainActivity} from uid 2000
+12-24 15:48:56.342 I/ActivityManager( 1708): Start proc 4452:sa.abunawaf.shita/u0a77 for activity sa.abunawaf.shita/.MainActivity
+12-24 15:48:56.710 D/ImsResolver( 1994): maybeAddedImsService, packageName: sa.abunawaf.shita
+12-24 15:48:57.111 I/Fitness ( 1833): OnPackageChangedOperation got intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package:sa.abunawaf.shita flg=0x45000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) } [CONTEXT service_id=17 ]
+12-24 15:48:57.797 I/ActivityManager( 1708): Displayed sa.abunawaf.shita/.MainActivity: +1s449ms
+12-24 15:48:58.362 W/BroadcastQueue( 1708): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:sa.abunawaf.shita flg=0x4000010 (has extras) } to com.google.android.gms/.games.chimera.GamesSystemBroadcastReceiverProxy
+12-24 15:48:58.363 W/BroadcastQueue( 1708): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:sa.abunawaf.shita flg=0x4000010 (has extras) } to com.google.android.gms/.gass.chimera.PackageChangeBroadcastReceiver
+12-24 15:48:58.363 W/BroadcastQueue( 1708): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:sa.abunawaf.shita flg=0x4000010 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-24 15:48:58.363 W/BroadcastQueue( 1708): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:sa.abunawaf.shita flg=0x4000010 (has extras) } to com.google.android.googlequicksearchbox/com.google.android.apps.gsa.googlequicksearchbox.GelStubAppWatcher
+12-24 15:49:02.102 D/ProfileInstaller( 4452): Installing profile for sa.abunawaf.shita
+12-24 15:49:22.010 I/chatty  ( 4452): uid=10077(u0_a77) sa.abunawaf.shita identical 3 lines
+12-24 15:50:09.548 E/AndroidRuntime( 5372): *** FATAL EXCEPTION IN SYSTEM PROCESS: main
+12-24 15:50:09.548 E/AndroidRuntime( 5372): java.lang.SecurityException: WifiService: Neither user 2000 nor current process has android.permission.CHANGE_WIFI_STATE.
+12-24 15:50:09.548 E/AndroidRuntime( 5372): 	at android.os.Parcel.readException(Parcel.java:1943)
+12-24 15:50:09.548 E/AndroidRuntime( 5372): 	at android.os.Parcel.readException(Parcel.java:1889)
+12-24 15:50:09.548 E/AndroidRuntime( 5372): 	at android.net.wifi.IWifiManager$Stub$Proxy.setWifiEnabled(IWifiManager.java:1263)
+12-24 15:50:09.548 E/AndroidRuntime( 5372): 	at com.android.commands.svc.WifiCommand.run(WifiCommand.java:55)
+12-24 15:50:09.548 E/AndroidRuntime( 5372): 	at com.android.commands.svc.Svc.main(Svc.java:41)
+12-24 15:50:09.548 E/AndroidRuntime( 5372): 	at com.android.internal.os.RuntimeInit.nativeFinishInit(Native Method)
+12-24 15:50:09.548 E/AndroidRuntime( 5372): 	at com.android.internal.os.RuntimeInit.main(RuntimeInit.java:284)
+12-24 15:50:09.549 E/AndroidRuntime( 5372): Error reporting crash
+12-24 15:50:09.549 E/AndroidRuntime( 5372): java.lang.RuntimeException: Bad file descriptor
+12-24 15:50:09.549 E/AndroidRuntime( 5372): 	at android.os.BinderProxy.transactNative(Native Method)
+12-24 15:50:09.549 E/AndroidRuntime( 5372): 	at android.os.BinderProxy.transact(Binder.java:748)
+12-24 15:50:09.549 E/AndroidRuntime( 5372): 	at android.os.ServiceManagerProxy.getService(ServiceManagerNative.java:123)
+12-24 15:50:09.549 E/AndroidRuntime( 5372): 	at android.os.ServiceManager.getService(ServiceManager.java:56)
+12-24 15:50:09.549 E/AndroidRuntime( 5372): 	at android.app.ActivityManager$1.create(ActivityManager.java:4214)
+12-24 15:50:09.549 E/AndroidRuntime( 5372): 	at android.app.ActivityManager$1.create(ActivityManager.java:4212)
+12-24 15:50:09.549 E/AndroidRuntime( 5372): 	at android.util.Singleton.get(Singleton.java:34)
+12-24 15:50:09.549 E/AndroidRuntime( 5372): 	at android.app.ActivityManager.getService(ActivityManager.java:4207)
+12-24 15:50:09.549 E/AndroidRuntime( 5372): 	at com.android.internal.os.RuntimeInit$KillApplicationHandler.uncaughtException(RuntimeInit.java:115)
+12-24 15:50:09.549 E/AndroidRuntime( 5372): 	at java.lang.ThreadGroup.uncaughtException(ThreadGroup.java:1068)
+12-24 15:50:09.549 E/AndroidRuntime( 5372): 	at java.lang.ThreadGroup.uncaughtException(ThreadGroup.java:1063)
+12-24 15:50:09.549 E/AndroidRuntime( 5372): 	at java.lang.Thread.dispatchUncaughtException(Thread.java:1953)
+12-24 15:51:22.645 I/Mbgl-EGLConfigChooser( 4452): In emulator: true
+12-24 15:51:22.683 V/Mbgl-ConnectivityReceiver( 4452): connected - true
+12-24 15:51:22.703 I/Mbgl    ( 4452): {TextureViewRend}[General]: GPU Identifier: Android Emulator OpenGL ES Translator (Google SwiftShader)
+12-24 15:51:22.989 V/Mbgl-HttpRequest( 4452): [HTTP] Request was successful (code = 200).
+12-24 15:51:22.990 D/Mbgl-HttpRequest( 4452): [HTTP] This request was cancelled (https://tiles.openfreemap.org/styles/dark). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-24 15:51:23.088 V/Mbgl-HttpRequest( 4452): [HTTP] Request was successful (code = 200).
+12-24 15:51:23.093 D/Mbgl-HttpRequest( 4452): [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-24 15:51:23.100 V/Mbgl-HttpRequest( 4452): [HTTP] Request was successful (code = 200).
+12-24 15:51:23.120 V/Mbgl-HttpRequest( 4452): [HTTP] Request was successful (code = 200).
+12-24 15:51:23.124 D/Mbgl-HttpRequest( 4452): [HTTP] This request was cancelled (https://tiles.openfreemap.org/sprites/ofm_f384/ofm.json). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-24 15:51:23.135 D/Mbgl-HttpRequest( 4452): [HTTP] This request was cancelled (https://tiles.openfreemap.org/sprites/ofm_f384/ofm.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-24 15:51:23.490 V/Mbgl-HttpRequest( 4452): [HTTP] Request was successful (code = 200).
+12-24 15:51:23.510 V/Mbgl-HttpRequest( 4452): [HTTP] Request was successful (code = 200).
+12-24 15:51:23.522 V/Mbgl-HttpRequest( 4452): [HTTP] Request was successful (code = 200).
+12-24 15:51:23.567 V/Mbgl-HttpRequest( 4452): [HTTP] Request was successful (code = 200).
+12-24 15:51:23.568 V/Mbgl-HttpRequest( 4452): [HTTP] Request was successful (code = 200).
+12-24 15:51:23.591 D/Mbgl-HttpRequest( 4452): [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261220_080001_pt/1/1/0.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-24 15:51:23.630 V/Mbgl-HttpRequest( 4452): [HTTP] Request was successful (code = 200).
+12-24 15:51:23.633 V/Mbgl-HttpRequest( 4452): [HTTP] Request was successful (code = 200).
+12-24 15:51:23.648 V/Mbgl-HttpRequest( 4452): [HTTP] Request was successful (code = 200).
+12-24 15:51:23.648 V/Mbgl-HttpRequest( 4452): [HTTP] Request was successful (code = 200).
+12-24 15:51:23.648 V/Mbgl-HttpRequest( 4452): [HTTP] Request was successful (code = 200).
+12-24 15:51:23.664 V/Mbgl-HttpRequest( 4452): [HTTP] Request was successful (code = 200).
+12-24 15:51:23.666 D/Mbgl-HttpRequest( 4452): [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261220_080001_pt/5/19/13.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-24 15:51:23.711 V/Mbgl-HttpRequest( 4452): [HTTP] Request was successful (code = 200).
+12-24 15:51:23.722 V/Mbgl-HttpRequest( 4452): [HTTP] Request was successful (code = 200).
+12-24 15:51:23.728 V/Mbgl-HttpRequest( 4452): [HTTP] Request was successful (code = 200).
+12-24 15:51:23.745 V/Mbgl-HttpRequest( 4452): [HTTP] Request was successful (code = 200).
+12-24 15:51:23.769 V/Mbgl-HttpRequest( 4452): [HTTP] Request was successful (code = 200).
+12-24 15:51:23.907 V/Mbgl-HttpRequest( 4452): [HTTP] Request was successful (code = 200).
+12-24 15:51:23.924 D/Mbgl-HttpRequest( 4452): [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261220_080001_pt/5/20/14.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-24 15:51:23.924 D/Mbgl-HttpRequest( 4452): [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261220_080001_pt/5/19/14.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-24 15:51:23.925 D/Mbgl-HttpRequest( 4452): [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261220_080001_pt/5/18/14.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-24 15:51:23.971 V/Mbgl-HttpRequest( 4452): [HTTP] Request was successful (code = 200).
+12-24 15:51:24.045 V/Mbgl-HttpRequest( 4452): [HTTP] Request was successful (code = 200).
+12-24 15:51:24.093 V/Mbgl-HttpRequest( 4452): [HTTP] Request was successful (code = 200).
+12-24 15:51:24.185 V/Mbgl-HttpRequest( 4452): [HTTP] Request was successful (code = 200).
+12-24 15:51:24.206 D/Mbgl-HttpRequest( 4452): [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261220_080001_pt/5/18/13.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-24 15:51:24.210 D/Mbgl-HttpRequest( 4452): [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261220_080001_pt/5/20/15.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-24 15:51:24.210 D/Mbgl-HttpRequest( 4452): [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261220_080001_pt/5/20/13.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-24 15:51:24.370 D/Mbgl-HttpRequest( 4452): [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261220_080001_pt/5/19/12.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-24 15:51:24.370 D/Mbgl-HttpRequest( 4452): [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261220_080001_pt/5/20/12.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-24 15:51:24.398 V/Mbgl-HttpRequest( 4452): [HTTP] Request was successful (code = 200).
+12-24 15:51:24.422 D/Mbgl-HttpRequest( 4452): [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261220_080001_pt/5/18/15.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-24 15:51:24.422 D/Mbgl-HttpRequest( 4452): [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261220_080001_pt/5/18/12.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-24 15:51:24.422 D/Mbgl-HttpRequest( 4452): [HTTP] This request was cancelled (https://tiles.openfreemap.org/fonts/Noto%20Sans%20Regular/8192-8447.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-24 15:51:24.422 D/Mbgl-HttpRequest( 4452): [HTTP] This request was cancelled (https://tiles.openfreemap.org/fonts/Noto%20Sans%20Regular/64256-64511.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-24 15:51:24.422 D/Mbgl-HttpRequest( 4452): [HTTP] This request was cancelled (https://tiles.openfreemap.org/fonts/Noto%20Sans%20Regular/1536-1791.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-24 15:51:24.424 D/Mbgl-HttpRequest( 4452): [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261220_080001_pt/5/20/11.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-24 15:51:24.424 D/Mbgl-HttpRequest( 4452): [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261220_080001_pt/5/19/15.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-24 15:51:24.453 V/Mbgl-HttpRequest( 4452): [HTTP] Request was successful (code = 200).
+12-24 15:51:24.454 V/Mbgl-HttpRequest( 4452): [HTTP] Request was successful (code = 200).
+12-24 15:51:24.475 D/Mbgl-HttpRequest( 4452): [HTTP] This request was cancelled (https://tiles.openfreemap.org/fonts/Noto%20Sans%20Regular/4864-5119.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-24 15:51:24.489 D/Mbgl-HttpRequest( 4452): [HTTP] This request was cancelled (https://tiles.openfreemap.org/fonts/Noto%20Sans%20Regular/65024-65279.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-24 15:51:24.506 D/Mbgl-HttpRequest( 4452): [HTTP] This request was cancelled (https://tiles.openfreemap.org/fonts/Noto%20Sans%20Regular/0-255.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-24 15:51:24.533 D/Mbgl-HttpRequest( 4452): [HTTP] This request was cancelled (https://tiles.openfreemap.org/fonts/Noto%20Sans%20Regular/256-511.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-24 15:51:24.542 D/Mbgl-HttpRequest( 4452): [HTTP] This request was cancelled (https://tiles.openfreemap.org/fonts/Noto%20Sans%20Regular/4608-4863.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-24 15:51:24.542 D/Mbgl-HttpRequest( 4452): [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261220_080001_pt/5/18/11.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-24 15:51:24.542 D/Mbgl-HttpRequest( 4452): [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261220_080001_pt/5/19/11.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-24 15:51:24.777 V/Mbgl-HttpRequest( 4452): [HTTP] Request was successful (code = 200).
+12-24 15:51:24.789 D/Mbgl-HttpRequest( 4452): [HTTP] This request was cancelled (https://tiles.openfreemap.org/fonts/Noto%20Sans%20Regular/1024-1279.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-24 15:52:02.344 V/Mbgl-HttpRequest( 4452): [HTTP] Request was successful (code = 200).
+12-24 15:52:02.350 V/Mbgl-HttpRequest( 4452): [HTTP] Request was successful (code = 200).
+12-24 15:52:02.350 D/Mbgl-HttpRequest( 4452): [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261220_080001_pt/6/39/29.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-24 15:52:02.362 V/Mbgl-HttpRequest( 4452): [HTTP] Request was successful (code = 200).
+12-24 15:52:02.362 V/Mbgl-HttpRequest( 4452): [HTTP] Request was successful (code = 200).
+12-24 15:52:02.362 V/Mbgl-HttpRequest( 4452): [HTTP] Request was successful (code = 200).
+12-24 15:52:02.362 V/Mbgl-HttpRequest( 4452): [HTTP] Request was successful (code = 200).
+12-24 15:52:02.362 V/Mbgl-HttpRequest( 4452): [HTTP] Request was successful (code = 200).
+12-24 15:52:02.362 V/Mbgl-HttpRequest( 4452): [HTTP] Request was successful (code = 200).
+12-24 15:52:02.363 V/Mbgl-HttpRequest( 4452): [HTTP] Request was successful (code = 200).
+12-24 15:52:02.363 V/Mbgl-HttpRequest( 4452): [HTTP] Request was successful (code = 200).
+12-24 15:52:02.363 V/Mbgl-HttpRequest( 4452): [HTTP] Request was successful (code = 200).
+12-24 15:52:02.513 D/Mbgl-HttpRequest( 4452): [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261220_080001_pt/6/39/27.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-24 15:52:02.513 D/Mbgl-HttpRequest( 4452): [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261220_080001_pt/6/39/26.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-24 15:52:02.513 D/Mbgl-HttpRequest( 4452): [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261220_080001_pt/6/38/28.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-24 15:52:02.513 D/Mbgl-HttpRequest( 4452): [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261220_080001_pt/6/39/28.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-24 15:52:02.513 D/Mbgl-HttpRequest( 4452): [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261220_080001_pt/6/38/27.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-24 15:52:02.513 D/Mbgl-HttpRequest( 4452): [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261220_080001_pt/6/38/29.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-24 15:52:02.517 D/Mbgl-HttpRequest( 4452): [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261220_080001_pt/6/38/26.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-24 15:52:02.517 D/Mbgl-HttpRequest( 4452): [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261220_080001_pt/6/39/25.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-24 15:52:02.526 D/Mbgl-HttpRequest( 4452): [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261220_080001_pt/6/38/25.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-24 15:52:02.574 D/Mbgl-HttpRequest( 4452): [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261220_080001_pt/2/2/1.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-24 15:52:02.860 V/Mbgl-HttpRequest( 4452): [HTTP] Request was successful (code = 200).
+12-24 15:52:02.869 V/Mbgl-HttpRequest( 4452): [HTTP] Request was successful (code = 200).
+12-24 15:52:02.879 D/Mbgl-HttpRequest( 4452): [HTTP] This request was cancelled (https://tiles.openfreemap.org/fonts/Noto%20Sans%20Regular/768-1023.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-24 15:52:02.881 V/Mbgl-HttpRequest( 4452): [HTTP] Request was successful (code = 200).
+12-24 15:52:02.886 V/Mbgl-HttpRequest( 4452): [HTTP] Request was successful (code = 200).
+12-24 15:52:02.886 V/Mbgl-HttpRequest( 4452): [HTTP] Request was successful (code = 200).
+12-24 15:52:02.888 D/Mbgl-HttpRequest( 4452): [HTTP] This request was cancelled (https://tiles.openfreemap.org/fonts/Noto%20Sans%20Regular/1280-1535.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-24 15:52:02.900 D/Mbgl-HttpRequest( 4452): [HTTP] This request was cancelled (https://tiles.openfreemap.org/fonts/Noto%20Sans%20Regular/6144-6399.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-24 15:52:02.900 D/Mbgl-HttpRequest( 4452): [HTTP] This request was cancelled (https://tiles.openfreemap.org/fonts/Noto%20Sans%20Regular/2304-2559.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-24 15:52:02.908 D/Mbgl-HttpRequest( 4452): [HTTP] This request was cancelled (https://tiles.openfreemap.org/fonts/Noto%20Sans%20Regular/3584-3839.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-24 15:52:04.968 V/Mbgl-HttpRequest( 4452): [HTTP] Request was successful (code = 200).
+12-24 15:52:04.974 V/Mbgl-HttpRequest( 4452): [HTTP] Request was successful (code = 200).
+12-24 15:52:04.982 D/Mbgl-HttpRequest( 4452): [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261220_080001_pt/7/77/56.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-24 15:52:05.003 V/Mbgl-HttpRequest( 4452): [HTTP] Request was successful (code = 200).
+12-24 15:52:05.003 V/Mbgl-HttpRequest( 4452): [HTTP] Request was successful (code = 200).
+12-24 15:52:05.003 V/Mbgl-HttpRequest( 4452): [HTTP] Request was successful (code = 200).
+12-24 15:52:05.003 V/Mbgl-HttpRequest( 4452): [HTTP] Request was successful (code = 200).
+12-24 15:52:05.004 V/Mbgl-HttpRequest( 4452): [HTTP] Request was successful (code = 200).
+12-24 15:52:05.019 V/Mbgl-HttpRequest( 4452): [HTTP] Request was successful (code = 200).
+12-24 15:52:05.021 V/Mbgl-HttpRequest( 4452): [HTTP] Request was successful (code = 200).
+12-24 15:52:05.047 D/Mbgl-HttpRequest( 4452): [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261220_080001_pt/7/78/55.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-24 15:52:05.057 D/Mbgl-HttpRequest( 4452): [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261220_080001_pt/7/78/56.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-24 15:52:05.057 D/Mbgl-HttpRequest( 4452): [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261220_080001_pt/7/78/54.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-24 15:52:05.058 D/Mbgl-HttpRequest( 4452): [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261220_080001_pt/7/77/55.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-24 15:52:05.058 D/Mbgl-HttpRequest( 4452): [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261220_080001_pt/7/77/53.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-24 15:52:05.068 D/Mbgl-HttpRequest( 4452): [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261220_080001_pt/7/78/53.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-24 15:52:05.068 D/Mbgl-HttpRequest( 4452): [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261220_080001_pt/7/77/54.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-24 15:52:05.090 D/Mbgl-HttpRequest( 4452): [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261220_080001_pt/3/4/3.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-24 15:52:14.043 V/Mbgl-HttpRequest( 4452): [HTTP] Request was successful (code = 200).
+12-24 15:52:14.051 D/Mbgl-HttpRequest( 4452): [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261220_080001_pt/6/37/27.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-24 15:52:14.052 V/Mbgl-HttpRequest( 4452): [HTTP] Request was successful (code = 200).
+12-24 15:52:14.056 D/Mbgl-HttpRequest( 4452): [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261220_080001_pt/6/37/28.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-24 15:52:14.060 V/Mbgl-HttpRequest( 4452): [HTTP] Request was successful (code = 200).
+12-24 15:52:14.075 V/Mbgl-HttpRequest( 4452): [HTTP] Request was successful (code = 200).
+12-24 15:52:14.075 V/Mbgl-HttpRequest( 4452): [HTTP] Request was successful (code = 200).
+12-24 15:52:14.109 D/Mbgl-HttpRequest( 4452): [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261220_080001_pt/6/37/25.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-24 15:52:14.110 D/Mbgl-HttpRequest( 4452): [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261220_080001_pt/6/37/29.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-24 15:52:14.110 D/Mbgl-HttpRequest( 4452): [HTTP] This request was cancelled (https://tiles.openfreemap.org/planet/20261220_080001_pt/6/37/26.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-24 15:52:37.838 I/Mbgl-EGLConfigChooser( 4452): In emulator: true
+12-24 15:52:37.895 V/Mbgl-ConnectivityReceiver( 4452): connected - true
+12-24 15:53:00.737 I/Mbgl-EGLConfigChooser( 4452): In emulator: true
+12-24 15:53:00.777 V/Mbgl-ConnectivityReceiver( 4452): connected - true
+12-24 15:54:04.627 D/AndroidRuntime( 1860): Shutting down VM
+12-24 15:54:04.627 E/AndroidRuntime( 1860): FATAL EXCEPTION: main
+12-24 15:54:04.627 E/AndroidRuntime( 1860): Process: com.android.systemui, PID: 1860
+12-24 15:54:04.627 E/AndroidRuntime( 1860): java.lang.NullPointerException: Attempt to invoke virtual method 'void com.android.systemui.statusbar.phone.NavigationBarFragment.onKeyguardOccludedChanged(boolean)' on a null object reference
+12-24 15:54:04.627 E/AndroidRuntime( 1860): 	at com.android.systemui.statusbar.phone.StatusBar.onKeyguardOccludedChanged(StatusBar.java:3843)
+12-24 15:54:04.627 E/AndroidRuntime( 1860): 	at com.android.systemui.statusbar.phone.StatusBarKeyguardViewManager.setOccluded(StatusBarKeyguardViewManager.java:277)
+12-24 15:54:04.627 E/AndroidRuntime( 1860): 	at com.android.systemui.keyguard.KeyguardViewMediator.handleSetOccluded(KeyguardViewMediator.java:1176)
+12-24 15:54:04.627 E/AndroidRuntime( 1860): 	at com.android.systemui.keyguard.KeyguardViewMediator.-wrap14(Unknown Source:0)
+12-24 15:54:04.627 E/AndroidRuntime( 1860): 	at com.android.systemui.keyguard.KeyguardViewMediator$4.handleMessage(KeyguardViewMediator.java:1531)
+12-24 15:54:04.627 E/AndroidRuntime( 1860): 	at android.os.Handler.dispatchMessage(Handler.java:105)
+12-24 15:54:04.627 E/AndroidRuntime( 1860): 	at android.os.Looper.loop(Looper.java:164)
+12-24 15:54:04.627 E/AndroidRuntime( 1860): 	at android.app.ActivityThread.main(ActivityThread.java:6541)
+12-24 15:54:04.627 E/AndroidRuntime( 1860): 	at java.lang.reflect.Method.invoke(Native Method)
+12-24 15:54:04.627 E/AndroidRuntime( 1860): 	at com.android.internal.os.Zygote$MethodAndArgsCaller.run(Zygote.java:240)
+12-24 15:54:04.627 E/AndroidRuntime( 1860): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:767)
+12-24 15:54:27.031 I/ActivityManager( 1708): START u0 {flg=0x10000000 cmp=sa.abunawaf.shita/.MainActivity} from uid 2000
+12-24 15:58:05.758 D/AndroidRuntime( 9032): Shutting down VM
+12-24 15:58:05.758 E/AndroidRuntime( 9032): FATAL EXCEPTION: main
+12-24 15:58:05.758 E/AndroidRuntime( 9032): Process: com.android.systemui, PID: 9032
+12-24 15:58:05.758 E/AndroidRuntime( 9032): java.lang.NullPointerException: Attempt to invoke virtual method 'void com.android.systemui.statusbar.phone.NavigationBarFragment.onKeyguardOccludedChanged(boolean)' on a null object reference
+12-24 15:58:05.758 E/AndroidRuntime( 9032): 	at com.android.systemui.statusbar.phone.StatusBar.onKeyguardOccludedChanged(StatusBar.java:3843)
+12-24 15:58:05.758 E/AndroidRuntime( 9032): 	at com.android.systemui.statusbar.phone.StatusBarKeyguardViewManager.setOccluded(StatusBarKeyguardViewManager.java:277)
+12-24 15:58:05.758 E/AndroidRuntime( 9032): 	at com.android.systemui.keyguard.KeyguardViewMediator.handleSetOccluded(KeyguardViewMediator.java:1176)
+12-24 15:58:05.758 E/AndroidRuntime( 9032): 	at com.android.systemui.keyguard.KeyguardViewMediator.-wrap14(Unknown Source:0)
+12-24 15:58:05.758 E/AndroidRuntime( 9032): 	at com.android.systemui.keyguard.KeyguardViewMediator$4.handleMessage(KeyguardViewMediator.java:1531)
+12-24 15:58:05.758 E/AndroidRuntime( 9032): 	at android.os.Handler.dispatchMessage(Handler.java:105)
+12-24 15:58:05.758 E/AndroidRuntime( 9032): 	at android.os.Looper.loop(Looper.java:164)
+12-24 15:58:05.758 E/AndroidRuntime( 9032): 	at android.app.ActivityThread.main(ActivityThread.java:6541)
+12-24 15:58:05.758 E/AndroidRuntime( 9032): 	at java.lang.reflect.Method.invoke(Native Method)
+12-24 15:58:05.758 E/AndroidRuntime( 9032): 	at com.android.internal.os.Zygote$MethodAndArgsCaller.run(Zygote.java:240)
+12-24 15:58:05.758 E/AndroidRuntime( 9032): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:767)
+12-24 15:58:09.369 D/AndroidRuntime( 9145): Shutting down VM
+12-24 15:58:09.369 E/AndroidRuntime( 9145): FATAL EXCEPTION: main
+12-24 15:58:09.369 E/AndroidRuntime( 9145): Process: com.android.systemui, PID: 9145
+12-24 15:58:09.369 E/AndroidRuntime( 9145): java.lang.NullPointerException: Attempt to invoke virtual method 'void com.android.systemui.statusbar.phone.NavigationBarFragment.onKeyguardOccludedChanged(boolean)' on a null object reference
+12-24 15:58:09.369 E/AndroidRuntime( 9145): 	at com.android.systemui.statusbar.phone.StatusBar.onKeyguardOccludedChanged(StatusBar.java:3843)
+12-24 15:58:09.369 E/AndroidRuntime( 9145): 	at com.android.systemui.statusbar.phone.StatusBarKeyguardViewManager.setOccluded(StatusBarKeyguardViewManager.java:277)
+12-24 15:58:09.369 E/AndroidRuntime( 9145): 	at com.android.systemui.keyguard.KeyguardViewMediator.handleSetOccluded(KeyguardViewMediator.java:1176)
+12-24 15:58:09.369 E/AndroidRuntime( 9145): 	at com.android.systemui.keyguard.KeyguardViewMediator.-wrap14(Unknown Source:0)
+12-24 15:58:09.369 E/AndroidRuntime( 9145): 	at com.android.systemui.keyguard.KeyguardViewMediator$4.handleMessage(KeyguardViewMediator.java:1531)
+12-24 15:58:09.369 E/AndroidRuntime( 9145): 	at android.os.Handler.dispatchMessage(Handler.java:105)
+12-24 15:58:09.369 E/AndroidRuntime( 9145): 	at android.os.Looper.loop(Looper.java:164)
+12-24 15:58:09.369 E/AndroidRuntime( 9145): 	at android.app.ActivityThread.main(ActivityThread.java:6541)
+12-24 15:58:09.369 E/AndroidRuntime( 9145): 	at java.lang.reflect.Method.invoke(Native Method)
+12-24 15:58:09.369 E/AndroidRuntime( 9145): 	at com.android.internal.os.Zygote$MethodAndArgsCaller.run(Zygote.java:240)
+12-24 15:58:09.369 E/AndroidRuntime( 9145): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:767)
+12-24 15:58:13.054 D/AndroidRuntime( 9234): Shutting down VM
+12-24 15:58:13.054 E/AndroidRuntime( 9234): FATAL EXCEPTION: main
+12-24 15:58:13.054 E/AndroidRuntime( 9234): Process: com.android.systemui, PID: 9234
+12-24 15:58:13.054 E/AndroidRuntime( 9234): java.lang.NullPointerException: Attempt to invoke virtual method 'void com.android.systemui.statusbar.phone.NavigationBarFragment.onKeyguardOccludedChanged(boolean)' on a null object reference
+12-24 15:58:13.054 E/AndroidRuntime( 9234): 	at com.android.systemui.statusbar.phone.StatusBar.onKeyguardOccludedChanged(StatusBar.java:3843)
+12-24 15:58:13.054 E/AndroidRuntime( 9234): 	at com.android.systemui.statusbar.phone.StatusBarKeyguardViewManager.setOccluded(StatusBarKeyguardViewManager.java:277)
+12-24 15:58:13.054 E/AndroidRuntime( 9234): 	at com.android.systemui.keyguard.KeyguardViewMediator.handleSetOccluded(KeyguardViewMediator.java:1176)
+12-24 15:58:13.054 E/AndroidRuntime( 9234): 	at com.android.systemui.keyguard.KeyguardViewMediator.-wrap14(Unknown Source:0)
+12-24 15:58:13.054 E/AndroidRuntime( 9234): 	at com.android.systemui.keyguard.KeyguardViewMediator$4.handleMessage(KeyguardViewMediator.java:1531)
+12-24 15:58:13.054 E/AndroidRuntime( 9234): 	at android.os.Handler.dispatchMessage(Handler.java:105)
+12-24 15:58:13.054 E/AndroidRuntime( 9234): 	at android.os.Looper.loop(Looper.java:164)
+12-24 15:58:13.054 E/AndroidRuntime( 9234): 	at android.app.ActivityThread.main(ActivityThread.java:6541)
+12-24 15:58:13.054 E/AndroidRuntime( 9234): 	at java.lang.reflect.Method.invoke(Native Method)
+12-24 15:58:13.054 E/AndroidRuntime( 9234): 	at com.android.internal.os.Zygote$MethodAndArgsCaller.run(Zygote.java:240)
+12-24 15:58:13.054 E/AndroidRuntime( 9234): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:767)
+12-24 15:58:16.713 D/AndroidRuntime( 9315): Shutting down VM
+12-24 15:58:16.713 E/AndroidRuntime( 9315): FATAL EXCEPTION: main
+12-24 15:58:16.713 E/AndroidRuntime( 9315): Process: com.android.systemui, PID: 9315
+12-24 15:58:16.713 E/AndroidRuntime( 9315): java.lang.NullPointerException: Attempt to invoke virtual method 'void com.android.systemui.statusbar.phone.NavigationBarFragment.onKeyguardOccludedChanged(boolean)' on a null object reference
+12-24 15:58:16.713 E/AndroidRuntime( 9315): 	at com.android.systemui.statusbar.phone.StatusBar.onKeyguardOccludedChanged(StatusBar.java:3843)
+12-24 15:58:16.713 E/AndroidRuntime( 9315): 	at com.android.systemui.statusbar.phone.StatusBarKeyguardViewManager.setOccluded(StatusBarKeyguardViewManager.java:277)
+12-24 15:58:16.713 E/AndroidRuntime( 9315): 	at com.android.systemui.keyguard.KeyguardViewMediator.handleSetOccluded(KeyguardViewMediator.java:1176)
+12-24 15:58:16.713 E/AndroidRuntime( 9315): 	at com.android.systemui.keyguard.KeyguardViewMediator.-wrap14(Unknown Source:0)
+12-24 15:58:16.713 E/AndroidRuntime( 9315): 	at com.android.systemui.keyguard.KeyguardViewMediator$4.handleMessage(KeyguardViewMediator.java:1531)
+12-24 15:58:16.713 E/AndroidRuntime( 9315): 	at android.os.Handler.dispatchMessage(Handler.java:105)
+12-24 15:58:16.713 E/AndroidRuntime( 9315): 	at android.os.Looper.loop(Looper.java:164)
+12-24 15:58:16.713 E/AndroidRuntime( 9315): 	at android.app.ActivityThread.main(ActivityThread.java:6541)
+12-24 15:58:16.713 E/AndroidRuntime( 9315): 	at java.lang.reflect.Method.invoke(Native Method)
+12-24 15:58:16.713 E/AndroidRuntime( 9315): 	at com.android.internal.os.Zygote$MethodAndArgsCaller.run(Zygote.java:240)
+12-24 15:58:16.713 E/AndroidRuntime( 9315): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:767)
+12-24 15:58:18.915 D/AndroidRuntime( 9387): Shutting down VM
+12-24 15:58:20.074 D/AndroidRuntime( 9397): Shutting down VM
+12-24 15:58:20.074 E/AndroidRuntime( 9397): FATAL EXCEPTION: main
+12-24 15:58:20.074 E/AndroidRuntime( 9397): Process: com.android.systemui, PID: 9397
+12-24 15:58:20.074 E/AndroidRuntime( 9397): java.lang.NullPointerException: Attempt to invoke virtual method 'void com.android.systemui.statusbar.phone.NavigationBarFragment.onKeyguardOccludedChanged(boolean)' on a null object reference
+12-24 15:58:20.074 E/AndroidRuntime( 9397): 	at com.android.systemui.statusbar.phone.StatusBar.onKeyguardOccludedChanged(StatusBar.java:3843)
+12-24 15:58:20.074 E/AndroidRuntime( 9397): 	at com.android.systemui.statusbar.phone.StatusBarKeyguardViewManager.setOccluded(StatusBarKeyguardViewManager.java:277)
+12-24 15:58:20.074 E/AndroidRuntime( 9397): 	at com.android.systemui.keyguard.KeyguardViewMediator.handleSetOccluded(KeyguardViewMediator.java:1176)
+12-24 15:58:20.074 E/AndroidRuntime( 9397): 	at com.android.systemui.keyguard.KeyguardViewMediator.-wrap14(Unknown Source:0)
+12-24 15:58:20.074 E/AndroidRuntime( 9397): 	at com.android.systemui.keyguard.KeyguardViewMediator$4.handleMessage(KeyguardViewMediator.java:1531)
+12-24 15:58:20.074 E/AndroidRuntime( 9397): 	at android.os.Handler.dispatchMessage(Handler.java:105)
+12-24 15:58:20.074 E/AndroidRuntime( 9397): 	at android.os.Looper.loop(Looper.java:164)
+12-24 15:58:20.074 E/AndroidRuntime( 9397): 	at android.app.ActivityThread.main(ActivityThread.java:6541)
+12-24 15:58:20.074 E/AndroidRuntime( 9397): 	at java.lang.reflect.Method.invoke(Native Method)
+12-24 15:58:20.074 E/AndroidRuntime( 9397): 	at com.android.internal.os.Zygote$MethodAndArgsCaller.run(Zygote.java:240)
+12-24 15:58:20.074 E/AndroidRuntime( 9397): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:767)
+12-24 15:58:20.203 D/AndroidRuntime( 9457): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 15:58:20.282 D/AndroidRuntime( 9457): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 15:58:21.632 D/AndroidRuntime( 9457): Shutting down VM
+12-24 15:58:21.758 D/AndroidRuntime( 9473): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 15:58:21.789 D/AndroidRuntime( 9473): Calling main entry com.android.commands.input.Input
+12-24 15:58:22.139 D/AndroidRuntime( 9473): Shutting down VM
+12-24 15:58:23.378 D/AndroidRuntime( 9539): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 15:58:23.474 D/AndroidRuntime( 9539): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 15:58:23.476 D/AndroidRuntime( 9483): Shutting down VM
+12-24 15:58:23.476 E/AndroidRuntime( 9483): FATAL EXCEPTION: main
+12-24 15:58:23.476 E/AndroidRuntime( 9483): Process: com.android.systemui, PID: 9483
+12-24 15:58:23.476 E/AndroidRuntime( 9483): java.lang.NullPointerException: Attempt to invoke virtual method 'void com.android.systemui.statusbar.phone.NavigationBarFragment.onKeyguardOccludedChanged(boolean)' on a null object reference
+12-24 15:58:23.476 E/AndroidRuntime( 9483): 	at com.android.systemui.statusbar.phone.StatusBar.onKeyguardOccludedChanged(StatusBar.java:3843)
+12-24 15:58:23.476 E/AndroidRuntime( 9483): 	at com.android.systemui.statusbar.phone.StatusBarKeyguardViewManager.setOccluded(StatusBarKeyguardViewManager.java:277)
+12-24 15:58:23.476 E/AndroidRuntime( 9483): 	at com.android.systemui.keyguard.KeyguardViewMediator.handleSetOccluded(KeyguardViewMediator.java:1176)
+12-24 15:58:23.476 E/AndroidRuntime( 9483): 	at com.android.systemui.keyguard.KeyguardViewMediator.-wrap14(Unknown Source:0)
+12-24 15:58:23.476 E/AndroidRuntime( 9483): 	at com.android.systemui.keyguard.KeyguardViewMediator$4.handleMessage(KeyguardViewMediator.java:1531)
+12-24 15:58:23.476 E/AndroidRuntime( 9483): 	at android.os.Handler.dispatchMessage(Handler.java:105)
+12-24 15:58:23.476 E/AndroidRuntime( 9483): 	at android.os.Looper.loop(Looper.java:164)
+12-24 15:58:23.476 E/AndroidRuntime( 9483): 	at android.app.ActivityThread.main(ActivityThread.java:6541)
+12-24 15:58:23.476 E/AndroidRuntime( 9483): 	at java.lang.reflect.Method.invoke(Native Method)
+12-24 15:58:23.476 E/AndroidRuntime( 9483): 	at com.android.internal.os.Zygote$MethodAndArgsCaller.run(Zygote.java:240)
+12-24 15:58:23.476 E/AndroidRuntime( 9483): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:767)
+12-24 15:58:24.993 D/AndroidRuntime( 9539): Shutting down VM
+12-24 15:58:25.113 D/AndroidRuntime( 9554): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 15:58:25.143 D/AndroidRuntime( 9554): Calling main entry com.android.commands.input.Input
+12-24 15:58:25.495 D/AndroidRuntime( 9554): Shutting down VM
+12-24 15:58:26.775 D/AndroidRuntime( 9621): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 15:58:26.797 D/AndroidRuntime( 9564): Shutting down VM
+12-24 15:58:26.800 E/AndroidRuntime( 9564): FATAL EXCEPTION: main
+12-24 15:58:26.800 E/AndroidRuntime( 9564): Process: com.android.systemui, PID: 9564
+12-24 15:58:26.800 E/AndroidRuntime( 9564): java.lang.NullPointerException: Attempt to invoke virtual method 'void com.android.systemui.statusbar.phone.NavigationBarFragment.onKeyguardOccludedChanged(boolean)' on a null object reference
+12-24 15:58:26.800 E/AndroidRuntime( 9564): 	at com.android.systemui.statusbar.phone.StatusBar.onKeyguardOccludedChanged(StatusBar.java:3843)
+12-24 15:58:26.800 E/AndroidRuntime( 9564): 	at com.android.systemui.statusbar.phone.StatusBarKeyguardViewManager.setOccluded(StatusBarKeyguardViewManager.java:277)
+12-24 15:58:26.800 E/AndroidRuntime( 9564): 	at com.android.systemui.keyguard.KeyguardViewMediator.handleSetOccluded(KeyguardViewMediator.java:1176)
+12-24 15:58:26.800 E/AndroidRuntime( 9564): 	at com.android.systemui.keyguard.KeyguardViewMediator.-wrap14(Unknown Source:0)
+12-24 15:58:26.800 E/AndroidRuntime( 9564): 	at com.android.systemui.keyguard.KeyguardViewMediator$4.handleMessage(KeyguardViewMediator.java:1531)
+12-24 15:58:26.800 E/AndroidRuntime( 9564): 	at android.os.Handler.dispatchMessage(Handler.java:105)
+12-24 15:58:26.800 E/AndroidRuntime( 9564): 	at android.os.Looper.loop(Looper.java:164)
+12-24 15:58:26.800 E/AndroidRuntime( 9564): 	at android.app.ActivityThread.main(ActivityThread.java:6541)
+12-24 15:58:26.800 E/AndroidRuntime( 9564): 	at java.lang.reflect.Method.invoke(Native Method)
+12-24 15:58:26.800 E/AndroidRuntime( 9564): 	at com.android.internal.os.Zygote$MethodAndArgsCaller.run(Zygote.java:240)
+12-24 15:58:26.800 E/AndroidRuntime( 9564): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:767)
+12-24 15:58:26.896 D/AndroidRuntime( 9621): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 15:58:28.592 D/AndroidRuntime( 9621): Shutting down VM
+12-24 15:58:28.706 D/AndroidRuntime( 9636): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 15:58:28.739 D/AndroidRuntime( 9636): Calling main entry com.android.commands.input.Input
+12-24 15:58:29.094 D/AndroidRuntime( 9636): Shutting down VM
+12-24 15:58:30.328 D/AndroidRuntime( 9646): Shutting down VM
+12-24 15:58:30.329 E/AndroidRuntime( 9646): FATAL EXCEPTION: main
+12-24 15:58:30.329 E/AndroidRuntime( 9646): Process: com.android.systemui, PID: 9646
+12-24 15:58:30.329 E/AndroidRuntime( 9646): java.lang.NullPointerException: Attempt to invoke virtual method 'void com.android.systemui.statusbar.phone.NavigationBarFragment.onKeyguardOccludedChanged(boolean)' on a null object reference
+12-24 15:58:30.329 E/AndroidRuntime( 9646): 	at com.android.systemui.statusbar.phone.StatusBar.onKeyguardOccludedChanged(StatusBar.java:3843)
+12-24 15:58:30.329 E/AndroidRuntime( 9646): 	at com.android.systemui.statusbar.phone.StatusBarKeyguardViewManager.setOccluded(StatusBarKeyguardViewManager.java:277)
+12-24 15:58:30.329 E/AndroidRuntime( 9646): 	at com.android.systemui.keyguard.KeyguardViewMediator.handleSetOccluded(KeyguardViewMediator.java:1176)
+12-24 15:58:30.329 E/AndroidRuntime( 9646): 	at com.android.systemui.keyguard.KeyguardViewMediator.-wrap14(Unknown Source:0)
+12-24 15:58:30.329 E/AndroidRuntime( 9646): 	at com.android.systemui.keyguard.KeyguardViewMediator$4.handleMessage(KeyguardViewMediator.java:1531)
+12-24 15:58:30.329 E/AndroidRuntime( 9646): 	at android.os.Handler.dispatchMessage(Handler.java:105)
+12-24 15:58:30.329 E/AndroidRuntime( 9646): 	at android.os.Looper.loop(Looper.java:164)
+12-24 15:58:30.329 E/AndroidRuntime( 9646): 	at android.app.ActivityThread.main(ActivityThread.java:6541)
+12-24 15:58:30.329 E/AndroidRuntime( 9646): 	at java.lang.reflect.Method.invoke(Native Method)
+12-24 15:58:30.329 E/AndroidRuntime( 9646): 	at com.android.internal.os.Zygote$MethodAndArgsCaller.run(Zygote.java:240)
+12-24 15:58:30.329 E/AndroidRuntime( 9646): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:767)
+12-24 15:58:30.367 D/AndroidRuntime( 9702): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 15:58:30.428 D/AndroidRuntime( 9702): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 15:58:32.152 D/AndroidRuntime( 9702): Shutting down VM
+12-24 15:58:32.262 D/AndroidRuntime( 9719): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 15:58:32.294 D/AndroidRuntime( 9719): Calling main entry com.android.commands.input.Input
+12-24 15:58:32.649 D/AndroidRuntime( 9719): Shutting down VM
+12-24 15:58:33.908 D/AndroidRuntime( 9729): Shutting down VM
+12-24 15:58:33.908 E/AndroidRuntime( 9729): FATAL EXCEPTION: main
+12-24 15:58:33.908 E/AndroidRuntime( 9729): Process: com.android.systemui, PID: 9729
+12-24 15:58:33.908 E/AndroidRuntime( 9729): java.lang.NullPointerException: Attempt to invoke virtual method 'void com.android.systemui.statusbar.phone.NavigationBarFragment.onKeyguardOccludedChanged(boolean)' on a null object reference
+12-24 15:58:33.908 E/AndroidRuntime( 9729): 	at com.android.systemui.statusbar.phone.StatusBar.onKeyguardOccludedChanged(StatusBar.java:3843)
+12-24 15:58:33.908 E/AndroidRuntime( 9729): 	at com.android.systemui.statusbar.phone.StatusBarKeyguardViewManager.setOccluded(StatusBarKeyguardViewManager.java:277)
+12-24 15:58:33.908 E/AndroidRuntime( 9729): 	at com.android.systemui.keyguard.KeyguardViewMediator.handleSetOccluded(KeyguardViewMediator.java:1176)
+12-24 15:58:33.908 E/AndroidRuntime( 9729): 	at com.android.systemui.keyguard.KeyguardViewMediator.-wrap14(Unknown Source:0)
+12-24 15:58:33.908 E/AndroidRuntime( 9729): 	at com.android.systemui.keyguard.KeyguardViewMediator$4.handleMessage(KeyguardViewMediator.java:1531)
+12-24 15:58:33.908 E/AndroidRuntime( 9729): 	at android.os.Handler.dispatchMessage(Handler.java:105)
+12-24 15:58:33.908 E/AndroidRuntime( 9729): 	at android.os.Looper.loop(Looper.java:164)
+12-24 15:58:33.908 E/AndroidRuntime( 9729): 	at android.app.ActivityThread.main(ActivityThread.java:6541)
+12-24 15:58:33.908 E/AndroidRuntime( 9729): 	at java.lang.reflect.Method.invoke(Native Method)
+12-24 15:58:33.908 E/AndroidRuntime( 9729): 	at com.android.internal.os.Zygote$MethodAndArgsCaller.run(Zygote.java:240)
+12-24 15:58:33.908 E/AndroidRuntime( 9729): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:767)
+12-24 15:58:34.714 D/AndroidRuntime( 9791): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 15:58:34.779 D/AndroidRuntime( 9791): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 15:58:35.809 D/AndroidRuntime( 9791): Shutting down VM
+12-24 15:58:35.927 D/AndroidRuntime( 9803): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 15:58:35.961 D/AndroidRuntime( 9803): Calling main entry com.android.commands.input.Input
+12-24 15:58:36.316 D/AndroidRuntime( 9803): Shutting down VM
+12-24 15:58:37.506 D/AndroidRuntime( 9813): Shutting down VM
+12-24 15:58:37.506 E/AndroidRuntime( 9813): FATAL EXCEPTION: main
+12-24 15:58:37.506 E/AndroidRuntime( 9813): Process: com.android.systemui, PID: 9813
+12-24 15:58:37.506 E/AndroidRuntime( 9813): java.lang.NullPointerException: Attempt to invoke virtual method 'void com.android.systemui.statusbar.phone.NavigationBarFragment.onKeyguardOccludedChanged(boolean)' on a null object reference
+12-24 15:58:37.506 E/AndroidRuntime( 9813): 	at com.android.systemui.statusbar.phone.StatusBar.onKeyguardOccludedChanged(StatusBar.java:3843)
+12-24 15:58:37.506 E/AndroidRuntime( 9813): 	at com.android.systemui.statusbar.phone.StatusBarKeyguardViewManager.setOccluded(StatusBarKeyguardViewManager.java:277)
+12-24 15:58:37.506 E/AndroidRuntime( 9813): 	at com.android.systemui.keyguard.KeyguardViewMediator.handleSetOccluded(KeyguardViewMediator.java:1176)
+12-24 15:58:37.506 E/AndroidRuntime( 9813): 	at com.android.systemui.keyguard.KeyguardViewMediator.-wrap14(Unknown Source:0)
+12-24 15:58:37.506 E/AndroidRuntime( 9813): 	at com.android.systemui.keyguard.KeyguardViewMediator$4.handleMessage(KeyguardViewMediator.java:1531)
+12-24 15:58:37.506 E/AndroidRuntime( 9813): 	at android.os.Handler.dispatchMessage(Handler.java:105)
+12-24 15:58:37.506 E/AndroidRuntime( 9813): 	at android.os.Looper.loop(Looper.java:164)
+12-24 15:58:37.506 E/AndroidRuntime( 9813): 	at android.app.ActivityThread.main(ActivityThread.java:6541)
+12-24 15:58:37.506 E/AndroidRuntime( 9813): 	at java.lang.reflect.Method.invoke(Native Method)
+12-24 15:58:37.506 E/AndroidRuntime( 9813): 	at com.android.internal.os.Zygote$MethodAndArgsCaller.run(Zygote.java:240)
+12-24 15:58:37.506 E/AndroidRuntime( 9813): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:767)
+12-24 15:58:37.572 D/AndroidRuntime( 9868): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 15:58:37.671 D/AndroidRuntime( 9868): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 15:58:39.317 D/AndroidRuntime( 9868): Shutting down VM
+12-24 15:58:40.117 D/AndroidRuntime( 9886): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 15:58:40.150 D/AndroidRuntime( 9886): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 15:58:41.174 D/AndroidRuntime( 9886): Shutting down VM
+12-24 15:58:41.980 D/AndroidRuntime( 9900): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 15:58:42.013 D/AndroidRuntime( 9900): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 15:58:43.028 D/AndroidRuntime( 9900): Shutting down VM
+12-24 15:58:43.141 D/AndroidRuntime( 9912): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 15:58:43.173 D/AndroidRuntime( 9912): Calling main entry com.android.commands.input.Input
+12-24 15:58:43.527 D/AndroidRuntime( 9912): Shutting down VM
+12-24 15:58:44.738 D/AndroidRuntime( 9922): Shutting down VM
+12-24 15:58:44.739 E/AndroidRuntime( 9922): FATAL EXCEPTION: main
+12-24 15:58:44.739 E/AndroidRuntime( 9922): Process: com.android.systemui, PID: 9922
+12-24 15:58:44.739 E/AndroidRuntime( 9922): java.lang.NullPointerException: Attempt to invoke virtual method 'void com.android.systemui.statusbar.phone.NavigationBarFragment.onKeyguardOccludedChanged(boolean)' on a null object reference
+12-24 15:58:44.739 E/AndroidRuntime( 9922): 	at com.android.systemui.statusbar.phone.StatusBar.onKeyguardOccludedChanged(StatusBar.java:3843)
+12-24 15:58:44.739 E/AndroidRuntime( 9922): 	at com.android.systemui.statusbar.phone.StatusBarKeyguardViewManager.setOccluded(StatusBarKeyguardViewManager.java:277)
+12-24 15:58:44.739 E/AndroidRuntime( 9922): 	at com.android.systemui.keyguard.KeyguardViewMediator.handleSetOccluded(KeyguardViewMediator.java:1176)
+12-24 15:58:44.739 E/AndroidRuntime( 9922): 	at com.android.systemui.keyguard.KeyguardViewMediator.-wrap14(Unknown Source:0)
+12-24 15:58:44.739 E/AndroidRuntime( 9922): 	at com.android.systemui.keyguard.KeyguardViewMediator$4.handleMessage(KeyguardViewMediator.java:1531)
+12-24 15:58:44.739 E/AndroidRuntime( 9922): 	at android.os.Handler.dispatchMessage(Handler.java:105)
+12-24 15:58:44.739 E/AndroidRuntime( 9922): 	at android.os.Looper.loop(Looper.java:164)
+12-24 15:58:44.739 E/AndroidRuntime( 9922): 	at android.app.ActivityThread.main(ActivityThread.java:6541)
+12-24 15:58:44.739 E/AndroidRuntime( 9922): 	at java.lang.reflect.Method.invoke(Native Method)
+12-24 15:58:44.739 E/AndroidRuntime( 9922): 	at com.android.internal.os.Zygote$MethodAndArgsCaller.run(Zygote.java:240)
+12-24 15:58:44.739 E/AndroidRuntime( 9922): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:767)
+12-24 15:58:44.781 D/AndroidRuntime( 9987): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 15:58:44.875 D/AndroidRuntime( 9987): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 15:58:46.435 D/AndroidRuntime( 9987): Shutting down VM
+12-24 15:58:47.233 D/AndroidRuntime(10003): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 15:58:47.266 D/AndroidRuntime(10003): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 15:58:48.298 D/AndroidRuntime(10003): Shutting down VM
+12-24 15:58:49.105 D/AndroidRuntime(10017): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 15:58:49.139 D/AndroidRuntime(10017): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 15:58:50.172 D/AndroidRuntime(10017): Shutting down VM
+12-24 15:58:50.279 D/AndroidRuntime(10029): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 15:58:50.309 D/AndroidRuntime(10029): Calling main entry com.android.commands.input.Input
+12-24 15:58:50.666 D/AndroidRuntime(10029): Shutting down VM
+12-24 15:58:51.919 D/AndroidRuntime(10100): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 15:58:52.021 D/AndroidRuntime(10100): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 15:58:52.081 D/AndroidRuntime(10039): Shutting down VM
+12-24 15:58:52.082 E/AndroidRuntime(10039): FATAL EXCEPTION: main
+12-24 15:58:52.082 E/AndroidRuntime(10039): Process: com.android.systemui, PID: 10039
+12-24 15:58:52.082 E/AndroidRuntime(10039): java.lang.NullPointerException: Attempt to invoke virtual method 'void com.android.systemui.statusbar.phone.NavigationBarFragment.onKeyguardOccludedChanged(boolean)' on a null object reference
+12-24 15:58:52.082 E/AndroidRuntime(10039): 	at com.android.systemui.statusbar.phone.StatusBar.onKeyguardOccludedChanged(StatusBar.java:3843)
+12-24 15:58:52.082 E/AndroidRuntime(10039): 	at com.android.systemui.statusbar.phone.StatusBarKeyguardViewManager.setOccluded(StatusBarKeyguardViewManager.java:277)
+12-24 15:58:52.082 E/AndroidRuntime(10039): 	at com.android.systemui.keyguard.KeyguardViewMediator.handleSetOccluded(KeyguardViewMediator.java:1176)
+12-24 15:58:52.082 E/AndroidRuntime(10039): 	at com.android.systemui.keyguard.KeyguardViewMediator.-wrap14(Unknown Source:0)
+12-24 15:58:52.082 E/AndroidRuntime(10039): 	at com.android.systemui.keyguard.KeyguardViewMediator$4.handleMessage(KeyguardViewMediator.java:1531)
+12-24 15:58:52.082 E/AndroidRuntime(10039): 	at android.os.Handler.dispatchMessage(Handler.java:105)
+12-24 15:58:52.082 E/AndroidRuntime(10039): 	at android.os.Looper.loop(Looper.java:164)
+12-24 15:58:52.082 E/AndroidRuntime(10039): 	at android.app.ActivityThread.main(ActivityThread.java:6541)
+12-24 15:58:52.082 E/AndroidRuntime(10039): 	at java.lang.reflect.Method.invoke(Native Method)
+12-24 15:58:52.082 E/AndroidRuntime(10039): 	at com.android.internal.os.Zygote$MethodAndArgsCaller.run(Zygote.java:240)
+12-24 15:58:52.082 E/AndroidRuntime(10039): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:767)
+12-24 15:58:53.856 D/AndroidRuntime(10100): Shutting down VM
+12-24 15:58:54.649 D/AndroidRuntime(10117): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 15:58:54.681 D/AndroidRuntime(10117): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 15:58:55.708 D/AndroidRuntime(10117): Shutting down VM
+12-24 15:58:56.515 D/AndroidRuntime(10133): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 15:58:56.551 D/AndroidRuntime(10133): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 15:58:57.582 D/AndroidRuntime(10133): Shutting down VM
+12-24 15:58:57.689 D/AndroidRuntime(10145): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 15:58:57.720 D/AndroidRuntime(10145): Calling main entry com.android.commands.input.Input
+12-24 15:58:58.073 D/AndroidRuntime(10145): Shutting down VM
+12-24 15:58:59.345 D/AndroidRuntime(10155): Shutting down VM
+12-24 15:58:59.345 E/AndroidRuntime(10155): FATAL EXCEPTION: main
+12-24 15:58:59.345 E/AndroidRuntime(10155): Process: com.android.systemui, PID: 10155
+12-24 15:58:59.345 E/AndroidRuntime(10155): java.lang.NullPointerException: Attempt to invoke virtual method 'void com.android.systemui.statusbar.phone.NavigationBarFragment.onKeyguardOccludedChanged(boolean)' on a null object reference
+12-24 15:58:59.345 E/AndroidRuntime(10155): 	at com.android.systemui.statusbar.phone.StatusBar.onKeyguardOccludedChanged(StatusBar.java:3843)
+12-24 15:58:59.345 E/AndroidRuntime(10155): 	at com.android.systemui.statusbar.phone.StatusBarKeyguardViewManager.setOccluded(StatusBarKeyguardViewManager.java:277)
+12-24 15:58:59.345 E/AndroidRuntime(10155): 	at com.android.systemui.keyguard.KeyguardViewMediator.handleSetOccluded(KeyguardViewMediator.java:1176)
+12-24 15:58:59.345 E/AndroidRuntime(10155): 	at com.android.systemui.keyguard.KeyguardViewMediator.-wrap14(Unknown Source:0)
+12-24 15:58:59.345 E/AndroidRuntime(10155): 	at com.android.systemui.keyguard.KeyguardViewMediator$4.handleMessage(KeyguardViewMediator.java:1531)
+12-24 15:58:59.345 E/AndroidRuntime(10155): 	at android.os.Handler.dispatchMessage(Handler.java:105)
+12-24 15:58:59.345 E/AndroidRuntime(10155): 	at android.os.Looper.loop(Looper.java:164)
+12-24 15:58:59.345 E/AndroidRuntime(10155): 	at android.app.ActivityThread.main(ActivityThread.java:6541)
+12-24 15:58:59.345 E/AndroidRuntime(10155): 	at java.lang.reflect.Method.invoke(Native Method)
+12-24 15:58:59.345 E/AndroidRuntime(10155): 	at com.android.internal.os.Zygote$MethodAndArgsCaller.run(Zygote.java:240)
+12-24 15:58:59.345 E/AndroidRuntime(10155): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:767)
+12-24 15:58:59.369 D/AndroidRuntime(10218): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 15:58:59.471 D/AndroidRuntime(10218): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 15:59:01.179 D/AndroidRuntime(10218): Shutting down VM
+12-24 15:59:01.997 D/AndroidRuntime(10234): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 15:59:02.032 D/AndroidRuntime(10234): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 15:59:03.060 D/AndroidRuntime(10234): Shutting down VM
+12-24 15:59:03.862 D/AndroidRuntime(10248): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 15:59:03.896 D/AndroidRuntime(10248): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 15:59:04.911 D/AndroidRuntime(10248): Shutting down VM
+12-24 15:59:05.031 D/AndroidRuntime(10260): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 15:59:05.062 D/AndroidRuntime(10260): Calling main entry com.android.commands.input.Input
+12-24 15:59:05.442 D/AndroidRuntime(10260): Shutting down VM
+12-24 15:59:06.616 D/AndroidRuntime(10270): Shutting down VM
+12-24 15:59:06.616 E/AndroidRuntime(10270): FATAL EXCEPTION: main
+12-24 15:59:06.616 E/AndroidRuntime(10270): Process: com.android.systemui, PID: 10270
+12-24 15:59:06.616 E/AndroidRuntime(10270): java.lang.NullPointerException: Attempt to invoke virtual method 'void com.android.systemui.statusbar.phone.NavigationBarFragment.onKeyguardOccludedChanged(boolean)' on a null object reference
+12-24 15:59:06.616 E/AndroidRuntime(10270): 	at com.android.systemui.statusbar.phone.StatusBar.onKeyguardOccludedChanged(StatusBar.java:3843)
+12-24 15:59:06.616 E/AndroidRuntime(10270): 	at com.android.systemui.statusbar.phone.StatusBarKeyguardViewManager.setOccluded(StatusBarKeyguardViewManager.java:277)
+12-24 15:59:06.616 E/AndroidRuntime(10270): 	at com.android.systemui.keyguard.KeyguardViewMediator.handleSetOccluded(KeyguardViewMediator.java:1176)
+12-24 15:59:06.616 E/AndroidRuntime(10270): 	at com.android.systemui.keyguard.KeyguardViewMediator.-wrap14(Unknown Source:0)
+12-24 15:59:06.616 E/AndroidRuntime(10270): 	at com.android.systemui.keyguard.KeyguardViewMediator$4.handleMessage(KeyguardViewMediator.java:1531)
+12-24 15:59:06.616 E/AndroidRuntime(10270): 	at android.os.Handler.dispatchMessage(Handler.java:105)
+12-24 15:59:06.616 E/AndroidRuntime(10270): 	at android.os.Looper.loop(Looper.java:164)
+12-24 15:59:06.616 E/AndroidRuntime(10270): 	at android.app.ActivityThread.main(ActivityThread.java:6541)
+12-24 15:59:06.616 E/AndroidRuntime(10270): 	at java.lang.reflect.Method.invoke(Native Method)
+12-24 15:59:06.616 E/AndroidRuntime(10270): 	at com.android.internal.os.Zygote$MethodAndArgsCaller.run(Zygote.java:240)
+12-24 15:59:06.616 E/AndroidRuntime(10270): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:767)
+12-24 15:59:06.698 D/AndroidRuntime(10333): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 15:59:06.790 D/AndroidRuntime(10333): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 15:59:08.346 D/AndroidRuntime(10333): Shutting down VM
+12-24 15:59:09.154 D/AndroidRuntime(10351): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 15:59:09.185 D/AndroidRuntime(10351): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 15:59:10.213 D/AndroidRuntime(10351): Shutting down VM
+12-24 15:59:11.015 D/AndroidRuntime(10365): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 15:59:11.049 D/AndroidRuntime(10365): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 15:59:12.070 D/AndroidRuntime(10365): Shutting down VM
+12-24 15:59:12.195 D/AndroidRuntime(10377): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 15:59:12.226 D/AndroidRuntime(10377): Calling main entry com.android.commands.input.Input
+12-24 15:59:12.579 D/AndroidRuntime(10377): Shutting down VM
+12-24 15:59:13.823 D/AndroidRuntime(10387): Shutting down VM
+12-24 15:59:13.823 E/AndroidRuntime(10387): FATAL EXCEPTION: main
+12-24 15:59:13.823 E/AndroidRuntime(10387): Process: com.android.systemui, PID: 10387
+12-24 15:59:13.823 E/AndroidRuntime(10387): java.lang.NullPointerException: Attempt to invoke virtual method 'void com.android.systemui.statusbar.phone.NavigationBarFragment.onKeyguardOccludedChanged(boolean)' on a null object reference
+12-24 15:59:13.823 E/AndroidRuntime(10387): 	at com.android.systemui.statusbar.phone.StatusBar.onKeyguardOccludedChanged(StatusBar.java:3843)
+12-24 15:59:13.823 E/AndroidRuntime(10387): 	at com.android.systemui.statusbar.phone.StatusBarKeyguardViewManager.setOccluded(StatusBarKeyguardViewManager.java:277)
+12-24 15:59:13.823 E/AndroidRuntime(10387): 	at com.android.systemui.keyguard.KeyguardViewMediator.handleSetOccluded(KeyguardViewMediator.java:1176)
+12-24 15:59:13.823 E/AndroidRuntime(10387): 	at com.android.systemui.keyguard.KeyguardViewMediator.-wrap14(Unknown Source:0)
+12-24 15:59:13.823 E/AndroidRuntime(10387): 	at com.android.systemui.keyguard.KeyguardViewMediator$4.handleMessage(KeyguardViewMediator.java:1531)
+12-24 15:59:13.823 E/AndroidRuntime(10387): 	at android.os.Handler.dispatchMessage(Handler.java:105)
+12-24 15:59:13.823 E/AndroidRuntime(10387): 	at android.os.Looper.loop(Looper.java:164)
+12-24 15:59:13.823 E/AndroidRuntime(10387): 	at android.app.ActivityThread.main(ActivityThread.java:6541)
+12-24 15:59:13.823 E/AndroidRuntime(10387): 	at java.lang.reflect.Method.invoke(Native Method)
+12-24 15:59:13.823 E/AndroidRuntime(10387): 	at com.android.internal.os.Zygote$MethodAndArgsCaller.run(Zygote.java:240)
+12-24 15:59:13.823 E/AndroidRuntime(10387): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:767)
+12-24 15:59:13.856 D/AndroidRuntime(10450): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 15:59:13.986 D/AndroidRuntime(10450): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 15:59:15.867 D/AndroidRuntime(10450): Shutting down VM
+12-24 15:59:16.674 D/AndroidRuntime(10483): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 15:59:16.707 D/AndroidRuntime(10483): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 15:59:17.734 D/AndroidRuntime(10483): Shutting down VM
+12-24 15:59:18.534 D/AndroidRuntime(10497): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 15:59:18.567 D/AndroidRuntime(10497): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 15:59:19.587 D/AndroidRuntime(10497): Shutting down VM
+12-24 15:59:19.711 D/AndroidRuntime(10509): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 15:59:19.744 D/AndroidRuntime(10509): Calling main entry com.android.commands.input.Input
+12-24 15:59:20.094 D/AndroidRuntime(10509): Shutting down VM
+12-24 15:59:21.363 D/AndroidRuntime(10584): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 15:59:21.459 D/AndroidRuntime(10584): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 15:59:21.557 D/AndroidRuntime(10519): Shutting down VM
+12-24 15:59:21.557 E/AndroidRuntime(10519): FATAL EXCEPTION: main
+12-24 15:59:21.557 E/AndroidRuntime(10519): Process: com.android.systemui, PID: 10519
+12-24 15:59:21.557 E/AndroidRuntime(10519): java.lang.NullPointerException: Attempt to invoke virtual method 'void com.android.systemui.statusbar.phone.NavigationBarFragment.onKeyguardOccludedChanged(boolean)' on a null object reference
+12-24 15:59:21.557 E/AndroidRuntime(10519): 	at com.android.systemui.statusbar.phone.StatusBar.onKeyguardOccludedChanged(StatusBar.java:3843)
+12-24 15:59:21.557 E/AndroidRuntime(10519): 	at com.android.systemui.statusbar.phone.StatusBarKeyguardViewManager.setOccluded(StatusBarKeyguardViewManager.java:277)
+12-24 15:59:21.557 E/AndroidRuntime(10519): 	at com.android.systemui.keyguard.KeyguardViewMediator.handleSetOccluded(KeyguardViewMediator.java:1176)
+12-24 15:59:21.557 E/AndroidRuntime(10519): 	at com.android.systemui.keyguard.KeyguardViewMediator.-wrap14(Unknown Source:0)
+12-24 15:59:21.557 E/AndroidRuntime(10519): 	at com.android.systemui.keyguard.KeyguardViewMediator$4.handleMessage(KeyguardViewMediator.java:1531)
+12-24 15:59:21.557 E/AndroidRuntime(10519): 	at android.os.Handler.dispatchMessage(Handler.java:105)
+12-24 15:59:21.557 E/AndroidRuntime(10519): 	at android.os.Looper.loop(Looper.java:164)
+12-24 15:59:21.557 E/AndroidRuntime(10519): 	at android.app.ActivityThread.main(ActivityThread.java:6541)
+12-24 15:59:21.557 E/AndroidRuntime(10519): 	at java.lang.reflect.Method.invoke(Native Method)
+12-24 15:59:21.557 E/AndroidRuntime(10519): 	at com.android.internal.os.Zygote$MethodAndArgsCaller.run(Zygote.java:240)
+12-24 15:59:21.557 E/AndroidRuntime(10519): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:767)
+12-24 15:59:23.386 D/AndroidRuntime(10584): Shutting down VM
+12-24 15:59:24.198 D/AndroidRuntime(10602): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 15:59:24.230 D/AndroidRuntime(10602): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 15:59:25.251 D/AndroidRuntime(10602): Shutting down VM
+12-24 15:59:26.047 D/AndroidRuntime(10616): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 15:59:26.082 D/AndroidRuntime(10616): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 15:59:27.096 D/AndroidRuntime(10616): Shutting down VM
+12-24 15:59:27.219 D/AndroidRuntime(10628): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 15:59:27.252 D/AndroidRuntime(10628): Calling main entry com.android.commands.input.Input
+12-24 15:59:27.605 D/AndroidRuntime(10628): Shutting down VM
+12-24 15:59:28.892 D/AndroidRuntime(10705): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 15:59:28.961 D/AndroidRuntime(10705): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 15:59:29.049 D/AndroidRuntime(10638): Shutting down VM
+12-24 15:59:29.050 E/AndroidRuntime(10638): FATAL EXCEPTION: main
+12-24 15:59:29.050 E/AndroidRuntime(10638): Process: com.android.systemui, PID: 10638
+12-24 15:59:29.050 E/AndroidRuntime(10638): java.lang.NullPointerException: Attempt to invoke virtual method 'void com.android.systemui.statusbar.phone.NavigationBarFragment.onKeyguardOccludedChanged(boolean)' on a null object reference
+12-24 15:59:29.050 E/AndroidRuntime(10638): 	at com.android.systemui.statusbar.phone.StatusBar.onKeyguardOccludedChanged(StatusBar.java:3843)
+12-24 15:59:29.050 E/AndroidRuntime(10638): 	at com.android.systemui.statusbar.phone.StatusBarKeyguardViewManager.setOccluded(StatusBarKeyguardViewManager.java:277)
+12-24 15:59:29.050 E/AndroidRuntime(10638): 	at com.android.systemui.keyguard.KeyguardViewMediator.handleSetOccluded(KeyguardViewMediator.java:1176)
+12-24 15:59:29.050 E/AndroidRuntime(10638): 	at com.android.systemui.keyguard.KeyguardViewMediator.-wrap14(Unknown Source:0)
+12-24 15:59:29.050 E/AndroidRuntime(10638): 	at com.android.systemui.keyguard.KeyguardViewMediator$4.handleMessage(KeyguardViewMediator.java:1531)
+12-24 15:59:29.050 E/AndroidRuntime(10638): 	at android.os.Handler.dispatchMessage(Handler.java:105)
+12-24 15:59:29.050 E/AndroidRuntime(10638): 	at android.os.Looper.loop(Looper.java:164)
+12-24 15:59:29.050 E/AndroidRuntime(10638): 	at android.app.ActivityThread.main(ActivityThread.java:6541)
+12-24 15:59:29.050 E/AndroidRuntime(10638): 	at java.lang.reflect.Method.invoke(Native Method)
+12-24 15:59:29.050 E/AndroidRuntime(10638): 	at com.android.internal.os.Zygote$MethodAndArgsCaller.run(Zygote.java:240)
+12-24 15:59:29.050 E/AndroidRuntime(10638): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:767)
+12-24 15:59:30.545 D/AndroidRuntime(10705): Shutting down VM
+12-24 15:59:31.343 D/AndroidRuntime(10722): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 15:59:31.377 D/AndroidRuntime(10722): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 15:59:32.397 D/AndroidRuntime(10722): Shutting down VM
+12-24 15:59:33.204 D/AndroidRuntime(10738): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 15:59:33.240 D/AndroidRuntime(10738): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 15:59:34.259 D/AndroidRuntime(10738): Shutting down VM
+12-24 15:59:34.373 D/AndroidRuntime(10750): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 15:59:34.401 D/AndroidRuntime(10750): Calling main entry com.android.commands.input.Input
+12-24 15:59:34.761 D/AndroidRuntime(10750): Shutting down VM
+12-24 15:59:36.055 D/AndroidRuntime(10823): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 15:59:36.075 D/AndroidRuntime(10760): Shutting down VM
+12-24 15:59:36.076 E/AndroidRuntime(10760): FATAL EXCEPTION: main
+12-24 15:59:36.076 E/AndroidRuntime(10760): Process: com.android.systemui, PID: 10760
+12-24 15:59:36.076 E/AndroidRuntime(10760): java.lang.NullPointerException: Attempt to invoke virtual method 'void com.android.systemui.statusbar.phone.NavigationBarFragment.onKeyguardOccludedChanged(boolean)' on a null object reference
+12-24 15:59:36.076 E/AndroidRuntime(10760): 	at com.android.systemui.statusbar.phone.StatusBar.onKeyguardOccludedChanged(StatusBar.java:3843)
+12-24 15:59:36.076 E/AndroidRuntime(10760): 	at com.android.systemui.statusbar.phone.StatusBarKeyguardViewManager.setOccluded(StatusBarKeyguardViewManager.java:277)
+12-24 15:59:36.076 E/AndroidRuntime(10760): 	at com.android.systemui.keyguard.KeyguardViewMediator.handleSetOccluded(KeyguardViewMediator.java:1176)
+12-24 15:59:36.076 E/AndroidRuntime(10760): 	at com.android.systemui.keyguard.KeyguardViewMediator.-wrap14(Unknown Source:0)
+12-24 15:59:36.076 E/AndroidRuntime(10760): 	at com.android.systemui.keyguard.KeyguardViewMediator$4.handleMessage(KeyguardViewMediator.java:1531)
+12-24 15:59:36.076 E/AndroidRuntime(10760): 	at android.os.Handler.dispatchMessage(Handler.java:105)
+12-24 15:59:36.076 E/AndroidRuntime(10760): 	at android.os.Looper.loop(Looper.java:164)
+12-24 15:59:36.076 E/AndroidRuntime(10760): 	at android.app.ActivityThread.main(ActivityThread.java:6541)
+12-24 15:59:36.076 E/AndroidRuntime(10760): 	at java.lang.reflect.Method.invoke(Native Method)
+12-24 15:59:36.076 E/AndroidRuntime(10760): 	at com.android.internal.os.Zygote$MethodAndArgsCaller.run(Zygote.java:240)
+12-24 15:59:36.076 E/AndroidRuntime(10760): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:767)
+12-24 15:59:36.162 D/AndroidRuntime(10823): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 15:59:37.892 D/AndroidRuntime(10823): Shutting down VM
+12-24 15:59:38.696 D/AndroidRuntime(10840): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 15:59:38.724 D/AndroidRuntime(10840): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 15:59:39.745 D/AndroidRuntime(10840): Shutting down VM
+12-24 15:59:41.047 D/AndroidRuntime(10864): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 15:59:41.083 D/AndroidRuntime(10864): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 15:59:42.101 D/AndroidRuntime(10864): Shutting down VM
+12-24 15:59:42.221 D/AndroidRuntime(10878): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 15:59:42.256 D/AndroidRuntime(10878): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 15:59:43.282 D/AndroidRuntime(10878): Shutting down VM
+12-24 15:59:43.383 D/AndroidRuntime(10890): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 15:59:43.414 D/AndroidRuntime(10890): Calling main entry com.android.commands.input.Input
+12-24 15:59:43.766 D/AndroidRuntime(10890): Shutting down VM
+12-24 15:59:45.004 D/AndroidRuntime(10901): Shutting down VM
+12-24 15:59:45.008 E/AndroidRuntime(10901): FATAL EXCEPTION: main
+12-24 15:59:45.008 E/AndroidRuntime(10901): Process: com.android.systemui, PID: 10901
+12-24 15:59:45.008 E/AndroidRuntime(10901): java.lang.NullPointerException: Attempt to invoke virtual method 'void com.android.systemui.statusbar.phone.NavigationBarFragment.onKeyguardOccludedChanged(boolean)' on a null object reference
+12-24 15:59:45.008 E/AndroidRuntime(10901): 	at com.android.systemui.statusbar.phone.StatusBar.onKeyguardOccludedChanged(StatusBar.java:3843)
+12-24 15:59:45.008 E/AndroidRuntime(10901): 	at com.android.systemui.statusbar.phone.StatusBarKeyguardViewManager.setOccluded(StatusBarKeyguardViewManager.java:277)
+12-24 15:59:45.008 E/AndroidRuntime(10901): 	at com.android.systemui.keyguard.KeyguardViewMediator.handleSetOccluded(KeyguardViewMediator.java:1176)
+12-24 15:59:45.008 E/AndroidRuntime(10901): 	at com.android.systemui.keyguard.KeyguardViewMediator.-wrap14(Unknown Source:0)
+12-24 15:59:45.008 E/AndroidRuntime(10901): 	at com.android.systemui.keyguard.KeyguardViewMediator$4.handleMessage(KeyguardViewMediator.java:1531)
+12-24 15:59:45.008 E/AndroidRuntime(10901): 	at android.os.Handler.dispatchMessage(Handler.java:105)
+12-24 15:59:45.008 E/AndroidRuntime(10901): 	at android.os.Looper.loop(Looper.java:164)
+12-24 15:59:45.008 E/AndroidRuntime(10901): 	at android.app.ActivityThread.main(ActivityThread.java:6541)
+12-24 15:59:45.008 E/AndroidRuntime(10901): 	at java.lang.reflect.Method.invoke(Native Method)
+12-24 15:59:45.008 E/AndroidRuntime(10901): 	at com.android.internal.os.Zygote$MethodAndArgsCaller.run(Zygote.java:240)
+12-24 15:59:45.008 E/AndroidRuntime(10901): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:767)
+12-24 15:59:45.025 D/AndroidRuntime(10971): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 15:59:45.139 D/AndroidRuntime(10971): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 15:59:46.743 D/AndroidRuntime(10971): Shutting down VM
+12-24 15:59:46.868 D/AndroidRuntime(10986): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 15:59:46.901 D/AndroidRuntime(10986): Calling main entry com.android.commands.input.Input
+12-24 15:59:47.256 D/AndroidRuntime(10986): Shutting down VM
+12-24 15:59:48.518 D/AndroidRuntime(11051): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 15:59:48.550 D/AndroidRuntime(10996): Shutting down VM
+12-24 15:59:48.550 E/AndroidRuntime(10996): FATAL EXCEPTION: main
+12-24 15:59:48.550 E/AndroidRuntime(10996): Process: com.android.systemui, PID: 10996
+12-24 15:59:48.550 E/AndroidRuntime(10996): java.lang.NullPointerException: Attempt to invoke virtual method 'void com.android.systemui.statusbar.phone.NavigationBarFragment.onKeyguardOccludedChanged(boolean)' on a null object reference
+12-24 15:59:48.550 E/AndroidRuntime(10996): 	at com.android.systemui.statusbar.phone.StatusBar.onKeyguardOccludedChanged(StatusBar.java:3843)
+12-24 15:59:48.550 E/AndroidRuntime(10996): 	at com.android.systemui.statusbar.phone.StatusBarKeyguardViewManager.setOccluded(StatusBarKeyguardViewManager.java:277)
+12-24 15:59:48.550 E/AndroidRuntime(10996): 	at com.android.systemui.keyguard.KeyguardViewMediator.handleSetOccluded(KeyguardViewMediator.java:1176)
+12-24 15:59:48.550 E/AndroidRuntime(10996): 	at com.android.systemui.keyguard.KeyguardViewMediator.-wrap14(Unknown Source:0)
+12-24 15:59:48.550 E/AndroidRuntime(10996): 	at com.android.systemui.keyguard.KeyguardViewMediator$4.handleMessage(KeyguardViewMediator.java:1531)
+12-24 15:59:48.550 E/AndroidRuntime(10996): 	at android.os.Handler.dispatchMessage(Handler.java:105)
+12-24 15:59:48.550 E/AndroidRuntime(10996): 	at android.os.Looper.loop(Looper.java:164)
+12-24 15:59:48.550 E/AndroidRuntime(10996): 	at android.app.ActivityThread.main(ActivityThread.java:6541)
+12-24 15:59:48.550 E/AndroidRuntime(10996): 	at java.lang.reflect.Method.invoke(Native Method)
+12-24 15:59:48.550 E/AndroidRuntime(10996): 	at com.android.internal.os.Zygote$MethodAndArgsCaller.run(Zygote.java:240)
+12-24 15:59:48.550 E/AndroidRuntime(10996): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:767)
+12-24 15:59:48.584 D/AndroidRuntime(11051): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 15:59:49.687 D/AndroidRuntime(11051): Shutting down VM
+12-24 15:59:49.818 D/AndroidRuntime(11066): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 15:59:49.848 D/AndroidRuntime(11066): Calling main entry com.android.commands.input.Input
+12-24 15:59:50.208 D/AndroidRuntime(11066): Shutting down VM
+12-24 15:59:51.448 D/AndroidRuntime(11131): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 15:59:51.521 D/AndroidRuntime(11131): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 15:59:51.573 D/AndroidRuntime(11076): Shutting down VM
+12-24 15:59:51.574 E/AndroidRuntime(11076): FATAL EXCEPTION: main
+12-24 15:59:51.574 E/AndroidRuntime(11076): Process: com.android.systemui, PID: 11076
+12-24 15:59:51.574 E/AndroidRuntime(11076): java.lang.NullPointerException: Attempt to invoke virtual method 'void com.android.systemui.statusbar.phone.NavigationBarFragment.onKeyguardOccludedChanged(boolean)' on a null object reference
+12-24 15:59:51.574 E/AndroidRuntime(11076): 	at com.android.systemui.statusbar.phone.StatusBar.onKeyguardOccludedChanged(StatusBar.java:3843)
+12-24 15:59:51.574 E/AndroidRuntime(11076): 	at com.android.systemui.statusbar.phone.StatusBarKeyguardViewManager.setOccluded(StatusBarKeyguardViewManager.java:277)
+12-24 15:59:51.574 E/AndroidRuntime(11076): 	at com.android.systemui.keyguard.KeyguardViewMediator.handleSetOccluded(KeyguardViewMediator.java:1176)
+12-24 15:59:51.574 E/AndroidRuntime(11076): 	at com.android.systemui.keyguard.KeyguardViewMediator.-wrap14(Unknown Source:0)
+12-24 15:59:51.574 E/AndroidRuntime(11076): 	at com.android.systemui.keyguard.KeyguardViewMediator$4.handleMessage(KeyguardViewMediator.java:1531)
+12-24 15:59:51.574 E/AndroidRuntime(11076): 	at android.os.Handler.dispatchMessage(Handler.java:105)
+12-24 15:59:51.574 E/AndroidRuntime(11076): 	at android.os.Looper.loop(Looper.java:164)
+12-24 15:59:51.574 E/AndroidRuntime(11076): 	at android.app.ActivityThread.main(ActivityThread.java:6541)
+12-24 15:59:51.574 E/AndroidRuntime(11076): 	at java.lang.reflect.Method.invoke(Native Method)
+12-24 15:59:51.574 E/AndroidRuntime(11076): 	at com.android.internal.os.Zygote$MethodAndArgsCaller.run(Zygote.java:240)
+12-24 15:59:51.574 E/AndroidRuntime(11076): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:767)
+12-24 15:59:53.200 D/AndroidRuntime(11131): Shutting down VM
+12-24 15:59:53.308 D/AndroidRuntime(11147): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 15:59:53.338 D/AndroidRuntime(11147): Calling main entry com.android.commands.input.Input
+12-24 15:59:53.688 D/AndroidRuntime(11147): Shutting down VM
+12-24 15:59:54.946 D/AndroidRuntime(11214): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 15:59:54.964 D/AndroidRuntime(11157): Shutting down VM
+12-24 15:59:54.964 E/AndroidRuntime(11157): FATAL EXCEPTION: main
+12-24 15:59:54.964 E/AndroidRuntime(11157): Process: com.android.systemui, PID: 11157
+12-24 15:59:54.964 E/AndroidRuntime(11157): java.lang.NullPointerException: Attempt to invoke virtual method 'void com.android.systemui.statusbar.phone.NavigationBarFragment.onKeyguardOccludedChanged(boolean)' on a null object reference
+12-24 15:59:54.964 E/AndroidRuntime(11157): 	at com.android.systemui.statusbar.phone.StatusBar.onKeyguardOccludedChanged(StatusBar.java:3843)
+12-24 15:59:54.964 E/AndroidRuntime(11157): 	at com.android.systemui.statusbar.phone.StatusBarKeyguardViewManager.setOccluded(StatusBarKeyguardViewManager.java:277)
+12-24 15:59:54.964 E/AndroidRuntime(11157): 	at com.android.systemui.keyguard.KeyguardViewMediator.handleSetOccluded(KeyguardViewMediator.java:1176)
+12-24 15:59:54.964 E/AndroidRuntime(11157): 	at com.android.systemui.keyguard.KeyguardViewMediator.-wrap14(Unknown Source:0)
+12-24 15:59:54.964 E/AndroidRuntime(11157): 	at com.android.systemui.keyguard.KeyguardViewMediator$4.handleMessage(KeyguardViewMediator.java:1531)
+12-24 15:59:54.964 E/AndroidRuntime(11157): 	at android.os.Handler.dispatchMessage(Handler.java:105)
+12-24 15:59:54.964 E/AndroidRuntime(11157): 	at android.os.Looper.loop(Looper.java:164)
+12-24 15:59:54.964 E/AndroidRuntime(11157): 	at android.app.ActivityThread.main(ActivityThread.java:6541)
+12-24 15:59:54.964 E/AndroidRuntime(11157): 	at java.lang.reflect.Method.invoke(Native Method)
+12-24 15:59:54.964 E/AndroidRuntime(11157): 	at com.android.internal.os.Zygote$MethodAndArgsCaller.run(Zygote.java:240)
+12-24 15:59:54.964 E/AndroidRuntime(11157): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:767)
+12-24 15:59:55.044 D/AndroidRuntime(11214): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 15:59:56.662 D/AndroidRuntime(11214): Shutting down VM
+12-24 15:59:56.766 D/AndroidRuntime(11229): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 15:59:56.795 D/AndroidRuntime(11229): Calling main entry com.android.commands.input.Input
+12-24 15:59:57.145 D/AndroidRuntime(11229): Shutting down VM
+12-24 15:59:58.270 D/AndroidRuntime(11240): Shutting down VM
+12-24 15:59:58.270 E/AndroidRuntime(11240): FATAL EXCEPTION: main
+12-24 15:59:58.270 E/AndroidRuntime(11240): Process: com.android.systemui, PID: 11240
+12-24 15:59:58.270 E/AndroidRuntime(11240): java.lang.NullPointerException: Attempt to invoke virtual method 'void com.android.systemui.statusbar.phone.NavigationBarFragment.onKeyguardOccludedChanged(boolean)' on a null object reference
+12-24 15:59:58.270 E/AndroidRuntime(11240): 	at com.android.systemui.statusbar.phone.StatusBar.onKeyguardOccludedChanged(StatusBar.java:3843)
+12-24 15:59:58.270 E/AndroidRuntime(11240): 	at com.android.systemui.statusbar.phone.StatusBarKeyguardViewManager.setOccluded(StatusBarKeyguardViewManager.java:277)
+12-24 15:59:58.270 E/AndroidRuntime(11240): 	at com.android.systemui.keyguard.KeyguardViewMediator.handleSetOccluded(KeyguardViewMediator.java:1176)
+12-24 15:59:58.270 E/AndroidRuntime(11240): 	at com.android.systemui.keyguard.KeyguardViewMediator.-wrap14(Unknown Source:0)
+12-24 15:59:58.270 E/AndroidRuntime(11240): 	at com.android.systemui.keyguard.KeyguardViewMediator$4.handleMessage(KeyguardViewMediator.java:1531)
+12-24 15:59:58.270 E/AndroidRuntime(11240): 	at android.os.Handler.dispatchMessage(Handler.java:105)
+12-24 15:59:58.270 E/AndroidRuntime(11240): 	at android.os.Looper.loop(Looper.java:164)
+12-24 15:59:58.270 E/AndroidRuntime(11240): 	at android.app.ActivityThread.main(ActivityThread.java:6541)
+12-24 15:59:58.270 E/AndroidRuntime(11240): 	at java.lang.reflect.Method.invoke(Native Method)
+12-24 15:59:58.270 E/AndroidRuntime(11240): 	at com.android.internal.os.Zygote$MethodAndArgsCaller.run(Zygote.java:240)
+12-24 15:59:58.270 E/AndroidRuntime(11240): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:767)
+12-24 15:59:58.411 D/AndroidRuntime(11299): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 15:59:58.478 D/AndroidRuntime(11299): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 15:59:59.973 D/AndroidRuntime(11299): Shutting down VM
+12-24 16:00:00.074 D/AndroidRuntime(11312): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 16:00:00.103 D/AndroidRuntime(11312): Calling main entry com.android.commands.input.Input
+12-24 16:00:00.465 D/AndroidRuntime(11312): Shutting down VM
+12-24 16:00:01.678 D/AndroidRuntime(11322): Shutting down VM
+12-24 16:00:01.678 E/AndroidRuntime(11322): FATAL EXCEPTION: main
+12-24 16:00:01.678 E/AndroidRuntime(11322): Process: com.android.systemui, PID: 11322
+12-24 16:00:01.678 E/AndroidRuntime(11322): java.lang.NullPointerException: Attempt to invoke virtual method 'void com.android.systemui.statusbar.phone.NavigationBarFragment.onKeyguardOccludedChanged(boolean)' on a null object reference
+12-24 16:00:01.678 E/AndroidRuntime(11322): 	at com.android.systemui.statusbar.phone.StatusBar.onKeyguardOccludedChanged(StatusBar.java:3843)
+12-24 16:00:01.678 E/AndroidRuntime(11322): 	at com.android.systemui.statusbar.phone.StatusBarKeyguardViewManager.setOccluded(StatusBarKeyguardViewManager.java:277)
+12-24 16:00:01.678 E/AndroidRuntime(11322): 	at com.android.systemui.keyguard.KeyguardViewMediator.handleSetOccluded(KeyguardViewMediator.java:1176)
+12-24 16:00:01.678 E/AndroidRuntime(11322): 	at com.android.systemui.keyguard.KeyguardViewMediator.-wrap14(Unknown Source:0)
+12-24 16:00:01.678 E/AndroidRuntime(11322): 	at com.android.systemui.keyguard.KeyguardViewMediator$4.handleMessage(KeyguardViewMediator.java:1531)
+12-24 16:00:01.678 E/AndroidRuntime(11322): 	at android.os.Handler.dispatchMessage(Handler.java:105)
+12-24 16:00:01.678 E/AndroidRuntime(11322): 	at android.os.Looper.loop(Looper.java:164)
+12-24 16:00:01.678 E/AndroidRuntime(11322): 	at android.app.ActivityThread.main(ActivityThread.java:6541)
+12-24 16:00:01.678 E/AndroidRuntime(11322): 	at java.lang.reflect.Method.invoke(Native Method)
+12-24 16:00:01.678 E/AndroidRuntime(11322): 	at com.android.internal.os.Zygote$MethodAndArgsCaller.run(Zygote.java:240)
+12-24 16:00:01.678 E/AndroidRuntime(11322): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:767)
+12-24 16:00:01.725 D/AndroidRuntime(11376): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 16:00:01.802 D/AndroidRuntime(11376): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 16:00:03.462 D/AndroidRuntime(11376): Shutting down VM
+12-24 16:00:03.576 D/AndroidRuntime(11392): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 16:00:03.603 D/AndroidRuntime(11392): Calling main entry com.android.commands.input.Input
+12-24 16:00:03.956 D/AndroidRuntime(11392): Shutting down VM
+12-24 16:00:05.129 D/AndroidRuntime(11402): Shutting down VM
+12-24 16:00:05.129 E/AndroidRuntime(11402): FATAL EXCEPTION: main
+12-24 16:00:05.129 E/AndroidRuntime(11402): Process: com.android.systemui, PID: 11402
+12-24 16:00:05.129 E/AndroidRuntime(11402): java.lang.NullPointerException: Attempt to invoke virtual method 'void com.android.systemui.statusbar.phone.NavigationBarFragment.onKeyguardOccludedChanged(boolean)' on a null object reference
+12-24 16:00:05.129 E/AndroidRuntime(11402): 	at com.android.systemui.statusbar.phone.StatusBar.onKeyguardOccludedChanged(StatusBar.java:3843)
+12-24 16:00:05.129 E/AndroidRuntime(11402): 	at com.android.systemui.statusbar.phone.StatusBarKeyguardViewManager.setOccluded(StatusBarKeyguardViewManager.java:277)
+12-24 16:00:05.129 E/AndroidRuntime(11402): 	at com.android.systemui.keyguard.KeyguardViewMediator.handleSetOccluded(KeyguardViewMediator.java:1176)
+12-24 16:00:05.129 E/AndroidRuntime(11402): 	at com.android.systemui.keyguard.KeyguardViewMediator.-wrap14(Unknown Source:0)
+12-24 16:00:05.129 E/AndroidRuntime(11402): 	at com.android.systemui.keyguard.KeyguardViewMediator$4.handleMessage(KeyguardViewMediator.java:1531)
+12-24 16:00:05.129 E/AndroidRuntime(11402): 	at android.os.Handler.dispatchMessage(Handler.java:105)
+12-24 16:00:05.129 E/AndroidRuntime(11402): 	at android.os.Looper.loop(Looper.java:164)
+12-24 16:00:05.129 E/AndroidRuntime(11402): 	at android.app.ActivityThread.main(ActivityThread.java:6541)
+12-24 16:00:05.129 E/AndroidRuntime(11402): 	at java.lang.reflect.Method.invoke(Native Method)
+12-24 16:00:05.129 E/AndroidRuntime(11402): 	at com.android.internal.os.Zygote$MethodAndArgsCaller.run(Zygote.java:240)
+12-24 16:00:05.129 E/AndroidRuntime(11402): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:767)
+12-24 16:00:05.203 D/AndroidRuntime(11458): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 16:00:05.285 D/AndroidRuntime(11458): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 16:00:06.978 D/AndroidRuntime(11458): Shutting down VM
+12-24 16:00:07.087 D/AndroidRuntime(11474): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 16:00:07.115 D/AndroidRuntime(11474): Calling main entry com.android.commands.input.Input
+12-24 16:00:07.467 D/AndroidRuntime(11474): Shutting down VM
+12-24 16:00:08.565 D/AndroidRuntime(11484): Shutting down VM
+12-24 16:00:08.566 E/AndroidRuntime(11484): FATAL EXCEPTION: main
+12-24 16:00:08.566 E/AndroidRuntime(11484): Process: com.android.systemui, PID: 11484
+12-24 16:00:08.566 E/AndroidRuntime(11484): java.lang.NullPointerException: Attempt to invoke virtual method 'void com.android.systemui.statusbar.phone.NavigationBarFragment.onKeyguardOccludedChanged(boolean)' on a null object reference
+12-24 16:00:08.566 E/AndroidRuntime(11484): 	at com.android.systemui.statusbar.phone.StatusBar.onKeyguardOccludedChanged(StatusBar.java:3843)
+12-24 16:00:08.566 E/AndroidRuntime(11484): 	at com.android.systemui.statusbar.phone.StatusBarKeyguardViewManager.setOccluded(StatusBarKeyguardViewManager.java:277)
+12-24 16:00:08.566 E/AndroidRuntime(11484): 	at com.android.systemui.keyguard.KeyguardViewMediator.handleSetOccluded(KeyguardViewMediator.java:1176)
+12-24 16:00:08.566 E/AndroidRuntime(11484): 	at com.android.systemui.keyguard.KeyguardViewMediator.-wrap14(Unknown Source:0)
+12-24 16:00:08.566 E/AndroidRuntime(11484): 	at com.android.systemui.keyguard.KeyguardViewMediator$4.handleMessage(KeyguardViewMediator.java:1531)
+12-24 16:00:08.566 E/AndroidRuntime(11484): 	at android.os.Handler.dispatchMessage(Handler.java:105)
+12-24 16:00:08.566 E/AndroidRuntime(11484): 	at android.os.Looper.loop(Looper.java:164)
+12-24 16:00:08.566 E/AndroidRuntime(11484): 	at android.app.ActivityThread.main(ActivityThread.java:6541)
+12-24 16:00:08.566 E/AndroidRuntime(11484): 	at java.lang.reflect.Method.invoke(Native Method)
+12-24 16:00:08.566 E/AndroidRuntime(11484): 	at com.android.internal.os.Zygote$MethodAndArgsCaller.run(Zygote.java:240)
+12-24 16:00:08.566 E/AndroidRuntime(11484): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:767)
+12-24 16:00:08.733 D/AndroidRuntime(11540): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 16:00:08.809 D/AndroidRuntime(11540): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 16:00:10.273 D/AndroidRuntime(11540): Shutting down VM
+12-24 16:00:10.387 D/AndroidRuntime(11556): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 16:00:10.414 D/AndroidRuntime(11556): Calling main entry com.android.commands.input.Input
+12-24 16:00:10.768 D/AndroidRuntime(11556): Shutting down VM
+12-24 16:00:11.937 D/AndroidRuntime(11566): Shutting down VM
+12-24 16:00:11.937 E/AndroidRuntime(11566): FATAL EXCEPTION: main
+12-24 16:00:11.937 E/AndroidRuntime(11566): Process: com.android.systemui, PID: 11566
+12-24 16:00:11.937 E/AndroidRuntime(11566): java.lang.NullPointerException: Attempt to invoke virtual method 'void com.android.systemui.statusbar.phone.NavigationBarFragment.onKeyguardOccludedChanged(boolean)' on a null object reference
+12-24 16:00:11.937 E/AndroidRuntime(11566): 	at com.android.systemui.statusbar.phone.StatusBar.onKeyguardOccludedChanged(StatusBar.java:3843)
+12-24 16:00:11.937 E/AndroidRuntime(11566): 	at com.android.systemui.statusbar.phone.StatusBarKeyguardViewManager.setOccluded(StatusBarKeyguardViewManager.java:277)
+12-24 16:00:11.937 E/AndroidRuntime(11566): 	at com.android.systemui.keyguard.KeyguardViewMediator.handleSetOccluded(KeyguardViewMediator.java:1176)
+12-24 16:00:11.937 E/AndroidRuntime(11566): 	at com.android.systemui.keyguard.KeyguardViewMediator.-wrap14(Unknown Source:0)
+12-24 16:00:11.937 E/AndroidRuntime(11566): 	at com.android.systemui.keyguard.KeyguardViewMediator$4.handleMessage(KeyguardViewMediator.java:1531)
+12-24 16:00:11.937 E/AndroidRuntime(11566): 	at android.os.Handler.dispatchMessage(Handler.java:105)
+12-24 16:00:11.937 E/AndroidRuntime(11566): 	at android.os.Looper.loop(Looper.java:164)
+12-24 16:00:11.937 E/AndroidRuntime(11566): 	at android.app.ActivityThread.main(ActivityThread.java:6541)
+12-24 16:00:11.937 E/AndroidRuntime(11566): 	at java.lang.reflect.Method.invoke(Native Method)
+12-24 16:00:11.937 E/AndroidRuntime(11566): 	at com.android.internal.os.Zygote$MethodAndArgsCaller.run(Zygote.java:240)
+12-24 16:00:11.937 E/AndroidRuntime(11566): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:767)
+12-24 16:00:14.471 D/AndroidRuntime(11633): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 16:00:14.505 D/AndroidRuntime(11633): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 16:00:15.531 D/AndroidRuntime(11633): Shutting down VM
+12-24 16:00:19.628 D/AndroidRuntime(11656): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 16:00:19.656 D/AndroidRuntime(11656): Calling main entry com.android.commands.input.Input
+12-24 16:00:20.006 D/AndroidRuntime(11656): Shutting down VM
+12-24 16:00:21.251 D/AndroidRuntime(11666): Shutting down VM
+12-24 16:00:21.253 E/AndroidRuntime(11666): FATAL EXCEPTION: main
+12-24 16:00:21.253 E/AndroidRuntime(11666): Process: com.android.systemui, PID: 11666
+12-24 16:00:21.253 E/AndroidRuntime(11666): java.lang.NullPointerException: Attempt to invoke virtual method 'void com.android.systemui.statusbar.phone.NavigationBarFragment.onKeyguardOccludedChanged(boolean)' on a null object reference
+12-24 16:00:21.253 E/AndroidRuntime(11666): 	at com.android.systemui.statusbar.phone.StatusBar.onKeyguardOccludedChanged(StatusBar.java:3843)
+12-24 16:00:21.253 E/AndroidRuntime(11666): 	at com.android.systemui.statusbar.phone.StatusBarKeyguardViewManager.setOccluded(StatusBarKeyguardViewManager.java:277)
+12-24 16:00:21.253 E/AndroidRuntime(11666): 	at com.android.systemui.keyguard.KeyguardViewMediator.handleSetOccluded(KeyguardViewMediator.java:1176)
+12-24 16:00:21.253 E/AndroidRuntime(11666): 	at com.android.systemui.keyguard.KeyguardViewMediator.-wrap14(Unknown Source:0)
+12-24 16:00:21.253 E/AndroidRuntime(11666): 	at com.android.systemui.keyguard.KeyguardViewMediator$4.handleMessage(KeyguardViewMediator.java:1531)
+12-24 16:00:21.253 E/AndroidRuntime(11666): 	at android.os.Handler.dispatchMessage(Handler.java:105)
+12-24 16:00:21.253 E/AndroidRuntime(11666): 	at android.os.Looper.loop(Looper.java:164)
+12-24 16:00:21.253 E/AndroidRuntime(11666): 	at android.app.ActivityThread.main(ActivityThread.java:6541)
+12-24 16:00:21.253 E/AndroidRuntime(11666): 	at java.lang.reflect.Method.invoke(Native Method)
+12-24 16:00:21.253 E/AndroidRuntime(11666): 	at com.android.internal.os.Zygote$MethodAndArgsCaller.run(Zygote.java:240)
+12-24 16:00:21.253 E/AndroidRuntime(11666): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:767)
+12-24 16:00:21.280 D/AndroidRuntime(11734): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 16:00:21.342 D/AndroidRuntime(11734): Calling main entry com.android.commands.input.Input
+12-24 16:00:21.705 D/AndroidRuntime(11734): Shutting down VM
+12-24 16:00:22.905 D/AndroidRuntime(11747): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 16:00:22.938 D/AndroidRuntime(11747): Calling main entry com.android.commands.input.Input
+12-24 16:00:23.290 D/AndroidRuntime(11747): Shutting down VM
+12-24 16:00:24.488 D/AndroidRuntime(11757): Shutting down VM
+12-24 16:00:24.488 E/AndroidRuntime(11757): FATAL EXCEPTION: main
+12-24 16:00:24.488 E/AndroidRuntime(11757): Process: com.android.systemui, PID: 11757
+12-24 16:00:24.488 E/AndroidRuntime(11757): java.lang.NullPointerException: Attempt to invoke virtual method 'void com.android.systemui.statusbar.phone.NavigationBarFragment.onKeyguardOccludedChanged(boolean)' on a null object reference
+12-24 16:00:24.488 E/AndroidRuntime(11757): 	at com.android.systemui.statusbar.phone.StatusBar.onKeyguardOccludedChanged(StatusBar.java:3843)
+12-24 16:00:24.488 E/AndroidRuntime(11757): 	at com.android.systemui.statusbar.phone.StatusBarKeyguardViewManager.setOccluded(StatusBarKeyguardViewManager.java:277)
+12-24 16:00:24.488 E/AndroidRuntime(11757): 	at com.android.systemui.keyguard.KeyguardViewMediator.handleSetOccluded(KeyguardViewMediator.java:1176)
+12-24 16:00:24.488 E/AndroidRuntime(11757): 	at com.android.systemui.keyguard.KeyguardViewMediator.-wrap14(Unknown Source:0)
+12-24 16:00:24.488 E/AndroidRuntime(11757): 	at com.android.systemui.keyguard.KeyguardViewMediator$4.handleMessage(KeyguardViewMediator.java:1531)
+12-24 16:00:24.488 E/AndroidRuntime(11757): 	at android.os.Handler.dispatchMessage(Handler.java:105)
+12-24 16:00:24.488 E/AndroidRuntime(11757): 	at android.os.Looper.loop(Looper.java:164)
+12-24 16:00:24.488 E/AndroidRuntime(11757): 	at android.app.ActivityThread.main(ActivityThread.java:6541)
+12-24 16:00:24.488 E/AndroidRuntime(11757): 	at java.lang.reflect.Method.invoke(Native Method)
+12-24 16:00:24.488 E/AndroidRuntime(11757): 	at com.android.internal.os.Zygote$MethodAndArgsCaller.run(Zygote.java:240)
+12-24 16:00:24.488 E/AndroidRuntime(11757): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:767)
+12-24 16:00:24.549 D/AndroidRuntime(11811): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 16:00:24.622 D/AndroidRuntime(11811): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 16:00:26.276 D/AndroidRuntime(11811): Shutting down VM
+12-24 16:00:27.080 D/AndroidRuntime(11828): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 16:00:27.111 D/AndroidRuntime(11828): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 16:00:28.128 D/AndroidRuntime(11828): Shutting down VM
+12-24 16:00:28.928 D/AndroidRuntime(11842): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 16:00:28.959 D/AndroidRuntime(11842): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 16:00:29.979 D/AndroidRuntime(11842): Shutting down VM
+12-24 16:00:30.798 D/AndroidRuntime(11856): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 16:00:30.830 D/AndroidRuntime(11856): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 16:00:31.868 D/AndroidRuntime(11856): Shutting down VM
+12-24 16:00:32.668 D/AndroidRuntime(11870): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 16:00:32.702 D/AndroidRuntime(11870): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 16:00:33.719 D/AndroidRuntime(11870): Shutting down VM
+12-24 16:00:34.522 D/AndroidRuntime(11886): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 16:00:34.556 D/AndroidRuntime(11886): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 16:00:35.579 D/AndroidRuntime(11886): Shutting down VM
+12-24 16:00:36.373 D/AndroidRuntime(11900): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 16:00:36.406 D/AndroidRuntime(11900): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 16:00:37.433 D/AndroidRuntime(11900): Shutting down VM
+12-24 16:00:38.233 D/AndroidRuntime(11914): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 16:00:38.268 D/AndroidRuntime(11914): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 16:00:39.299 D/AndroidRuntime(11914): Shutting down VM
+12-24 16:00:39.414 D/AndroidRuntime(11931): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 16:00:39.448 D/AndroidRuntime(11931): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 16:00:40.462 D/AndroidRuntime(11931): Shutting down VM
+12-24 16:00:41.262 D/AndroidRuntime(11945): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 16:00:41.296 D/AndroidRuntime(11945): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 16:00:42.311 D/AndroidRuntime(11945): Shutting down VM
+12-24 16:00:43.111 D/AndroidRuntime(11959): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 16:00:43.146 D/AndroidRuntime(11959): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 16:00:44.162 D/AndroidRuntime(11959): Shutting down VM
+12-24 16:00:44.981 D/AndroidRuntime(11973): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 16:00:45.014 D/AndroidRuntime(11973): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 16:00:46.035 D/AndroidRuntime(11973): Shutting down VM
+12-24 16:00:46.845 D/AndroidRuntime(11989): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 16:00:46.879 D/AndroidRuntime(11989): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 16:00:47.899 D/AndroidRuntime(11989): Shutting down VM
+12-24 16:00:48.695 D/AndroidRuntime(12003): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 16:00:48.730 D/AndroidRuntime(12003): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 16:00:49.747 D/AndroidRuntime(12003): Shutting down VM
+12-24 16:00:50.549 D/AndroidRuntime(12017): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 16:00:50.580 D/AndroidRuntime(12017): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 16:00:51.595 D/AndroidRuntime(12017): Shutting down VM
+12-24 16:00:52.395 D/AndroidRuntime(12031): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 16:00:52.429 D/AndroidRuntime(12031): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 16:00:53.445 D/AndroidRuntime(12031): Shutting down VM
+12-24 16:00:54.250 D/AndroidRuntime(12045): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 16:00:54.284 D/AndroidRuntime(12045): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 16:00:55.311 D/AndroidRuntime(12045): Shutting down VM
+12-24 16:00:56.113 D/AndroidRuntime(12059): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 16:00:56.147 D/AndroidRuntime(12059): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 16:00:57.169 D/AndroidRuntime(12059): Shutting down VM
+12-24 16:00:57.969 D/AndroidRuntime(12075): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 16:00:58.003 D/AndroidRuntime(12075): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 16:00:59.025 D/AndroidRuntime(12075): Shutting down VM
+12-24 16:00:59.827 D/AndroidRuntime(12089): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 16:00:59.861 D/AndroidRuntime(12089): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 16:01:00.878 D/AndroidRuntime(12089): Shutting down VM
+12-24 16:01:01.690 D/AndroidRuntime(12103): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 16:01:01.731 D/AndroidRuntime(12103): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 16:01:02.745 D/AndroidRuntime(12103): Shutting down VM
+12-24 16:01:03.551 D/AndroidRuntime(12117): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 16:01:03.584 D/AndroidRuntime(12117): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 16:01:04.604 D/AndroidRuntime(12117): Shutting down VM
+12-24 16:01:05.415 D/AndroidRuntime(12131): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 16:01:05.451 D/AndroidRuntime(12131): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 16:01:06.480 D/AndroidRuntime(12131): Shutting down VM
+12-24 16:01:07.287 D/AndroidRuntime(12145): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 16:01:07.323 D/AndroidRuntime(12145): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 16:01:08.339 D/AndroidRuntime(12145): Shutting down VM
+12-24 16:01:09.151 D/AndroidRuntime(12159): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 16:01:09.187 D/AndroidRuntime(12159): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 16:01:10.214 D/AndroidRuntime(12159): Shutting down VM
+12-24 16:01:11.015 D/AndroidRuntime(12175): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 16:01:11.050 D/AndroidRuntime(12175): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 16:01:12.069 D/AndroidRuntime(12175): Shutting down VM
+12-24 16:01:12.870 D/AndroidRuntime(12189): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 16:01:12.904 D/AndroidRuntime(12189): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 16:01:13.925 D/AndroidRuntime(12189): Shutting down VM
+12-24 16:01:14.723 D/AndroidRuntime(12203): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 16:01:14.756 D/AndroidRuntime(12203): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 16:01:15.778 D/AndroidRuntime(12203): Shutting down VM
+12-24 16:01:16.580 D/AndroidRuntime(12217): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 16:01:16.614 D/AndroidRuntime(12217): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 16:01:17.642 D/AndroidRuntime(12217): Shutting down VM
+12-24 16:01:18.456 D/AndroidRuntime(12231): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 16:01:18.491 D/AndroidRuntime(12231): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 16:01:19.512 D/AndroidRuntime(12231): Shutting down VM
+12-24 16:01:20.322 D/AndroidRuntime(12245): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 16:01:20.354 D/AndroidRuntime(12245): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 16:01:21.376 D/AndroidRuntime(12245): Shutting down VM
+12-24 16:01:22.174 D/AndroidRuntime(12259): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 16:01:22.210 D/AndroidRuntime(12259): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 16:01:23.229 D/AndroidRuntime(12259): Shutting down VM
+12-24 16:01:24.032 D/AndroidRuntime(12278): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 16:01:24.064 D/AndroidRuntime(12278): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 16:01:25.087 D/AndroidRuntime(12278): Shutting down VM
+12-24 16:01:26.367 D/AndroidRuntime(12297): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 16:01:26.400 D/AndroidRuntime(12297): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 16:01:27.428 D/AndroidRuntime(12297): Shutting down VM
+12-24 16:01:28.055 D/AndroidRuntime(12316): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 16:01:28.089 D/AndroidRuntime(12316): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 16:01:29.129 D/AndroidRuntime(12316): Shutting down VM
+12-24 16:01:29.928 D/AndroidRuntime(12331): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 16:01:29.960 D/AndroidRuntime(12331): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 16:01:30.982 D/AndroidRuntime(12331): Shutting down VM
+12-24 16:01:31.778 D/AndroidRuntime(12345): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 16:01:31.812 D/AndroidRuntime(12345): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 16:01:32.830 D/AndroidRuntime(12345): Shutting down VM
+12-24 16:01:33.623 D/AndroidRuntime(12359): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 16:01:33.655 D/AndroidRuntime(12359): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 16:01:34.675 D/AndroidRuntime(12359): Shutting down VM
+12-24 16:01:35.477 D/AndroidRuntime(12375): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 16:01:35.510 D/AndroidRuntime(12375): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 16:01:36.540 D/AndroidRuntime(12375): Shutting down VM
+12-24 16:01:37.350 D/AndroidRuntime(12389): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 16:01:37.392 D/AndroidRuntime(12389): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 16:01:38.416 D/AndroidRuntime(12389): Shutting down VM
+12-24 16:01:39.210 D/AndroidRuntime(12404): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 16:01:39.242 D/AndroidRuntime(12404): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 16:01:40.262 D/AndroidRuntime(12404): Shutting down VM
+12-24 16:01:43.041 D/AndroidRuntime(12423): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 16:01:43.076 D/AndroidRuntime(12423): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 16:01:44.097 D/AndroidRuntime(12423): Shutting down VM
+12-24 16:01:44.895 D/AndroidRuntime(12437): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 16:01:44.929 D/AndroidRuntime(12437): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 16:01:45.963 D/AndroidRuntime(12437): Shutting down VM
+12-24 16:01:46.761 D/AndroidRuntime(12452): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 16:01:46.794 D/AndroidRuntime(12452): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 16:01:47.813 D/AndroidRuntime(12452): Shutting down VM
+12-24 16:01:48.612 D/AndroidRuntime(12467): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 16:01:48.644 D/AndroidRuntime(12467): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 16:01:49.677 D/AndroidRuntime(12467): Shutting down VM
+12-24 16:01:50.470 D/AndroidRuntime(12481): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 16:01:50.503 D/AndroidRuntime(12481): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 16:01:51.529 D/AndroidRuntime(12481): Shutting down VM
+12-24 16:01:52.331 D/AndroidRuntime(12495): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 16:01:52.363 D/AndroidRuntime(12495): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 16:01:53.387 D/AndroidRuntime(12495): Shutting down VM
+12-24 16:01:54.184 D/AndroidRuntime(12509): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 16:01:54.218 D/AndroidRuntime(12509): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 16:01:55.252 D/AndroidRuntime(12509): Shutting down VM
+12-24 16:01:56.047 D/AndroidRuntime(12523): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 16:01:56.078 D/AndroidRuntime(12523): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 16:01:57.099 D/AndroidRuntime(12523): Shutting down VM
+12-24 16:01:57.886 D/AndroidRuntime(12537): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 16:01:57.917 D/AndroidRuntime(12537): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 16:01:58.941 D/AndroidRuntime(12537): Shutting down VM
+12-24 16:01:59.744 D/AndroidRuntime(12553): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 16:01:59.776 D/AndroidRuntime(12553): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 16:02:00.799 D/AndroidRuntime(12553): Shutting down VM
+12-24 16:02:01.596 D/AndroidRuntime(12567): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 16:02:01.634 D/AndroidRuntime(12567): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 16:02:02.658 D/AndroidRuntime(12567): Shutting down VM
+12-24 16:02:03.459 D/AndroidRuntime(12581): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 16:02:03.490 D/AndroidRuntime(12581): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 16:02:04.519 D/AndroidRuntime(12581): Shutting down VM
+12-24 16:02:05.313 D/AndroidRuntime(12595): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 16:02:05.346 D/AndroidRuntime(12595): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 16:02:06.363 D/AndroidRuntime(12595): Shutting down VM
+12-24 16:02:07.160 D/AndroidRuntime(12609): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 16:02:07.193 D/AndroidRuntime(12609): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 16:02:08.217 D/AndroidRuntime(12609): Shutting down VM
+12-24 16:02:09.016 D/AndroidRuntime(12624): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 16:02:09.049 D/AndroidRuntime(12624): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 16:02:10.068 D/AndroidRuntime(12624): Shutting down VM
+12-24 16:02:10.877 D/AndroidRuntime(12638): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 16:02:10.912 D/AndroidRuntime(12638): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 16:02:11.928 D/AndroidRuntime(12638): Shutting down VM
+12-24 16:02:12.730 D/AndroidRuntime(12653): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 16:02:12.762 D/AndroidRuntime(12653): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 16:02:13.778 D/AndroidRuntime(12653): Shutting down VM
+12-24 16:02:14.584 D/AndroidRuntime(12667): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 16:02:14.618 D/AndroidRuntime(12667): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 16:02:15.644 D/AndroidRuntime(12667): Shutting down VM
+12-24 16:02:16.450 D/AndroidRuntime(12681): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 16:02:16.484 D/AndroidRuntime(12681): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 16:02:17.503 D/AndroidRuntime(12681): Shutting down VM
+12-24 16:02:18.301 D/AndroidRuntime(12695): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 16:02:18.335 D/AndroidRuntime(12695): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 16:02:19.363 D/AndroidRuntime(12695): Shutting down VM
+12-24 16:02:20.161 D/AndroidRuntime(12709): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 16:02:20.194 D/AndroidRuntime(12709): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 16:02:21.212 D/AndroidRuntime(12709): Shutting down VM
+12-24 16:02:23.012 D/AndroidRuntime(12723): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 16:02:23.043 D/AndroidRuntime(12723): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 16:02:24.068 D/AndroidRuntime(12723): Shutting down VM
+12-24 16:02:24.706 D/AndroidRuntime(12744): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 16:02:24.741 D/AndroidRuntime(12744): Calling main entry com.android.commands.uiautomator.Launcher
+12-24 16:02:25.757 D/AndroidRuntime(12744): Shutting down VM
