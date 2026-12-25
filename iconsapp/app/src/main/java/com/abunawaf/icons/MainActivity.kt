@@ -145,7 +145,7 @@ class MainActivity : Activity() {
         }
         // المجموعة المختارة تكون ظاهرة دايم
         val at = e.metas.indexOfFirst { it.id == e.active } + 1
-        if (e.active != shown && packs.childCount > at) {
+        if (e.active != shown && (at > 0 || e.active.isEmpty()) && packs.childCount > at) {
             shown = e.active
             strip.postDelayed({ packs.getChildAt(at)?.let { strip.smoothScrollTo(it.left - (strip.width - it.width) / 2, 0) } }, 120)
         }
