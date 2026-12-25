@@ -15,8 +15,15 @@ def shot(n):
 def nodes():
     for _ in range(4):
         sh("shell", "uiautomator", "dump", "/sdcard/u.xml")
-        try: return [n.attrib for n in ET.fromstring(sh("exec-out", "cat", "/sdcard/u.xml")).iter("node")]
-        except ET.ParseError: time.sleep(1)
+        try: l = [n.attrib for n in ET.fromstring(sh("exec-out", "cat", "/sdcard/u.xml")).iter("node")]
+        except ET.ParseError: time.sleep(1); continue
+        # تطبيق ثاني في المحاكي علّق: نضغط انتظار. لو تطبيقنا هو اللي علّق نحسبها فشل
+        hang = [n for n in l if "isn't responding" in n.get("text", "")]
+        if not hang: return l
+        if "أيقوناتي" in hang[0]["text"]: fails.append("التطبيق علّق"); return l
+        for n in l:
+            if n.get("text") == "Wait":
+                a = list(map(int, re.findall(r"\d+", n["bounds"]))); sh("shell", "input", "tap", str((a[0]+a[2])//2), str((a[1]+a[3])//2)); time.sleep(3)
     return []
 def find(t, exact=False):
     for n in nodes():
@@ -78,7 +85,7 @@ open("not-icons.zip", "wb").write(b"");
 with zipfile.ZipFile("not-icons.zip", "w") as z: z.writestr("a.txt", "x")
 
 sh("wait-for-device"); sh("shell", "settings", "put", "system", "user_rotation", "0")
-sh("logcat", "-c")
+time.sleep(40); sh("logcat", "-c")
 for f, n in (("icons-test.zip",)*2, ("not-icons.zip",)*2, ("pack.apk",)*2):
     for _ in range(12):
         if "Download" in sh("shell", "ls", "/sdcard/"): break
