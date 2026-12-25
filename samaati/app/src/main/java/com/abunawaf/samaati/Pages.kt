@@ -192,7 +192,8 @@ class Chart(c: Context, private val l: List<Sample>, private val from: Long, pri
     init { contentDescription = "رسمة الشحن مع الوقت، ${l.size} قراءة" }
     override fun onDraw(c: Canvas) {
         val x0 = context.dp(32).toFloat(); val x1 = width - context.dp(6).toFloat(); val y0 = context.dp(8).toFloat(); val y1 = height - context.dp(22).toFloat()
-        fun x(a: Long) = x0 + (x1 - x0) * (a - from) / (to - from); fun y(v: Int) = y1 - (y1 - y0) * v / 100
+        fun x(a: Long): Float = x0 + (x1 - x0) * (a - from) / (to - from)
+        fun y(v: Int): Float = y1 - (y1 - y0) * v / 100
         t.textAlign = Paint.Align.RIGHT
         for (v in 0..100 step 25) { c.drawLine(x0, y(v), x1, y(v), g); if (v % 50 == 0) c.drawText("$v%", x0 - context.dp(5), y(v) + t.textSize * .35f, t) }
         // خطوات الوقت على ساعات وأيام كاملة
