@@ -1,0 +1,131 @@
+#!/usr/bin/env python3
+"""تجربة حقيقية على المحاكي: نضيف ملف ZIP من مدير الملفات، ثم حزمة APK، ثم نركّبها شاشة رئيسية • برمجة أبو نواف"""
+import subprocess, sys, time, re, os, zipfile, io, xml.etree.ElementTree as ET
+from PIL import Image, ImageDraw
+API = int(sys.argv[1]); OUT = f"shots/{API}"; os.makedirs(OUT, exist_ok=True)
+PKG = "com.abunawaf.icons"
+fails = []
+def sh(*a, t=90, b=False):
+    try: r = subprocess.run(["adb", *a], capture_output=True, timeout=t).stdout
+    except subprocess.TimeoutExpired: r = b""
+    return r if b else r.decode("utf8", "replace")
+def shot(n):
+    d = sh("exec-out", "screencap", "-p", b=True)
+    if d: Image.open(io.BytesIO(d)).convert("RGB").save(f"{OUT}/{n}.jpg", quality=85)
+def nodes():
+    for _ in range(4):
+        sh("shell", "uiautomator", "dump", "/sdcard/u.xml")
+        try: return [n.attrib for n in ET.fromstring(sh("exec-out", "cat", "/sdcard/u.xml")).iter("node")]
+        except ET.ParseError: time.sleep(1)
+    return []
+def find(t, exact=False):
+    for n in nodes():
+        for k in ("text", "content-desc"):
+            v = n.get(k, "")
+            if v == t or (not exact and t in v): return n
+def tap(t, wait=15, exact=False, long=False):
+    end = time.time() + wait
+    while time.time() < end:
+        n = find(t, exact)
+        if n:
+            a = list(map(int, re.findall(r"\d+", n["bounds"]))); x, y = (a[0]+a[2])//2, (a[1]+a[3])//2
+            if long: sh("shell", "input", "swipe", str(x), str(y), str(x), str(y), "900")
+            else: sh("shell", "input", "tap", str(x), str(y))
+            time.sleep(1.5); return True
+        time.sleep(1)
+    return False
+def ok(name, c, extra=""):
+    print(("OK  " if c else "FAIL"), name, extra, flush=True)
+    if not c: fails.append(name); shot("fail-" + str(len(fails)))
+def wait(t, s=30):
+    end = time.time() + s
+    while time.time() < end:
+        n = find(t)
+        if n: return n.get("text") or n.get("content-desc")
+        time.sleep(1)
+def choose(fn):
+    """يختار الملف من مدير ملفات الجوال نفسه"""
+    time.sleep(2)
+    if tap(fn, 6): return True
+    for d in ("Show roots", "إظهار الجذور"): 
+        if tap(d, 3): break
+    for r in ("Downloads", "sdk_gphone", "Android SDK"):
+        if tap(r, 4, exact=(r == "Downloads")):
+            if tap(fn, 6): return True
+    shot("picker"); return False
+
+# --- ملف أيقونات للتجربة ---
+def png(col, k, bg=True):
+    im = Image.new("RGBA", (256, 256), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    if bg: d.rounded_rectangle((8, 8, 248, 248), 60, fill=col)
+    W = (255, 255, 255, 255)
+    [lambda: d.ellipse((78, 78, 178, 178), outline=W, width=18), lambda: d.polygon([(98, 78), (98, 178), (184, 128)], fill=W),
+     lambda: d.rounded_rectangle((68, 90, 188, 172), 20, fill=W), lambda: d.line([(80, 80), (176, 176)], fill=W, width=24),
+     lambda: d.pieslice((70, 70, 186, 186), 30, 330, fill=W)][k % 5]()
+    b = io.BytesIO(); im.save(b, "PNG"); return b.getvalue()
+inner = io.BytesIO()
+with zipfile.ZipFile(inner, "w") as z: z.writestr("res/drawable-xxhdpi/com.android.settings.png", png((40, 60, 80), 0))
+with zipfile.ZipFile("icons-test.zip", "w") as z:
+    for i, (n, c) in enumerate([("icons8-youtube-96", (230, 30, 60)), ("Google Chrome", (20, 150, 110)), ("camera", (90, 60, 200)), ("messages", (0, 150, 230)),
+                                ("phone_icon", (30, 180, 80)), ("Gallery", (240, 140, 0)), ("clock", (30, 30, 40)), ("calendar", (220, 70, 40)), ("Maps", (60, 170, 90)),
+                                ("gmail", (200, 50, 90)), ("contacts", (100, 120, 140)), ("files", (0, 110, 200)), ("browser", (0, 90, 160)), ("calculator", (60, 60, 70))]):
+        z.writestr(f"My Icons/{n}.png", png(c, i))
+    z.writestr("My Icons/play store.svg", '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="24" fill="#222"/><path d="M35 25L75 50L35 75Z" fill="#7CFFB2"/></svg>')
+    z.writestr("icons", inner.getvalue())       # ملف مضغوط داخل ملف (مثل ثيمات شاومي وهواوي)
+    z.writestr("__MACOSX/._x.png", b"junk"); z.writestr("readme.txt", "hi")
+open("not-icons.zip", "wb").write(b""); 
+with zipfile.ZipFile("not-icons.zip", "w") as z: z.writestr("a.txt", "x")
+
+sh("wait-for-device"); sh("shell", "settings", "put", "system", "user_rotation", "0")
+sh("logcat", "-c")
+for f, n in (("icons-test.zip",)*2, ("not-icons.zip",)*2, ("pack.apk",)*2):
+    sh("push", f if f != "pack.apk" else "out-pack.apk", f"/sdcard/Download/{n}")
+    sh("shell", "am", "broadcast", "-a", "android.intent.action.MEDIA_SCANNER_SCAN_FILE", "-d", f"file:///sdcard/Download/{n}")
+print(sh("install", "-r", "out/ayqunati.apk", t=200))
+OLD = sh("shell", "cmd", "package", "resolve-activity", "--brief", "-c", "android.intent.category.HOME", "-a", "android.intent.action.MAIN").split("\n")[-2:]
+sh("shell", "am", "start", "-W", "-n", PKG + "/.MainActivity"); time.sleep(6)
+shot("1-first"); ok("يفتح", bool(wait("أضف ملف أيقونات")))
+ok("ما يسأل عن الشاشة الرئيسية من نفسه", PKG not in "".join(OLD), str(OLD))
+
+tap("أضف ملف أيقونات"); ok("اختيار ZIP من مدير الملفات", choose("icons-test.zip"))
+t = wait("لقينا أيقونة", 40); time.sleep(4); shot("2-zip"); m = re.search(r"لـ (\d+) من (\d+)", t or "")
+ok("طابق الأيقونات", bool(m) and int(m[1]) >= (6 if API >= 30 else 5), t or "")
+
+apps = [n["text"] for n in nodes() if n.get("text")]
+name = next((x for x in ("Chrome", "Camera", "Calendar", "Clock") if x in apps), None)
+ok("فيه تطبيق نجربه", bool(name), str(apps))
+tap(name, exact=True); shot("3-edit"); ok("قبل وبعد", bool(wait("قبل", 5)))
+tap("اختر من"); time.sleep(3); shot("4-choose"); ok("اختيار يدوي", tap("play store", 8)); time.sleep(3); shot("5-manual")
+tap(name, exact=True); ok("انحفظ الاختيار", tap("رجّع الاختيار التلقائي", 8))
+
+tap("أضف ملف أيقونات"); choose("not-icons.zip"); ok("ملف بدون أيقونات يعطي رسالة", bool(wait("ما لقيت أي أيقونات", 15))); shot("6-error")
+ok("اختر ملف ثاني", tap("اختر ملف ثاني")); ok("اختيار APK", choose("pack.apk"))
+end = time.time() + 30
+while time.time() < end and not find("Test Pack"): time.sleep(1)
+time.sleep(5); t = wait("لقينا أيقونة") or ""; shot("7-apk"); ok("حزمة APK اشتغلت", bool(find("Test Pack")) and re.search(r"لـ [12] من", t) is not None, t)
+tap("icons-test"); time.sleep(4)
+
+tap("ركّبها على جوالي"); shot("8-how"); ok("خيارات التركيب", tap("على شاشتي الحالية")); tap(name, exact=True); time.sleep(2); shot("9-pin")
+added = any(tap(x, 4) for x in ("Add automatically", "Add to home screen", "ADD AUTOMATICALLY", "Add")); ok("إضافة على الشاشة الحالية", added); time.sleep(2)
+sh("shell", "input", "keyevent", "3"); time.sleep(3); shot("10-oldhome")
+sh("shell", "am", "start", "-n", PKG + "/.MainActivity"); time.sleep(3); tap("خلصت", 6)
+tap("ركّبها على جوالي"); tap("كلها مرة وحدة"); time.sleep(4); shot("11-role")
+tap("أيقوناتي", 6, exact=True); time.sleep(1)
+[tap(x, 3, exact=True) for x in ("Set as default", "SET AS DEFAULT")][:0]
+time.sleep(5); shot("12-home")
+h = sh("shell", "cmd", "package", "resolve-activity", "--brief", "-c", "android.intent.category.HOME", "-a", "android.intent.action.MAIN")
+ok("صارت الشاشة الرئيسية", PKG in h, h.strip()[-80:])
+sh("shell", "input", "keyevent", "3"); time.sleep(3); ok("زر الهوم يفتحها", bool(wait("ابحث عن تطبيق", 8))); shot("13-home")
+ok("يفتح تطبيق", tap("Settings", 3, exact=True) or (sh("shell", "input", "swipe", "200", "900", "900", "900", "200") == "" and tap("Settings", 6, exact=True)))
+time.sleep(3); f = sh("shell", "dumpsys", "activity", "activities"); ok("الإعدادات انفتحت", "com.android.settings" in "".join(x for x in f.split("\n") if "esumed" in x)); shot("14-open")
+sh("shell", "input", "keyevent", "3"); time.sleep(2); tap("ابحث عن تطبيق"); sh("shell", "input", "text", "cam"); time.sleep(2); shot("15-search"); ok("البحث", bool(find("Camera", True)))
+sh("shell", "input", "keyevent", "4"); sh("shell", "input", "keyevent", "4"); time.sleep(1)
+n = next((x for x in ("Calendar", "Clock", "Contacts", "Settings") if find(x, True)), "Settings"); tap(n, exact=True, long=True); shot("16-menu"); ok("قائمة الضغط المطوّل", tap("غيّر الأيقونة", 6)); time.sleep(2); shot("17-from-home"); ok("يفتح تعديل الأيقونة", bool(wait("قبل", 6)))
+sh("shell", "input", "keyevent", "4"); time.sleep(1)
+ok("رجوع الشاشة القديمة", tap("مركّبة على جوالك") and tap("رجّع شاشتي القديمة")); time.sleep(2); sh("shell", "input", "keyevent", "3"); time.sleep(4); shot("18-back")
+ok("الشاشة القديمة رجعت", not find("ابحث عن تطبيق"))
+sh("shell", "am", "force-stop", PKG); sh("shell", "am", "start", "-W", "-n", PKG + "/.MainActivity"); ok("يحفظ بعد الإغلاق", bool(wait("لقينا أيقونة", 15))); shot("19-reopen")
+log = sh("logcat", "-d"); open(f"{OUT}/log.txt", "w").write("\n".join(x for x in log.split("\n") if "AndroidRuntime" in x or " icons " in x or PKG in x)[-40000:])
+ok("بدون انهيار", f"Process: {PKG}" not in log)
+open(f"{OUT}/result.txt", "w").write("PASS" if not fails else "FAIL: " + " | ".join(fails))
+sys.exit(1 if fails else 0)
