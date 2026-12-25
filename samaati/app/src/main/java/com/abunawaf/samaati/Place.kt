@@ -25,18 +25,25 @@ object Place {
         val on = runCatching { lm.getProviders(true) }.getOrDefault(emptyList()).filter { it != LocationManager.PASSIVE_PROVIDER }
         val old = (on + LocationManager.PASSIVE_PROVIDER).mapNotNull { runCatching { lm.getLastKnownLocation(it) }.getOrNull() }.maxByOrNull { it.time }
         if (old != null && System.currentTimeMillis() - old.time < 10 * 60_000) keep(old)
-        // نطلب مكان أدق
-        val best = listOf("fused", LocationManager.GPS_PROVIDER, LocationManager.NETWORK_PROVIDER).firstOrNull { it in on } ?: return
-        runCatching {
-            if (Build.VERSION.SDK_INT >= 30) {
-                val stop = CancellationSignal(); Handler(Looper.getMainLooper()).postDelayed({ stop.cancel() }, 30_000)
-                lm.getCurrentLocation(best, stop, c.mainExecutor) { it?.let(::keep) }
-            } else @Suppress("DEPRECATION") lm.requestSingleUpdate(best, object : android.location.LocationListener {
-                override fun onLocationChanged(l: Location) = keep(l)
-                override fun onProviderEnabled(p: String) {}
-                override fun onProviderDisabled(p: String) {}
-                @Deprecated("") override fun onStatusChanged(p: String?, s: Int, e: android.os.Bundle?) {}
-            }, Looper.getMainLooper())
+        // نطلب مكان جديد من كل المصادر، وأول واحد يرد ناخذه، والأدق بعده يحل مكانه
+        var got: Location? = null
+        fun take(l: Location?) { if (l != null && (got == null || l.accuracy < got!!.accuracy)) { got = l; keep(l) } }
+        val h = Handler(Looper.getMainLooper())
+        on.forEach { p ->
+            runCatching {
+                if (Build.VERSION.SDK_INT >= 30) {
+                    val stop = CancellationSignal(); h.postDelayed({ stop.cancel() }, 30_000)
+                    lm.getCurrentLocation(p, stop, c.mainExecutor) { take(it) }
+                } else @Suppress("DEPRECATION") {
+                    val x = object : android.location.LocationListener {
+                        override fun onLocationChanged(l: Location) = take(l)
+                        override fun onProviderEnabled(p: String) {}
+                        override fun onProviderDisabled(p: String) {}
+                        @Deprecated("") override fun onStatusChanged(p: String?, s: Int, e: android.os.Bundle?) {}
+                    }
+                    lm.requestSingleUpdate(p, x, Looper.getMainLooper()); h.postDelayed({ lm.removeUpdates(x) }, 30_000)
+                }
+            }
         }
     }
     private fun keep(l: Location) {

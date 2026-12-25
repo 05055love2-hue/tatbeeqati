@@ -111,7 +111,10 @@ for k in range(0, len(rows), 60): bcast("--es", "log", "'" + ";".join(rows[k:k+6
 time.sleep(1)
 ok("سجل الشحن", seek("سجل الشحن") and find("كم تجلس معك")); shot("20-log-day"); ok("الأسبوع", tap("أسبوع")); shot("21-log-week"); ok("حساب مدة السماعة", find("حوالي 4")); ok("صحة البطارية", seek("صحة البطارية", 2) and (find("ضعفت شوي") or find("ما تغيّرت"))); tap("تم")
 ok("وين سماعتي", seek("وين سماعتي") and find("آخر مكان لها")); shot("22-find")
-sh("shell", "settings", "put", "secure", "location_mode", "3"); sh("emu", "geo", "fix", "39.61", "24.47"); ok("حفظ المكان", tap("احفظ مكانها")); time.sleep(2); [sh("emu", "geo", "fix", f"39.61{i}", "24.47") or time.sleep(1) for i in range(5)]; ok("المكان مشغّل", any(n.get("checked") == "true" for n in nodes())); print("مكان:", bool(find("افتحه في الخريطة"))); shot("23-find-on"); ok("الصوت يحذر أول", seek("شغّل الصوت", 2) and find("ملبوسة")); shot("24-ring-ask"); tap("مو ملبوسة، شغّل") or tap("شغّل"); time.sleep(1); shot("25-ring"); tap("تم")
+sh("shell", "settings", "put", "secure", "location_mode", "3"); sh("emu", "geo", "fix", "39.61", "24.47"); ok("حفظ المكان", tap("احفظ مكانها")); time.sleep(2); [sh("emu", "geo", "fix", f"39.61{i}", "24.47") or time.sleep(1) for i in range(5)]; ok("المكان مشغّل", any(n.get("checked") == "true" for n in nodes())); end = time.time() + 40; k = 0
+while time.time() < end and not find("افتحه في الخريطة"): k += 1; sh("emu", "geo", "fix", f"39.62{k%10}", "24.47")
+if not find("افتحه في الخريطة"): print(sh("shell", "dumpsys", "location")[:6000])
+ok("انحفظ المكان", find("افتحه في الخريطة")); shot("23-find-on"); ok("الصوت يحذر أول", seek("شغّل الصوت", 2) and find("ملبوسة")); shot("24-ring-ask"); tap("مو ملبوسة، شغّل") or tap("شغّل"); time.sleep(1); shot("25-ring"); tap("تم")
 ok("المميزات", seek("المميزات") and find("التنبيهات")); time.sleep(1); shot("26-features"); tap("نطق الشحن"); time.sleep(4); shot("27-voice")
 CLOSE = {"زجاجية": done, "ملء الشاشة": lambda: sh("shell", "input", "tap", str(W//2), "0") and None}
 for i, k in enumerate(("زجاجية", "صغيرة فوق", "ملء الشاشة", "من تحت")):
