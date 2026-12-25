@@ -46,7 +46,7 @@ class HomeActivity : Activity() {
         dots = row { gravity = Gravity.CENTER }
         dock = row { background = box(0x40FFFFFF, 28); setPadding(dp(6), dp(4), dp(6), dp(4)) }
         val search = text("ابحث عن تطبيق", 15f, Color.WHITE).apply {
-            background = box(0x40FFFFFF, 18, true); gravity = Gravity.CENTER; textAlignment = View.TEXT_ALIGNMENT_CENTER
+            background = box(0x73101828, 18, true); gravity = Gravity.CENTER; textAlignment = View.TEXT_ALIGNMENT_CENTER
             setPadding(dp(14), dp(11), dp(14), dp(11)); setShadowLayer(6f, 0f, 1f, 0x90000000.toInt()); setOnClickListener { find() }
         }
         val root = col {

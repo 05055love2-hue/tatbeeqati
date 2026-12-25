@@ -162,8 +162,8 @@ class MainActivity : Activity() {
 
     @Deprecated("") override fun onActivityResult(code: Int, res: Int, d: Intent?) {
         if (code == 3) {
-            if (isHome()) { toast("تم. اضغط زر الشاشة الرئيسية وشوف أيقوناتك"); startActivity(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
-            else enableHome(false)
+            // النتيجة ممكن توصل متأخرة (بعد ما يروح الجوال للشاشة الجديدة)، فما نفتح أي شاشة من هنا
+            if (Build.VERSION.SDK_INT >= 29 && !getSystemService(RoleManager::class.java).isRoleHeld(RoleManager.ROLE_HOME)) enableHome(false)
             show(); return
         }
         if (res != RESULT_OK || d == null) return
@@ -295,7 +295,7 @@ class MainActivity : Activity() {
         // النظام يحتاج لحظة يعرف إن الشاشة الجديدة موجودة
         Engine.main.postDelayed({
             val i = if (Build.VERSION.SDK_INT >= 29) getSystemService(RoleManager::class.java).let { if (it.isRoleAvailable(RoleManager.ROLE_HOME)) it.createRequestRoleIntent(RoleManager.ROLE_HOME) else null } else null
-            go(i ?: Intent(Settings.ACTION_HOME_SETTINGS), 3)
+            if (i != null) go(i, 3) else go(Intent(Settings.ACTION_HOME_SETTINGS), 4)
         }, 500)
     }
 

@@ -131,7 +131,7 @@ object Engine {
         val l = ArrayList<App>()
         for (u in la.profiles) runCatching {
             val n = um.getSerialNumberForUser(u)
-            for (i in la.getActivityList(null, u)) if (i.componentName.packageName != ctx.packageName)
+            for (i in la.getActivityList(null, u))
                 l += App("${i.componentName.flattenToString()}#$n", i.label.toString(), i.componentName, u, i)
         }
         val col = Collator.getInstance(Locale("ar"))
