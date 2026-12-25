@@ -117,7 +117,14 @@ added = any(tap(x, 4) for x in ("Add automatically", "Add to home screen", "ADD 
 sh("shell", "input", "keyevent", "3"); time.sleep(3); shot("10-oldhome")
 sh("shell", "am", "start", "-n", PKG + "/.MainActivity"); time.sleep(3); tap("خلصت", 6)
 tap("ركّبها على جوالي"); tap("كلها مرة وحدة"); time.sleep(4); shot("11-role")
+open(f"{OUT}/role.txt", "w").write("\n".join(str({k: n.get(k) for k in ("text", "class", "bounds", "package")}) for n in nodes()))
 tap("أيقوناتي", 6, last=True)
+def role_on(): return any(n.get("text", "").lower() == "set as default" and n.get("enabled") == "true" for n in nodes())
+if API >= 30:
+    W, H = map(int, re.findall(r"\d+", sh("shell", "wm", "size"))[:2])
+    for y in (.58, .60, .56):
+        if role_on(): break
+        sh("shell", "input", "tap", str(W // 2), str(int(H * y))); time.sleep(1.5)
 any(tap(x, 3, exact=True) for x in ("Set as default", "SET AS DEFAULT"))
 time.sleep(5); shot("12-home")
 h = sh("shell", "cmd", "package", "resolve-activity", "--brief", "-c", "android.intent.category.HOME", "-a", "android.intent.action.MAIN")
