@@ -179,11 +179,6 @@ class MainActivity : Activity() {
             if (Build.VERSION.SDK_INT >= 29 && !getSystemService(RoleManager::class.java).isRoleHeld(RoleManager.ROLE_HOME)) enableHome(false)
             show(); return
         }
-        if (code == 77) {
-            // المجلد اللي اختاره المستخدم: نحفظه ونكمل التركيب
-            if (res == RESULT_OK) d?.data?.let { u -> runCatching { Honor.saveTree(this, u) }.onFailure { toast("ما قدرت أحفظ المجلد") }; onlyIcons() }
-            return
-        }
         if (res != RESULT_OK || d == null) return
         val l = d.clipData?.let { c -> (0 until c.itemCount).map { c.getItemAt(it).uri } } ?: listOfNotNull(d.data)
         if (code == 1) add(l)
@@ -289,17 +284,6 @@ class MainActivity : Activity() {
     // ---------- التركيب ----------
     /** هونر وهواوي: الأيقونات بس، والشاشة ما تتغير */
     private fun onlyIcons() {
-        if (!Honor.ready(this)) {
-            sheet { s ->
-                addView(text("نحتاج سماح مرة وحدة", 20f, INK, true))
-                addView(text("اختر الذاكرة الداخلية من النافذة الجاية، واضغط «استخدام هذا المجلد». بعدها نحط ملف الأيقونات في مجلد السمات بجوالك، والشاشة ما تتغير.", 15f, SOFT), gap(0, 6, 0, 18))
-                addView(button("اختر المجلد", true) {
-                    s.dismiss()
-                    go(Honor.pickIntent(), 77)
-                })
-            }
-            return
-        }
         adding = true; show()
         val apps = Engine.apps; val icons = HashMap(Engine.icons)
         val all = Engine.pack?.filter?.backs?.isNotEmpty() == true
@@ -312,7 +296,7 @@ class MainActivity : Activity() {
                     r.onSuccess { t ->
                         addView(text("أيقوناتك جاهزة", 20f, INK, true))
                         addView(text("باقي آخر ضغطة من عندك، لأن هونر ما يسمح إلا لك تطبّقها:", 15f, SOFT), gap(0, 6, 0, 10))
-                        addView(text("١. اضغط الزر تحت، ويفتح تطبيق السمات على الأيقونات\n٢. اختر «$t»\n٣. اضغط «تطبيق»", 17f, INK, true).apply {
+                        addView(text("١. افتح تطبيق السمات واضغط زر الاستيراد أو «من ملف»\n٢. اختر «Ayqunati_${t.removePrefix("أيقوناتي ")}.hnt» من مجلد التنزيلات\n٣. اضغط «تطبيق»", 17f, INK, true).apply {
                             background = box(Color.WHITE, 18); setPadding(dp(16), dp(14), dp(16), dp(14)); setLineSpacing(dp(6).toFloat(), 1f)
                         }, gap(0, 0, 0, 10))
                         addView(text("ما لقيتها في القائمة؟ اقفل السمات وافتحها مرة ثانية، أو أعد تشغيل الجوال.", 14f, SOFT), gap(0, 0, 0, 16))

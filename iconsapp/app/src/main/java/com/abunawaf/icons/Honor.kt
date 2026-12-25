@@ -11,7 +11,9 @@ import android.graphics.Shader
 import android.net.Uri
 import android.os.Build
 import android.os.Environment
+import android.content.ContentValues
 import android.provider.DocumentsContract
+import android.provider.MediaStore
 import android.provider.Settings
 import java.io.ByteArrayOutputStream
 import java.io.File
@@ -102,7 +104,8 @@ object Honor {
         if (l.none { it.first.id in use }) throw ImportError("ما فيه أيقونات متغيّرة. أضف ملف أيقونات أول")
         // نكمل من أعلى رقم موجود، حتى لو انحذف التطبيق وتركّب من جديد، عشان ما يتكرر الاسم في السمات
         val tree = treeUri(c)
-        val names = if (tree != null) listed(c, tree, ext).map { it.second } else File(sd, dirRel(ext)).list()?.toList().orEmpty()
+        val canDir = tree != null || allowed(c)
+        val names = if (tree != null) listed(c, tree, ext).map { it.second } else if (allowed(c)) File(sd, dirRel(ext)).list()?.toList().orEmpty() else emptyList()
         val old = names.mapNotNull { Regex("Ayqunati_(\\d+)\\..*").matchEntire(it)?.groupValues?.get(1)?.toIntOrNull() }.maxOrNull() ?: 0
         val n = maxOf(old, Engine.prefs.getInt("theme", 0)) + 1
         val title = "أيقوناتي $n"
@@ -169,6 +172,7 @@ object Honor {
         }
         val file = "Ayqunati_$n.$ext"
         if (tree != null) safSave(c, tree, ext, file, out)
+        else if (!canDir) saveDownloads(c, file, out)
         else {
             val dir = File(sd, dirRel(ext)).apply { mkdirs() }
             val tmp = File(dir, ".ayqunati.tmp")
@@ -180,6 +184,20 @@ object Honor {
         }
         Engine.prefs.edit().putInt("theme", n).apply()
         return title
+    }
+
+    /** ما عندنا إذن للمجلد؟ نحفظ الملف في التنزيلات، وما يحتاج إذن */
+    private fun saveDownloads(c: Context, name: String, data: ByteArray) {
+        val cr = c.contentResolver
+        val v = ContentValues().apply {
+            put(MediaStore.Downloads.DISPLAY_NAME, name)
+            put(MediaStore.Downloads.MIME_TYPE, "application/octet-stream")
+            put(MediaStore.Downloads.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS)
+            put(MediaStore.Downloads.IS_PENDING, 1)
+        }
+        val uri = cr.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, v) ?: throw ImportError("ما قدرت أحفظ ملف السمة في التنزيلات")
+        cr.openOutputStream(uri)?.use { it.write(data) } ?: throw ImportError("ما قدرت أحفظ ملف السمة في التنزيلات")
+        cr.update(uri, ContentValues().apply { put(MediaStore.Downloads.IS_PENDING, 0) }, null, null)
     }
 
     private fun dirRel(ext: String) = if (ext == "hnt") "Honor/Themes" else "Huawei/Themes"
