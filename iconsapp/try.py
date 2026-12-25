@@ -102,7 +102,14 @@ with zipfile.ZipFile("not-icons.zip", "w") as z: z.writestr("a.txt", "x")
 
 sh("wait-for-device"); sh("shell", "settings", "put", "system", "user_rotation", "0")
 sh("shell", "settings", "put", "global", "hide_error_dialogs", "1"); time.sleep(40); sh("logcat", "-c")
-for f, n in (("ios.zip",)*2, ("icons-test.zip",)*2, ("not-icons.zip",)*2, ("pack.apk",)*2):
+# نفس بناء ملف أبو نواف: ٣ أشكال، كل أيقونة PNG و SVG داخله صورة، ومربع بخلفية ملونة
+import base64
+with zipfile.ZipFile("styles.zip", "w") as z, zipfile.ZipFile("iconsapp/app/src/main/assets/ready.zip") as src:
+    for n in src.namelist():
+        t, k = n.split("/"); st, bg = {"كلاسيكي": ("01_iOS18_Classic", (240, 245, 252)), "زجاجي": ("02_iOS18_Glass", (150, 180, 215)), "داكن": ("03_iOS18_Dark", (20, 25, 38))}[t]
+        im = Image.new("RGB", (512, 512), bg); ic = Image.open(io.BytesIO(src.read(n))).resize((452, 452)); im.paste(ic, (30, 28), ic); b = io.BytesIO(); im.save(b, "PNG"); b = b.getvalue()
+        z.writestr(f"{st}/{k}", b); z.writestr(f"{st}/{k[:-4]}.svg", '<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><image width="512" height="512" href="data:image/png;base64,' + base64.b64encode(b).decode() + '"/></svg>')
+for f, n in (("styles.zip",)*2, ("ios.zip",)*2, ("icons-test.zip",)*2, ("not-icons.zip",)*2, ("pack.apk",)*2):
     for _ in range(12):
         if "Download" in sh("shell", "ls", "/sdcard/"): break
         sh("shell", "mkdir", "-p", "/sdcard/Download"); time.sleep(5)
@@ -116,9 +123,10 @@ sh("shell", "am", "start", "-W", "-n", PKG + "/.MainActivity"); time.sleep(6)
 shot("1-first"); ok("يفتح", bool(wait("أضف ملف أيقونات")))
 ok("ما يسأل عن الشاشة الرئيسية من نفسه", PKG not in "".join(OLD), str(OLD))
 
+time.sleep(6); shot("1b-ready"); ok("المجموعات الجاهزة موجودة ومختارة", bool(find("كلاسيكي")) and bool(find("لقينا أيقونة")), str((find("لقينا أيقونة") or {}).get("text")))
 tap("+ أضف ملف أيقونات"); ok("اختيار ZIP من مدير الملفات", choose("icons-test.zip"))
 if fails: sys.exit(1)
-t = wait("لقينا أيقونة", 40); time.sleep(4); shot("2-zip"); m = re.search(r"لـ (\d+) من (\d+)", t or "")
+wait("icons-test", 40); time.sleep(6); t = wait("لقينا أيقونة", 10); shot("2-zip"); m = re.search(r"لـ (\d+) من (\d+)", t or "")
 ok("طابق الأيقونات", bool(m) and int(m[1]) >= (6 if API >= 30 else 5), t or "")
 
 apps = [n["text"] for n in nodes() if n.get("text")]
@@ -184,6 +192,21 @@ ok("حزمة APK بخلفية مربعة: الخلفية انقصّت والزو
 for nm, c in (("Files", (240, 160, 0)), ("Phone", (80, 40, 180))):
     q = px(nm); ok("إطار مختلف أو نص شفاف: " + nm, bool(q) and near(q[0], c) and near(q[1], (232, 237, 244)) and near(left(nm), c), str((q, left(nm))))
 tap("icons-test", exact=True); time.sleep(5)
+# --- ملف فيه ٣ أشكال ---
+tap("+ أضف ملف أيقونات"); ok("اختيار ملف الأشكال", choose("styles.zip")); wait("iOS18 Classic", 60); time.sleep(8); shot("27-styles")
+def corners(label):
+    for n in nodes():
+        if n.get("content-desc") == label:
+            a = list(map(int, re.findall(r"\d+", n["bounds"]))); im = Image.open(io.BytesIO(sh("exec-out", "screencap", "-p", b=True))).convert("RGB")
+            return [im.getpixel(p) for p in ((a[0]+2, a[1]+2), (a[2]-3, a[1]+2), (a[0]+2, a[3]-3), (a[2]-3, a[3]-3))]
+ok("كل شكل مجموعة لحاله", bool(find("iOS18 Classic", True)) and bool(find("iOS18 Glass", True)))
+for k in ("Settings", "Contacts", "Phone"): c = corners(k); ok("زوايا نظيفة: " + k, bool(c) and all(near(x, (232, 237, 244)) for x in c), str(c))
+tap("iOS18 Glass", exact=True); time.sleep(6); shot("28-glass"); c = corners("Settings"); ok("الزجاجي بزوايا نظيفة", bool(c) and all(near(x, (232, 237, 244)) for x in c), str(c))
+sh("shell", "input", "swipe", "300", "560", "900", "560", "300"); time.sleep(1)
+for _ in range(4):
+    if tap("icons-test", 3, exact=True): break
+    n = find("iOS18 Glass") or find("ios", True); a = list(map(int, re.findall(r"\d+", n["bounds"]))); y = str((a[1]+a[3])//2); sh("shell", "input", "swipe", "300", y, "800", y, "400"); time.sleep(1)
+time.sleep(5)
 # --- هونر: الأيقونات بس ---
 sh("shell", "mkdir", "-p", "/sdcard/Honor/Themes"); sh("shell", "touch", "/sdcard/Honor/Themes/Ayqunati_5.hnt"); sh("shell", "am", "force-stop", PKG); sh("shell", "am", "start", "-W", "-n", PKG + "/.MainActivity"); wait("لقينا أيقونة", 15); time.sleep(4)
 tap("ركّبها على جوالي"); shot("20-honor"); ok("خيار الأيقونات بس", tap("الأيقونات بس")); ok("يطلب السماح", bool(wait("نحتاج سماح", 8))); shot("21-allow")

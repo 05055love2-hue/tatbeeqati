@@ -23,6 +23,11 @@ object PicNames {
         return listOfNotNull(Names.norm(c), if (dotted.matches(c)) Names.norm(c.substringAfterLast('.')) else null).distinct()
     }
 
+    /** الاسم جاي من الملف نفسه، مو من مجلده */
+    fun byFile(path: String) = part(path) == path.replace('\\', '/').substringAfterLast('/')
+    /** مجلد عام ما يعني شي (drawable-xxhdpi مثلاً) */
+    fun plain(dir: String) = dir.isEmpty() || skip.matches(dir)
+
     fun show(path: String): String = part(path)?.let { p -> if (p == path.substringAfterLast('/')) p.replace(ext, "") else clean(p) }
         ?: path.substringAfterLast('/').replace(ext, "")
 

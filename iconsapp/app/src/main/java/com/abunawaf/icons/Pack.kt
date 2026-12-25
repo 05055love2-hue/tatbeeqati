@@ -85,31 +85,7 @@ class ResPack(id: String, title: String, installed: Boolean, private val res: Re
     /** مكان الأيقونة الحقيقية داخل الصورة، لو كل صور الحزمة لها نفس الخلفية المربعة (نسبة من المقاس) */
     private val tile: RectF? by lazy { runCatching { findTile() }.getOrNull() }
 
-    private fun findTile(): RectF? {
-        val n = 96
-        val l = ArrayList<IntArray>()
-        for (x in names.take(60)) {
-            val b = raw(x, n) ?: continue
-            if (Pics.boxed(b)) l += IntArray(n * n).also { b.getPixels(it, 0, n, 0, 0, n, n) }
-            if (l.size == 10) break
-        }
-        if (l.size < 4) return null
-        fun same(i: Int): Boolean {
-            for (sh in intArrayOf(0, 8, 16)) {
-                var lo = 255; var hi = 0
-                for (p in l) { val v = p[i] shr sh and 255; if (v < lo) lo = v; if (v > hi) hi = v }
-                if (hi - lo > 14) return false
-            }
-            return true
-        }
-        if (!listOf(0, n - 1, n * (n - 1), n * n - 1).all { same(it) }) return null
-        var a = n; var t = n; var r = -1; var d = -1
-        for (y in 0 until n) for (x in 0 until n) if (!same(y * n + x)) { if (x < a) a = x; if (x > r) r = x; if (y < t) t = y; if (y > d) d = y }
-        // إطار رفيع بس: لو أكبر من كذا فهي رسمة على خلفية موحدة، وما نقصّ منها شي
-        val m = n * 12 / 100
-        if (r < 0 || a > m || t > m || n - 1 - r > m || n - 1 - d > m || a + t + (n - 1 - r) + (n - 1 - d) == 0) return null
-        return RectF(a / n.toFloat(), t / n.toFloat(), (r + 1) / n.toFloat(), (d + 1) / n.toFloat())
-    }
+    private fun findTile() = Pics.group(names.asSequence().take(60).mapNotNull { raw(it, 96) })
 
     override fun load(name: String, size: Int): Bitmap? {
         if (name in filter.backs || name == filter.mask || name == filter.upon) return raw(name, size)
@@ -169,22 +145,33 @@ class ImgPack(id: String, title: String, private val dir: File) : Pack(id, title
         filter.mask = fix(filter.mask); filter.upon = fix(filter.upon)
     }
 
-    override fun load(name: String, size: Int) = Pics.decode(File(dir, "$name.img"), size)
+    private val tile: RectF? by lazy {
+        runCatching { Pics.group(names.asSequence().take(60).mapNotNull { Pics.open(File(dir, "$it.img"), 96) }.filter { it.width == it.height }.map { Bitmap.createScaledBitmap(it, 96, 96, true) }) }.getOrNull()
+    }
+
+    override fun load(name: String, size: Int): Bitmap? = runCatching { Pics.open(File(dir, "$name.img"), size)?.let { Pics.tidy(it, size, tile) } }.getOrNull()
 }
 
 object Pics {
     fun isSvg(h: ByteArray): Boolean { val s = String(h, Charsets.UTF_8); return "<svg" in s }
 
-    fun decode(f: File, size: Int): Bitmap? = runCatching {
+    fun decode(f: File, size: Int): Bitmap? = runCatching { open(f, size)?.let { tidy(it, size, null) } }.getOrNull()
+
+    /** الصورة مثل ما هي، بمقاس قريب من المطلوب أو أكبر */
+    fun open(f: File, size: Int): Bitmap? = runCatching {
         val head = ByteArray(2048).let { b -> f.inputStream().use { i -> val n = i.read(b); b.copyOf(maxOf(n, 0)) } }
         if (head.isEmpty()) return null
-        if (head[0] == '<'.code.toByte() || isSvg(head)) return svg(f, size)
+        if (head[0] == '<'.code.toByte() || isSvg(head)) return svg(f, size * 2)
         val o = BitmapFactory.Options().apply { inJustDecodeBounds = true }
         BitmapFactory.decodeFile(f.path, o)
         if (o.outWidth <= 0) return null
         var s = 1
         while (minOf(o.outWidth, o.outHeight) / (s * 2) >= size) s *= 2
-        val raw = BitmapFactory.decodeFile(f.path, BitmapFactory.Options().apply { inSampleSize = s }) ?: return null
+        BitmapFactory.decodeFile(f.path, BitmapFactory.Options().apply { inSampleSize = s })
+    }.getOrNull()
+
+    /** نقص الإطار والخلفية وندوّر الزوايا، لأي نوع صورة */
+    fun tidy(raw: Bitmap, size: Int, tile: RectF?): Bitmap {
         val out = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888)
         val p = Paint(Paint.FILTER_BITMAP_FLAG or Paint.ANTI_ALIAS_FLAG)
         val w = raw.width; val h = raw.height
@@ -192,7 +179,8 @@ object Pics {
         if (solid(raw)) {
             // صورة مربعة أو مستطيلة بدون شفافية: نقص الوسط ونعطيها شكل أيقونة
             val m = minOf(w, h); val l = (w - m) / 2; val t = (h - m) / 2
-            cv.drawBitmap(raw, Rect(l, t, l + m, t + m), Rect(0, 0, size, size), p)
+            val i = if (w == h) tile ?: inner(Bitmap.createScaledBitmap(raw, 96, 96, true)) else null
+            cv.drawBitmap(raw, if (i == null) Rect(l, t, l + m, t + m) else Rect((i.left * w).toInt(), (i.top * h).toInt(), (i.right * w).toInt(), (i.bottom * h).toInt()), Rect(0, 0, size, size), p)
             Shape.clip(out)
             return out
         }
@@ -215,8 +203,8 @@ object Pics {
             cv.drawBitmap(raw, null, RectF(x, y, x + w * k, y + h * k), p)
             if (veil) Shape.clip(out)
         }
-        out
-    }.getOrNull()
+        return out
+    }
 
     /** صور الآيفون الأصلية مضغوطة بطريقة خاصة ما يقراها أندرويد (منقولة من لانشراتي) */
     fun apple(b: ByteArray): Bitmap? {
@@ -258,6 +246,28 @@ object Pics {
     fun boxed(b: Bitmap): Boolean {
         val r = b.width - 1; val d = b.height - 1
         return listOf(0 to 0, r to 0, 0 to d, r to d).all { (x, y) -> b.getPixel(x, y) ushr 24 > 24 }
+    }
+
+    /** كل صور المجموعة لها نفس الخلفية المربعة؟ نقارنها ببعض ونلقى مكان الأيقونة. الصور 96 في 96 */
+    fun group(all: Sequence<Bitmap>): RectF? {
+        val n = 96
+        val l = all.filter { boxed(it) }.take(10).map { b -> IntArray(n * n).also { b.getPixels(it, 0, n, 0, 0, n, n) } }.toList()
+        if (l.size < 4) return null
+        fun same(i: Int): Boolean {
+            for (sh in intArrayOf(0, 8, 16)) {
+                var lo = 255; var hi = 0
+                for (p in l) { val v = p[i] shr sh and 255; if (v < lo) lo = v; if (v > hi) hi = v }
+                if (hi - lo > 14) return false
+            }
+            return true
+        }
+        if (!listOf(0, n - 1, n * (n - 1), n * n - 1).all { same(it) }) return null
+        var a = n; var t = n; var r = -1; var d = -1
+        for (y in 0 until n) for (x in 0 until n) if (!same(y * n + x)) { if (x < a) a = x; if (x > r) r = x; if (y < t) t = y; if (y > d) d = y }
+        // إطار رفيع بس: لو أكبر من كذا فهي رسمة على خلفية موحدة، وما نقصّ منها شي
+        val m = n * 12 / 100
+        if (r < 0 || a > m || t > m || n - 1 - r > m || n - 1 - d > m || a + t + (n - 1 - r) + (n - 1 - d) == 0) return null
+        return RectF(a / n.toFloat(), t / n.toFloat(), (r + 1) / n.toFloat(), (d + 1) / n.toFloat())
     }
 
     /** أيقونة لها إطار مربع حولها: نمشي من الحافة لين نوصل حد الأيقونة نفسها. null لو ما لها إطار رفيع */
@@ -352,6 +362,7 @@ object Packs {
         try {
             val w = Walk(dir, tmp)
             var first = ""
+            if (uris.isEmpty()) { first = "جاهزة"; val f = File(tmp, "in"); c.assets.open("ready.zip").use { w.copy(it, f) }; w.eat(f, "ready.zip", 0); f.delete() }
             for (u in uris) {
                 val n = nameOf(c, u)
                 if (first.isEmpty()) first = n
@@ -372,6 +383,7 @@ object Packs {
                 w.locked -> "الملف مضغوط بصيغة RAR أو 7z. حوّله ZIP وأضفه مرة ثانية"
                 else -> "ما لقيت أي أيقونات داخل الملف"
             }) else if (uris.size > 1 || w.single) title = if (w.count == 1) title else "صوري (${w.count})"
+            if (!apk.exists()) styles(c, dir, w.index, title, uris.isEmpty())?.let { return it }
             File(dir, "index.json").writeText(w.index.toString())
             File(dir, "meta.json").writeText(JSONObject().put("title", title.take(40)).toString())
             return "f:" + dir.name
@@ -383,6 +395,49 @@ object Packs {
                 else -> ImportError("ما قدرت أقرا الملف. يمكن إنه خربان أو عليه كلمة سر")
             }
         } finally { tmp.deleteRecursively() }
+    }
+
+    /** محفوظة بنسخة قديمة كانت تخلط الأشكال */
+    fun old(c: Context, id: String): Boolean {
+        val d = File(root(c), id.drop(2)); if (File(d, "pack.apk").exists()) return false
+        return runCatching { "\"p\":" !in File(d, "index.json").readText() }.getOrDefault(true)
+    }
+
+    /** المجموعات الجاهزة داخل التطبيق */
+    fun ready(c: Context): String = add(c, emptyList())
+
+    /** ملف فيه كم شكل لنفس الأيقونات (كلاسيكي، زجاجي...): كل شكل يصير مجموعة لحاله بدل ما تنخلط */
+    private fun styles(c: Context, dir: File, ix: JSONObject, title: String, ready: Boolean): String? {
+        val by = ix.keys().asSequence().toList().groupBy { ix.getJSONObject(it).getString("p") }
+        fun keys(p: String) = by[p]!!.map { ix.getJSONObject(it).getString("k").substringBefore('|') }.toSet()
+        val big = by.keys.filter { keys(it).size >= 8 }.sorted()
+        val st = if (File(dir, "appfilter.xml").exists()) emptyList() else big.filter { a -> big.any { b -> a != b && keys(a).count { it in keys(b) } >= .6 * minOf(keys(a).size, keys(b).size) } }
+        if (st.size < 2) {
+            // شكل واحد: لو تكررت الأيقونة بين المجلدات تكفي الأكبر، والباقي للاختيار اليدوي
+            by.values.flatten().groupBy { ix.getJSONObject(it).let { o -> o.getString("k").substringBefore('|') + o.getBoolean("d") } }.values.forEach { l ->
+                if (l.size < 2 || ix.getJSONObject(l[0]).getString("k").isEmpty()) return@forEach
+                val s = l.sortedWith(compareBy({ -ix.getJSONObject(it).getInt("w") }, { if (ix.getJSONObject(it).getBoolean("b")) 0 else 1 }))
+                val top = ix.getJSONObject(s[0]); val seen = hashSetOf(top.getLong("l")); top.put("b", true)
+                for (n in s.drop(1)) { val o = ix.getJSONObject(n); if (o.getInt("w") < top.getInt("w") || !seen.add(o.getLong("l"))) { File(dir, "$n.img").delete(); ix.remove(n) } else o.put("b", false) }
+            }
+            return null
+        }
+        val base = if (ready) 1000L else dir.name.toLong()
+        var first = ""
+        st.forEachIndexed { i, p ->
+            val d = File(root(c), "tmp$i").apply { deleteRecursively(); mkdirs() }; val out = JSONObject()
+            for (n in by[p]!!) {
+                val o = ix.getJSONObject(n); var m = n.replace(Regex(" ~\\d+$"), "")
+                if (out.has(m)) m = n
+                File(dir, "$n.img").renameTo(File(d, "$m.img")); out.put(m, o)
+            }
+            val t = p.substringAfterLast('/').replace(Regex("^\\d+[-_. ]+"), "").replace('_', ' ').trim().ifEmpty { "$title ${i + 1}" }
+            File(d, "index.json").writeText(out.toString()); File(d, "meta.json").writeText(JSONObject().put("title", t.take(40)).toString())
+            val to = File(root(c), (base + st.size - i).toString()).apply { deleteRecursively() }
+            d.renameTo(to); if (i == 0) first = "f:" + to.name
+        }
+        dir.deleteRecursively()
+        return first
     }
 
     fun nameOf(c: Context, u: Uri): String = runCatching {
@@ -439,9 +494,11 @@ object Packs {
             }
             // معاينات وخلفيات داخل الملف: مو أيقونات
             if (!single && w > 0 && (w < 24 || w > h * 1.4f || h > w * 1.4f)) return
-            if (w <= 0) w = 512     // SVG
+            if (w <= 0) w = 190     // SVG: لو معها PNG واضحة ناخذها هي
             val names = PicNames.of(path); val dark = PicNames.dark(path)
-            val id = (names.firstOrNull() ?: path.lowercase()) + if (dark) "|d" else ""
+            // كل مجلد نحسبه لحاله، لأن المجلدات ممكن تكون أشكال مختلفة لنفس الأيقونات
+            val home = if (PicNames.byFile(path)) path.substringBeforeLast('/', "").let { if (PicNames.plain(it.substringAfterLast('/'))) "" else it } else ""
+            val id = home + "/" + (names.firstOrNull() ?: path.lowercase()) + if (dark) "|d" else ""
             val old = best[id]
             if (old != null && (old.w > w || old.w == w && old.len == f.length())) return
             var show = PicNames.show(path).replace(Regex("[/\\\\:*?\"<>|\\u0000]"), "_").trim().take(70).ifEmpty { "icon" }
@@ -449,7 +506,8 @@ object Packs {
             val first = old == null || old.w < w
             if (File(dir, "$show.img").exists()) { val b = show; var k = 2; do show = "$b ~${k++}" while (File(dir, "$show.img").exists()) }
             f.copyTo(File(dir, "$show.img"), true); count++
-            index.put(show, JSONObject().put("k", names.joinToString("|")).put("d", dark).put("b", first).put("f", path.substringAfterLast('/').substringBeforeLast('.')))
+            index.put(show, JSONObject().put("k", names.joinToString("|")).put("d", dark).put("b", first).put("f", path.substringAfterLast('/').substringBeforeLast('.'))
+                .put("p", home).put("w", w).put("l", f.length()))
             if (first) best[id] = Got(show, w, f.length())
         }
 

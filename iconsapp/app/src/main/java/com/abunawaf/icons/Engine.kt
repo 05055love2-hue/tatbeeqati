@@ -125,6 +125,12 @@ object Engine {
     }
 
     private fun build(g: Int) {
+        if (prefs.getInt("ready", 0) < 1) runCatching {
+            val id = Packs.ready(ctx)
+            prefs.edit().putInt("ready", 1).apply()
+            // مجموعة قديمة انحفظت مخلوطة: نبدأ من الجاهزة
+            if (active.isEmpty() || active.startsWith("f:") && Packs.old(ctx, active)) prefs.edit().putString("active", id).commit()
+        }.onFailure { android.util.Log.e("icons", "ready", it) }
         val metas = Packs.list(ctx)
         val want = active
         val p = if (want.isEmpty()) null else pack?.takeIf { it.id == want && !it.installed } ?: Packs.open(ctx, want)
@@ -148,7 +154,7 @@ object Engine {
             if (g != gen) return
             val o = own.optString(a.id)
             val time = runCatching { File(a.info.applicationInfo.sourceDir).lastModified() }.getOrDefault(0)
-            val key = md5("7|${a.id}|$o|${if (o.isEmpty()) want + "|" + (m[a.id] ?: "") else ""}|$time") + ".png"
+            val key = md5("8|${a.id}|$o|${if (o.isEmpty()) want + "|" + (m[a.id] ?: "") else ""}|$time") + ".png"
             used += key
             val f = File(dir, key)
             val b = (if (f.exists()) BitmapFactory.decodeFile(f.path) else null) ?: render(a, p, m[a.id], o).also { r ->
@@ -179,7 +185,7 @@ object Engine {
         // المطابقة بالاسم: كل صورة لتطبيق واحد، والأقرب أول
         class C(val s: Int, val a: String, val n: String)
         val taken = r.values.toHashSet()
-        val left = l.filter { it.id !in r }.map { it to Names.of(it.pkg, it.label) }
+        val left = l.filter { it.id !in r }.map { it to Names.of(it.pkg, it.label, it.comp.className) }
         val c = ArrayList<C>()
         for (n in p.names) {
             if (n in taken || n in fl.backs || n == fl.mask || n == fl.upon) continue

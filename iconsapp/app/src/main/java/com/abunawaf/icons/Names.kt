@@ -53,7 +53,7 @@ object Names {
         put("com.microsoft.teams", "teams,microsoft teams")
         put("us.zoom.videomeetings", "zoom")
         put("com.microsoft.office.outlook", "outlook")
-        put("com.android.chrome", "chrome,google chrome,browser,كروم,المتصفح")
+        put("com.android.chrome", "chrome,google chrome,browser,كروم,المتصفح,safari")
         put("com.sec.android.app.sbrowser", "samsung internet,internet,browser,المتصفح,الانترنت,safari,mobilesafari")
         put("com.android.browser,com.huawei.browser,com.hihonor.browser,com.mi.globalbrowser,org.chromium.webview_shell", "browser,internet,المتصفح,safari,mobilesafari")
         put("com.apple.android.music", "apple music")
@@ -66,25 +66,25 @@ object Names {
         put("com.sec.android.app.samsungapps", "galaxy store,samsung store")
         put("com.huawei.appmarket", "appgallery,app gallery")
         put("com.google.android.apps.docs", "google drive,drive")
-        put("com.google.android.apps.tachyon", "google meet,meet,duo")
+        put("com.google.android.apps.tachyon", "google meet,meet,duo,facetime")
         put("com.google.android.apps.translate", "google translate,translate,الترجمه")
-        put("com.google.android.apps.photos", "google photos,photos,gallery,الصور,المعرض,mobileslideshow")
-        put("com.sec.android.gallery3d,com.miui.gallery,com.huawei.photos,com.android.gallery3d,com.coloros.gallery3d,com.oneplus.gallery,com.vivo.gallery,com.hihonor.photos,com.hihonor.gallery", "gallery,photos,photo,الصور,المعرض,الاستوديو,mobileslideshow")
+        put("com.google.android.apps.photos", "google photos,photos,gallery,الصور,المعرض,mobileslideshow,معرض الصور")
+        put("com.sec.android.gallery3d,com.miui.gallery,com.huawei.photos,com.android.gallery3d,com.coloros.gallery3d,com.oneplus.gallery,com.vivo.gallery,com.hihonor.photos,com.hihonor.gallery", "gallery,photos,photo,الصور,المعرض,الاستوديو,mobileslideshow,معرض الصور")
         put("com.google.android.calendar", "google calendar,calendar,التقويم,mobilecal")
         put("com.samsung.android.calendar,com.android.calendar,com.huawei.calendar,com.xiaomi.calendar,com.hihonor.calendar,com.coloros.calendar", "calendar,التقويم,mobilecal")
         put("com.google.android.deskclock,com.sec.android.app.clockpackage,com.android.deskclock,com.huawei.deskclock,com.coloros.alarmclock,com.hihonor.deskclock,com.oneplus.deskclock,com.huawei.android.clock", "clock,alarm,alarm clock,الساعه,المنبه,mobiletimer")
-        put("com.google.android.apps.nbu.files,com.sec.android.app.myfiles,com.google.android.documentsui,com.android.documentsui,com.mi.android.globalFileexplorer,com.huawei.filemanager,com.huawei.hidisk,com.coloros.filemanager,com.hihonor.filemanager,com.android.fileexplorer", "files,file manager,my files,folder,الملفات,ملفاتي,documentsapp")
+        put("com.google.android.apps.nbu.files,com.sec.android.app.myfiles,com.google.android.documentsui,com.android.documentsui,com.mi.android.globalFileexplorer,com.huawei.filemanager,com.huawei.hidisk,com.coloros.filemanager,com.hihonor.filemanager,com.android.fileexplorer", "files,file manager,my files,folder,الملفات,ملفاتي,documentsapp,مدير الملفات")
         put("com.android.settings", "settings,setting,الاعدادات,الضبط,preferences")
         put("com.google.android.calculator,com.sec.android.app.popupcalculator,com.miui.calculator,com.android.calculator2,com.huawei.calculator,com.coloros.calculator,com.hihonor.calculator", "calculator,calc,الحاسبه,الاله الحاسبه")
-        put("com.google.android.keep", "keep,google keep,notes,note,الملاحظات,mobilenotes")
-        put("com.samsung.android.app.notes,com.miui.notes,com.huawei.notepad,com.example.android.notepad,com.coloros.note,com.hihonor.notepad,com.hihonor.android.notepad", "notes,note,notepad,الملاحظات,mobilenotes")
+        put("com.google.android.keep", "keep,google keep,notes,note,الملاحظات,mobilenotes,المفكره,ملاحظات")
+        put("com.samsung.android.app.notes,com.miui.notes,com.huawei.notepad,com.example.android.notepad,com.coloros.note,com.hihonor.notepad,com.hihonor.android.notepad", "notes,note,notepad,الملاحظات,mobilenotes,المفكره,ملاحظات")
         put("com.sec.android.app.music,com.miui.player,com.huawei.music,com.android.mediacenter,com.hihonor.music,com.hihonor.hnmusicplayer,com.hihonor.android.mediacenter", "music,الموسيقى,apple music")
         put("com.google.android.contacts,com.samsung.android.app.contacts,com.android.contacts,com.huawei.contacts,com.hihonor.contacts", "contacts,contact,people,جهات الاتصال,الاسماء,mobileaddressbook,addressbook")
-        put("com.google.android.dialer,com.samsung.android.dialer,com.android.dialer", "phone,dialer,call,الهاتف,الاتصال,mobilephone,calls")
-        put("com.google.android.apps.messaging,com.samsung.android.messaging,com.android.mms,com.android.messaging,com.hihonor.mms,com.huawei.mms", "messages,message,messaging,sms,الرسائل,mobilesms,imessage")
+        put("com.google.android.dialer,com.samsung.android.dialer,com.android.dialer", "phone,dialer,call,الهاتف,الاتصال,mobilephone,calls,هاتف,اتصال")
+        put("com.google.android.apps.messaging,com.samsung.android.messaging,com.android.mms,com.android.messaging,com.hihonor.mms,com.huawei.mms", "messages,message,messaging,sms,الرسائل,mobilesms,imessage,رسائل,المراسله")
         put("com.google.android.GoogleCamera,com.sec.android.app.camera,com.android.camera,com.android.camera2,com.huawei.camera,com.oplus.camera,com.hihonor.camera", "camera,cam,الكاميرا")
-        put("com.google.android.apps.recorder,com.sec.android.app.voicenote,com.android.soundrecorder,com.huawei.soundrecorder,com.coloros.soundrecorder,com.hihonor.soundrecorder,com.android.soundrecorder.upgrade", "recorder,voice recorder,sound recorder,المسجل,voicememos,voice memos")
-        put("com.google.android.apps.weather,com.sec.android.daemonapp,com.miui.weather2,com.huawei.android.totemweather,com.hihonor.android.totemweather,com.hihonor.weather", "weather,الطقس,mobileweather")
+        put("com.google.android.apps.recorder,com.sec.android.app.voicenote,com.android.soundrecorder,com.huawei.soundrecorder,com.coloros.soundrecorder,com.hihonor.soundrecorder,com.android.soundrecorder.upgrade", "recorder,voice recorder,sound recorder,المسجل,voicememos,voice memos,مسجل الصوت,تسجيل الصوت")
+        put("com.google.android.apps.weather,com.sec.android.daemonapp,com.miui.weather2,com.huawei.android.totemweather,com.hihonor.android.totemweather,com.hihonor.weather", "weather,الطقس,mobileweather,طقس")
         put("com.samsung.android.spay,com.google.android.apps.walletnfcrel", "wallet,pay,المحفظه")
         put("com.hihonor.appmarket", "app market,appgallery,honor app market,store,متجر التطبيقات,app store,appstore")
         put("com.hihonor.android.thememanager,com.huawei.android.thememanager", "themes,theme,السمات")
@@ -92,7 +92,7 @@ object Names {
         put("com.hihonor.compass,com.huawei.compass,com.miui.compass", "compass,البوصله")
         put("com.hihonor.search,com.huawei.search", "search,honor search,البحث")
         put("com.hihonor.android.tips,com.hihonor.tips,com.huawei.android.tips", "tips,التلميحات")
-        put("com.hihonor.himovie,com.hihonor.himovie.overseas,com.huawei.himovie,com.huawei.himovie.overseas,com.samsung.android.video", "video,videos,الفيديو,tv,apple tv,mobilevideo")
+        put("com.hihonor.himovie,com.hihonor.himovie.overseas,com.huawei.himovie,com.huawei.himovie.overseas,com.samsung.android.video", "video,videos,الفيديو,tv,apple tv,mobilevideo,مقاطع الفيديو")
         put("com.hihonor.health,com.huawei.health", "health,honor health,الصحه")
         put("com.hihonor.wallet,com.huawei.wallet", "wallet,المحفظه,passbook")
         put("com.hihonor.smarthome,com.huawei.smarthome,com.google.android.apps.chromecast.app", "smart home,home,google home,المنزل الذكي,apple home")
@@ -103,6 +103,11 @@ object Names {
         put("com.alinma.retail,com.alinma.smartphone", "alinma,الانماء")
         put("com.saudia.mobile,com.saudiairlines.saudiamedical", "saudia,saudi airlines,السعوديه")
         put("com.android.stk,com.android.stk2", "sim toolkit,sim,stk")
+        put("com.google.android.apps.podcasts", "podcasts,podcast")
+        put("com.google.android.apps.tasks,com.todoist,com.samsung.android.app.reminder,com.microsoft.todos", "reminders,tasks,to do,التذكيرات,المهام")
+        put("com.google.android.apps.playbooks,com.amazon.kindle,com.huawei.hwread.al,com.hihonor.read", "books,book,الكتب")
+        put("com.google.android.apps.fitness,com.strava", "fitness,activity,google fit,اللياقه")
+        put("com.google.android.apps.authenticator2,com.azure.authenticator,com.x8bit.bitwarden", "passwords,authenticator,keychain,كلمات المرور")
         put("com.sec.android.app.shealth", "samsung health,health,الصحه")
     }
 
@@ -121,8 +126,11 @@ object Names {
         return w.ifEmpty { all }
     }
 
-    fun of(pkg: String, label: String): List<String> {
+    fun of(pkg: String, label: String, cls: String = ""): List<String> {
         val l = norm(label)
+        // هونر وهواوي: الهاتف والأسماء تطبيق واحد بأيقونتين
+        val dial = byPkg["com.google.android.dialer"]!!
+        if (pkg.endsWith(".contacts") && ("dial" in cls.lowercase() || "twelvekey" in cls.lowercase() || l in dial)) return (dial + l).filter { it.isNotEmpty() }.distinct()
         val same = if (byPkg[pkg] == null) byPkg.values.firstOrNull { l in it } ?: emptyList() else emptyList()
         return ((byPkg[pkg] ?: emptyList()) + same + l).filter { it.isNotEmpty() }.distinct()
     }
