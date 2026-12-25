@@ -33,7 +33,7 @@ def find(t, exact=False):
 def tap(t, wait=15, exact=False, long=False, last=False):
     end = time.time() + wait
     while time.time() < end:
-        n = ([x for x in nodes() if x.get("text") == t] or [None])[-1] if last else find(t, exact)
+        n = ([x for x in nodes() if re.sub("[\u200e\u200f\u202a-\u202e]", "", x.get("text", "")) == t] or [None])[-1] if last else find(t, exact)
         if n:
             a = list(map(int, re.findall(r"\d+", n["bounds"]))); x, y = (a[0]+a[2])//2, (a[1]+a[3])//2
             if long: sh("shell", "input", "swipe", str(x), str(y), str(x), str(y), "900")
