@@ -101,7 +101,7 @@ open("not-icons.zip", "wb").write(b"");
 with zipfile.ZipFile("not-icons.zip", "w") as z: z.writestr("a.txt", "x")
 
 sh("wait-for-device"); sh("shell", "settings", "put", "system", "user_rotation", "0")
-time.sleep(40); sh("logcat", "-c")
+sh("shell", "settings", "put", "global", "hide_error_dialogs", "1"); time.sleep(40); sh("logcat", "-c")
 for f, n in (("ios.zip",)*2, ("icons-test.zip",)*2, ("not-icons.zip",)*2, ("pack.apk",)*2):
     for _ in range(12):
         if "Download" in sh("shell", "ls", "/sdcard/"): break
@@ -193,5 +193,6 @@ try:
 except Exception as e: ok("ملف السمة سليم", False, repr(e))
 log = sh("logcat", "-d"); open(f"{OUT}/log.txt", "w").write("\n".join(x for x in log.split("\n") if "AndroidRuntime" in x or " icons " in x or PKG in x)[-40000:])
 ok("بدون انهيار", f"Process: {PKG}" not in log)
+ok("بدون تعليق", f"ANR in {PKG}" not in log)
 open(f"{OUT}/result.txt", "w").write("PASS" if not fails else "FAIL: " + " | ".join(fails))
 sys.exit(1 if fails else 0)
