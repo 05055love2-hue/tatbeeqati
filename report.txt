@@ -1,0 +1,76 @@
+9 WebView []
+Performing Streamed Install
+Success
+✅ التطبيق يفتح 872 ملّي ثانية
+✅ الواجهات 31
+1024x600 Chrome/69.0.3497.100 قديم=true
+✅ ما طلعت شاشة تحديث من الطريقة القديمة 
+✅ قائمة الواجهات تطلع أول تشغيل [[249, 193, 1, 146], [249, 193, 1, 146], [249, 193, 1, 146]]
+✅ الشهر الهجري صح 16 رجب
+✅ واجهة mercedes ['assets/index.html', 242, 136, True] []
+✅ واجهة bmw ['assets/index.html', 266, 141, True] []
+✅ واجهة qiyadati ['assets/index.html', 278, 127, True] []
+✅ واجهة darbi ['assets/index.html', 262, 137, True] []
+✅ واجهة lanshari ['assets/index.html', 196, 134, True] []
+✅ واجهة noir ['assets/index.html', 235, 133, True] []
+✅ واجهة suhail ['assets/index.html', 229, 132, True] []
+✅ واجهة madar ['assets/index.html', 199, 130, False] []
+✅ واجهة pearl ['assets/index.html', 208, 131, True] []
+✅ واجهة race ['assets/index.html', 212, 131, True] []
+✅ واجهة ghurub ['assets/index.html', 225, 131, True] []
+✅ واجهة mosaic ['assets/index.html', 205, 131, True] []
+✅ واجهة qamar ['assets/index.html', 226, 131, True] []
+✅ واجهة sura ['assets/index.html', 256, 131, True] []
+✅ واجهة harir ['assets/index.html', 194, 131, True] []
+✅ واجهة byd ['assets/byd.html', 233, 89, True] []
+✅ واجهة safa ['assets/safa.html', 357, 72, True] []
+✅ واجهة zujaj ['assets/zujaj.html', 315, 59, True] []
+✅ واجهة mujassam ['assets/mujassam.html', 271, 68, True] []
+✅ واجهة haqiqi ['assets/haqiqi.html', 252, 53, True] []
+✅ واجهة buhaira ['assets/buhaira.html', 304, 56, True] []
+✅ واجهة jabal ['assets/jabal.html', 415, 78, True] []
+✅ واجهة manzar ['assets/manzar.html', 262, 69, True] []
+✅ واجهة jaw ['assets/jaw.html', 386, 51, True] []
+✅ واجهة anbar ['assets/index.html', 374, 138, True] []
+✅ واجهة hadi ['assets/hadi.html', 224, 109, True] []
+✅ واجهة mushaghli ['mushaghli/index.html', 364, 261, True] []
+✅ واجهة fakhama ['fakhama/index.html', 789, 285, True] []
+✅ واجهة haval ['assets/index.html', 404, 135, True] []
+✅ واجهة sayarati ['sayarati/index.html', 376, 428, True] []
+✅ واجهة orbit ['assets/index.html', 229, 131, True] []
+الذاكرة بعد كل الواجهات: 114 م.ب
+✅ الموقع يوصل من GPS الجهاز [[24.47,39.61]]
+حساسات: {"ok":true,"rv":true,"mag":true,"acc":true,"a":3}
+✅ البوصلة تتغير مع حساس الجهاز 4° → 288°
+✅ الخريطة تنسحب بالإصبع على الجهاز translate3d(0px, 0px, 0px) → translate3d(-174.24px, -77.44px, 0px)
+✅ زر الرجوع يقفل الخريطة وما يقفل التطبيق 
+✅ حالة البلوتوث تنقرا {"sup":false,"perm":true,"api":28}
+✅ قائمة التطبيقات 
+✅ لانشراتي مرة وحدة بين التطبيقات 
+✅ ما فيه زر لانشراتي على الواجهة 0
+✅ لانشراتي يفتح من التطبيقات 
+✅ فخامة بدون زر لانشراتي 0
+✅ لانشراتي يفتح من تطبيقات فخامة 
+✅ الرجوع يقفل الإعدادات 
+✅ لانشراتي أول التطبيقات 
+✅ بعد التحديث من نسخة قديمة يطلع لانشراتي على طول sa.abunawaf.lanshrati
+✅ بطاقة التطبيقات تتفعّل apps
+✅ بطاقة فخامة ما فيها لانشراتي Camera|Chrome|Contacts|Settings|Drive|Maps|Messages|الكل
+حالة صفحة الكل: ov show ~ flex ~ 1 ~ visible ~ {"x":0,"y":0,"width":1024,"height":600,"top":0,"right":1024,"bottom":600,"left":0} ~ ag ~ lite oldwv ovopen busy
+✅ صفحة «الكل» ظاهرة فوق 
+✅ لانشراتي أول تطبيقات الجهاز لانشراتي
+✅ لانشراتي مسجّل في تطبيقات الجهاز نفسه 
+✅ رسمات الأزرار الخاصة glass ['maps', 'phone', 'music', 'bt', 'yt', 'radio', 'video', 'set', 'apps', 'recent', 'files', 'cam', 'photos', 'web', 'msg', 'mail', 'store', 'cal', 'clock', 'calc', 'car', 'home', 'salati', 'wx', 'sport', 'earth', 'taq', 'look', 'add', '_tile', '_tint']
+✅ ما بقى زر بدون أيقونة glass fakhama 
+✅ ما بقى زر بدون أيقونة glass byd 
+✅ ما بقى زر بدون أيقونة glass hadi 
+✅ رسمات الأزرار الخاصة soft ['maps', 'phone', 'music', 'bt', 'yt', 'radio', 'video', 'set', 'apps', 'recent', 'files', 'cam', 'photos', 'web', 'msg', 'mail', 'store', 'cal', 'clock', 'calc', 'car', 'home', 'salati', 'wx', 'sport', 'earth', 'taq', 'look', 'add', '_tile', '_tint']
+✅ ما بقى زر بدون أيقونة soft fakhama 
+✅ ما بقى زر بدون أيقونة soft byd 
+✅ ما بقى زر بدون أيقونة soft hadi 
+✅ إعادة فتح الواجهة 4 مرات ما تكرر المستقبِلات 93 → 93
+✅ وما تترك صفحات قديمة بالذاكرة 2 → 3
+✅ الرجوع من تطبيق ثاني 
+✅ ما طاح ولا علّق بعد 2400 ضغطة عشوائية []
+['12-25 07:18:28.502  2011  5479 I ActivityManager: Killing 4713:sa.abunawaf.lanshrati/u0a86 (adj 0): stop sa.abunawaf.lanshrati', '12-25 07:20:33.809  2011  4398 I ActivityManager: Process com.google.android.apps.nexuslauncher (pid 2887) has died: vis  IMPF', '12-25 07:20:38.813  2011  2022 I ActivityManager: Process com.google.android.apps.nexuslauncher (pid 6183) has died: vis  IMPF', '12-25 07:20:43.806  2011  5255 I ActivityManager: Process com.google.android.apps.nexuslauncher (pid 6222) has died: vis  IMPF', '12-25 07:20:48.826  2011  4158 I ActivityManager: Process com.google.android.apps.nexuslauncher (pid 6259) has died: vis  IMPF']
+67 / 67
