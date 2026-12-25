@@ -133,10 +133,10 @@ jobs:
           cores: 3
           disable-animations: true
           emulator-options: -no-window -skin 1024x600 -dpi-device 160 -gpu swiftshader_indirect -noaudio -no-boot-anim
-          script: python3 tools/device_test.py dbg/app.apk dev-${{ matrix.api }} ${{ matrix.api == 33 && 'short' || 'full' }}
+          script: python3 tools/longpress_test.py dbg/app.apk dev-${{ matrix.api }}
       - name: حفظ نتائج الجهاز
         if: always()
         run: |
-          cd dev-${{ matrix.api }} && git init -q -b test-results/device-${{ matrix.api }}
+          cd dev-${{ matrix.api }} && git init -q -b test-results/lp-before-${{ matrix.api }}
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A && git commit -q -m "نتائج ${GITHUB_SHA::7}" && git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" test-results/device-${{ matrix.api }}
+          git add -A && git commit -q -m "نتائج ${GITHUB_SHA::7}" && git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" test-results/lp-before-${{ matrix.api }}
