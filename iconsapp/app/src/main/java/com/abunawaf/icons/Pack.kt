@@ -424,7 +424,7 @@ object Packs {
         }
         val base = if (ready) 1000L else dir.name.toLong()
         var first = ""
-        st.forEachIndexed { i, p ->
+        (if (ready) st.sortedBy { listOf("كلاسيكي", "زجاجي", "داكن").indexOf(it.substringAfterLast('/')) } else st).forEachIndexed { i, p ->
             val d = File(root(c), "tmp$i").apply { deleteRecursively(); mkdirs() }; val out = JSONObject()
             for (n in by[p]!!) {
                 val o = ix.getJSONObject(n); var m = n.replace(Regex(" ~\\d+$"), "")

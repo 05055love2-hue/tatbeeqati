@@ -29,6 +29,8 @@ import androidx.recyclerview.widget.RecyclerView
 /** الشاشة الرئيسية للتطبيق: أضف ملف، شوف النتيجة، ركّبها */
 class MainActivity : Activity() {
     private lateinit var packs: LinearLayout
+    private lateinit var strip: HorizontalScrollView
+    private var shown = "-"
     private lateinit var state: TextView
     private lateinit var apply: TextView
     private lateinit var update: TextView
@@ -67,7 +69,8 @@ class MainActivity : Activity() {
             }
             addView(hintBox, gap(0, 14, 0, 0))
             addView(button("+ أضف ملف أيقونات", true) { pick() }, gap(0, 14, 0, 0))
-            addView(HorizontalScrollView(context).apply { isHorizontalScrollBarEnabled = false; layoutDirection = View.LAYOUT_DIRECTION_RTL; addView(packs) }, gap(0, 12, 0, 0))
+            strip = HorizontalScrollView(context).apply { isHorizontalScrollBarEnabled = false; layoutDirection = View.LAYOUT_DIRECTION_RTL; addView(packs) }
+            addView(strip, gap(0, 12, 0, 0))
             addView(state, gap(0, 12, 0, 4))
         }
         grid = Grid({ Cell(this, 58, INK) }) { v, a ->
@@ -139,6 +142,12 @@ class MainActivity : Activity() {
                 setOnClickListener { e.setActive(m.id) }
                 if (!m.installed) setOnLongClickListener { remove(m); true }
             }, gap(0, 0, 0, 0, WC).apply { marginEnd = dp(8) })
+        }
+        // المجموعة المختارة تكون ظاهرة دايم
+        val at = e.metas.indexOfFirst { it.id == e.active } + 1
+        if (e.active != shown && packs.childCount > at) {
+            shown = e.active
+            strip.postDelayed({ packs.getChildAt(at)?.let { strip.smoothScrollTo(it.left - (strip.width - it.width) / 2, 0) } }, 120)
         }
         state.text = when {
             adding -> "نقرا الملف…"
