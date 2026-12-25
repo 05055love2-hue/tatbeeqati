@@ -35,7 +35,8 @@ def tap(t, wait=15, exact=False, long=False, last=False):
         time.sleep(1)
     return False
 def ok(name, c, extra=""):
-    print(("OK  " if c else "FAIL"), name, extra, flush=True)
+    line = ("OK   " if c else "FAIL ") + name + " " + extra
+    print(line, flush=True); open(f"{OUT}/steps.txt", "a").write(line + "\n")
     if not c: fails.append(name); shot("fail-" + str(len(fails)))
 def wait(t, s=30):
     end = time.time() + s
@@ -49,7 +50,7 @@ def choose(fn):
     if tap(fn, 6): return True
     for d in ("Show roots", "إظهار الجذور"): 
         if tap(d, 3): break
-    for r in ("Downloads", "sdk_gphone", "Android SDK"):
+    for r in ("Downloads", "sdk_gphone", "Android SDK", "Download"):
         if tap(r, 4, exact=(r == "Downloads")):
             if tap(fn, 6): return True
     shot("picker"); return False
@@ -79,8 +80,13 @@ with zipfile.ZipFile("not-icons.zip", "w") as z: z.writestr("a.txt", "x")
 sh("wait-for-device"); sh("shell", "settings", "put", "system", "user_rotation", "0")
 sh("logcat", "-c")
 for f, n in (("icons-test.zip",)*2, ("not-icons.zip",)*2, ("pack.apk",)*2):
+    for _ in range(12):
+        if "Download" in sh("shell", "ls", "/sdcard/"): break
+        sh("shell", "mkdir", "-p", "/sdcard/Download"); time.sleep(5)
     sh("push", f if f != "pack.apk" else "out-pack.apk", f"/sdcard/Download/{n}")
     sh("shell", "am", "broadcast", "-a", "android.intent.action.MEDIA_SCANNER_SCAN_FILE", "-d", f"file:///sdcard/Download/{n}")
+sh("shell", "content", "call", "--uri", "content://media/", "--method", "scan_volume", "--arg", "external_primary")
+time.sleep(5); open(f"{OUT}/steps.txt", "w").write(sh("shell", "ls", "-la", "/sdcard/Download") + sh("shell", "content", "query", "--uri", "content://media/external/file", "--projection", "_data", "--where", "\"_data like '%Download/%'\""))
 print(sh("install", "-r", "out/ayqunati.apk", t=200))
 OLD = sh("shell", "cmd", "package", "resolve-activity", "--brief", "-c", "android.intent.category.HOME", "-a", "android.intent.action.MAIN").split("\n")[-2:]
 sh("shell", "am", "start", "-W", "-n", PKG + "/.MainActivity"); time.sleep(6)
@@ -88,6 +94,7 @@ shot("1-first"); ok("يفتح", bool(wait("أضف ملف أيقونات")))
 ok("ما يسأل عن الشاشة الرئيسية من نفسه", PKG not in "".join(OLD), str(OLD))
 
 tap("+ أضف ملف أيقونات"); ok("اختيار ZIP من مدير الملفات", choose("icons-test.zip"))
+if fails: sys.exit(1)
 t = wait("لقينا أيقونة", 40); time.sleep(4); shot("2-zip"); m = re.search(r"لـ (\d+) من (\d+)", t or "")
 ok("طابق الأيقونات", bool(m) and int(m[1]) >= (6 if API >= 30 else 5), t or "")
 
