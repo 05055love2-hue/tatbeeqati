@@ -132,7 +132,7 @@ tap("+ أضف ملف أيقونات"); choose("not-icons.zip"); ok("ملف بد�
 ok("اختر ملف ثاني", tap("اختر ملف ثاني")); ok("اختيار APK", choose("pack.apk"))
 end = time.time() + 30
 while time.time() < end and not find("Test Pack"): time.sleep(1)
-time.sleep(5); t = wait("لقينا أيقونة") or ""; shot("7-apk"); ok("حزمة APK اشتغلت", bool(find("Test Pack")) and re.search(r"لـ [12] من", t) is not None, t)
+time.sleep(5); t = wait("لقينا أيقونة") or ""; shot("7-apk"); ok("حزمة APK اشتغلت", bool(find("Test Pack")) and re.search(r"لـ [56] من", t) is not None, t)
 tap("icons-test"); time.sleep(4)
 
 tap("ركّبها على جوالي"); shot("8-how"); ok("خيارات التركيب", tap("على شاشتي الحالية")); tap(name, exact=True); time.sleep(2); shot("9-pin")
@@ -175,6 +175,13 @@ ok("الاسم من المجلد، والعادية قبل الغامقة", near
 ok("صور أبل المضغوطة", near(r["Contacts"] and r["Contacts"][0], (250, 120, 0)))
 ok("انشال المربع الشفاف", near(r[f] and r[f][0], (200, 0, 200)) and near(r[f][1], (232, 237, 244)))
 tap("icons-test", exact=True); time.sleep(5)
+tap("Test Pack", exact=True); time.sleep(6); shot("26-apk-square"); q = px("Contacts")
+def left(label):
+    for n in nodes():
+        if n.get("content-desc") == label:
+            a = list(map(int, re.findall(r"\d+", n["bounds"]))); im = Image.open(io.BytesIO(sh("exec-out", "screencap", "-p", b=True))).convert("RGB"); return im.getpixel((a[0]+4, (a[1]+a[3])//2))
+ok("حزمة APK بخلفية مربعة: الخلفية انقصّت والزوايا دائرية", bool(q) and near(q[0], (200, 30, 90)) and near(q[1], (232, 237, 244)) and near(left("Contacts"), (200, 30, 90)), str((q, left("Contacts"))))
+tap("icons-test", exact=True); time.sleep(5)
 # --- هونر: الأيقونات بس ---
 sh("shell", "mkdir", "-p", "/sdcard/Honor/Themes"); sh("shell", "am", "force-stop", PKG); sh("shell", "am", "start", "-W", "-n", PKG + "/.MainActivity"); wait("لقينا أيقونة", 15); time.sleep(4)
 tap("ركّبها على جوالي"); shot("20-honor"); ok("خيار الأيقونات بس", tap("الأيقونات بس")); ok("يطلب السماح", bool(wait("نحتاج سماح", 8))); shot("21-allow")
@@ -188,6 +195,7 @@ try:
     z = zipfile.ZipFile(f"{OUT}/theme.hnt"); i = zipfile.ZipFile(io.BytesIO(z.read("icons"))); names = i.namelist()
     ET.fromstring(z.read("description.xml")); assert z.testzip() is None and i.testzip() is None and "preview/" in z.namelist()
     im = Image.open(io.BytesIO(i.read("com.android.settings.png"))); im.load()
+    mk = Image.open(io.BytesIO(i.read("icon_mask.png"))); ok("القالب والتطبيقات الباقية بزوايا دائرية", mk.size == (192, 192) and mk.getpixel((96, 96))[3] == 255 and mk.getpixel((10, 10))[3] == 0 and all(Image.open(io.BytesIO(i.read(x))).convert("RGBA").getpixel((9, 9))[3] < 60 for x in names if x.endswith(".png") and "/" not in x) and "com.abunawaf.icons.png" in names)
     ok("ملف السمة سليم", im.size == (192, 192) and im.getpixel((96, 20))[:3] == (40, 60, 80), str(names))
     Image.open(io.BytesIO(z.read("preview/cover.jpg"))).save(f"{OUT}/24-cover.jpg")
 except Exception as e: ok("ملف السمة سليم", False, repr(e))

@@ -96,8 +96,9 @@ object Honor {
     /** يكتب ملف السمة ويرجّع اسمها. يشتغل في الخلفية */
     fun write(c: Context, apps: List<App>, icons: Map<String, Bitmap>, use: Set<String>): String {
         val ext = kind(c) ?: "hnt"
-        val l = apps.filter { it.id in use }.mapNotNull { a -> icons[a.id]?.let { a to fit(it) } }
-        if (l.isEmpty()) throw ImportError("ما فيه أيقونات متغيّرة. أضف ملف أيقونات أول")
+        // كل التطبيقات تدخل الملف: اللي ما له بديل يبقى بأيقونته بس بزوايا دائرية مثل الباقي
+        val l = apps.sortedBy { if (it.id in use) 0 else 1 }.mapNotNull { a -> icons[a.id]?.let { a to fit(it) } }
+        if (l.none { it.first.id in use }) throw ImportError("ما فيه أيقونات متغيّرة. أضف ملف أيقونات أول")
         val n = Engine.prefs.getInt("theme", 0) + 1
         val title = "أيقوناتي $n"
         val clear = png(Bitmap.createBitmap(S, S, Bitmap.Config.ARGB_8888))
@@ -105,8 +106,13 @@ object Honor {
         var calendar = false
         val inner = zip {
             fun put(name: String, d: ByteArray) { if (done.add(name)) raw(name, d) }
+            // القالب: أي تطبيق تركّبه بعدين يدوّر هونر زواياه لحاله
+            put("icon_mask.png", png(Bitmap.createBitmap(S, S, Bitmap.Config.ARGB_8888).also { m ->
+                Canvas(m).apply { translate(8f, 8f); drawPath(Shape.path(176), Paint(Paint.ANTI_ALIAS_FLAG)) } }))
             val many = l.groupingBy { it.first.pkg }.eachCount()
             for ((a, b) in l) {
+                // الساعة والتقويم متحركة: ما نلمسها إلا إذا لها بديل
+                if (a.id !in use && (a.pkg.endsWith("clock") || a.pkg.endsWith("clockpackage") || a.pkg.endsWith(".calendar"))) continue
                 val d = png(b)
                 put(a.pkg + ".png", d)
                 // تطبيق له أكثر من أيقونة (مثل الهاتف والأسماء): كل وحدة باسمها

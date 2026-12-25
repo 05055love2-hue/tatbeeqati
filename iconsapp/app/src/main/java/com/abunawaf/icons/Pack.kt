@@ -82,7 +82,51 @@ class ResPack(id: String, title: String, installed: Boolean, private val res: Re
         names = out.toList()
     }
 
-    override fun load(name: String, size: Int): Bitmap? = runCatching {
+    /** مكان الأيقونة الحقيقية داخل الصورة، لو كل صور الحزمة لها نفس الخلفية المربعة (نسبة من المقاس) */
+    private val tile: RectF? by lazy { runCatching { findTile() }.getOrNull() }
+
+    private fun findTile(): RectF? {
+        val n = 96
+        val l = ArrayList<IntArray>()
+        for (x in names.take(60)) {
+            val b = raw(x, n) ?: continue
+            if (Pics.solid(b)) l += IntArray(n * n).also { b.getPixels(it, 0, n, 0, 0, n, n) }
+            if (l.size == 10) break
+        }
+        if (l.size < 4) return null
+        fun same(i: Int): Boolean {
+            for (sh in intArrayOf(0, 8, 16)) {
+                var lo = 255; var hi = 0
+                for (p in l) { val v = p[i] shr sh and 255; if (v < lo) lo = v; if (v > hi) hi = v }
+                if (hi - lo > 14) return false
+            }
+            return true
+        }
+        if (!listOf(0, n - 1, n * (n - 1), n * n - 1).all { same(it) }) return null
+        var a = n; var t = n; var r = -1; var d = -1
+        for (y in 0 until n) for (x in 0 until n) if (!same(y * n + x)) { if (x < a) a = x; if (x > r) r = x; if (y < t) t = y; if (y > d) d = y }
+        // إطار رفيع بس: لو أكبر من كذا فهي رسمة على خلفية موحدة، وما نقصّ منها شي
+        val m = n * 12 / 100
+        if (r < 0 || a > m || t > m || n - 1 - r > m || n - 1 - d > m || a + t + (n - 1 - r) + (n - 1 - d) == 0) return null
+        return RectF(a / n.toFloat(), t / n.toFloat(), (r + 1) / n.toFloat(), (d + 1) / n.toFloat())
+    }
+
+    override fun load(name: String, size: Int): Bitmap? {
+        if (name in filter.backs || name == filter.mask || name == filter.upon) return raw(name, size)
+        val b = raw(name, size) ?: return null
+        if (!Pics.solid(b)) return b
+        val t = tile
+        val out = if (t == null) b else {
+            val big = raw(name, size * 5 / 4) ?: b; val k = big.width
+            Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888).also {
+                Canvas(it).drawBitmap(big, Rect((t.left * k).toInt(), (t.top * k).toInt(), (t.right * k).toInt(), (t.bottom * k).toInt()), Rect(0, 0, size, size), Paint(Paint.FILTER_BITMAP_FLAG))
+            }
+        }
+        Shape.clip(out)
+        return out
+    }
+
+    private fun raw(name: String, size: Int): Bitmap? = runCatching {
         var r = res.getIdentifier(name, "drawable", pkg)
         if (r == 0) r = res.getIdentifier(name, "mipmap", pkg)
         if (r == 0) return null
@@ -169,6 +213,7 @@ object Pics {
             val k = size.toFloat() / maxOf(w, h)
             val x = (size - w * k) / 2; val y = (size - h * k) / 2
             cv.drawBitmap(raw, null, RectF(x, y, x + w * k, y + h * k), p)
+            if (veil) Shape.clip(out)
         }
         out
     }.getOrNull()
@@ -209,7 +254,7 @@ object Pics {
         return Bitmap.createBitmap(px, w, h, Bitmap.Config.ARGB_8888)
     }
 
-    private fun solid(b: Bitmap): Boolean {
+    fun solid(b: Bitmap): Boolean {
         val r = b.width - 1; val d = b.height - 1
         return listOf(0 to 0, r to 0, 0 to d, r to d).all { (x, y) -> b.getPixel(x, y) ushr 24 > 240 }
     }

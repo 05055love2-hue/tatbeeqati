@@ -4,4 +4,12 @@
     <scale factor="0.6" />
     <item component="ComponentInfo{com.android.settings/com.android.settings.Settings}" drawable="p_settings" />
     <item component="ComponentInfo{com.android.chrome/com.google.android.apps.chrome.Main}" drawable="p_chrome" />
+    <item component="ComponentInfo{com.android.contacts/com.android.contacts.Main}" drawable="sq0" />
+    <item component="ComponentInfo{com.google.android.contacts/com.google.android.contacts.Main}" drawable="sq0" />
+    <item component="ComponentInfo{com.android.calendar/com.android.calendar.Main}" drawable="sq1" />
+    <item component="ComponentInfo{com.google.android.calendar/com.google.android.calendar.Main}" drawable="sq1" />
+    <item component="ComponentInfo{com.android.documentsui/com.android.documentsui.Main}" drawable="sq2" />
+    <item component="ComponentInfo{com.google.android.documentsui/com.google.android.documentsui.Main}" drawable="sq2" />
+    <item component="ComponentInfo{com.android.dialer/com.android.dialer.Main}" drawable="sq3" />
+    <item component="ComponentInfo{com.google.android.dialer/com.google.android.dialer.Main}" drawable="sq3" />
 </resources>
