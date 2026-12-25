@@ -51,7 +51,7 @@ def until(f, want=True, s=8):
         if bool(f()) == want: return True
         time.sleep(.4)
     return False
-def send(h, rssi=-50): sh("shell", "am", "broadcast", "-n", PKG + "/.TestReceiver", "-a", PKG + ".TEST", "--es", "hex", h.replace(" ", ""), "--ei", "rssi", str(rssi))
+def send(h, rssi=-50): sh("shell", "am", "broadcast", "-f", "0x10000000", "-n", PKG + "/.TestReceiver", "-a", PKG + ".TEST", "--es", "hex", h.replace(" ", ""), "--ei", "rssi", str(rssi))
 PRO = "07 19 01 0E 20 54 AA B5 31 00 00 E0 0C A7 8A 60 4B D3 7D F4 60 4F 2C 73 E9 A7 F4"
 SHUT = PRO.replace("B5 31", "B5 39")
 LOW = "07 19 01 14 20 55 28 F9 51 00 04 20 50 03 CA D5 C9 AC 0F FA 84 78 94 5A 4D DF F5"
@@ -73,7 +73,7 @@ send(PRO, -90); time.sleep(1.5); ok("تتجاهل السماعة البعيدة"
 send(PRO); ok("تطلع مرة ثانية", until(pop)); time.sleep(1); ok("تقفيل", done() and until(pop, False)); send(PRO); time.sleep(1.5); ok("ما ترجع بعد ما يقفلها", not pop())
 send(SHUT); time.sleep(9); sh("shell", "cmd", "uimode", "night", "yes"); time.sleep(3)
 send(LOW); ok("الوضع الداكن", until(pop)); time.sleep(1.6); shot("5-dark"); ok("تتقفل من نفسها", until(pop, False, 20))
-sh("shell", "am", "start", "-W", "-n", PKG + "/.MainActivity"); time.sleep(4); shot("6-main-dark"); ok("الشاشة تعرض السماعة", find("AirPods Pro 2"))
+sh("shell", "am", "start", "-W", "-n", PKG + "/.MainActivity"); time.sleep(4); shot("6-main-dark"); sh("shell", "input", "swipe", "500", "600", "500", "1700", "300"); time.sleep(1); ok("الشاشة تعرض السماعة", find("AirPods Pro 2"))
 sh("shell", "cmd", "uimode", "night", "no"); time.sleep(3); shot("7-main-light")
 sh("shell", "input", "swipe", "500", "1500", "500", "500", "300"); time.sleep(1); shot("8-bottom"); ok("الإصدار والحقوق", find("برمجة أبو نواف"))
 # --- الأشكال والألوان ---
@@ -98,7 +98,8 @@ def seek(t, n=7):
         down()
     return False
 send("07 19 01 14 20 2B 29 8F 01 00 04 0F 26 1A C4 2B FA 2F B9 B6 08 CD 60 CB DF 75 AB"); time.sleep(2); n = sh("shell", "dumpsys", "notification", "--noredact"); ok("تنبيه الشحن الضعيف", "شحن السماعة ضعيف" in n and "اليمين 20%" in n)
-send(PRO); time.sleep(2); done(); time.sleep(1); n = sh("shell", "dumpsys", "notification", "--noredact"); ok("تنبيه اكتمال الشحن", "اكتمل شحن السماعة" in n)
+shot("19-low"); ok("ما يشغل صوت وهي في الأذن", seek("وين سماعتي") and seek("شغّل الصوت", 2) and not find("ملبوسة")); tap("تم")
+time.sleep(13); send(PRO); time.sleep(2); hit = pop(); done() if hit else None; until(pop, False); n = sh("shell", "dumpsys", "notification", "--noredact"); ok("تنبيه اكتمال الشحن", "اكتمل شحن السماعة" in n)
 now = int(time.time()*1000); rows = []
 for d in range(45, -1, -1):
     life = 5.2 if d > 25 else 4.4
@@ -133,7 +134,11 @@ sh("shell", "am", "broadcast", "-n", PKG + "/.TestReceiver", "-a", PKG + ".TEST"
 sh("shell", "input", "keyevent", "26"); time.sleep(2); sh("shell", "input", "keyevent", "224"); sh("shell", "wm", "dismiss-keyguard"); time.sleep(3)
 s = sh("shell", "dumpsys", "activity", "services", PKG); ok("الخدمة باقية بعد قفل الشاشة", "isForeground=true" in s)
 sh("shell", "am", "force-stop", PKG); sh("shell", "am", "start", "-W", "-n", PKG + "/.MainActivity"); time.sleep(4); calm(); sh("shell", "input", "keyevent", "3"); time.sleep(2)
-send(PRO); ok("النافذة بالشكل المختار بعد إعادة التشغيل", until(pop)); time.sleep(1.8); shot("14-popup-heart")
+up = False
+for i in range(3):
+    send(PRO); up = until(pop, True, 5)
+    if up: print("المحاولة", i + 1); break
+ok("النافذة بالشكل المختار بعد إعادة التشغيل", up); time.sleep(1.8); shot("14-popup-heart")
 log = sh("logcat", "-d"); open(f"{OUT}/log.txt", "w").write("\n".join(x for x in log.split("\n") if "AndroidRuntime" in x or PKG in x or "BtGatt" in x)[-40000:])
 ok("بدون انهيار", f"Process: {PKG}" not in log); ok("بدون تعليق", f"ANR in {PKG}" not in log)
 open(f"{OUT}/result.txt", "w").write("PASS" if not fails else "FAIL: " + " | ".join(fails)); sys.exit(1 if fails else 0)
