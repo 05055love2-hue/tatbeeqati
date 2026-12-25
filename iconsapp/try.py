@@ -152,7 +152,7 @@ tap("ركّبها على جوالي"); shot("20-honor"); ok("خيار الأيق
 if API >= 30:
     tap("افتح الصفحة"); time.sleep(3); shot("22-allow-page"); sh("shell", "appops", "set", PKG, "MANAGE_EXTERNAL_STORAGE", "allow"); time.sleep(1); sh("shell", "input", "keyevent", "4")
 else:
-    tap("افتح الصفحة"); time.sleep(2); any(tap(x, 3) for x in ("Allow", "ALLOW"))
+    tap("افتح الصفحة"); time.sleep(2); any(tap(x, 3, exact=True) for x in ("ALLOW", "Allow"))
 ok("انحفظ الملف ويشرح الخطوات", bool(wait("أيقوناتك جاهزة", 25))); shot("23-ready")
 sh("pull", "/sdcard/Honor/Themes/Ayqunati_1.hnt", f"{OUT}/theme.hnt")
 try:
