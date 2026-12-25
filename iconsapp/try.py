@@ -81,12 +81,28 @@ with zipfile.ZipFile("icons-test.zip", "w") as z:
     z.writestr("My Icons/play store.svg", '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="24" fill="#222"/><path d="M35 25L75 50L35 75Z" fill="#7CFFB2"/></svg>')
     z.writestr("icons", inner.getvalue())       # ملف مضغوط داخل ملف (مثل ثيمات شاومي وهواوي)
     z.writestr("__MACOSX/._x.png", b"junk"); z.writestr("readme.txt", "hi")
+# ملف مثل أيقونات الآيفون: الاسم في المجلد، وله نسخة غامقة، وصورة بضغط أبل، وخلفية نص شفافة حول الأيقونة
+import zlib, struct
+def cgbi(im):
+    w, h = im.size; raw = b""
+    for y in range(h):
+        raw += b"\0"
+        for x in range(w): r, g, b, a = im.getpixel((x, y)); raw += bytes((b*a//255, g*a//255, r*a//255, a))
+    c = zlib.compressobj(9, zlib.DEFLATED, -15); d = c.compress(raw) + c.flush()
+    ch = lambda t, d: struct.pack(">I", len(d)) + t + d + struct.pack(">I", zlib.crc32(t + d))
+    return b"\x89PNG\r\n\x1a\n" + ch(b"CgBI", b"\x50\0\x20\2") + ch(b"IHDR", struct.pack(">IIBBBBB", w, h, 8, 6, 0, 0, 0)) + ch(b"IDAT", d) + ch(b"IEND", b"")
+def veil(col):
+    im = Image.new("RGBA", (256, 256), (150, 180, 210, 150)); ImageDraw.Draw(im).rounded_rectangle((16, 16, 239, 239), 56, fill=col); b = io.BytesIO(); im.save(b, "PNG"); return b.getvalue()
+with zipfile.ZipFile("ios.zip", "w") as z:
+    z.writestr("iOS/Settings.app/AppIcon60x60@2x.png", png((10, 200, 60), 0)); z.writestr("iOS/Settings.app/AppIcon-dark60x60@2x.png", png((5, 5, 5), 0))
+    z.writestr("iOS/com.apple.MobileAddressBook/AppIcon.png", cgbi(Image.new("RGBA", (120, 120), (250, 120, 0, 255))))
+    z.writestr("iOS/Files/AppIcon.png", veil((200, 0, 200))); z.writestr("iOS/preview.png", (lambda b: (Image.new("RGB", (900, 400)).save(b, "PNG"), b.getvalue())[1])(io.BytesIO()))
 open("not-icons.zip", "wb").write(b""); 
 with zipfile.ZipFile("not-icons.zip", "w") as z: z.writestr("a.txt", "x")
 
 sh("wait-for-device"); sh("shell", "settings", "put", "system", "user_rotation", "0")
 time.sleep(40); sh("logcat", "-c")
-for f, n in (("icons-test.zip",)*2, ("not-icons.zip",)*2, ("pack.apk",)*2):
+for f, n in (("ios.zip",)*2, ("icons-test.zip",)*2, ("not-icons.zip",)*2, ("pack.apk",)*2):
     for _ in range(12):
         if "Download" in sh("shell", "ls", "/sdcard/"): break
         sh("shell", "mkdir", "-p", "/sdcard/Download"); time.sleep(5)
@@ -146,6 +162,19 @@ sh("shell", "input", "keyevent", "4"); time.sleep(1)
 ok("رجوع الشاشة القديمة", tap("مركّبة على جوالك") and tap("رجّع شاشتي القديمة")); time.sleep(2); sh("shell", "input", "keyevent", "3"); time.sleep(4); shot("18-back")
 ok("الشاشة القديمة رجعت", not find("ابحث عن تطبيق"))
 sh("shell", "am", "force-stop", PKG); sh("shell", "am", "start", "-W", "-n", PKG + "/.MainActivity"); ok("يحفظ بعد الإغلاق", bool(wait("لقينا أيقونة", 15))); shot("19-reopen")
+# --- ملف بأسلوب الآيفون ---
+def px(label, dy=0.30):
+    for n in nodes():
+        if n.get("content-desc") == label:
+            a = list(map(int, re.findall(r"\d+", n["bounds"]))); im = Image.open(io.BytesIO(sh("exec-out", "screencap", "-p", b=True))).convert("RGB")
+            w = a[2]-a[0]; return im.getpixel((a[0]+w//2, a[1]+int(w*.12))), im.getpixel((a[0]+1, a[1]+1))
+near = lambda a, b: a is not None and all(abs(x-y) < 26 for x, y in zip(a, b))
+tap("+ أضف ملف أيقونات"); ok("اختيار ملف الآيفون", choose("ios.zip")); time.sleep(8); shot("25-ios")
+f = "Files"; r = {k: px(k) for k in ("Settings", "Contacts", f)}
+ok("الاسم من المجلد، والعادية قبل الغامقة", near(r["Settings"] and r["Settings"][0], (10, 200, 60)), str(r))
+ok("صور أبل المضغوطة", near(r["Contacts"] and r["Contacts"][0], (250, 120, 0)))
+ok("انشال المربع الشفاف", near(r[f] and r[f][0], (200, 0, 200)) and near(r[f][1], (232, 237, 244)))
+tap("icons-test", exact=True); time.sleep(5)
 # --- هونر: الأيقونات بس ---
 sh("shell", "mkdir", "-p", "/sdcard/Honor/Themes"); sh("shell", "am", "force-stop", PKG); sh("shell", "am", "start", "-W", "-n", PKG + "/.MainActivity"); wait("لقينا أيقونة", 15); time.sleep(4)
 tap("ركّبها على جوالي"); shot("20-honor"); ok("خيار الأيقونات بس", tap("الأيقونات بس")); ok("يطلب السماح", bool(wait("نحتاج سماح", 8))); shot("21-allow")

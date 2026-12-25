@@ -101,12 +101,21 @@ class ResPack(id: String, title: String, installed: Boolean, private val res: Re
 
 /** صور من ملف مضغوط أو صور مفردة */
 class ImgPack(id: String, title: String, private val dir: File) : Pack(id, title, false) {
+    class Info(val names: List<String>, val dark: Boolean, val best: Boolean, val file: String)
+    /** من ملف محفوظ قبل: ممكن ما يكون له فهرس */
+    val info = HashMap<String, Info>()
+
     init {
+        runCatching {
+            val j = JSONObject(File(dir, "index.json").readText())
+            for (k in j.keys()) j.getJSONObject(k).let { info[k] = Info(it.getString("k").split("|").filter { x -> x.isNotEmpty() }, it.getBoolean("d"), it.getBoolean("b"), it.getString("f")) }
+        }
         names = (dir.list() ?: emptyArray()).filter { it.endsWith(".img") }.map { it.removeSuffix(".img") }.sorted()
         val f = File(dir, "appfilter.xml")
         if (f.exists()) runCatching { f.inputStream().use { s -> filter.readSafely(Xml.newPullParser().apply { setInput(s, null) }) } }
         // نخلي أسماء القائمة تطابق أسماء الملفات
-        val low = names.associateBy { it.lowercase() }
+        val low = HashMap<String, String>()
+        for (n in names.sortedBy { if (info[it]?.best == false) 0 else 1 }) { info[n]?.let { low[it.file.lowercase()] = n }; low[n.lowercase()] = n }
         fun fix(n: String?) = n?.let { low[it.lowercase()] }
         for (m in listOf(filter.items, filter.byPkg)) {
             val it = m.entries.iterator()
@@ -141,6 +150,21 @@ object Pics {
             val m = minOf(w, h); val l = (w - m) / 2; val t = (h - m) / 2
             cv.drawBitmap(raw, Rect(l, t, l + m, t + m), Rect(0, 0, size, size), p)
             Shape.clip(out)
+            return out
+        }
+        // نشيل الفراغ والظل والخلفية نص الشفافة اللي حول الأيقونة، مثل لانشراتي
+        val corner = listOf(0 to 0, w - 1 to 0, 0 to h - 1, w - 1 to h - 1).map { (x, y) -> raw.getPixel(x, y) ushr 24 }
+        val veil = corner.all { it > 24 }
+        val least = if (veil) maxOf(200, minOf(250, corner.max() + 12)) else 200
+        val px = IntArray(w * h); raw.getPixels(px, 0, w, 0, 0, w, h)
+        var l = w; var t = h; var r = -1; var b = -1
+        for (y in 0 until h) for (x in 0 until w) if (px[y * w + x] ushr 24 > least) {
+            if (x < l) l = x; if (x > r) r = x; if (y < t) t = y; if (y > b) b = y
+        }
+        val bw = r - l + 1; val bh = b - t + 1
+        if (r >= 0 && bw > w * .6f && bw / bh.toFloat() in .92f..1.08f) {
+            cv.drawBitmap(raw, Rect(l, t, r + 1, b + 1), Rect(1, 1, size - 1, size - 1), p)
+            if (veil) Shape.clip(out)
         } else {
             val k = size.toFloat() / maxOf(w, h)
             val x = (size - w * k) / 2; val y = (size - h * k) / 2
@@ -148,6 +172,42 @@ object Pics {
         }
         out
     }.getOrNull()
+
+    /** صور الآيفون الأصلية مضغوطة بطريقة خاصة ما يقراها أندرويد (منقولة من لانشراتي) */
+    fun apple(b: ByteArray): Bitmap? {
+        fun i32(o: Int) = java.nio.ByteBuffer.wrap(b, o, 4).int
+        var p = 8; var w = 0; var h = 0; val z = java.io.ByteArrayOutputStream()
+        while (p + 8 <= b.size) {
+            val n = i32(p); val t = String(b, p + 4, 4, Charsets.US_ASCII); val d = p + 8
+            if (n < 0 || d + n > b.size) break
+            if (t == "IHDR") { w = i32(d); h = i32(d + 4); if (b[d + 8].toInt() != 8 || b[d + 9].toInt() != 6 || b[d + 12].toInt() != 0) return null }
+            else if (t == "IDAT") z.write(b, d, n) else if (t == "IEND") break
+            p = d + n + 4
+        }
+        if (w !in 1..4096 || h !in 1..4096) return null
+        val row = w * 4 + 1; val r = ByteArray(row * h)
+        val f = java.util.zip.Inflater(true); f.setInput(z.toByteArray())
+        try { var o = 0; while (o < r.size) { val n = f.inflate(r, o, r.size - o); if (n <= 0) break; o += n } } finally { f.end() }
+        val px = IntArray(w * h)
+        for (y in 0 until h) {
+            val s = y * row; val ft = r[s].toInt()
+            for (i in 1 until row) {
+                val a = if (i > 4) r[s + i - 4].toInt() and 255 else 0
+                val u = if (y > 0) r[s + i - row].toInt() and 255 else 0
+                val c = if (i > 4 && y > 0) r[s + i - row - 4].toInt() and 255 else 0
+                val v = when (ft) { 1 -> a; 2 -> u; 3 -> (a + u) / 2
+                    4 -> { val q = a + u - c; val x = kotlin.math.abs(q - a); val e = kotlin.math.abs(q - u); val g = kotlin.math.abs(q - c); if (x <= e && x <= g) a else if (e <= g) u else c }
+                    else -> 0 }
+                r[s + i] = (r[s + i] + v).toByte()
+            }
+            for (x in 0 until w) {
+                val i = s + 1 + x * 4; val a = r[i + 3].toInt() and 255; if (a == 0) continue
+                fun ch(k: Int) = minOf(255, (r[i + k].toInt() and 255) * 255 / a)
+                px[y * w + x] = (a shl 24) or (ch(2) shl 16) or (ch(1) shl 8) or ch(0)
+            }
+        }
+        return Bitmap.createBitmap(px, w, h, Bitmap.Config.ARGB_8888)
+    }
 
     private fun solid(b: Bitmap): Boolean {
         val r = b.width - 1; val d = b.height - 1
@@ -234,6 +294,7 @@ object Packs {
                 w.locked -> "الملف مضغوط بصيغة RAR أو 7z. حوّله ZIP وأضفه مرة ثانية"
                 else -> "ما لقيت أي أيقونات داخل الملف"
             }) else if (uris.size > 1 || w.single) title = if (w.count == 1) title else "صوري (${w.count})"
+            File(dir, "index.json").writeText(w.index.toString())
             File(dir, "meta.json").writeText(JSONObject().put("title", title.take(40)).toString())
             return "f:" + dir.name
         } catch (e: Throwable) {
@@ -265,14 +326,15 @@ object Packs {
         }
 
         fun eat(f: File, name: String, depth: Int) {
+            val base = name.substringAfterLast('/')
             val h = ByteArray(1024).let { b -> f.inputStream().use { val n = it.read(b); b.copyOf(maxOf(n, 0)) } }
             if (h.size < 4) return
             fun at(i: Int) = h[i].toInt() and 255
             fun tag(o: Int, s: String) = h.size >= o + s.length && s.indices.all { h[o + it] == s[it].code.toByte() }
             when {
-                tag(0, "PK") -> if (depth < 4) zip(f, depth)
+                tag(0, "PK") -> if (depth < 4) zip(f, depth, if (depth > 0 && !base.lowercase().endsWith(".zip") && '.' in base) base + "/" else "")
                 tag(0, "Rar!") || (tag(0, "7z") && at(2) == 0xBC) -> locked = true
-                name.lowercase() == "appfilter.xml" -> if (Pics.isSvg(h).not() && h.any { it == '<'.code.toByte() }) f.copyTo(File(dir, "appfilter.xml"), true)
+                base.lowercase() == "appfilter.xml" -> if (Pics.isSvg(h).not() && h.any { it == '<'.code.toByte() }) f.copyTo(File(dir, "appfilter.xml"), true)
                 tag(0, "icns") -> icns(f, name)
                 tag(1, "PNG") || (at(0) == 0xFF && at(1) == 0xD8) || (tag(0, "RIFF") && tag(8, "WEBP")) || tag(0, "GIF8") || tag(0, "BM") ||
                     (at(0) == 0 && at(1) == 0 && at(2) == 1 && at(3) == 0) || tag(4, "ftypheic") || tag(4, "ftypmif1") || tag(4, "ftypavif") ||
@@ -280,13 +342,37 @@ object Packs {
             }
         }
 
-        private fun img(f: File, name: String) {
-            val n = name.lowercase()
+        private class Got(val key: String, val w: Int, val len: Long)
+        private val best = HashMap<String, Got>()
+        val index = JSONObject()
+
+        private fun img(src: File, path: String) {
+            val n = path.substringAfterLast('/').lowercase()
             if (n.startsWith("._") || n.endsWith(".9.png")) return
-            val key = name.substringBeforeLast('.', name).replace(Regex("[/\\\\:*?\"<>|\\u0000]"), "_").trim().take(90).ifEmpty { "icon" }
-            val t = File(dir, "$key.img")
-            if (t.exists()) { if (t.length() >= f.length()) return } else count++   // نفس الأيقونة بمقاسات: ناخذ الأكبر
-            f.copyTo(t, true)
+            val o = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+            BitmapFactory.decodeFile(src.path, o)
+            var f = src; var w = o.outWidth; var h = o.outHeight
+            // صور الآيفون الأصلية: نفكها ونحفظها صورة عادية
+            val head = ByteArray(40).also { b -> src.inputStream().use { it.read(b) } }
+            if (String(head, 12, 4, Charsets.ISO_8859_1) == "CgBI") {
+                val b = runCatching { Pics.apple(src.readBytes()) }.getOrNull() ?: return
+                w = b.width; h = b.height
+                f = File(tmp, "apple").also { t -> t.outputStream().use { b.compress(Bitmap.CompressFormat.PNG, 100, it) } }
+            }
+            // معاينات وخلفيات داخل الملف: مو أيقونات
+            if (!single && w > 0 && (w < 24 || w > h * 1.4f || h > w * 1.4f)) return
+            if (w <= 0) w = 512     // SVG
+            val names = PicNames.of(path); val dark = PicNames.dark(path)
+            val id = (names.firstOrNull() ?: path.lowercase()) + if (dark) "|d" else ""
+            val old = best[id]
+            if (old != null && (old.w > w || old.w == w && old.len == f.length())) return
+            var show = PicNames.show(path).replace(Regex("[/\\\\:*?\"<>|\\u0000]"), "_").trim().take(70).ifEmpty { "icon" }
+            if (old != null && old.w < w) { File(dir, old.key + ".img").delete(); index.remove(old.key); count-- }   // نفس الصورة بمقاس أصغر
+            val first = old == null || old.w < w
+            if (File(dir, "$show.img").exists()) { val b = show; var k = 2; do show = "$b ~${k++}" while (File(dir, "$show.img").exists()) }
+            f.copyTo(File(dir, "$show.img"), true); count++
+            index.put(show, JSONObject().put("k", names.joinToString("|")).put("d", dark).put("b", first).put("f", path.substringAfterLast('/').substringBeforeLast('.')))
+            if (first) best[id] = Got(show, w, f.length())
         }
 
         /** أيقونات الماك: ناخذ أكبر صورة داخلها */
@@ -301,7 +387,7 @@ object Packs {
             best?.let { val t = File(tmp, "icns"); t.writeBytes(it); img(t, name); t.delete() }
         }
 
-        private fun zip(f: File, depth: Int) {
+        private fun zip(f: File, depth: Int, base: String) {
             single = false
             val z = runCatching { ZipFile(f) }.getOrElse { ZipFile(f, Charsets.ISO_8859_1) }
             z.use {
@@ -316,7 +402,7 @@ object Packs {
                     val t = File(tmp, "e${seq++}")
                     try {
                         z.getInputStream(e).use { copy(it, t) }
-                        eat(t, e.name.substringAfterLast('/').substringAfterLast('\\'), depth + 1)
+                        eat(t, base + e.name.replace('\\', '/'), depth + 1)
                     } finally { t.delete() }
                 }
             }

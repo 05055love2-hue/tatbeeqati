@@ -148,7 +148,7 @@ object Engine {
             if (g != gen) return
             val o = own.optString(a.id)
             val time = runCatching { File(a.info.applicationInfo.sourceDir).lastModified() }.getOrDefault(0)
-            val key = md5("4|${a.id}|$o|${if (o.isEmpty()) want + "|" + (m[a.id] ?: "") else ""}|$time") + ".png"
+            val key = md5("5|${a.id}|$o|${if (o.isEmpty()) want + "|" + (m[a.id] ?: "") else ""}|$time") + ".png"
             used += key
             val f = File(dir, key)
             val b = (if (f.exists()) BitmapFactory.decodeFile(f.path) else null) ?: render(a, p, m[a.id], o).also { r ->
@@ -183,11 +183,18 @@ object Engine {
         val c = ArrayList<C>()
         for (n in p.names) {
             if (n in taken || n in fl.backs || n == fl.mask || n == fl.upon) continue
+            val inf = (p as? ImgPack)?.info?.get(n)
             val w = Names.words(n)
-            for ((a, names) in left) { val s = Names.score(w, names); if (s > 0) c += C(s, a.id, n) }
+            // النسخة العادية قبل الغامقة والملوّنة، والأساسية قبل المكررة
+            val less = if (inf == null) 0 else (if (inf.dark) 12 else 0) + (if (inf.best) 0 else 5)
+            for ((a, names) in left) {
+                val i = if (inf == null) -1 else names.indexOfFirst { it in inf.names }
+                val s = (if (i >= 0) 100 - minOf(i, 9) else Names.score(w, names)) - less
+                if (s > 0) c += C(s, a.id, n)
+            }
         }
         c.sortByDescending { it.s }
-        for (x in c) if (x.a !in r && taken.add(x.n)) r[x.a] = x.n
+        for (x in c) if (x.a !in r && (taken.add(x.n) || x.s >= 83)) r[x.a] = x.n
         return r
     }
 
