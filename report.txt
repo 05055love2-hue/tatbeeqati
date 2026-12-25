@@ -1,0 +1,51 @@
+13 WebView [('109.0.5414.123', '')]
+Performing Streamed Install
+Success
+✅ التطبيق يفتح 1497 ملّي ثانية
+✅ الواجهات 31
+1024x600 Chrome/109.0.5414.123 قديم=false
+✅ ما طلعت شاشة تحديث من الطريقة القديمة 
+✅ قائمة الواجهات تطلع أول تشغيل [[249, 193, 1, 146], [249, 193, 1, 146], [249, 193, 1, 146]]
+✅ الشهر الهجري صح 16 رجب
+✅ واجهة darbi ['assets/index.html', 261, 137, True] []
+✅ واجهة noir ['assets/index.html', 235, 133, True] []
+✅ واجهة zujaj ['assets/zujaj.html', 308, 59, True] []
+✅ واجهة haqiqi ['assets/haqiqi.html', 245, 53, True] []
+✅ واجهة jabal ['assets/jabal.html', 396, 78, True] []
+✅ واجهة mushaghli ['mushaghli/index.html', 349, 261, True] []
+الذاكرة بعد كل الواجهات: 129 م.ب
+✅ الموقع يوصل من GPS الجهاز [[24.47,39.61]]
+حساسات: {"ok":true,"rv":true,"mag":true,"acc":true,"a":3}
+✅ البوصلة تتغير مع حساس الجهاز 310° → 59°
+✅ الخريطة تنسحب بالإصبع على الجهاز translate3d(0px, 0px, 0px) → translate3d(-173.88px, -77.28px, 0px)
+✅ زر الرجوع يقفل الخريطة وما يقفل التطبيق 
+✅ حالة البلوتوث تنقرا {"sup":true,"perm":true,"api":33,"on":true,"name":"sdk_gphone64_x86_64","dev":[]}
+✅ قائمة التطبيقات 
+✅ لانشراتي مرة وحدة بين التطبيقات 
+✅ ما فيه زر لانشراتي على الواجهة 0
+✅ لانشراتي يفتح من التطبيقات 
+✅ فخامة بدون زر لانشراتي 0
+✅ لانشراتي يفتح من تطبيقات فخامة 
+✅ الرجوع يقفل الإعدادات 
+✅ لانشراتي أول التطبيقات 
+✅ بعد التحديث من نسخة قديمة يطلع لانشراتي على طول sa.abunawaf.lanshrati
+✅ بطاقة التطبيقات تتفعّل apps
+✅ بطاقة فخامة ما فيها لانشراتي Camera|Chrome|Settings|Drive|Maps|Messages|Photos|الكل
+حالة صفحة الكل: ov show ~ flex ~ 1 ~ visible ~ {"x":0,"y":0,"width":1024,"height":600,"top":0,"right":1024,"bottom":600,"left":0} ~ ag ~ lite ovopen busy
+✅ صفحة «الكل» ظاهرة فوق 
+✅ لانشراتي أول تطبيقات الجهاز لانشراتي
+✅ لانشراتي مسجّل في تطبيقات الجهاز نفسه 
+✅ رسمات الأزرار الخاصة glass ['maps', 'phone', 'music', 'bt', 'yt', 'radio', 'video', 'set', 'apps', 'recent', 'files', 'cam', 'photos', 'web', 'msg', 'mail', 'store', 'cal', 'clock', 'calc', 'car', 'home', 'salati', 'wx', 'sport', 'earth', 'taq', 'look', 'add', '_tile', '_tint']
+✅ ما بقى زر بدون أيقونة glass fakhama 
+✅ ما بقى زر بدون أيقونة glass byd 
+✅ ما بقى زر بدون أيقونة glass hadi 
+✅ رسمات الأزرار الخاصة soft ['maps', 'phone', 'music', 'bt', 'yt', 'radio', 'video', 'set', 'apps', 'recent', 'files', 'cam', 'photos', 'web', 'msg', 'mail', 'store', 'cal', 'clock', 'calc', 'car', 'home', 'salati', 'wx', 'sport', 'earth', 'taq', 'look', 'add', '_tile', '_tint']
+✅ ما بقى زر بدون أيقونة soft fakhama 
+✅ ما بقى زر بدون أيقونة soft byd 
+✅ ما بقى زر بدون أيقونة soft hadi 
+✅ إعادة فتح الواجهة 4 مرات ما تكرر المستقبِلات 91 → 91
+❌ وما تترك صفحات قديمة بالذاكرة 2 → 6
+✅ الرجوع من تطبيق ثاني 
+✅ ما طاح ولا علّق بعد 2400 ضغطة عشوائية []
+['12-25 07:16:12.734   496  2933 I ActivityManager: Killing 3677:sa.abunawaf.lanshrati/u0a174 (adj 0): stop sa.abunawaf.lanshrati due to from pid 7738', '12-25 07:19:47.032   496  1698 I ActivityManager: Process com.google.android.apps.maps:server_recovery_process_scheduled (pid 8511) has died: cch+5 CEM ', '12-25 07:19:47.811   496  1120 I ActivityManager: Process com.google.android.apps.maps:server_recovery_process (pid 8542) has died: fg  RCVR', '12-25 07:19:47.877   496  1705 I ActivityManager: Process com.google.android.apps.maps:server_recovery_process (pid 8566) has died: fg  RCVR', '12-25 07:19:47.942   496  1705 I ActivityManager: Process com.google.android.apps.maps:server_recovery_process (pid 8586) has died: fg  RCVR', '12-25 07:19:48.001   496  1705 I ActivityManager: Process com.google.android.apps.maps:server_recovery_process (pid 8604) has died: fg  RCVR']
+41 / 42

@@ -1,0 +1,15 @@
+13 ['109.0.5414.123', '109.0.5414.123']
+## icon (301, 108) أحداث ["touchstart:IMG","touchend:IMG"] تعديل False تحديد  ['mCurrentFocus=Window{40e6209 u0 sa.abunawaf.lanshrati/sa.abunawaf.shell.MainActivity}']
+✅ icon: الشاشة تستجيب بعدها 1
+## mapp (549, 378) أحداث ["touchstart:IMG","touchend:IMG"] تعديل False تحديد  ['mCurrentFocus=Window{40e6209 u0 sa.abunawaf.lanshrati/sa.abunawaf.shell.MainActivity}']
+✅ mapp: الشاشة تستجيب بعدها 1
+## dock (434, 539) أحداث ["touchstart:BUTTON","touchend:BUTTON"] تعديل False تحديد  ['mCurrentFocus=Window{40e6209 u0 sa.abunawaf.lanshrati/sa.abunawaf.shell.MainActivity}']
+✅ dock: الشاشة تستجيب بعدها 1
+## card (828, 238) أحداث ["touchstart:B","touchend:B"] تعديل False تحديد  ['mCurrentFocus=Window{40e6209 u0 sa.abunawaf.lanshrati/sa.abunawaf.shell.MainActivity}']
+✅ card: الشاشة تستجيب بعدها 1
+## gap (512, 238) أحداث ["touchstart:DIV.ck","touchend:DIV.ck"] تعديل False تحديد  ['mCurrentFocus=Window{40e6209 u0 sa.abunawaf.lanshrati/sa.abunawaf.shell.MainActivity}']
+✅ gap: الشاشة تستجيب بعدها 1
+✅ قائمة التطبيقات تتقفل بعد الضغطة المطوّلة 
+رسالة التحديث طالعة False
+✅ الواجهة تستجيب بعد يوتيوب 
+النتيجة True 7
