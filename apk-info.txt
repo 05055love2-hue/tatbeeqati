@@ -1,0 +1,18 @@
+== ../out/lanshrati-test.apk
+package: name='sa.abunawaf.lanshrati' versionCode='1052' versionName='1.0.1052-test' platformBuildVersionName='14' platformBuildVersionCode='34' compileSdkVersion='34' compileSdkVersionCodename='14'
+targetSdkVersion:'34'
+uses-permission: name='android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION'
+uses-permission: name='android.permission.REQUEST_INSTALL_PACKAGES'
+  uses-implied-feature: name='android.hardware.bluetooth' reason='requested android.permission.BLUETOOTH permission, requested android.permission.BLUETOOTH_ADMIN permission, and targetSdkVersion > 4'
+V2 Signer: certificate DN: CN=Abu Nawaf, O=Abu Nawaf Apps, C=SA
+V2 Signer: certificate SHA-256 digest: 97516e43e9063c5a50231bbd67c76e26d06b847f3d6ee24f8ec44b9735af8e9d
+V2 Signer: certificate SHA-1 digest: 6433d293c0bed5020fbfefec5333df3203c1eb32
+== app/build/outputs/apk/lanshrati/release/app-lanshrati-release.apk
+package: name='sa.abunawaf.lanshrati' versionCode='1052' versionName='1.0.1052' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
+targetSdkVersion:'36'
+  uses-implied-feature: name='android.hardware.bluetooth' reason='requested android.permission.BLUETOOTH permission, requested android.permission.BLUETOOTH_ADMIN permission, and targetSdkVersion > 4'
+V2 Signer: certificate DN: CN=Abu Nawaf, O=Abu Nawaf Apps, C=SA
+V2 Signer: certificate SHA-256 digest: 97516e43e9063c5a50231bbd67c76e26d06b847f3d6ee24f8ec44b9735af8e9d
+V2 Signer: certificate SHA-1 digest: 6433d293c0bed5020fbfefec5333df3203c1eb32
+
+jar verified.
