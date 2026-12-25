@@ -32,6 +32,19 @@ def ok(n, c, extra=""):
     l = ("OK   " if c else "FAIL ") + n + " " + str(extra); print(l, flush=True); open(f"{OUT}/steps.txt", "a").write(l + "\n")
     if not c: fails.append(n); shot(f"fail-{len(fails)}")
 def pop(): return any(w in sh("shell", "dumpsys", "window", "windows") for w in ("سماعتي}", "سماعتي paused", " سماعتي"))
+def calm():
+    """لانشر المحاكي يعلّق أحيانًا: نقفل رسالته. لو تطبيقنا هو اللي علّق نحسبها فشل"""
+    for _ in range(4):
+        n = find("isn't responding")
+        if not n: return
+        if "سماعتي" in n["text"]: ok("بدون رسالة تعليق", False); return
+        tap("Wait", 3) or tap("Close app", 3); time.sleep(2)
+W, H = 0, 0
+def done():
+    """زر تمام: النافذة فوق التطبيقات وما يشوفها uiautomator، فنضغط مكانه"""
+    global W, H
+    if not W: W, H = map(int, re.findall(r"\d+", sh("shell", "wm", "size"))[-2:])
+    sh("shell", "input", "tap", str(W // 2), str(int(H * (.914 if API >= 30 else .875)))); return True
 def until(f, want=True, s=8):
     end = time.time() + s
     while time.time() < end:
@@ -45,25 +58,25 @@ LOW = "07 19 01 14 20 55 28 F9 51 00 04 20 50 03 CA D5 C9 AC 0F FA 84 78 94 5A 4
 
 sh("wait-for-device"); time.sleep(35); sh("logcat", "-c"); sh("shell", "settings", "put", "global", "hide_error_dialogs", "1")
 sh("install", "-r", "out/samaati.apk", t=200)
-sh("shell", "am", "start", "-W", "-n", PKG + "/.MainActivity"); time.sleep(4); shot("1-first"); ok("يفتح", find("سماعتي")); ok("يعرض الخطوات الناقصة", find("خطوات"))
+sh("shell", "am", "start", "-W", "-n", PKG + "/.MainActivity"); time.sleep(4); calm(); shot("1-first"); ok("يفتح", find("سماعتي")); ok("يعرض الخطوات الناقصة", find("خطوات"))
 for p in ("BLUETOOTH_SCAN", "BLUETOOTH_CONNECT", "POST_NOTIFICATIONS", "ACCESS_FINE_LOCATION", "ACCESS_COARSE_LOCATION", "ACCESS_BACKGROUND_LOCATION"): sh("shell", "pm", "grant", PKG, "android.permission." + p)
 sh("shell", "appops", "set", PKG, "SYSTEM_ALERT_WINDOW", "allow"); sh("shell", "dumpsys", "deviceidle", "whitelist", "+" + PKG); sh("shell", "svc", "bluetooth", "enable"); time.sleep(5)
-sh("shell", "am", "start", "-W", "-n", PKG + "/.MainActivity"); time.sleep(4); shot("2-ready")
+sh("shell", "am", "start", "-W", "-n", PKG + "/.MainActivity"); time.sleep(4); calm(); shot("2-ready")
 s = sh("shell", "dumpsys", "activity", "services", PKG); ok("الخدمة شغالة", "isForeground=true" in s)
 open(f"{OUT}/bt.txt", "w").write(s + sh("shell", "dumpsys", "bluetooth_manager")[-20000:])
-ok("زر التجربة", tap("جرّب النافذة")); time.sleep(1.5); shot("3-demo"); ok("نافذة التجربة", pop()); ok("تتقفل بزر تمام", tap("تمام") and until(pop, False))
+ok("زر التجربة", tap("جرّب النافذة")); time.sleep(1.5); shot("3-demo"); ok("نافذة التجربة", pop()); ok("تتقفل بزر تمام", done() and until(pop, False))
 sh("shell", "input", "keyevent", "3"); time.sleep(2)
-send(PRO); ok("تطلع فوق الشاشة الرئيسية", until(pop)); time.sleep(1.6); shot("4-open"); d = find("اليسار"); ok("الأرقام صحيحة", d and "اليسار 100% • اليمين 100% • العلبة 50%" in d["content-desc"], d and d["content-desc"])
+send(PRO); ok("تطلع فوق الشاشة الرئيسية", until(pop)); time.sleep(1.6); shot("4-open"); d = sh("shell", "dumpsys", "notification", "--noredact"); ok("الأرقام صحيحة", "اليسار 100% • اليمين 100% • العلبة 50%" in d)
 send(SHUT); ok("تنزل إذا تقفلت العلبة", until(pop, False))
 send(PRO, -90); time.sleep(1.5); ok("تتجاهل السماعة البعيدة", not pop())
-send(PRO); ok("تطلع مرة ثانية", until(pop)); time.sleep(1); ok("تقفيل", tap("تمام") and until(pop, False)); send(PRO); time.sleep(1.5); ok("ما ترجع بعد ما يقفلها", not pop())
+send(PRO); ok("تطلع مرة ثانية", until(pop)); time.sleep(1); ok("تقفيل", done() and until(pop, False)); send(PRO); time.sleep(1.5); ok("ما ترجع بعد ما يقفلها", not pop())
 send(SHUT); time.sleep(9); sh("shell", "cmd", "uimode", "night", "yes"); time.sleep(3)
 send(LOW); ok("الوضع الداكن", until(pop)); time.sleep(1.6); shot("5-dark"); ok("تتقفل من نفسها", until(pop, False, 20))
 sh("shell", "am", "start", "-W", "-n", PKG + "/.MainActivity"); time.sleep(4); shot("6-main-dark"); ok("الشاشة تعرض السماعة", find("AirPods Pro 2"))
 sh("shell", "cmd", "uimode", "night", "no"); time.sleep(3); shot("7-main-light")
 sh("shell", "input", "swipe", "500", "1500", "500", "500", "300"); time.sleep(1); shot("8-bottom"); ok("الإصدار والحقوق", find("برمجة أبو نواف"))
 sh("shell", "input", "keyevent", "3"); time.sleep(12)
-sh("shell", "am", "broadcast", "-n", PKG + "/.TestReceiver", "-a", PKG + ".TEST", "--es", "connect", "Buds", "--ei", "battery", "70"); ok("سماعة عادية عند الاتصال", until(pop)); time.sleep(1.6); shot("9-single"); tap("تمام")
+sh("shell", "am", "broadcast", "-n", PKG + "/.TestReceiver", "-a", PKG + ".TEST", "--es", "connect", "Buds", "--ei", "battery", "70"); ok("سماعة عادية عند الاتصال", until(pop)); time.sleep(1.6); shot("9-single"); done()
 sh("shell", "input", "keyevent", "26"); time.sleep(2); sh("shell", "input", "keyevent", "224"); sh("shell", "wm", "dismiss-keyguard"); time.sleep(3)
 s = sh("shell", "dumpsys", "activity", "services", PKG); ok("الخدمة باقية بعد قفل الشاشة", "isForeground=true" in s)
 log = sh("logcat", "-d"); open(f"{OUT}/log.txt", "w").write("\n".join(x for x in log.split("\n") if "AndroidRuntime" in x or PKG in x or "BtGatt" in x)[-40000:])
