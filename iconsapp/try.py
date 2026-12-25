@@ -23,10 +23,10 @@ def find(t, exact=False):
         for k in ("text", "content-desc"):
             v = n.get(k, "")
             if v == t or (not exact and t in v): return n
-def tap(t, wait=15, exact=False, long=False):
+def tap(t, wait=15, exact=False, long=False, last=False):
     end = time.time() + wait
     while time.time() < end:
-        n = find(t, exact)
+        n = ([x for x in nodes() if x.get("text") == t] or [None])[-1] if last else find(t, exact)
         if n:
             a = list(map(int, re.findall(r"\d+", n["bounds"]))); x, y = (a[0]+a[2])//2, (a[1]+a[3])//2
             if long: sh("shell", "input", "swipe", str(x), str(y), str(x), str(y), "900")
@@ -87,7 +87,7 @@ sh("shell", "am", "start", "-W", "-n", PKG + "/.MainActivity"); time.sleep(6)
 shot("1-first"); ok("يفتح", bool(wait("أضف ملف أيقونات")))
 ok("ما يسأل عن الشاشة الرئيسية من نفسه", PKG not in "".join(OLD), str(OLD))
 
-tap("أضف ملف أيقونات"); ok("اختيار ZIP من مدير الملفات", choose("icons-test.zip"))
+tap("+ أضف ملف أيقونات"); ok("اختيار ZIP من مدير الملفات", choose("icons-test.zip"))
 t = wait("لقينا أيقونة", 40); time.sleep(4); shot("2-zip"); m = re.search(r"لـ (\d+) من (\d+)", t or "")
 ok("طابق الأيقونات", bool(m) and int(m[1]) >= (6 if API >= 30 else 5), t or "")
 
@@ -98,7 +98,7 @@ tap(name, exact=True); shot("3-edit"); ok("قبل وبعد", bool(wait("قبل",
 tap("اختر من"); time.sleep(3); shot("4-choose"); ok("اختيار يدوي", tap("play store", 8)); time.sleep(3); shot("5-manual")
 tap(name, exact=True); ok("انحفظ الاختيار", tap("رجّع الاختيار التلقائي", 8))
 
-tap("أضف ملف أيقونات"); choose("not-icons.zip"); ok("ملف بدون أيقونات يعطي رسالة", bool(wait("ما لقيت أي أيقونات", 15))); shot("6-error")
+tap("+ أضف ملف أيقونات"); choose("not-icons.zip"); ok("ملف بدون أيقونات يعطي رسالة", bool(wait("ما لقيت أي أيقونات", 15))); shot("6-error")
 ok("اختر ملف ثاني", tap("اختر ملف ثاني")); ok("اختيار APK", choose("pack.apk"))
 end = time.time() + 30
 while time.time() < end and not find("Test Pack"): time.sleep(1)
@@ -110,8 +110,8 @@ added = any(tap(x, 4) for x in ("Add automatically", "Add to home screen", "ADD 
 sh("shell", "input", "keyevent", "3"); time.sleep(3); shot("10-oldhome")
 sh("shell", "am", "start", "-n", PKG + "/.MainActivity"); time.sleep(3); tap("خلصت", 6)
 tap("ركّبها على جوالي"); tap("كلها مرة وحدة"); time.sleep(4); shot("11-role")
-tap("أيقوناتي", 6, exact=True); time.sleep(1)
-[tap(x, 3, exact=True) for x in ("Set as default", "SET AS DEFAULT")][:0]
+tap("أيقوناتي", 6, last=True)
+any(tap(x, 3, exact=True) for x in ("Set as default", "SET AS DEFAULT"))
 time.sleep(5); shot("12-home")
 h = sh("shell", "cmd", "package", "resolve-activity", "--brief", "-c", "android.intent.category.HOME", "-a", "android.intent.action.MAIN")
 ok("صارت الشاشة الرئيسية", PKG in h, h.strip()[-80:])
