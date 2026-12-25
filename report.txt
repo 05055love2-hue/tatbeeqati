@@ -1,0 +1,17 @@
+13 ['109.0.5414.123', '109.0.5414.123']
+## icon (301, 108) أحداث ["touchstart:IMG","contextmenu:IMG","touchend:IMG"] تعديل False تحديد  ['mCurrentFocus=Window{e48b51d u0 sa.abunawaf.lanshrati/sa.abunawaf.shell.MainActivity}']
+✅ icon: الشاشة تستجيب بعدها 1
+## mapp (549, 378) أحداث ["touchstart:IMG","contextmenu:IMG","touchend:IMG"] تعديل False تحديد  ['mCurrentFocus=Window{e48b51d u0 sa.abunawaf.lanshrati/sa.abunawaf.shell.MainActivity}']
+✅ mapp: الشاشة تستجيب بعدها 1
+## dock (434, 549) أحداث ["touchstart:BUTTON","contextmenu:BUTTON","touchend:BUTTON"] تعديل False تحديد  ['mCurrentFocus=Window{e48b51d u0 sa.abunawaf.lanshrati/sa.abunawaf.shell.MainActivity}']
+✅ dock: الشاشة تستجيب بعدها 1
+## card (828, 248) أحداث ["touchstart:B","contextmenu:B","touchend:B"] تعديل False تحديد  ['mCurrentFocus=Window{e48b51d u0 sa.abunawaf.lanshrati/sa.abunawaf.shell.MainActivity}']
+✅ card: الشاشة تستجيب بعدها 1
+## all (931, 265) أحداث ["touchstart:IMG","contextmenu:IMG","touchend:IMG"] تعديل False تحديد  ['mCurrentFocus=Window{e48b51d u0 sa.abunawaf.lanshrati/sa.abunawaf.shell.MainActivity}']
+❌ all: الشاشة تستجيب بعدها 0
+يوتيوب objectundefined
+يوتيوب ضغطة 0 ['mCurrentFocus=Window{e48b51d u0 sa.abunawaf.lanshrati/sa.abunawaf.shell.MainActivity}'] سجل 190 
+يوتيوب ضغطة 1 ['mCurrentFocus=Window{e48b51d u0 sa.abunawaf.lanshrati/sa.abunawaf.shell.MainActivity}'] سجل 190 
+يوتيوب ضغطة 2 ['mCurrentFocus=Window{e48b51d u0 sa.abunawaf.lanshrati/sa.abunawaf.shell.MainActivity}'] سجل 190 
+❌ الواجهة تستجيب بعد يوتيوب 
+النتيجة False 6
