@@ -59,6 +59,12 @@ class MainActivity : Activity() {
                 addView(mine)
             }, gap(0, 14, 0, 0))
             tryIt = button("جرّب النافذة", true) { PodsService.live?.demo() }
+            addView(col {
+                background = box(card, 24); setPadding(dp(6), dp(6), dp(6), dp(6))
+                addView(nav("المميزات", "التنبيهات، الصوت، شكل النافذة، والويدجت") { startActivity(Intent(context, FeaturesActivity::class.java)) })
+                addView(nav("سجل الشحن", "كم تجلس معك السماعة، وهل بطاريتها تضعف") { startActivity(Intent(context, LogActivity::class.java)) })
+                addView(nav("وين سماعتي؟", "آخر مكان لها، وصوت يدلك عليها") { startActivity(Intent(context, FindActivity::class.java)) })
+            }, gap(0, 14, 0, 0))
             addView(tryIt, gap(0, 14, 0, 0))
             tryNote = text("هذي أرقام للتجربة. الأرقام الحقيقية تطلع إذا فتحت علبة سماعتك.", 13f, soft).center(); addView(tryNote, gap(8, 7, 8, 0))
             update = text("", 14f, accent, true).center().apply { minHeight = dp(48); gravity = Gravity.CENTER; setOnClickListener { Updater.check(this@MainActivity, false) } }
@@ -82,7 +88,7 @@ class MainActivity : Activity() {
 
     override fun onResume() {
         super.onResume()
-        State.ears = { runOnUiThread { draw() } }; art.invalidate()
+        State.ears = { runOnUiThread { draw() } }; art.invalidate(); BatteryWidget.refresh(this)
         PodsService.start(this); PodsService.live?.speed(true)
         drawn = ""; tick.run(); art.postDelayed({ PodsService.live?.speed(true); draw() }, 600)
         Updater.auto(this)
@@ -125,7 +131,10 @@ class MainActivity : Activity() {
             ago < 60 -> "آخر قراءة قبل $ago د"
             else -> "آخر قراءة قبل ${ago / 60} س"
         }
-        art.pods = p; art.open(p != null)
+        // ما فيه سماعة الحين: نعرض آخر قراءة محفوظة بوقتها
+        val old = if (p == null) Store.last() else null
+        if (old != null) { name.text = old.model; status.text = "آخر قراءة " + ago(Store.lastAt) }
+        art.pods = p ?: old; art.open(p != null || old != null)
         mine.isEnabled = State.mine != null || p?.isSingle == false
         mine.text = "سماعتي بس، وتجاهل سماعات غيري" + (State.mine?.let { "\n\u200F$it" } ?: "")
         val m = missing(); val key = m.joinToString { it.title }

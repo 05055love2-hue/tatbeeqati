@@ -74,11 +74,25 @@ class PodsView(c: Context) : View(c) {
             look.draw(c, f, s, p, tint, dark) { m -> gone(m) }
             if (look.ledX > 0 && look.ledY < 200) oval(c, look.ledX, look.ledY, 3f, 3f, if (pods?.caseCharging == true) 0xFFF5A524.toInt() else gr)
         } else classic(c, w1, w2, ln, gr) { old, k -> if (white) old.toInt() else tint.c[k] }
+        if (this.look == null && State.label.isNotBlank()) name(c, look, tint)
         if (!bare) pods?.let { d ->
             if (d.isSingle) level(c, 160f, "السماعة", d.single, false)
             else { level(c, 54f, "اليسار", d.left, d.leftCharging); level(c, 160f, "العلبة", d.case, d.caseCharging); level(c, 266f, "اليمين", d.right, d.rightCharging) }
         }
         c.restore()
+    }
+
+    /** اسم المستخدم على العلبة، يصغر عشان يدخل في مكانه */
+    private fun name(c: Canvas, l: Look, tint: Tint) {
+        val (y, w) = when (l.id) {
+            "long" -> 148f to 60f; "bean" -> 129f to 84f; "disc" -> 140f to 27f; "blade" -> 143f to 88f; "clear" -> 149f to 72f; "sport" -> 124f to 100f
+            "clip" -> 132f to 92f; "head" -> 132f to 46f; "gem" -> 128f to 62f; "cat" -> 159f to 62f; "heart" -> 123f to 78f; else -> 149f to 78f
+        }
+        val dark = tint.id == "black" && l.id != "head"
+        t.typeface = heavy; t.textSize = if (l.id == "clear") 10f else 14f
+        val m = t.measureText(State.label); if (m > w) t.textSize = t.textSize * w / m
+        t.color = Look.fade(if (dark) Color.WHITE else if (l.id == "head") context.ink else tint.c[4], .8f)
+        c.drawText(State.label, 160f, y, t)
     }
 
     private fun gone(m: Int) = pods?.let { !it.isSingle && !it.empty && (if (m < 0) it.left else it.right) == null } == true

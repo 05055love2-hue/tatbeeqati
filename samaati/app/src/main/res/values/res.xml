@@ -1,7 +1,8 @@
 <resources>
     <string name="app_name">سماعتي</string>
-    <color name="ic_bg">#12805A</color>
     <color name="ground">#EDF1EF</color>
+    <color name="card">#FFFFFF</color>
+    <color name="soft">#5A6B65</color>
     <style name="Main" parent="android:Theme.Material.Light.NoActionBar">
         <item name="android:windowBackground">@color/ground</item>
         <item name="android:colorAccent">#12805A</item>

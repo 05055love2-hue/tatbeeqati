@@ -26,6 +26,13 @@ object State {
     var popup get() = prefs.getBoolean("popup", true); set(v) { prefs.edit().putBoolean("popup", v).apply() }
     var look: String get() = prefs.getString("look", null) ?: "classic"; set(v) { prefs.edit().putString("look", v).apply() }
     var tint: String get() = prefs.getString("tint", null) ?: "white"; set(v) { prefs.edit().putString("tint", v).apply() }
+    fun on(k: String, d: Boolean) = prefs.getBoolean(k, d)
+    fun set(k: String, v: Boolean) = prefs.edit().putBoolean(k, v).apply()
+    var style: Int get() = prefs.getInt("style", 0); set(v) { prefs.edit().putInt("style", v).apply() }
+    var motion: Int get() = prefs.getInt("motion", 0); set(v) { prefs.edit().putInt("motion", v).apply() }
+    var sound: Int get() = prefs.getInt("sound", 1); set(v) { prefs.edit().putInt("sound", v).apply() }
+    /** الاسم اللي ينكتب على العلبة */
+    var label: String get() = prefs.getString("label", null) ?: ""; set(v) { prefs.edit().putString("label", v).apply() }
     /** سماعتي المحفوظة: ما تطلع النافذة لغيرها */
     var mine: String? get() = prefs.getString("mine", null); set(v) { prefs.edit().putString("mine", v).apply() }
 }
@@ -37,6 +44,8 @@ class App : Application() {
         Look.load(this)
         getSystemService(NotificationManager::class.java).createNotificationChannel(
             NotificationChannel("live", "شحن السماعة", NotificationManager.IMPORTANCE_LOW).apply { setShowBadge(false) })
+        getSystemService(NotificationManager::class.java).createNotificationChannel(
+            NotificationChannel("alerts", "تنبيهات الشحن", NotificationManager.IMPORTANCE_HIGH))
     }
 }
 
@@ -66,6 +75,7 @@ class TestReceiver : BroadcastReceiver() {
         val s = PodsService.live ?: return
         val d = i.getStringExtra("hex")?.chunked(2)?.map { it.toInt(16).toByte() }?.toByteArray()
         if (d != null) s.heard(Reader.apple(d) ?: Reader.fast(d) ?: return, i.getIntExtra("rssi", -50))
+        i.getStringExtra("log")?.split(";")?.mapNotNull(Sample::of)?.forEach { Store.put(c, it) }
         i.getStringExtra("connect")?.let { s.connected(it, i.getIntExtra("battery", -1).takeIf { b -> b >= 0 }) }
     }
 }

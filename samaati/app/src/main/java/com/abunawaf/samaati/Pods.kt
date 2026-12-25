@@ -8,6 +8,8 @@ data class Pods(
     /** سماعة لها بطارية وحدة */
     val single: Int? = null, val isSingle: Boolean = false,
     val inCase: Boolean = false, val lid: Boolean? = null, val lidCount: Int = 0,
+    /** كم سماعة في الأذن. null: السماعة ما ترسلها */
+    val ears: Int? = null,
 ) {
     val empty get() = left == null && right == null && case == null && single == null
     fun line(): String {
@@ -52,6 +54,7 @@ object Reader {
             leftCharging = bit(flags, if (leftFirst) 0 else 1), rightCharging = bit(flags, if (leftFirst) 1 else 0), caseCharging = bit(flags, 2),
             inCase = both || one || self,
             lid = if (both || self) !bit(lidByte, 3) else null, lidCount = lidByte and 7,
+            ears = (if (bit(status, 1)) 1 else 0) + (if (bit(status, 3)) 1 else 0),
         )
     }
 

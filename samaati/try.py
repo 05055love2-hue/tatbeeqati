@@ -88,6 +88,45 @@ for k in ("ساق طويلة", "حبّة", "قرص", "ساق مسطّحة", "ش�
     ok("شكل " + k, hit and any("شكل " + k in n.get("content-desc", "") and n.get("selected") == "true" for n in nodes()))
     if k in ("شفافة", "فوق الراس", "قلب"): shot("12-" + str(len(k)) + k[:1])
 ok("يرجع", tap("تم", 5)); time.sleep(1); shot("13-main-heart")
+# --- المميزات ---
+def bcast(*e): sh("shell", "am", "broadcast", "-n", PKG + "/.TestReceiver", "-a", PKG + ".TEST", *e)
+def down(): sh("shell", "input", "swipe", str(W//2), str(int(H*.8)), str(W//2), str(int(H*.45)), "300"); time.sleep(1)
+def seek(t, n=7):
+    for _ in range(n):
+        if tap(t, 1): return True
+        down()
+    return False
+n = sh("shell", "dumpsys", "notification", "--noredact"); ok("تنبيه الشحن الضعيف", "شحن السماعة ضعيف" in n or API < 0)
+send(PRO); time.sleep(2); done(); time.sleep(1); n = sh("shell", "dumpsys", "notification", "--noredact"); ok("تنبيه اكتمال الشحن", "اكتمل شحن السماعة" in n)
+now = int(time.time()*1000); rows = []
+for d in range(45, -1, -1):
+    life = 5.2 if d > 25 else 4.4
+    for i in range(8):
+        at = now - d*86400000 - (8-i)*1800000 - 3600000*2
+        v = max(0, round((100 - i*50/life)/10)*10); rows.append(f"{at},{v},{max(0, v-(10 if i > 3 else 0))},{90 - d%5*10},1")
+    rows.append(f"{now - d*86400000 - 3600000},100,100,{80 - d%5*10},0")
+for k in range(0, len(rows), 60): bcast("--es", "log", "'" + ";".join(rows[k:k+60]) + "'")
+time.sleep(1)
+ok("سجل الشحن", seek("سجل الشحن") and find("كم تجلس معك")); shot("20-log-day"); ok("الأسبوع", tap("أسبوع")); shot("21-log-week"); ok("حساب مدة السماعة", find("حوالي 4")); ok("صحة البطارية", seek("صحة البطارية", 2) and (find("ضعفت شوي") or find("ما تغيّرت"))); tap("تم")
+ok("وين سماعتي", seek("وين سماعتي") and find("آخر مكان لها")); shot("22-find")
+ok("حفظ المكان", tap("احفظ مكانها")); time.sleep(3); shot("23-find-on"); ok("الصوت يحذر أول", seek("شغّل الصوت", 2) and find("ملبوسة")); shot("24-ring-ask"); tap("مو ملبوسة، شغّل") or tap("شغّل"); time.sleep(1); shot("25-ring"); tap("تم")
+ok("المميزات", seek("المميزات") and find("التنبيهات")); time.sleep(1); shot("26-features")
+CLOSE = {"زجاجية": done, "ملء الشاشة": lambda: sh("shell", "input", "tap", str(W//2), "0") and None}
+for i, k in enumerate(("زجاجية", "صغيرة فوق", "ملء الشاشة", "من تحت")):
+    hit = seek("الشكل " + k); up = until(pop); time.sleep(1.8); shot(f"3{i}-style"); ok("نافذة " + k, hit and up)
+    if k in ("زجاجية", "من تحت"): done()
+    ok("تتقفل " + k, until(pop, False, 16))
+for k in ("تكبير", "ارتداد", "ظهور", "انزلاق"): hit = seek("الحركة " + k); up = until(pop); time.sleep(1.2); done(); ok("حركة " + k, hit and up and until(pop, False, 16))
+for k in ("قطرة", "وتر", "جرس"): ok("نغمة " + k, seek("النغمة " + k)); time.sleep(1.5)
+ok("خانة الاسم", seek("اكتب اسمك")); sh("shell", "input", "text", "AbuNawaf"); sh("shell", "input", "keyevent", "4"); time.sleep(1.5); shot("40-name"); ok("الاسم انكتب", find("AbuNawaf"))
+ok("زر الويدجت", seek("أضف الويدجت")); time.sleep(2); shot("41-widget-ask")
+ok("الويدجت انضاف", any(tap(b, 3) for b in ("Add automatically", "ADD AUTOMATICALLY", "Add to home screen", "Add"))); time.sleep(2)
+sh("shell", "input", "keyevent", "3"); time.sleep(2)
+for _ in range(3):
+    if find("آخر قراءة"): break
+    sh("shell", "input", "swipe", str(int(W*.85)), str(H//2), str(int(W*.1)), str(H//2), "200"); time.sleep(1.5)
+shot("42-widget"); ok("الويدجت يعرض الشحن", find("آخر قراءة") and find("اليسار"))
+sh("shell", "input", "swipe", str(W//2), str(int(H*.85)), str(W//2), str(int(H*.2)), "250"); time.sleep(2.5); shot("43-icon")
 sh("shell", "input", "keyevent", "3"); time.sleep(12)
 sh("shell", "am", "broadcast", "-n", PKG + "/.TestReceiver", "-a", PKG + ".TEST", "--es", "connect", "Buds", "--ei", "battery", "70"); ok("سماعة عادية عند الاتصال", until(pop)); time.sleep(1.6); shot("9-single"); done()
 sh("shell", "input", "keyevent", "26"); time.sleep(2); sh("shell", "input", "keyevent", "224"); sh("shell", "wm", "dismiss-keyguard"); time.sleep(3)

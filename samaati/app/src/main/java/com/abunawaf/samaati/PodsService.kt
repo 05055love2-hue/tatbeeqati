@@ -21,6 +21,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.content.pm.ServiceInfo
+import android.media.AudioManager
 import android.os.Build
 import android.os.Handler
 import android.os.IBinder
@@ -28,6 +29,7 @@ import android.os.Looper
 import android.os.ParcelUuid
 import android.os.PowerManager
 import android.os.SystemClock
+import android.view.KeyEvent
 import androidx.core.app.ServiceCompat
 import androidx.core.content.ContextCompat
 import androidx.core.content.IntentCompat
@@ -45,6 +47,10 @@ class PodsService : Service() {
     private var waitingAt = 0L
     private var lastShow = -60_000L
     private var device: BluetoothDevice? = null
+    private var linked = false
+    private val alerts = Alerts()
+    private val watch = EarWatch()
+    private val audio get() = getSystemService(AudioManager::class.java)
 
     private val adapter get() = getSystemService(BluetoothManager::class.java)?.adapter
     private val now get() = SystemClock.elapsedRealtime()
@@ -60,7 +66,8 @@ class PodsService : Service() {
     private val retry = Runnable { scan() }
     /** أندرويد يضعف البحث الطويل بعد نص ساعة، فنجدده */
     private val renew = Runnable { stopScan(); scan() }
-    private val sleep = Runnable { stopScan() }
+    /** الشاشة مقفلة: نوقف البحث لتوفير البطارية، إلا والسماعة متصلة ونحتاج نعرف إذا شالها */
+    private val sleep = Runnable { if (!(linked && State.on("ears", true) && State.pods?.ears != null)) stopScan() }
 
     private val events = object : BroadcastReceiver() {
         override fun onReceive(c: Context, i: Intent) {
@@ -77,7 +84,8 @@ class PodsService : Service() {
                     when (i.getIntExtra(BluetoothProfile.EXTRA_STATE, 0)) {
                         BluetoothProfile.STATE_CONNECTED -> if (earbuds(d)) { device = d; ui.postDelayed({ if (device == d) connected(label(d), level(d)) }, 2500) }
                         BluetoothProfile.STATE_DISCONNECTED -> if (d == device) {
-                            device = null; State.name = null
+                            device = null; State.name = null; linked = false; watch.reset(); Place.save(this@PodsService)
+                            if (!getSystemService(PowerManager::class.java).isInteractive) stopScan()
                             if (State.pods?.isSingle == true) State.pods = null
                             changed()
                         }
@@ -86,7 +94,7 @@ class PodsService : Service() {
                 BATTERY -> {
                     val d = IntentCompat.getParcelableExtra(i, BluetoothDevice.EXTRA_DEVICE, BluetoothDevice::class.java) ?: return
                     val v = i.getIntExtra("android.bluetooth.device.extra.BATTERY_LEVEL", -1)
-                    if (d == device && v in 0..100 && State.pods?.isSingle == true) { State.pods = State.pods?.copy(single = v); State.seenAt = now; changed() }
+                    if (d == device && v in 0..100 && State.pods?.isSingle == true) { State.pods = State.pods?.copy(single = v); State.seenAt = now; keep(); changed() }
                 }
             }
         }
@@ -107,7 +115,7 @@ class PodsService : Service() {
                 override fun onServiceConnected(p: Int, x: BluetoothProfile) {
                     runCatching {
                         x.connectedDevices.firstOrNull { earbuds(it) }?.let { d ->
-                            device = d; State.name = label(d)
+                            device = d; State.name = label(d); linked = true
                             if (State.pods == null) { State.pods = Pods(label(d), single = level(d), isSingle = true); State.seenAt = now }
                             changed()
                         }
@@ -162,7 +170,8 @@ class PodsService : Service() {
         val a = brain.feed(p, rssi, now, popup.open, State.mine)
         if (a == Act.NONE) return
         State.pods = brain.last; State.seenAt = now
-        changed()
+        keep(); changed()
+        p.ears?.let { if (linked && State.on("ears", true)) ears(it) }
         when (a) {
             Act.SHOW -> show()
             Act.HIDE -> popup.closeSoon()
@@ -172,10 +181,32 @@ class PodsService : Service() {
 
     /** اتصلت سماعة: لو ما طلعت نافذتها قبل شوي، نطلعها الحين */
     fun connected(name: String, battery: Int?) {
-        State.name = name
+        State.name = name; linked = true; watch.reset()
         if (brain.age(now) > 12_000) { State.pods = Pods(name, single = battery, isSingle = true); State.seenAt = now }
-        changed()
+        keep(); changed()
         if (now - lastShow > 20_000) show()
+        Place.save(this)
+        if (State.on("voice", false)) State.pods?.let(Sound::words)?.let { Sound.say(this, it) }
+    }
+
+    /** نحفظ القراءة للسجل والويدجت، ونشوف هل تحتاج تنبيه */
+    private fun keep() {
+        val p = State.pods ?: return
+        if (!p.empty) { Store.add(this, p); Store.save(p, State.name ?: p.model) }
+        val m = alerts.feed(p, State.on("low", true), State.on("full", true)) ?: return
+        runCatching {
+            getSystemService(NotificationManager::class.java).notify(if (m.low) 2 else 3, Notification.Builder(this, "alerts").setSmallIcon(R.drawable.ic_note)
+                .setContentTitle(if (m.low) "شحن السماعة ضعيف" else "اكتمل شحن السماعة").setContentText(m.text).setColor(0xFF12805A.toInt()).setAutoCancel(true)
+                .setContentIntent(PendingIntent.getActivity(this, 0, Intent(this, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE)).build())
+        }
+    }
+    private fun ears(n: Int) {
+        val k = when (watch.feed(n, now, audio.isMusicActive)) {
+            EarWatch.Do.PAUSE -> KeyEvent.KEYCODE_MEDIA_PAUSE
+            EarWatch.Do.PLAY -> KeyEvent.KEYCODE_MEDIA_PLAY
+            else -> return
+        }
+        audio.dispatchMediaKeyEvent(KeyEvent(KeyEvent.ACTION_DOWN, k)); audio.dispatchMediaKeyEvent(KeyEvent(KeyEvent.ACTION_UP, k))
     }
 
     private fun show() {
@@ -187,7 +218,7 @@ class PodsService : Service() {
     fun demo() { popup.show(Pods("سماعتي", 80, 90, 60, inCase = true, lid = true, leftCharging = true, rightCharging = true)) }
 
     private fun changed() {
-        popup.refresh(); State.tell()
+        popup.refresh(); State.tell(); BatteryWidget.refresh(this)
         val t = text(); if (t != noted) runCatching { getSystemService(NotificationManager::class.java).notify(1, note()) }
     }
 
