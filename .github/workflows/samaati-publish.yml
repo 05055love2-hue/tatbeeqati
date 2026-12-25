@@ -1,0 +1,29 @@
+# يحط آخر نسخة مجرّبة من سماعتي (فرع test-apk-samaati) مع ملفات آخر إصدار، عشان رابط الموقع • برمجة أبو نواف
+name: سماعتي للموقع
+
+on:
+  push:
+    branches: ['samaati']
+    paths: ['.github/workflows/samaati-publish.yml']
+  workflow_run:
+    workflows: ['سماعتي']
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  put:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - run: |
+          git clone -q --depth 1 -b test-apk-samaati "https://github.com/$GH_REPO.git" g
+          test "$(stat -c %s g/samaati.apk)" = "$(python3 -c "import json;print(json.load(open('g/version.json'))['size'])")"
+          T=$(gh release view --json tagName -q .tagName)
+          gh release upload "$T" g/samaati.apk --clobber
+          echo "انحط في $T"
