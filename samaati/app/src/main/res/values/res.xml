@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">سماعتي</string>
+    <color name="ic_bg">#12805A</color>
+    <color name="ground">#EDF1EF</color>
+    <style name="Main" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/ground</item>
+        <item name="android:colorAccent">#12805A</item>
+        <item name="android:statusBarColor">#00000000</item>
+        <item name="android:navigationBarColor">#00000000</item>
+    </style>
+</resources>
