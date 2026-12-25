@@ -11,6 +11,7 @@ import android.graphics.Shader
 import android.net.Uri
 import android.os.Build
 import android.os.Environment
+import android.provider.DocumentsContract
 import android.provider.Settings
 import java.io.ByteArrayOutputStream
 import java.io.File
@@ -100,7 +101,9 @@ object Honor {
         val l = apps.sortedBy { if (it.id in use) 0 else 1 }.mapNotNull { a -> icons[a.id]?.let { a to fit(it) } }
         if (l.none { it.first.id in use }) throw ImportError("ما فيه أيقونات متغيّرة. أضف ملف أيقونات أول")
         // نكمل من أعلى رقم موجود، حتى لو انحذف التطبيق وتركّب من جديد، عشان ما يتكرر الاسم في السمات
-        val old = File(sd, if (ext == "hnt") "Honor/Themes" else "Huawei/Themes").list()?.mapNotNull { Regex("Ayqunati_(\\d+)\\..*").matchEntire(it)?.groupValues?.get(1)?.toIntOrNull() }?.maxOrNull() ?: 0
+        val tree = treeUri(c)
+        val names = if (tree != null) listed(c, tree, ext).map { it.second } else File(sd, dirRel(ext)).list()?.toList().orEmpty()
+        val old = names.mapNotNull { Regex("Ayqunati_(\\d+)\\..*").matchEntire(it)?.groupValues?.get(1)?.toIntOrNull() }.maxOrNull() ?: 0
         val n = maxOf(old, Engine.prefs.getInt("theme", 0)) + 1
         val title = "أيقوناتي $n"
         val clear = png(Bitmap.createBitmap(S, S, Bitmap.Config.ARGB_8888))
@@ -164,14 +167,82 @@ object Honor {
                 add(if (ext == "hnt") "com.hihonor.android.launcher" else "com.huawei.android.launcher", zip { add("theme.xml", x); dir("night/"); add("night/theme.xml", x) })
             }
         }
-        val dir = File(sd, if (ext == "hnt") "Honor/Themes" else "Huawei/Themes").apply { mkdirs() }
-        val tmp = File(dir, ".ayqunati.tmp")
-        tmp.writeBytes(out)
-        val f = File(dir, "Ayqunati_$n.$ext")
-        if (!tmp.renameTo(f)) { tmp.copyTo(f, true); tmp.delete() }
+        val file = "Ayqunati_$n.$ext"
+        if (tree != null) safSave(c, tree, ext, file, out)
+        else {
+            val dir = File(sd, dirRel(ext)).apply { mkdirs() }
+            val tmp = File(dir, ".ayqunati.tmp")
+            tmp.writeBytes(out)
+            val f = File(dir, file)
+            if (!tmp.renameTo(f)) { tmp.copyTo(f, true); tmp.delete() }
+            // نخلي آخر نسختين بس، عشان ما تتكدّس عندك
+            dir.listFiles()?.forEach { x -> Regex("Ayqunati_(\\d+)\\.$ext").matchEntire(x.name)?.let { if (it.groupValues[1].toInt() < n - 1) x.delete() } }
+        }
         Engine.prefs.edit().putInt("theme", n).apply()
-        // نخلي آخر نسختين بس، عشان ما تتكدّس عندك
-        dir.listFiles()?.forEach { x -> Regex("Ayqunati_(\\d+)\\.$ext").matchEntire(x.name)?.let { if (it.groupValues[1].toInt() < n - 1) x.delete() } }
         return title
+    }
+
+    private fun dirRel(ext: String) = if (ext == "hnt") "Honor/Themes" else "Huawei/Themes"
+
+    /** المجلد اللي اختاره المستخدم من الجوال (بدون إذن الوصول لكل الملفات) */
+    fun treeUri(c: Context): Uri? {
+        val s = c.getSharedPreferences("honor", 0).getString("tree", null) ?: return null
+        val u = Uri.parse(s)
+        return u.takeIf { x -> c.contentResolver.persistedUriPermissions.any { it.uri == x && it.isWritePermission } }
+    }
+
+    /** نقدر نكتب؟ إما إذن كامل أو مجلد مختار */
+    fun ready(c: Context) = allowed(c) || treeUri(c) != null
+
+    /** نافذة اختيار المجلد */
+    fun pickIntent() = Intent(Intent.ACTION_OPEN_DOCUMENT_TREE).addFlags(
+        Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION or Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION)
+
+    fun saveTree(c: Context, u: Uri) {
+        c.contentResolver.takePersistableUriPermission(u, Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION)
+        c.getSharedPreferences("honor", 0).edit().putString("tree", u.toString()).apply()
+    }
+
+    private fun children(c: Context, tree: Uri, parent: String): List<Pair<String, String>> {
+        val out = ArrayList<Pair<String, String>>()
+        c.contentResolver.query(DocumentsContract.buildChildDocumentsUriUsingTree(tree, parent),
+            arrayOf(DocumentsContract.Document.COLUMN_DOCUMENT_ID, DocumentsContract.Document.COLUMN_DISPLAY_NAME), null, null, null)?.use {
+            while (it.moveToNext()) out += it.getString(0) to it.getString(1)
+        }
+        return out
+    }
+
+    /** ملفات مجلد السمات: (معرّف، اسم) */
+    private fun listed(c: Context, tree: Uri, ext: String): List<Pair<String, String>> {
+        val id = docDir(c, tree, ext, false) ?: return emptyList()
+        return children(c, tree, id)
+    }
+
+    /** يرجّع معرّف مجلد السمات، ويعمله لو ما هو موجود إذا طلبنا */
+    private fun docDir(c: Context, tree: Uri, ext: String, create: Boolean): String? {
+        var id = DocumentsContract.getTreeDocumentId(tree)
+        for (part in dirRel(ext).split("/")) {
+            id = children(c, tree, id).firstOrNull { it.second == part }?.first ?: run {
+                if (!create) return null
+                DocumentsContract.createDocument(c.contentResolver, DocumentsContract.buildDocumentUriUsingTree(tree, id),
+                    DocumentsContract.Document.MIME_TYPE_DIR, part)?.let { DocumentsContract.getDocumentId(it) } ?: return null
+            }
+        }
+        return id
+    }
+
+    private fun safSave(c: Context, tree: Uri, ext: String, file: String, data: ByteArray) {
+        val cr = c.contentResolver
+        val dir = docDir(c, tree, ext, true) ?: throw ImportError("ما قدرت أفتح مجلد السمات. اختر الذاكرة الداخلية من جديد")
+        val doc = DocumentsContract.createDocument(cr, DocumentsContract.buildDocumentUriUsingTree(tree, dir), "application/octet-stream", file)
+            ?: throw ImportError("ما قدرت أكتب ملف السمة")
+        cr.openOutputStream(doc)?.use { it.write(data) } ?: throw ImportError("ما قدرت أكتب ملف السمة")
+        val n = Regex("Ayqunati_(\\d+)\\.$ext").matchEntire(file)?.groupValues?.get(1)?.toIntOrNull() ?: return
+        // نخلي آخر نسختين بس
+        children(c, tree, dir).forEach { (id, name) ->
+            Regex("Ayqunati_(\\d+)\\.$ext").matchEntire(name)?.let {
+                if (it.groupValues[1].toInt() < n - 1) DocumentsContract.deleteDocument(cr, DocumentsContract.buildDocumentUriUsingTree(tree, id))
+            }
+        }
     }
 }

@@ -211,9 +211,9 @@ time.sleep(5)
 sh("shell", "mkdir", "-p", "/sdcard/Honor/Themes"); sh("shell", "touch", "/sdcard/Honor/Themes/Ayqunati_5.hnt"); sh("shell", "am", "force-stop", PKG); sh("shell", "am", "start", "-W", "-n", PKG + "/.MainActivity"); wait("لقينا أيقونة", 15); time.sleep(4)
 tap("ركّبها على جوالي"); shot("20-honor"); ok("خيار الأيقونات بس", tap("الأيقونات بس")); ok("يطلب السماح", bool(wait("نحتاج سماح", 8))); shot("21-allow")
 if API >= 30:
-    tap("افتح الصفحة"); time.sleep(3); shot("22-allow-page"); sh("shell", "appops", "set", PKG, "MANAGE_EXTERNAL_STORAGE", "allow"); time.sleep(1); sh("shell", "input", "keyevent", "4")
+    sh("shell", "appops", "set", PKG, "MANAGE_EXTERNAL_STORAGE", "allow"); sh("shell", "input", "keyevent", "4"); time.sleep(1); tap("ركّبها على جوالي"); tap("الأيقونات بس"); shot("22-allow-page")
 else:
-    tap("افتح الصفحة"); time.sleep(2); any(tap(x, 3, exact=True) for x in ("ALLOW", "Allow"))
+    tap("اختر المجلد"); time.sleep(2); any(tap(x, 3, exact=True) for x in ("ALLOW", "Allow"))
 ok("انحفظ الملف ويشرح الخطوات", bool(wait("أيقوناتك جاهزة", 25))); shot("23-ready")
 sh("pull", "/sdcard/Honor/Themes/Ayqunati_6.hnt", f"{OUT}/theme.hnt")
 try:

@@ -179,6 +179,11 @@ class MainActivity : Activity() {
             if (Build.VERSION.SDK_INT >= 29 && !getSystemService(RoleManager::class.java).isRoleHeld(RoleManager.ROLE_HOME)) enableHome(false)
             show(); return
         }
+        if (code == 77) {
+            // المجلد اللي اختاره المستخدم: نحفظه ونكمل التركيب
+            if (res == RESULT_OK) d?.data?.let { u -> runCatching { Honor.saveTree(this, u) }.onFailure { toast("ما قدرت أحفظ المجلد") }; onlyIcons() }
+            return
+        }
         if (res != RESULT_OK || d == null) return
         val l = d.clipData?.let { c -> (0 until c.itemCount).map { c.getItemAt(it).uri } } ?: listOfNotNull(d.data)
         if (code == 1) add(l)
@@ -284,14 +289,13 @@ class MainActivity : Activity() {
     // ---------- التركيب ----------
     /** هونر وهواوي: الأيقونات بس، والشاشة ما تتغير */
     private fun onlyIcons() {
-        if (!Honor.allowed(this)) {
+        if (!Honor.ready(this)) {
             sheet { s ->
                 addView(text("نحتاج سماح مرة وحدة", 20f, INK, true))
-                addView(text("عشان نحط ملف الأيقونات في مجلد السمات بجوالك. شغّل الزر في الصفحة الجاية وارجع هنا.", 15f, SOFT), gap(0, 6, 0, 18))
-                addView(button("افتح الصفحة", true) {
+                addView(text("اختر الذاكرة الداخلية من النافذة الجاية، واضغط «استخدام هذا المجلد». بعدها نحط ملف الأيقونات في مجلد السمات بجوالك، والشاشة ما تتغير.", 15f, SOFT), gap(0, 6, 0, 18))
+                addView(button("اختر المجلد", true) {
                     s.dismiss()
-                    if (Build.VERSION.SDK_INT >= 30) { waitAllow = true; runCatching { startActivity(Honor.askAll(context)) }.onFailure { startActivity(Intent(Settings.ACTION_MANAGE_ALL_FILES_ACCESS_PERMISSION)) } }
-                    else requestPermissions(arrayOf(android.Manifest.permission.WRITE_EXTERNAL_STORAGE), 5)
+                    go(Honor.pickIntent(), 77)
                 })
             }
             return
