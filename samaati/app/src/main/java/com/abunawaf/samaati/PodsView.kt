@@ -25,6 +25,12 @@ class PodsView(c: Context) : View(c) {
     var pods: Pods? = null
         set(v) { if (field != v) { field = v; contentDescription = v?.line() ?: "العلبة مقفلة"; invalidate() } }
     private var p = 0f
+    /** رسمة بس، بدون أرقام الشحن */
+    var bare = false
+    /** شكل محدد لصور الاختيار، وإلا ناخذ اللي اختاره المستخدم */
+    var look: Look? = null
+    fun still() { p = 1f; invalidate() }
+    fun replay() { anim?.cancel(); p = 0f; invalidate(); open(true, 700) }
     private var anim: ValueAnimator? = null
     private val f = Paint(Paint.ANTI_ALIAS_FLAG)
     private val s = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE; strokeWidth = 1f }
@@ -42,7 +48,7 @@ class PodsView(c: Context) : View(c) {
         }
     }
     override fun onDetachedFromWindow() { anim?.end(); super.onDetachedFromWindow() }
-    override fun onMeasure(w: Int, h: Int) { val x = MeasureSpec.getSize(w); setMeasuredDimension(x, x * 238 / 320) }
+    override fun onMeasure(w: Int, h: Int) { val x = MeasureSpec.getSize(w); setMeasuredDimension(x, x * (if (bare) 184 else 238) / 320) }
 
     private fun mix(a: Float, b: Float) = a + (b - a) * p
     private fun a(c: Int, k: Float) = Color.argb((Color.alpha(c) * k.coerceIn(0f, 1f)).toInt(), Color.red(c), Color.green(c), Color.blue(c))
@@ -57,43 +63,53 @@ class PodsView(c: Context) : View(c) {
 
     override fun onDraw(c: Canvas) {
         val dark = context.night
-        val w1 = if (dark) 0xFFFDFEFE.toInt() else Color.WHITE
-        val w2 = if (dark) 0xFFC0CAC7.toInt() else 0xFFD0D9D6.toInt()
-        val ln = if (dark) 0 else 0x2614352B
-        val gr = 0xFF17B26A.toInt()
+        val look = look ?: Look.now; val tint = Look.tint; val white = tint.id == "white"
+        val w1 = if (!white) tint.c[0] else if (dark) 0xFFFDFEFE.toInt() else Color.WHITE
+        val w2 = if (!white) tint.c[1] else if (dark) 0xFFC0CAC7.toInt() else 0xFFD0D9D6.toInt()
+        val ln = if (!dark) 0x2614352B else if (white) 0 else 0x38FFFFFF
+        val gr = tint.c[5]
         c.save(); val z = width / 320f; c.scale(z, z)
         oval(c, 160f, 171f, mix(50f, 56f), 5f, if (dark) 0x66000000 else 0x1C10302A)
-        val lt = mix(62f, 26f); val lb = mix(96f, 92f)
-        box(c, 110f, lt, 210f, lb, 30f, mix(4f, 10f), w1, w2, 1f, ln)
-        if (p > 0f) {
-            box(c, 118f, lt + 8, 202f, lb + 4, 23f, 4f, 0xFFAEBAB7.toInt(), 0xFF8D9A97.toInt(), p)
-            box(c, 128f, lt + 20, 156f, lb + 4, 14f, 0f, 0xFF7C8987.toInt(), k = p)
-            box(c, 164f, lt + 20, 192f, lb + 4, 14f, 0f, 0xFF7C8987.toInt(), k = p)
-        }
-        box(c, 110f, mix(94f, 88f), 210f, 168f, mix(4f, 12f), 34f, w1, w2, 1f, ln)
-        if (p > 0f) {
-            box(c, 118f, 90f, 202f, 99f, 5f, 5f, 0xFF8D9A97.toInt(), k = p)
-            oval(c, 142f, 95f, 15f, 3.4f, a(0xFF56625F.toInt(), p)); oval(c, 178f, 95f, 15f, 3.4f, a(0xFF56625F.toInt(), p))
-        }
-        oval(c, 160f, 124f, 3f, 3f, if (pods?.caseCharging == true) 0xFFF5A524.toInt() else gr)
-        if (p > .02f) for (m in intArrayOf(-1, 1)) {
-            val gone = pods?.let { !it.isSingle && !it.empty && (if (m < 0) it.left else it.right) == null } == true
-            c.save(); c.translate(mix(160f + m * 18, 160f + m * 106), 104f)
-            val k = mix(.55f, 1.12f); c.scale(-m * k, k); val al = (p * 2.2f).coerceAtMost(1f) * if (gone) .4f else 1f
-            c.save(); c.translate(20f, -13f); c.rotate(24f)
-            box(c, -9f, -12f, 11f, 12f, 10f, 10f, 0xFFB9C4C1.toInt(), 0xFF8F9C99.toInt(), al); oval(c, 10f, 0f, 3f, 6f, a(0xFF6F7C79.toInt(), al)); c.restore()
-            box(c, -21f, -20f, -1f, 38f, 10f, 10f, w1, w2, al, ln)
-            box(c, -21f, 22f, -1f, 26f, 0f, 0f, gr, k = al)
-            f.shader = LinearGradient(0f, -37f, 0f, 6f, a(w1, al), a(w2, al), Shader.TileMode.CLAMP); r.set(-23f, -37f, 21f, 5f); c.drawOval(r, f); f.shader = null
-            if (ln != 0) { s.color = a(ln, al * .7f); c.drawOval(r, s) }
-            oval(c, -8f, -18f, 3.2f, 3.2f, a(0xFF2B3634.toInt(), al))
-            c.restore()
-        }
-        pods?.let { d ->
+        if (look.ops.isNotEmpty()) {
+            look.draw(c, f, s, p, tint, dark) { m -> gone(m) }
+            if (look.ledX > 0 && look.ledY < 200) oval(c, look.ledX, look.ledY, 3f, 3f, if (pods?.caseCharging == true) 0xFFF5A524.toInt() else gr)
+        } else classic(c, w1, w2, ln, gr) { old, k -> if (white) old.toInt() else tint.c[k] }
+        if (!bare) pods?.let { d ->
             if (d.isSingle) level(c, 160f, "السماعة", d.single, false)
             else { level(c, 54f, "اليسار", d.left, d.leftCharging); level(c, 160f, "العلبة", d.case, d.caseCharging); level(c, 266f, "اليمين", d.right, d.rightCharging) }
         }
         c.restore()
+    }
+
+    private fun gone(m: Int) = pods?.let { !it.isSingle && !it.empty && (if (m < 0) it.left else it.right) == null } == true
+
+    /** الشكل الأول «كلاسيك» */
+    private fun classic(c: Canvas, w1: Int, w2: Int, ln: Int, gr: Int, t6: (Long, Int) -> Int) {
+        val lt = mix(62f, 26f); val lb = mix(96f, 92f)
+        box(c, 110f, lt, 210f, lb, 30f, mix(4f, 10f), w1, w2, 1f, ln)
+        if (p > 0f) {
+            box(c, 118f, lt + 8, 202f, lb + 4, 23f, 4f, t6(0xFFAEBAB7, 6), t6(0xFF8D9A97, 6), p)
+            box(c, 128f, lt + 20, 156f, lb + 4, 14f, 0f, t6(0xFF7C8987, 7), k = p)
+            box(c, 164f, lt + 20, 192f, lb + 4, 14f, 0f, t6(0xFF7C8987, 7), k = p)
+        }
+        box(c, 110f, mix(94f, 88f), 210f, 168f, mix(4f, 12f), 34f, w1, w2, 1f, ln)
+        if (p > 0f) {
+            box(c, 118f, 90f, 202f, 99f, 5f, 5f, t6(0xFF8D9A97, 6), k = p)
+            oval(c, 142f, 95f, 15f, 3.4f, a(t6(0xFF56625F, 7), p)); oval(c, 178f, 95f, 15f, 3.4f, a(t6(0xFF56625F, 7), p))
+        }
+        oval(c, 160f, 124f, 3f, 3f, if (pods?.caseCharging == true) 0xFFF5A524.toInt() else gr)
+        if (p > .02f) for (m in intArrayOf(-1, 1)) {
+            c.save(); c.translate(mix(160f + m * 18, 160f + m * 106), 104f)
+            val k = mix(.55f, 1.12f); c.scale(-m * k, k); val al = (p * 2.2f).coerceAtMost(1f) * if (gone(m)) .4f else 1f
+            c.save(); c.translate(20f, -13f); c.rotate(24f)
+            box(c, -9f, -12f, 11f, 12f, 10f, 10f, t6(0xFFB9C4C1, 2), t6(0xFF8F9C99, 3), al); oval(c, 10f, 0f, 3f, 6f, a(t6(0xFF6F7C79, 4), al)); c.restore()
+            box(c, -21f, -20f, -1f, 38f, 10f, 10f, w1, w2, al, ln)
+            box(c, -21f, 22f, -1f, 26f, 0f, 0f, gr, k = al)
+            f.shader = LinearGradient(0f, -37f, 0f, 6f, a(w1, al), a(w2, al), Shader.TileMode.CLAMP); r.set(-23f, -37f, 21f, 5f); c.drawOval(r, f); f.shader = null
+            if (ln != 0) { s.color = a(ln, al * .7f); c.drawOval(r, s) }
+            oval(c, -8f, -18f, 3.2f, 3.2f, a(t6(0xFF2B3634, 4), al))
+            c.restore()
+        }
     }
 
     private fun level(c: Canvas, x: Float, name: String, v: Int?, charging: Boolean) {

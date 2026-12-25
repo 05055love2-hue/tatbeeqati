@@ -32,6 +32,7 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <activity android:name=".LooksActivity" android:exported="false" />
         <service android:name=".PodsService" android:exported="false" android:foregroundServiceType="connectedDevice" />
         <receiver android:name=".BootReceiver" android:exported="true">
             <intent-filter>

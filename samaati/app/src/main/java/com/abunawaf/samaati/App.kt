@@ -24,6 +24,8 @@ object State {
     fun tell() { ears?.invoke() }
 
     var popup get() = prefs.getBoolean("popup", true); set(v) { prefs.edit().putBoolean("popup", v).apply() }
+    var look: String get() = prefs.getString("look", null) ?: "classic"; set(v) { prefs.edit().putString("look", v).apply() }
+    var tint: String get() = prefs.getString("tint", null) ?: "white"; set(v) { prefs.edit().putString("tint", v).apply() }
     /** سماعتي المحفوظة: ما تطلع النافذة لغيرها */
     var mine: String? get() = prefs.getString("mine", null); set(v) { prefs.edit().putString("mine", v).apply() }
 }
@@ -32,6 +34,7 @@ class App : Application() {
     override fun onCreate() {
         super.onCreate()
         State.prefs = getSharedPreferences("s", 0)
+        Look.load(this)
         getSystemService(NotificationManager::class.java).createNotificationChannel(
             NotificationChannel("live", "شحن السماعة", NotificationManager.IMPORTANCE_LOW).apply { setShowBadge(false) })
     }

@@ -75,10 +75,25 @@ send(LOW); ok("الوضع الداكن", until(pop)); time.sleep(1.6); shot("5-d
 sh("shell", "am", "start", "-W", "-n", PKG + "/.MainActivity"); time.sleep(4); shot("6-main-dark"); ok("الشاشة تعرض السماعة", find("AirPods Pro 2"))
 sh("shell", "cmd", "uimode", "night", "no"); time.sleep(3); shot("7-main-light")
 sh("shell", "input", "swipe", "500", "1500", "500", "500", "300"); time.sleep(1); shot("8-bottom"); ok("الإصدار والحقوق", find("برمجة أبو نواف"))
+# --- الأشكال والألوان ---
+sh("shell", "input", "swipe", "500", "600", "500", "1700", "300"); time.sleep(1)
+ok("شاشة الأشكال", tap("غيّر الشكل واللون") and find("شكل كلاسيك")); shot("10-looks")
+ok("اختيار لون", tap("لون وردي")); time.sleep(1); shot("11-pink")
+def scroll(): sh("shell", "input", "swipe", str(W//2), str(int(H*.88)), str(W//2), str(int(H*.62)), "300"); time.sleep(1)
+for k in ("ساق طويلة", "حبّة", "قرص", "ساق مسطّحة", "شفافة", "رياضية", "مشبك مفتوح", "فوق الراس", "جوهرة", "قطّة", "قلب"):
+    hit = False
+    for _ in range(6):
+        if tap("شكل " + k, 1): hit = True; break
+        scroll()
+    ok("شكل " + k, hit and any("شكل " + k in n.get("content-desc", "") and n.get("selected") == "true" for n in nodes()))
+    if k in ("شفافة", "فوق الراس", "قلب"): shot("12-" + str(len(k)) + k[:1])
+ok("يرجع", tap("تم", 5)); time.sleep(1); shot("13-main-heart")
 sh("shell", "input", "keyevent", "3"); time.sleep(12)
 sh("shell", "am", "broadcast", "-n", PKG + "/.TestReceiver", "-a", PKG + ".TEST", "--es", "connect", "Buds", "--ei", "battery", "70"); ok("سماعة عادية عند الاتصال", until(pop)); time.sleep(1.6); shot("9-single"); done()
 sh("shell", "input", "keyevent", "26"); time.sleep(2); sh("shell", "input", "keyevent", "224"); sh("shell", "wm", "dismiss-keyguard"); time.sleep(3)
 s = sh("shell", "dumpsys", "activity", "services", PKG); ok("الخدمة باقية بعد قفل الشاشة", "isForeground=true" in s)
+sh("shell", "am", "force-stop", PKG); sh("shell", "am", "start", "-W", "-n", PKG + "/.MainActivity"); time.sleep(4); calm(); sh("shell", "input", "keyevent", "3"); time.sleep(2)
+send(PRO); ok("النافذة بالشكل المختار بعد إعادة التشغيل", until(pop)); time.sleep(1.8); shot("14-popup-heart")
 log = sh("logcat", "-d"); open(f"{OUT}/log.txt", "w").write("\n".join(x for x in log.split("\n") if "AndroidRuntime" in x or PKG in x or "BtGatt" in x)[-40000:])
 ok("بدون انهيار", f"Process: {PKG}" not in log); ok("بدون تعليق", f"ANR in {PKG}" not in log)
 open(f"{OUT}/result.txt", "w").write("PASS" if not fails else "FAIL: " + " | ".join(fails)); sys.exit(1 if fails else 0)

@@ -47,6 +47,7 @@ class MainActivity : Activity() {
                 name = text("", 21f, ink, true).center(); addView(name)
                 status = text("", 15f, soft).center(); addView(status, gap(0, 3, 0, 4))
                 art = PodsView(context); addView(art, lp(MP, WC))
+                addView(button("غيّر الشكل واللون", false) { startActivity(Intent(context, LooksActivity::class.java)) }, gap(0, 14, 0, 0))
             }, lp(MP, WC))
             steps = col(); addView(steps, lp(MP, WC))
             addView(col {
@@ -81,7 +82,7 @@ class MainActivity : Activity() {
 
     override fun onResume() {
         super.onResume()
-        State.ears = { runOnUiThread { draw() } }
+        State.ears = { runOnUiThread { draw() } }; art.invalidate()
         PodsService.start(this); PodsService.live?.speed(true)
         drawn = ""; tick.run(); art.postDelayed({ PodsService.live?.speed(true); draw() }, 600)
         Updater.auto(this)
