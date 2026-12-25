@@ -52,8 +52,8 @@ class Popup(private val c: Context, private val closed: () -> Unit) {
         } else c.col {
             background = when (style) {
                 GLASS -> GradientDrawable(GradientDrawable.Orientation.TL_BR,
-                    if (c.night) intArrayOf(if (blur) 0x8C2A3A35.toInt() else 0xF02A3A35.toInt(), if (blur) 0x66131C19 else 0xF0131C19.toInt())
-                    else intArrayOf(if (blur) 0xC4FFFFFF.toInt() else 0xF2FFFFFF.toInt(), if (blur) 0x8CFFFFFF.toInt() else 0xEAF3FAF7.toInt())).apply { cornerRadius = c.dp(34).toFloat(); setStroke(c.dp(1), if (c.night) 0x40FFFFFF else 0xCCFFFFFF.toInt()) }
+                    if (c.night) intArrayOf(if (blur) 0x8C2A3A35.toInt() else 0xFA2A3A35.toInt(), if (blur) 0x66131C19 else 0xFA131C19.toInt())
+                    else intArrayOf(if (blur) 0xC4FFFFFF.toInt() else 0xFAFFFFFF.toInt(), if (blur) 0x8CFFFFFF.toInt() else 0xF6F3FAF7.toInt())).apply { cornerRadius = c.dp(34).toFloat(); setStroke(c.dp(1), if (c.night) 0x40FFFFFF else 0xCCFFFFFF.toInt()) }
                 FULL -> GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, if (c.night) intArrayOf(0xFF22332D.toInt(), 0xFF0C1311.toInt()) else intArrayOf(-1, 0xFFDCE9E3.toInt()))
                 else -> c.box(c.card, 34)
             }
@@ -76,6 +76,13 @@ class Popup(private val c: Context, private val closed: () -> Unit) {
         val l = WindowManager.LayoutParams(w, if (style == FULL) MP else WC, WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY, flags, PixelFormat.TRANSLUCENT)
         if (blur && Build.VERSION.SDK_INT >= 31) { l.flags = l.flags or WindowManager.LayoutParams.FLAG_BLUR_BEHIND; l.blurBehindRadius = c.dp(22) }
         l.gravity = if (style == SMALL) Gravity.TOP else Gravity.BOTTOM; l.dimAmount = if (style == GLASS) .2f else .35f; l.title = "سماعتي"
+        if (style == FULL) {
+            l.flags = l.flags or WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN or WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS
+            if (Build.VERSION.SDK_INT >= 28) l.layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
+            if (Build.VERSION.SDK_INT >= 30) l.fitInsetsTypes = 0
+            // نغطي الشاشة كلها مع شريط الأزرار
+            val z = android.graphics.Point(); @Suppress("DEPRECATION") wm.defaultDisplay.getRealSize(z); l.width = z.x; l.height = z.y; l.gravity = Gravity.TOP or Gravity.LEFT
+        }
         if (runCatching { wm.addView(f, l) }.isFailure) return
         root = f; body = card; refresh(); enter(card)
         ui.postDelayed({ view?.open(true) }, 260)

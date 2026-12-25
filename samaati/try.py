@@ -64,7 +64,8 @@ sh("shell", "appops", "set", PKG, "SYSTEM_ALERT_WINDOW", "allow"); sh("shell", "
 sh("shell", "am", "start", "-W", "-n", PKG + "/.MainActivity"); time.sleep(4); calm(); shot("2-ready")
 s = sh("shell", "dumpsys", "activity", "services", PKG); ok("الخدمة شغالة", "isForeground=true" in s)
 open(f"{OUT}/bt.txt", "w").write(s + sh("shell", "dumpsys", "bluetooth_manager")[-20000:])
-ok("زر التجربة", tap("جرّب النافذة")); time.sleep(1.5); shot("3-demo"); ok("نافذة التجربة", pop()); ok("تتقفل بزر تمام", done() and until(pop, False))
+down = lambda: (sh("shell", "input", "swipe", "500", "1500", "500", "700", "300"), time.sleep(1))
+ok("زر التجربة", tap("جرّب النافذة", 2) or (down() and tap("جرّب النافذة", 5))); time.sleep(1.5); shot("3-demo"); ok("نافذة التجربة", pop()); ok("تتقفل بزر تمام", done() and until(pop, False))
 sh("shell", "input", "keyevent", "3"); time.sleep(2)
 send(PRO); ok("تطلع فوق الشاشة الرئيسية", until(pop)); time.sleep(1.6); shot("4-open"); d = sh("shell", "dumpsys", "notification", "--noredact"); ok("الأرقام صحيحة", "اليسار 100% • اليمين 100% • العلبة 50%" in d)
 send(SHUT); ok("تنزل إذا تقفلت العلبة", until(pop, False))
@@ -96,7 +97,7 @@ def seek(t, n=7):
         if tap(t, 1): return True
         down()
     return False
-n = sh("shell", "dumpsys", "notification", "--noredact"); ok("تنبيه الشحن الضعيف", "شحن السماعة ضعيف" in n or API < 0)
+send("07 19 01 14 20 2B 29 8F 01 00 04 0F 26 1A C4 2B FA 2F B9 B6 08 CD 60 CB DF 75 AB"); time.sleep(2); n = sh("shell", "dumpsys", "notification", "--noredact"); ok("تنبيه الشحن الضعيف", "شحن السماعة ضعيف" in n and "اليمين 20%" in n)
 send(PRO); time.sleep(2); done(); time.sleep(1); n = sh("shell", "dumpsys", "notification", "--noredact"); ok("تنبيه اكتمال الشحن", "اكتمل شحن السماعة" in n)
 now = int(time.time()*1000); rows = []
 for d in range(45, -1, -1):
@@ -109,8 +110,8 @@ for k in range(0, len(rows), 60): bcast("--es", "log", "'" + ";".join(rows[k:k+6
 time.sleep(1)
 ok("سجل الشحن", seek("سجل الشحن") and find("كم تجلس معك")); shot("20-log-day"); ok("الأسبوع", tap("أسبوع")); shot("21-log-week"); ok("حساب مدة السماعة", find("حوالي 4")); ok("صحة البطارية", seek("صحة البطارية", 2) and (find("ضعفت شوي") or find("ما تغيّرت"))); tap("تم")
 ok("وين سماعتي", seek("وين سماعتي") and find("آخر مكان لها")); shot("22-find")
-ok("حفظ المكان", tap("احفظ مكانها")); time.sleep(3); shot("23-find-on"); ok("الصوت يحذر أول", seek("شغّل الصوت", 2) and find("ملبوسة")); shot("24-ring-ask"); tap("مو ملبوسة، شغّل") or tap("شغّل"); time.sleep(1); shot("25-ring"); tap("تم")
-ok("المميزات", seek("المميزات") and find("التنبيهات")); time.sleep(1); shot("26-features")
+sh("shell", "settings", "put", "secure", "location_mode", "3"); sh("emu", "geo", "fix", "39.61", "24.47"); ok("حفظ المكان", tap("احفظ مكانها")); time.sleep(2); [sh("emu", "geo", "fix", f"39.61{i}", "24.47") or time.sleep(1) for i in range(5)]; ok("المكان مشغّل", any(n.get("checked") == "true" for n in nodes())); print("مكان:", bool(find("افتحه في الخريطة"))); shot("23-find-on"); ok("الصوت يحذر أول", seek("شغّل الصوت", 2) and find("ملبوسة")); shot("24-ring-ask"); tap("مو ملبوسة، شغّل") or tap("شغّل"); time.sleep(1); shot("25-ring"); tap("تم")
+ok("المميزات", seek("المميزات") and find("التنبيهات")); time.sleep(1); shot("26-features"); tap("نطق الشحن"); time.sleep(4); shot("27-voice")
 CLOSE = {"زجاجية": done, "ملء الشاشة": lambda: sh("shell", "input", "tap", str(W//2), "0") and None}
 for i, k in enumerate(("زجاجية", "صغيرة فوق", "ملء الشاشة", "من تحت")):
     hit = seek("الشكل " + k); up = until(pop); time.sleep(1.8); shot(f"3{i}-style"); ok("نافذة " + k, hit and up)

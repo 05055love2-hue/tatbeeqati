@@ -57,6 +57,7 @@ fun Context.toggle(t: String, s: String, on: Boolean, f: (Switch, Boolean) -> Un
     }
     addView(col { addView(text(t, 16f, ink, true)); addView(text(s, 13f, soft)) }, lp(0, WC, 1f))
     addView(sw, lp(WC, WC).apply { marginStart = dp(10) })
+    setOnClickListener { sw.toggle() }
 }
 
 /** صفحة فيها عنوان وزر «تم» وتنزل لتحت */
@@ -145,7 +146,7 @@ class LogActivity : Page("سجل الشحن") {
     private fun h(v: Double) = String.format(Locale.US, "%.1f", v).removeSuffix(".0")
     override fun fill() {
         body.removeAllViews()
-        val all = Store.all(this); val now = System.currentTimeMillis(); val day = 24 * 3600_000L
+        val all = Store.all(this).sortedBy { it.at }; val now = System.currentTimeMillis(); val day = 24 * 3600_000L
         val l = all.filter { it.at > now - days * day }
         card(null) {
             addView(row {
@@ -177,7 +178,7 @@ class LogActivity : Page("سجل الشحن") {
             addView(text(if (r == null) "نقارن استخدامك الحين باستخدامك قبل شهر." else "قبل شهر كانت تجلس ${h(old!!)} ساعة، والحين ${h(life!!)}. الرقم تقديري ويتأثر بقوة الصوت.", 14f, soft))
         }
         if (all.isNotEmpty()) body.addView(button("امسح السجل", false) {
-            AlertDialog.Builder(this).setMessage("تمسح كل القراءات المحفوظة؟ ما ترجع بعد المسح.").setPositiveButton("امسح") { _, _ -> Store.clear(this); fill() }.setNegativeButton("لا", null).show()
+            AlertDialog.Builder(this).setMessage("تمسح كل القراءات المحفوظة؟ ما ترجع بعد المسح.").setPositiveButton("امسح") { _, _ -> Store.clear(this); fill() }.setNegativeButton("لا", null).show().window?.decorView?.layoutDirection = View.LAYOUT_DIRECTION_RTL
         }, lp(MP, WC))
     }
 }
@@ -251,7 +252,7 @@ class FindActivity : Page("وين سماعتي؟") {
         if (Sound.isRinging) { Sound.stopRing(); fill(); return }
         if ((State.pods?.ears ?: 0) > 0) { toast("السماعة في الأذن الحين. شيلها أول عشان ما يأذيك الصوت"); return }
         AlertDialog.Builder(this).setTitle("السماعة مو في أذن أحد؟").setMessage("الصوت عالي ويأذي الأذن. تأكد إنها مو ملبوسة.")
-            .setPositiveButton("مو ملبوسة، شغّل") { _, _ -> if (!Sound.ring(this) { if (!isDestroyed) fill() }) toast("السماعة مو متصلة بجوالك الحين"); fill() }.setNegativeButton("لا", null).show()
+            .setPositiveButton("مو ملبوسة، شغّل") { _, _ -> if (!Sound.ring(this) { if (!isDestroyed) fill() }) toast("السماعة مو متصلة بجوالك الحين"); fill() }.setNegativeButton("لا", null).show().window?.decorView?.layoutDirection = View.LAYOUT_DIRECTION_RTL
     }
     private fun settings() { runCatching { startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$packageName"))) } }
     override fun onRequestPermissionsResult(code: Int, p: Array<out String>, r: IntArray) {
