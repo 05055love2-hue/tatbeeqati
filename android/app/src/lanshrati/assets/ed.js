@@ -16,7 +16,7 @@
   function save(d) { try { localStorage.setItem(NS + pageKey(), JSON.stringify(d)) } catch (e) {} }
 
   /* عنوان ثابت لكل جزء عشان يرجع له التعديل حتى لو الشاشة انرسمت من جديد */
-  function isOurs(el) { return el && el.closest && el.closest('#lsedUI,#lsedCap,#lsedBox,#lsDim,#lnPill'); }
+  function isOurs(el) { return el && el.closest && el.closest('#lsedUI,#lsedAsk,#lsedCap,#lsedBox,#lsDim,#lnPill'); }
   function selOf(el) {
     var parts = [];
     while (el && el.nodeType === 1 && el !== document.body && el !== document.documentElement) {
@@ -227,8 +227,7 @@
 
   function start() {
     if (on) return; on = true;
-    // نوقف التعديل القديم حق الصفحة لو كان بيشتغل من نفس الضغطة الطويلة
-    try { document.dispatchEvent(new PointerEvent('pointermove', { clientX: -9999, clientY: -9999, bubbles: true })); window.dispatchEvent(new PointerEvent('pointermove', { clientX: -9999, clientY: -9999 })); } catch (x) {}
+    hush(); if (ask) ask.style.display = 'none';
     document.querySelectorAll('.ov.show').forEach(function (o) { o.classList.remove('show') });
     if (!cap) buildUI();
     cap.style.display = ''; ui.style.display = 'flex'; document.documentElement.classList.add('lsedOn');
@@ -242,18 +241,33 @@
     document.documentElement.classList.remove('lsedOn'); clearInterval(start._i); clean(); css();
     if (!silent) toast('تم حفظ الواجهة ✓');
   }
-  window.LSED = { start: start, stop: stop, css: css };
+  window.LSED = { start: start, stop: stop, css: css, isOn: function () { return on } };
 
-  /* ضغطة طويلة على مكان فاضي في الشاشة = تعديل */
+  /* نوقف التعديل القديم حق الصفحة لو كان بيشتغل من نفس الضغطة الطويلة */
+  function hush() { try { document.dispatchEvent(new PointerEvent('pointermove', { clientX: -9999, clientY: -9999, bubbles: true })); window.dispatchEvent(new PointerEvent('pointermove', { clientX: -9999, clientY: -9999 })); } catch (x) {} }
+  /* الضغطة الطويلة ما تقفل الشاشة: يطلع زر صغير، واللي يبي التعديل يضغطه، وغيره يختفي لحاله والشاشة شغّالة */
+  var ask;
+  function offer() {
+    hush();
+    if (!ask) {
+      ask = mk('button', 'position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:' + (Z + 3) + ';display:none;font:800 17px system-ui,sans-serif;border:0;border-radius:28px;height:56px;padding:0 26px;background:#2f8cff;color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.5);white-space:nowrap;touch-action:manipulation', '✏️ افتح تعديل الواجهة');
+      ask.id = 'lsedAsk'; document.body.appendChild(ask);
+      ['pointerdown', 'touchstart'].forEach(function (n) { ask.addEventListener(n, function (e) { e.stopPropagation() }, { passive: true }) });
+      ask.onclick = function (e) { e.stopPropagation(); ask.style.display = 'none'; start(); };
+    }
+    ask.style.display = 'block'; clearTimeout(ask._t); ask._t = setTimeout(function () { ask.style.display = 'none' }, 4000);
+  }
+
+  /* ضغطة طويلة على مكان فاضي في الشاشة = نعرض التعديل */
   function longPress() {
     var t = null, x0 = 0, y0 = 0;
-    var bad = 'button,a,input,select,textarea,iframe,video,[onclick],[data-dock],[data-go],.tap,.dk-b,.ytHost,.ov,[role=button],#spl';
+    var bad = 'button,a,input,select,textarea,iframe,video,[onclick],[data-dock],[data-go],.tap,.dk-b,.ytHost,.ov,[role=button],#spl,#dk,#dock,.dk,.dock';
     addEventListener('pointerdown', function (e) {
       if (on || e.isPrimary === false) return;
       var tg = e.target; if (!tg || !tg.closest || tg.closest(bad) || isOurs(tg)) return;
       if (document.querySelector('.ov.show')) return;
       try { if (getComputedStyle(tg).cursor === 'pointer') return; } catch (x) {}
-      x0 = e.clientX; y0 = e.clientY; clearTimeout(t); t = setTimeout(function () { t = null; start(); }, 600);
+      x0 = e.clientX; y0 = e.clientY; clearTimeout(t); t = setTimeout(function () { t = null; offer(); }, 600);
     }, true);
     addEventListener('pointermove', function (e) { if (t && Math.hypot(e.clientX - x0, e.clientY - y0) > 12) { clearTimeout(t); t = null; } }, true);
     ['pointerup', 'pointercancel'].forEach(function (n) { addEventListener(n, function () { clearTimeout(t); t = null; }, true) });

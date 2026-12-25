@@ -2,6 +2,10 @@
    زره القديم يبقى مخفي في الشريط لأن باقي أزرار الشريط تنبني على مكانه وشكله • برمجة أبو نواف */
 (function () {
   if (window.__lnDock) return; window.__lnDock = 1;
+  /* الضغطة المطوّلة على أيقونة: أندرويد يبدأ «سحب» للصورة ويمسك اللمس، فما تستجيب الشاشة. نمنعه */
+  addEventListener('dragstart', function (e) { e.preventDefault(); }, true);
+  addEventListener('contextmenu', function (e) { if (!(e.target.closest && e.target.closest('input,textarea'))) e.preventDefault(); }, true);
+  (function () { var s = document.createElement('style'); s.textContent = 'img,a,svg{-webkit-user-drag:none;-webkit-touch-callout:none}'; document.head.appendChild(s); })();
   /* الأوامر الصوتية في كل الواجهات */
   var vs = document.createElement('script'); vs.src = (location.pathname.indexOf('/o/') >= 0 ? '../../' : '') + 'voice.js'; document.body.appendChild(vs);
   /* أشكال أيقونات التطبيقات */
@@ -327,10 +331,11 @@
   /* ═══ أول ما يفتح: يعرض عليه يخلي لانشراتي الواجهة الأساسية ═══ */
   function askHome() {
     try { if (typeof RUN === 'undefined' || RUN.isDefaultHome() || ls('homeNo', 0) || sessionStorage.getItem('lnHomeAsk')) return; sessionStorage.setItem('lnHomeAsk', '1'); } catch (e) { return; }
-    var o = document.createElement('div');
+    var o = document.createElement('div'); o.id = 'lnHome';
     o.style.cssText = 'position:fixed;top:0;right:0;bottom:0;left:0;z-index:2147483005;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;direction:rtl;font-family:sans-serif';
     var b = 'height:50px;border-radius:25px;border:0;font:700 17px sans-serif;padding:0 22px;margin:5px;color:#fff';
-    o.innerHTML = '<div style="background:#141c2e;color:#fff;border:1px solid #33415f;border-radius:26px;padding:26px 30px;max-width:560px;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.5)">' + LOGO.replace('width="26" height="26"', 'width="64" height="64"') + '<div style="font-size:23px;font-weight:800;margin:10px 0 6px">تخلي لانشراتي الواجهة الأساسية؟</div><div style="opacity:.8;font-size:16px;line-height:1.7;margin-bottom:16px">كل ما تشغّل السيارة أو تضغط زر الرئيسية يطلع لك لانشراتي على طول.<br>بتطلع لك قائمة: اختر «لانشراتي» ثم «دائمًا».</div><button data-y style="' + b + ';background:#0a84ff">ثبّته أساسي</button><button data-l style="' + b + ';background:#26324a">بعدين</button><div><button data-n style="background:none;border:0;color:#8fa0bf;font-size:15px;margin-top:4px;padding:12px 22px;min-height:44px">لا تسألني مرة ثانية</button></div></div>';
+    /* علامة «ov show» تخلي يوتيوب الداخلي يختفي، لأنه فوق الصفحة وكان يغطي الرسالة: الشاشة توقف وما تدري ليش */
+    o.innerHTML = '<i class="ov show" style="display:none!important"></i><div style="background:#141c2e;color:#fff;border:1px solid #33415f;border-radius:26px;padding:26px 30px;max-width:560px;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.5)">' + LOGO.replace('width="26" height="26"', 'width="64" height="64"') + '<div style="font-size:23px;font-weight:800;margin:10px 0 6px">تخلي لانشراتي الواجهة الأساسية؟</div><div style="opacity:.8;font-size:16px;line-height:1.7;margin-bottom:16px">كل ما تشغّل السيارة أو تضغط زر الرئيسية يطلع لك لانشراتي على طول.<br>بتطلع لك قائمة: اختر «لانشراتي» ثم «دائمًا».</div><button data-y style="' + b + ';background:#0a84ff">ثبّته أساسي</button><button data-l style="' + b + ';background:#26324a">بعدين</button><div><button data-n style="background:none;border:0;color:#8fa0bf;font-size:15px;margin-top:4px;padding:12px 22px;min-height:44px">لا تسألني مرة ثانية</button></div></div>';
     document.body.appendChild(o);
     o.querySelector('[data-y]').onclick = function () { o.remove(); if (!RUN.makeDefaultHome()) msg('افتح الإعدادات ← التطبيقات ← التطبيقات الافتراضية ← الواجهة الرئيسية، واختر لانشراتي'); };
     o.querySelector('[data-l]').onclick = function () { o.remove(); };
@@ -431,7 +436,8 @@
     var o = document.createElement('div'); o.id = 'lnUpd';
     o.style.cssText = 'position:fixed;top:0;right:0;bottom:0;left:0;z-index:2147483007;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;direction:rtl;font-family:sans-serif';
     var b = 'height:56px;border-radius:28px;border:0;font:800 19px sans-serif;padding:0 34px;margin:6px;color:#fff';
-    o.innerHTML = '<div style="background:#141c2e;color:#fff;border:1px solid #33415f;border-radius:26px;padding:26px 34px;max-width:560px;text-align:center"><div style="font-size:24px;font-weight:800;margin-bottom:8px">⬆️ فيه تحديث جديد</div><div style="font-size:18px;opacity:.85;margin-bottom:18px">تبي تحدّث الحين أو لاحقًا؟</div><button data-y style="' + b + ';background:#0a84ff">حدّث الحين</button><button data-n style="' + b + ';background:#26324a">لاحقًا</button></div>';
+    /* علامة «ov show» تخلي يوتيوب الداخلي يختفي، لأنه فوق الصفحة وكان يغطي الرسالة: الشاشة توقف وما تدري ليش */
+    o.innerHTML = '<i class="ov show" style="display:none!important"></i><div style="background:#141c2e;color:#fff;border:1px solid #33415f;border-radius:26px;padding:26px 34px;max-width:560px;text-align:center"><div style="font-size:24px;font-weight:800;margin-bottom:8px">⬆️ فيه تحديث جديد</div><div style="font-size:18px;opacity:.85;margin-bottom:18px">تبي تحدّث الحين أو لاحقًا؟</div><button data-y style="' + b + ';background:#0a84ff">حدّث الحين</button><button data-n style="' + b + ';background:#26324a">لاحقًا</button></div>';
     o.querySelector('[data-y]').onclick = function () { if (go()) o.remove(); };
     o.querySelector('[data-n]').onclick = function () { s('updLaterAt', Date.now()); o.remove(); };
     document.body.appendChild(o);
@@ -489,7 +495,7 @@
     var own = window.appBack;
     if (own && own.__ln) return;
     // خريطة لانشراتي ولوحة البلوتوث فوق كل شي، فزر الرجوع يقفلها أول (قبل كان أول ضغطة ما تسوي شي، والثانية ممكن تطلعك من التطبيق)
-    var f = function () { try { if (window.LNICO && LNICO.back()) return true; } catch (e) { } try { if (window.LNAV && LNAV.isOpen()) { LNAV.close(); return true; } if (window.LBT && LBT.isOpen()) { LBT.close(); return true; } } catch (e) { } try { if (window.LISL_close && LISL_close()) return true; } catch (e) { } try { if (own && own()) return true; } catch (e) { } try { return lnBack(); } catch (e) { return false; } };
+    var f = function () { try { if (window.LSED && LSED.isOn && LSED.isOn()) { LSED.stop(); return true; } var u = document.querySelector('#lnUpd [data-n]'); if (u) { u.click(); return true; } } catch (e) { } try { if (window.LNICO && LNICO.back()) return true; } catch (e) { } try { if (window.LNAV && LNAV.isOpen()) { LNAV.close(); return true; } if (window.LBT && LBT.isOpen()) { LBT.close(); return true; } } catch (e) { } try { if (window.LISL_close && LISL_close()) return true; } catch (e) { } try { if (own && own()) return true; } catch (e) { } try { return lnBack(); } catch (e) { return false; } };
     f.__ln = 1; window.appBack = f;
   }
   hook(); addEventListener('load', function () { setTimeout(hook, 0); });

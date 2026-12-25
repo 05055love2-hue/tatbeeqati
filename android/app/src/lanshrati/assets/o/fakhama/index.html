@@ -1098,7 +1098,7 @@ function yvDraw(){const I=$('yvIn'),A=$('yvApps');I.innerHTML='';A.innerHTML='';
 function yvOpen(){yvDraw();$('yvOv').classList.add('show')}
 function mvOpen(v){if(EXT){EXT=null;$('mvBox').querySelector('.ph').innerHTML='▶️<span>يوتيوب يطلع هنا داخل التطبيق على الشاشة</span>'}if(v&&v!==MV){MV=v;store.set('yv',v);if(HASYT)YT.setMode(UV[v][0],UV[v][1])}if(typeof yvLabels==='function')yvLabels();$('mv').classList.add('show');document.querySelectorAll('[data-yv]').forEach(b=>b.classList.toggle('on',b.dataset.yv===MV));if(HASYT&&!mvLast)YT.setMode(UV[MV][0],UV[MV][1]);mvSync()}
 function mvClose(){$('mv').classList.remove('show');if(EXT){EXT=null;$('mvBox').querySelector('.ph').innerHTML='▶️<span>يوتيوب يطلع هنا داخل التطبيق على الشاشة</span>';yvLabels()}mvSync()}
-function mvSync(){if(!HASYT)return;const show=!EXT&&$('mv').classList.contains('show')&&!document.querySelector('.ov.show')&&!$('cp').classList.contains('show')&&!document.hidden;
+function mvSync(){if(!HASYT)return;const show=!EXT&&$('mv').classList.contains('show')&&!document.querySelector('.ov.show')&&!$('cp').classList.contains('show')&&!document.hidden&&!document.documentElement.classList.contains('lsedOn');
   const r=__vr($('mvBox').getBoundingClientRect()),d=__vd();const key=show?[r.left,r.top,r.width,r.height].map(v=>Math.round(v*d)).join(','):'off';
   if(key===mvLast)return;mvLast=key;if(show){const[x,y,w,h]=key.split(',').map(Number);YT.show(x,y,w,h)}else YT.hide()}
 setInterval(mvSync,600);addEventListener('resize',mvSync);document.addEventListener('visibilitychange',mvSync);

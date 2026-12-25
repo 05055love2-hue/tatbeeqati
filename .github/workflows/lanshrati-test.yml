@@ -133,7 +133,9 @@ jobs:
           cores: 3
           disable-animations: true
           emulator-options: -no-window -skin 1024x600 -dpi-device 160 -gpu swiftshader_indirect -noaudio -no-boot-anim
-          script: python3 tools/device_test.py dbg/app.apk dev-${{ matrix.api }} ${{ matrix.api == 33 && 'short' || 'full' }}
+          script: |
+            python3 tools/device_test.py dbg/app.apk dev-${{ matrix.api }} ${{ matrix.api == 33 && 'short' || 'full' }}
+            python3 tools/longpress_test.py dbg/app.apk dev-${{ matrix.api }}
       - name: حفظ نتائج الجهاز
         if: always()
         run: |

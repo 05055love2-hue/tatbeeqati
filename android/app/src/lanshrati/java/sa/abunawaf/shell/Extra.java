@@ -27,6 +27,9 @@ import org.json.JSONObject;
 import java.io.ByteArrayOutputStream;
 import java.util.ArrayList;
 import java.util.HashMap;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewGroup;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
@@ -34,7 +37,41 @@ import java.util.Set;
 
 /** لانشراتي: التطبيقات المفتوحة بالخلفية (window.RUN) • برمجة أبو نواف */
 public class Extra {
+    /**
+     * الضغطة المطوّلة في الواجهة وفي يوتيوب الداخلي: نمنع قائمة النظام وتحديد النص وسحب الصور،
+     * لأنها تمسك اللمس والشاشة ما تستجيب بعدها. خانات الكتابة تبقى عادية (لصق ونسخ).
+     */
+    private static void calm(final View v) {
+        if (!(v instanceof WebView)) return;
+        final WebView p = (WebView) v;
+        p.setHapticFeedbackEnabled(false);
+        p.setOnLongClickListener(new View.OnLongClickListener() {
+            @Override public boolean onLongClick(View x) {
+                try { return p.getHitTestResult().getType() != WebView.HitTestResult.EDIT_TEXT_TYPE; } catch (Throwable e) { return true; }
+            }
+        });
+    }
+    private static final String NODRAG = "if(!window.__lnNd){window.__lnNd=1;addEventListener('dragstart',function(e){e.preventDefault()},true)}";
+    private static void guard(final WebView w) {
+        calm(w);
+        if (!(w.getParent() instanceof ViewGroup)) return;
+        ((ViewGroup) w.getParent()).setOnHierarchyChangeListener(new ViewGroup.OnHierarchyChangeListener() {
+            @Override public void onChildViewAdded(View parent, View c) {
+                if (!(c instanceof WebView)) return;
+                calm(c);
+                c.setOnTouchListener(new View.OnTouchListener() {
+                    @Override public boolean onTouch(View x, MotionEvent e) {
+                        if (e.getActionMasked() == MotionEvent.ACTION_DOWN) try { ((WebView) x).evaluateJavascript(NODRAG, null); } catch (Throwable ignored) {}
+                        return false;
+                    }
+                });
+            }
+            @Override public void onChildViewRemoved(View parent, View c) {}
+        });
+    }
+
     public static void attach(Activity a, final WebView w) {
+        try { guard(w); } catch (Throwable ignored) {}
         w.addJavascriptInterface(new Js(a), "RUN");
         // حزم الأيقونات وتغيير أيقونة أي تطبيق
         try { Icons.attach(a, w); } catch (Throwable ignored) {}

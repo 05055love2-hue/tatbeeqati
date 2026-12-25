@@ -915,7 +915,7 @@ if(HASYT){
   if(YT.setMode)YT.setMode(VER.u,VER.ua);
   const box=$('box');let last='';
   function sync(){const r=__vr(box.getBoundingClientRect()),d=__vd();
-    const show=!document.querySelector('.ov.show')&&r.width>20&&!document.hidden&&!ymOn();
+    const show=!document.querySelector('.ov.show')&&r.width>20&&!document.hidden&&!ymOn()&&!document.documentElement.classList.contains('lsedOn');
     const key=show?[r.left,r.top,r.width,r.height].map(v=>Math.round(v*d)).join(','):'off';
     if(key===last)return;last=key;if(show){const[x,y,w,h]=key.split(',').map(Number);YT.show(x,y,w,h)}else YT.hide()}
   new ResizeObserver(sync).observe(box);
