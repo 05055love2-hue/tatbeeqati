@@ -14,6 +14,7 @@
     tv:        { dev: 'tv',    apk: 'tv-launcher.apk', short: '/tv',  works: ['📺 تلفزيونات أندرويد وأجهزة Android TV (البوكس)', 'أندرويد 5 وأعلى', 'التلفزيون اللي ما هو أندرويد ما يدعمه'] },
     lanshrati: { dev: 'car',   apk: 'lanshrati.apk',   short: '/car', works: ['🚗 شاشات السيارة الأندرويد المركّبة (اللي فيها متصفح وتثبيت تطبيقات)', 'أندرويد 5 وأعلى، والواجهة تملأ أي مقاس شاشة', 'مجرّب على شاشة أندرويد 9 مقاس 1024×600', 'شاشة الوكالة اللي ما هي أندرويد ما تدعمه'] },
     glass:     { dev: 'phone', apk: 'glass-launcher.apk', extra: 'glass', works: ['📱 جوالات أندرويد 9 وأعلى', 'ما يشتغل على الآيفون'] },
+    samaati:   { dev: 'phone', apk: 'samaati.apk',   extra: 'buds',   works: ['📱 جوالات أندرويد 8 وأعلى', '🎧 أفضل شي مع سماعات آبل', 'ما يشتغل على الآيفون'] },
     taqweemi:  { dev: 'phone', apk: 'taqweemi.apk',  extra: 'notif',  works: ['📱 جوالات أندرويد 5 وأعلى', 'ما يشتغل على الآيفون'] },
     mawaqe:    { dev: 'phone', apk: 'barri.apk',     extra: 'loc',    works: ['📱 جوالات أندرويد 5 وأعلى', 'ما يشتغل على الآيفون'] },
     salati:    { dev: 'phone', apk: 'salati.apk',                     works: ['📱 جوالات أندرويد', 'ما يشتغل على الآيفون'] },
@@ -267,6 +268,7 @@
     if (x === 'share') s.push({ t: 'شارك المقطع لـ«حمّل»', p: 'في أي تطبيق اضغط <b>مشاركة</b> على المقطع ← <b>المزيد</b> ← اختر <b>حمّل</b>.', s: sb() + '<div style="margin:.8em;height:45%;border-radius:.8em;background:linear-gradient(135deg,#334155,#0f172a);display:grid;place-items:center;color:#fff;font-size:2em">▶</div><div class="g-share"><b style="font-size:.9em">مشاركة</b><div class="apps"><div><i>🔗</i>نسخ الرابط</div><div><i>💬</i>رسائل</div><div class="tgt"><img src="' + c.ic + '" alt="">حمّل</div><div><i>⋯</i>المزيد</div></div></div>' });
     if (x === 'store') s.push({ t: 'أول مرة تثبّت من داخله', p: 'فعّل <b>السماح من هذا المصدر</b> لتطبيقاتي، وبعدها كل التطبيقات تنزل بضغطة.', s: toggle(c.n, appIcon(c)) });
     if (x === 'files') s.push({ t: 'اسمح له يفحص الملفات', p: 'أول مرة بيطلب <b>السماح بإدارة كل الملفات</b>. فعّلها وارجع، واضغط فحص ذكي.', s: toggle(c.n, appIcon(c), 'السماح بإدارة كل الملفات', 'الوصول لكل الملفات') });
+    if (x === 'buds') s.push({ t: 'فعّل الخطوات', p: 'افتحه واضغط <b>فعّل</b> قدام كل خطوة. وعند <b>الظهور فوق التطبيقات</b> شغّل الزر وارجع.', s: toggle(c.n, appIcon(c), 'السماح بالظهور فوق التطبيقات', 'الظهور فوق التطبيقات') }, { t: 'افتح علبة السماعة', p: 'خلّها جنب الجوال وتطلع لك نافذة الشحن.', s: '<img src="/shots/samaati-1.jpg" alt="" style="width:100%;height:100%;object-fit:cover;object-position:bottom">' });
     s.push({ t: 'جاهز! 🎉', p: 'انثبّت ' + esc(c.n) + ' وتقدر تستخدمه الحين.', s: okScr('انثبّت ' + esc(c.n), 'ويوصلك كل تحديث جديد'), end: 1 });
     return s;
   }

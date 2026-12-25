@@ -25,6 +25,14 @@
       "c": "phone"
     },
     {
+      "id": "samaati",
+      "pkg": "com.abunawaf.samaati",
+      "apk": "samaati",
+      "n": "سماعتي",
+      "d": "نافذة شحن السماعة والعلبة أول ما تفتحها، بـ12 شكل وتنبيهات وويدجت",
+      "c": "phone"
+    },
+    {
       "id": "taqweemi",
       "pkg": "sa.abunawaf.taqweemi",
       "apk": "taqweemi",
