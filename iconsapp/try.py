@@ -181,16 +181,18 @@ def left(label):
         if n.get("content-desc") == label:
             a = list(map(int, re.findall(r"\d+", n["bounds"]))); im = Image.open(io.BytesIO(sh("exec-out", "screencap", "-p", b=True))).convert("RGB"); return im.getpixel((a[0]+4, (a[1]+a[3])//2))
 ok("حزمة APK بخلفية مربعة: الخلفية انقصّت والزوايا دائرية", bool(q) and near(q[0], (200, 30, 90)) and near(q[1], (232, 237, 244)) and near(left("Contacts"), (200, 30, 90)), str((q, left("Contacts"))))
+for nm, c in (("Files", (240, 160, 0)), ("Phone", (80, 40, 180))):
+    q = px(nm); ok("إطار مختلف أو نص شفاف: " + nm, bool(q) and near(q[0], c) and near(q[1], (232, 237, 244)) and near(left(nm), c), str((q, left(nm))))
 tap("icons-test", exact=True); time.sleep(5)
 # --- هونر: الأيقونات بس ---
-sh("shell", "mkdir", "-p", "/sdcard/Honor/Themes"); sh("shell", "am", "force-stop", PKG); sh("shell", "am", "start", "-W", "-n", PKG + "/.MainActivity"); wait("لقينا أيقونة", 15); time.sleep(4)
+sh("shell", "mkdir", "-p", "/sdcard/Honor/Themes"); sh("shell", "touch", "/sdcard/Honor/Themes/Ayqunati_5.hnt"); sh("shell", "am", "force-stop", PKG); sh("shell", "am", "start", "-W", "-n", PKG + "/.MainActivity"); wait("لقينا أيقونة", 15); time.sleep(4)
 tap("ركّبها على جوالي"); shot("20-honor"); ok("خيار الأيقونات بس", tap("الأيقونات بس")); ok("يطلب السماح", bool(wait("نحتاج سماح", 8))); shot("21-allow")
 if API >= 30:
     tap("افتح الصفحة"); time.sleep(3); shot("22-allow-page"); sh("shell", "appops", "set", PKG, "MANAGE_EXTERNAL_STORAGE", "allow"); time.sleep(1); sh("shell", "input", "keyevent", "4")
 else:
     tap("افتح الصفحة"); time.sleep(2); any(tap(x, 3, exact=True) for x in ("ALLOW", "Allow"))
 ok("انحفظ الملف ويشرح الخطوات", bool(wait("أيقوناتك جاهزة", 25))); shot("23-ready")
-sh("pull", "/sdcard/Honor/Themes/Ayqunati_1.hnt", f"{OUT}/theme.hnt")
+sh("pull", "/sdcard/Honor/Themes/Ayqunati_6.hnt", f"{OUT}/theme.hnt")
 try:
     z = zipfile.ZipFile(f"{OUT}/theme.hnt"); i = zipfile.ZipFile(io.BytesIO(z.read("icons"))); names = i.namelist()
     ET.fromstring(z.read("description.xml")); assert z.testzip() is None and i.testzip() is None and "preview/" in z.namelist()

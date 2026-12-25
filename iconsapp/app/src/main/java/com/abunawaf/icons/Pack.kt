@@ -90,7 +90,7 @@ class ResPack(id: String, title: String, installed: Boolean, private val res: Re
         val l = ArrayList<IntArray>()
         for (x in names.take(60)) {
             val b = raw(x, n) ?: continue
-            if (Pics.solid(b)) l += IntArray(n * n).also { b.getPixels(it, 0, n, 0, 0, n, n) }
+            if (Pics.boxed(b)) l += IntArray(n * n).also { b.getPixels(it, 0, n, 0, 0, n, n) }
             if (l.size == 10) break
         }
         if (l.size < 4) return null
@@ -114,8 +114,8 @@ class ResPack(id: String, title: String, installed: Boolean, private val res: Re
     override fun load(name: String, size: Int): Bitmap? {
         if (name in filter.backs || name == filter.mask || name == filter.upon) return raw(name, size)
         val b = raw(name, size) ?: return null
-        if (!Pics.solid(b)) return b
-        val t = tile
+        if (!Pics.boxed(b)) return b
+        val t = tile ?: Pics.inner(raw(name, 96) ?: b)
         val out = if (t == null) b else {
             val big = raw(name, size * 5 / 4) ?: b; val k = big.width
             Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888).also {
@@ -252,6 +252,39 @@ object Pics {
             }
         }
         return Bitmap.createBitmap(px, w, h, Bitmap.Config.ARGB_8888)
+    }
+
+    /** زواياها كلها فيها لون (كامل أو نص شفاف): يعني مربعة وتحتاج تدوير */
+    fun boxed(b: Bitmap): Boolean {
+        val r = b.width - 1; val d = b.height - 1
+        return listOf(0 to 0, r to 0, 0 to d, r to d).all { (x, y) -> b.getPixel(x, y) ushr 24 > 24 }
+    }
+
+    /** أيقونة لها إطار مربع حولها: نمشي من الحافة لين نوصل حد الأيقونة نفسها. null لو ما لها إطار رفيع */
+    fun inner(b: Bitmap): RectF? {
+        val w = b.width; val h = b.height
+        val p = IntArray(w * h); b.getPixels(p, 0, w, 0, 0, w, h)
+        val out = BooleanArray(w * h); val q = IntArray(w * h); var n = 0
+        fun add(i: Int) { if (!out[i]) { out[i] = true; q[n++] = i } }
+        for (x in 0 until w) { add(x); add((h - 1) * w + x) }
+        for (y in 0 until h) { add(y * w); add(y * w + w - 1) }
+        fun near(a: Int, c: Int): Boolean { for (s in intArrayOf(0, 8, 16, 24)) if (kotlin.math.abs((a ushr s and 255) - (c ushr s and 255)) > 9) return false; return true }
+        var k = 0
+        while (k < n) {
+            val i = q[k++]; val x = i % w; val y = i / w
+            if (x > 0 && near(p[i], p[i - 1])) add(i - 1)
+            if (x < w - 1 && near(p[i], p[i + 1])) add(i + 1)
+            if (y > 0 && near(p[i], p[i - w])) add(i - w)
+            if (y < h - 1 && near(p[i], p[i + w])) add(i + w)
+        }
+        // نتجاهل النقاط المتفرقة: الصف أو العمود لازم ربعه على الأقل من الأيقونة
+        fun rowIn(y: Int): Boolean { var c = 0; for (x in 0 until w) if (!out[y * w + x]) c++; return c > w / 4 }
+        fun colIn(x: Int): Boolean { var c = 0; for (y in 0 until h) if (!out[y * w + x]) c++; return c > h / 4 }
+        val t = (0 until h).firstOrNull { rowIn(it) } ?: return null; val d = (0 until h).last { rowIn(it) }
+        val l = (0 until w).firstOrNull { colIn(it) } ?: return null; val r = (0 until w).last { colIn(it) }
+        val e = listOf(l, t, w - 1 - r, h - 1 - d)
+        if (e.any { it < 1 || it > w * 12 / 100 } || e.max() - e.min() > w * 5 / 100) return null
+        return RectF(l / w.toFloat(), t / h.toFloat(), (r + 1) / w.toFloat(), (d + 1) / h.toFloat())
     }
 
     fun solid(b: Bitmap): Boolean {

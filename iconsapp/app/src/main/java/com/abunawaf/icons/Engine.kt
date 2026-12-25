@@ -148,7 +148,7 @@ object Engine {
             if (g != gen) return
             val o = own.optString(a.id)
             val time = runCatching { File(a.info.applicationInfo.sourceDir).lastModified() }.getOrDefault(0)
-            val key = md5("6|${a.id}|$o|${if (o.isEmpty()) want + "|" + (m[a.id] ?: "") else ""}|$time") + ".png"
+            val key = md5("7|${a.id}|$o|${if (o.isEmpty()) want + "|" + (m[a.id] ?: "") else ""}|$time") + ".png"
             used += key
             val f = File(dir, key)
             val b = (if (f.exists()) BitmapFactory.decodeFile(f.path) else null) ?: render(a, p, m[a.id], o).also { r ->
@@ -227,7 +227,7 @@ object Engine {
     /** نحفظ الأصلية أول مرة، لأن بعد تركيب السمة النظام يعطينا الأيقونة الجديدة بدلها */
     fun original(a: App): Bitmap {
         val f = File(File(ctx.filesDir, "orig").apply { mkdirs() }, md5(a.id) + ".png")
-        if (f.exists()) BitmapFactory.decodeFile(f.path)?.copy(Bitmap.Config.ARGB_8888, true)?.let { if (Pics.solid(it)) Shape.clip(it); return it }
+        if (f.exists()) BitmapFactory.decodeFile(f.path)?.copy(Bitmap.Config.ARGB_8888, true)?.let { if (Pics.boxed(it)) Shape.clip(it); return it }
         return draw(a).also { b -> runCatching { f.outputStream().use { b.compress(Bitmap.CompressFormat.PNG, 100, it) } } }
     }
 
@@ -239,7 +239,7 @@ object Engine {
             val e = S / 4
             listOf(d.background, d.foreground).forEach { it?.setBounds(-e, -e, S + e, S + e); it?.draw(cv) }
             Shape.clip(b)
-        } else { d.setBounds(0, 0, S, S); d.draw(cv); if (Pics.solid(b)) Shape.clip(b) }
+        } else { d.setBounds(0, 0, S, S); d.draw(cv); if (Pics.boxed(b)) Shape.clip(b) }
         return b
     }
 

@@ -99,7 +99,9 @@ object Honor {
         // كل التطبيقات تدخل الملف: اللي ما له بديل يبقى بأيقونته بس بزوايا دائرية مثل الباقي
         val l = apps.sortedBy { if (it.id in use) 0 else 1 }.mapNotNull { a -> icons[a.id]?.let { a to fit(it) } }
         if (l.none { it.first.id in use }) throw ImportError("ما فيه أيقونات متغيّرة. أضف ملف أيقونات أول")
-        val n = Engine.prefs.getInt("theme", 0) + 1
+        // نكمل من أعلى رقم موجود، حتى لو انحذف التطبيق وتركّب من جديد، عشان ما يتكرر الاسم في السمات
+        val old = File(sd, if (ext == "hnt") "Honor/Themes" else "Huawei/Themes").list()?.mapNotNull { Regex("Ayqunati_(\\d+)\\..*").matchEntire(it)?.groupValues?.get(1)?.toIntOrNull() }?.maxOrNull() ?: 0
+        val n = maxOf(old, Engine.prefs.getInt("theme", 0)) + 1
         val title = "أيقوناتي $n"
         val clear = png(Bitmap.createBitmap(S, S, Bitmap.Config.ARGB_8888))
         val done = HashSet<String>()
