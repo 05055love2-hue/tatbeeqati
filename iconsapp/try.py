@@ -213,7 +213,7 @@ tap("ركّبها على جوالي"); shot("20-honor"); ok("خيار الأيق
 if API >= 30:
     sh("shell", "appops", "set", PKG, "MANAGE_EXTERNAL_STORAGE", "allow"); sh("shell", "input", "keyevent", "4"); time.sleep(1); tap("ركّبها على جوالي"); tap("الأيقونات بس"); shot("22-allow-page")
 else:
-    tap("اختر المجلد"); time.sleep(2); any(tap(x, 3, exact=True) for x in ("ALLOW", "Allow"))
+    sh("shell", "pm", "grant", PKG, "android.permission.WRITE_EXTERNAL_STORAGE"); sh("shell", "input", "keyevent", "4"); time.sleep(1); tap("ركّبها على جوالي"); tap("الأيقونات بس"); shot("22-allow-page")
 ok("انحفظ الملف ويشرح الخطوات", bool(wait("أيقوناتك جاهزة", 25))); shot("23-ready")
 sh("pull", "/sdcard/Honor/Themes/Ayqunati_6.hnt", f"{OUT}/theme.hnt")
 try:
