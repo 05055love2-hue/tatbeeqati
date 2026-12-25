@@ -1,0 +1,31 @@
+{'text': '', 'class': 'android.widget.FrameLayout', 'bounds': '[28,552][1052,1662]', 'package': 'com.android.permissioncontroller'}
+{'text': '', 'class': 'android.widget.FrameLayout', 'bounds': '[72,596][1008,1618]', 'package': 'com.android.permissioncontroller'}
+{'text': '', 'class': 'android.widget.FrameLayout', 'bounds': '[72,596][1008,1618]', 'package': 'com.android.permissioncontroller'}
+{'text': '', 'class': 'android.widget.LinearLayout', 'bounds': '[72,596][1008,1618]', 'package': 'com.android.permissioncontroller'}
+{'text': '', 'class': 'android.widget.LinearLayout', 'bounds': '[72,596][1008,919]', 'package': 'com.android.permissioncontroller'}
+{'text': '', 'class': 'android.widget.LinearLayout', 'bounds': '[72,596][1008,897]', 'package': 'com.android.permissioncontroller'}
+{'text': '', 'class': 'android.widget.ImageView', 'bounds': '[496,646][584,734]', 'package': 'com.android.permissioncontroller'}
+{'text': 'Set \u200e\u202bأيقوناتي\u202c\u200e as your default home app?', 'class': 'android.widget.TextView', 'bounds': '[138,756][942,897]', 'package': 'com.android.permissioncontroller'}
+{'text': '', 'class': 'android.view.View', 'bounds': '[72,897][1008,919]', 'package': 'com.android.permissioncontroller'}
+{'text': '', 'class': 'android.widget.FrameLayout', 'bounds': '[72,919][1008,1447]', 'package': 'com.android.permissioncontroller'}
+{'text': '', 'class': 'android.widget.ListView', 'bounds': '[72,919][1008,1447]', 'package': 'com.android.permissioncontroller'}
+{'text': '', 'class': 'android.widget.LinearLayout', 'bounds': '[72,919][1008,1095]', 'package': 'com.android.permissioncontroller'}
+{'text': '', 'class': 'android.widget.ImageView', 'bounds': '[138,963][226,1051]', 'package': 'com.android.permissioncontroller'}
+{'text': '', 'class': 'android.widget.LinearLayout', 'bounds': '[270,951][810,1063]', 'package': 'com.android.permissioncontroller'}
+{'text': 'Quickstep', 'class': 'android.widget.TextView', 'bounds': '[270,951][465,1010]', 'package': 'com.android.permissioncontroller'}
+{'text': 'Current default', 'class': 'android.widget.TextView', 'bounds': '[270,1010][531,1063]', 'package': 'com.android.permissioncontroller'}
+{'text': '', 'class': 'android.widget.RadioButton', 'bounds': '[854,963][942,1051]', 'package': 'com.android.permissioncontroller'}
+{'text': '', 'class': 'android.widget.LinearLayout', 'bounds': '[72,1095][1008,1271]', 'package': 'com.android.permissioncontroller'}
+{'text': '', 'class': 'android.widget.ImageView', 'bounds': '[138,1139][226,1227]', 'package': 'com.android.permissioncontroller'}
+{'text': '', 'class': 'android.widget.LinearLayout', 'bounds': '[270,1153][810,1212]', 'package': 'com.android.permissioncontroller'}
+{'text': 'Settings', 'class': 'android.widget.TextView', 'bounds': '[270,1153][430,1212]', 'package': 'com.android.permissioncontroller'}
+{'text': '', 'class': 'android.widget.RadioButton', 'bounds': '[854,1139][942,1227]', 'package': 'com.android.permissioncontroller'}
+{'text': '', 'class': 'android.widget.LinearLayout', 'bounds': '[72,1271][1008,1447]', 'package': 'com.android.permissioncontroller'}
+{'text': '', 'class': 'android.widget.ImageView', 'bounds': '[138,1315][226,1403]', 'package': 'com.android.permissioncontroller'}
+{'text': '', 'class': 'android.widget.LinearLayout', 'bounds': '[270,1329][810,1388]', 'package': 'com.android.permissioncontroller'}
+{'text': '\u200e\u202bأيقوناتي\u202c\u200e', 'class': 'android.widget.TextView', 'bounds': '[270,1329][398,1388]', 'package': 'com.android.permissioncontroller'}
+{'text': '', 'class': 'android.widget.RadioButton', 'bounds': '[854,1315][942,1403]', 'package': 'com.android.permissioncontroller'}
+{'text': '', 'class': 'android.widget.ScrollView', 'bounds': '[72,1447][1008,1618]', 'package': 'com.android.permissioncontroller'}
+{'text': '', 'class': 'android.widget.LinearLayout', 'bounds': '[72,1447][1008,1618]', 'package': 'com.android.permissioncontroller'}
+{'text': 'CANCEL', 'class': 'android.widget.Button', 'bounds': '[400,1458][613,1607]', 'package': 'com.android.permissioncontroller'}
+{'text': 'SET AS DEFAULT', 'class': 'android.widget.Button', 'bounds': '[613,1458][975,1607]', 'package': 'com.android.permissioncontroller'}

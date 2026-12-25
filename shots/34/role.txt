@@ -1,0 +1,27 @@
+{'text': '', 'class': 'android.widget.FrameLayout', 'bounds': '[28,789][1052,1683]', 'package': 'com.google.android.permissioncontroller'}
+{'text': '', 'class': 'android.widget.FrameLayout', 'bounds': '[70,831][1010,1641]', 'package': 'com.google.android.permissioncontroller'}
+{'text': '', 'class': 'android.widget.FrameLayout', 'bounds': '[70,831][1010,1641]', 'package': 'com.google.android.permissioncontroller'}
+{'text': '', 'class': 'android.widget.LinearLayout', 'bounds': '[70,831][1010,1641]', 'package': 'com.google.android.permissioncontroller'}
+{'text': '', 'class': 'android.widget.LinearLayout', 'bounds': '[70,831][1010,1120]', 'package': 'com.google.android.permissioncontroller'}
+{'text': '', 'class': 'android.widget.LinearLayout', 'bounds': '[70,831][1010,1120]', 'package': 'com.google.android.permissioncontroller'}
+{'text': '', 'class': 'android.widget.ImageView', 'bounds': '[498,878][582,962]', 'package': 'com.google.android.permissioncontroller'}
+{'text': 'Set \u200e\u202bأيقوناتي\u202c\u200e as your default home app?', 'class': 'android.widget.TextView', 'bounds': '[133,983][947,1120]', 'package': 'com.google.android.permissioncontroller'}
+{'text': '', 'class': 'android.widget.FrameLayout', 'bounds': '[70,1120][1010,1477]', 'package': 'com.google.android.permissioncontroller'}
+{'text': '', 'class': 'android.widget.FrameLayout', 'bounds': '[70,1120][1010,1477]', 'package': 'com.google.android.permissioncontroller'}
+{'text': '', 'class': 'android.widget.LinearLayout', 'bounds': '[70,1120][1010,1477]', 'package': 'com.google.android.permissioncontroller'}
+{'text': '', 'class': 'android.widget.ListView', 'bounds': '[70,1141][1010,1477]', 'package': 'com.google.android.permissioncontroller'}
+{'text': '', 'class': 'android.widget.LinearLayout', 'bounds': '[70,1141][1010,1309]', 'package': 'com.google.android.permissioncontroller'}
+{'text': '', 'class': 'android.widget.ImageView', 'bounds': '[133,1183][217,1267]', 'package': 'com.google.android.permissioncontroller'}
+{'text': '', 'class': 'android.widget.LinearLayout', 'bounds': '[259,1171][821,1279]', 'package': 'com.google.android.permissioncontroller'}
+{'text': 'Pixel Launcher', 'class': 'android.widget.TextView', 'bounds': '[259,1171][532,1228]', 'package': 'com.google.android.permissioncontroller'}
+{'text': 'Current default', 'class': 'android.widget.TextView', 'bounds': '[259,1228][505,1279]', 'package': 'com.google.android.permissioncontroller'}
+{'text': '', 'class': 'android.widget.RadioButton', 'bounds': '[863,1183][947,1267]', 'package': 'com.google.android.permissioncontroller'}
+{'text': '', 'class': 'android.widget.LinearLayout', 'bounds': '[70,1309][1010,1477]', 'package': 'com.google.android.permissioncontroller'}
+{'text': '', 'class': 'android.widget.ImageView', 'bounds': '[133,1351][217,1435]', 'package': 'com.google.android.permissioncontroller'}
+{'text': '', 'class': 'android.widget.LinearLayout', 'bounds': '[259,1364][821,1421]', 'package': 'com.google.android.permissioncontroller'}
+{'text': '\u200e\u202bأيقوناتي\u202c\u200e', 'class': 'android.widget.TextView', 'bounds': '[259,1364][383,1421]', 'package': 'com.google.android.permissioncontroller'}
+{'text': '', 'class': 'android.widget.RadioButton', 'bounds': '[863,1351][947,1435]', 'package': 'com.google.android.permissioncontroller'}
+{'text': '', 'class': 'android.widget.ScrollView', 'bounds': '[70,1477][1010,1641]', 'package': 'com.google.android.permissioncontroller'}
+{'text': '', 'class': 'android.widget.LinearLayout', 'bounds': '[70,1477][1010,1641]', 'package': 'com.google.android.permissioncontroller'}
+{'text': 'Cancel', 'class': 'android.widget.Button', 'bounds': '[516,1488][690,1630]', 'package': 'com.google.android.permissioncontroller'}
+{'text': 'Set as default', 'class': 'android.widget.Button', 'bounds': '[690,1488][978,1630]', 'package': 'com.google.android.permissioncontroller'}

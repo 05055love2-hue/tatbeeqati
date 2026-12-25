@@ -1,0 +1,56 @@
+total 7960
+-rw-rw---- 1 u0_a184 media_rw   28873 2026-12-25 16:23 icons-test.zip
+-rw-rw---- 1 u0_a184 media_rw    7462 2026-12-25 16:23 ios.zip
+-rw-rw---- 1 u0_a184 media_rw     109 2026-12-25 16:23 not-icons.zip
+-rw-rw---- 1 u0_a184 media_rw   11493 2026-12-25 16:21 pack.apk
+-rw-rw---- 1 u0_a184 media_rw 8071381 2026-12-25 16:23 styles.zip
+Row: 0 _data=/storage/emulated/0/Download/styles.zip
+Row: 1 _data=/storage/emulated/0/Download/ios.zip
+Row: 2 _data=/storage/emulated/0/Download/icons-test.zip
+Row: 3 _data=/storage/emulated/0/Download/not-icons.zip
+Row: 4 _data=/storage/emulated/0/Download/pack.apk
+OK   يفتح 
+OK   ما يسأل عن الشاشة الرئيسية من نفسه ['com.google.android.apps.nexuslauncher/.NexusLauncherActivity', '']
+OK   المجموعات الجاهزة موجودة ومختارة لقينا أيقونة لـ 12 من 19 تطبيق. اضغط أي تطبيق وغيّر أيقونته بنفسك.
+OK   اختيار ZIP من مدير الملفات 
+OK   طابق الأيقونات لقينا أيقونة لـ 13 من 19 تطبيق. اضغط أي تطبيق وغيّر أيقونته بنفسك.
+OK   فيه تطبيق نجربه ['أيقوناتي', 'برمجة أبو نواف • نسخة 1.0.20', 'التحقق من التحديث', '+ أضف ملف أيقونات', 'الأصلية', 'icons-test', 'كلاسيكي', 'زجاجي', 'داكن', 'لقينا أيقونة لـ 13 من 19 تطبيق. اضغط أي تطبيق وغيّر أيقونته بنفسك.', 'أيقوناتي', 'Calendar', 'Camera', 'Chrome', 'Clock', 'Contacts', 'Drive', 'Files', 'Gmail', 'Google', 'Maps', 'Messages', 'Phone', 'Photos', 'Settings', 'TMoble', 'Voice Search', 'YouTube', 'YT Music', 'ركّبها على جوالي']
+OK   قبل وبعد 
+OK   اختيار يدوي 
+OK   انحفظ الاختيار 
+OK   ملف بدون أيقونات يعطي رسالة 
+OK   اختر ملف ثاني 
+OK   اختيار APK 
+OK   حزمة APK اشتغلت لقينا أيقونة لـ 6 من 19 تطبيق. اضغط أي تطبيق وغيّر أيقونته بنفسك.
+OK   خيارات التركيب 
+OK   إضافة على الشاشة الحالية 
+OK   صارت الشاشة الرئيسية  match=0x108000 specificIndex=-1 isDefault=true
+com.abunawaf.icons/.HomeActivity
+OK   زر الهوم يفتحها 
+OK   يفتح تطبيق 
+OK   الإعدادات انفتحت 
+OK   البحث 
+OK   قائمة الضغط المطوّل 
+OK   يفتح تعديل الأيقونة 
+OK   رجوع الشاشة القديمة 
+OK   الشاشة القديمة رجعت 
+OK   يحفظ بعد الإغلاق 
+OK   اختيار ملف الآيفون 
+OK   الاسم من المجلد، والعادية قبل الغامقة {'Settings': ((10, 200, 60), (232, 237, 244)), 'Contacts': ((250, 120, 0), (232, 237, 244)), 'Files': ((200, 0, 200), (232, 237, 244))}
+OK   صور أبل المضغوطة 
+OK   انشال المربع الشفاف 
+OK   حزمة APK بخلفية مربعة: الخلفية انقصّت والزوايا دائرية (((200, 30, 90), (232, 237, 244)), (200, 30, 90))
+OK   إطار مختلف أو نص شفاف: Files (((240, 160, 0), (232, 237, 244)), (240, 160, 0))
+OK   إطار مختلف أو نص شفاف: Phone (((80, 40, 180), (232, 237, 244)), (80, 40, 180))
+OK   اختيار ملف الأشكال 
+OK   كل شكل مجموعة لحاله 
+OK   زوايا نظيفة: Settings [(232, 237, 244), (232, 237, 244), (232, 237, 244), (232, 237, 244)]
+OK   زوايا نظيفة: Contacts [(232, 237, 244), (232, 237, 244), (232, 237, 244), (232, 237, 244)]
+OK   زوايا نظيفة: Phone [(232, 237, 244), (232, 237, 244), (232, 237, 244), (232, 237, 244)]
+OK   الزجاجي بزوايا نظيفة [(232, 237, 244), (232, 237, 244), (232, 237, 244), (232, 237, 244)]
+OK   خيار الأيقونات بس 
+OK   انحفظ الملف ويشرح الخطوات 
+OK   القالب والتطبيقات الباقية بزوايا دائرية 
+OK   ملف السمة سليم ['icon_mask.png', 'com.google.android.calendar.png', 'com.android.camera2.png', 'com.android.chrome.png', 'com.google.android.deskclock.png', 'dynamic_icons/', 'dynamic_icons/com.google.android.deskclock/', 'dynamic_icons/com.google.android.deskclock/ic_deskclock_background.png', 'dynamic_icons/com.google.android.deskclock/ic_deskclock_dial.png', 'dynamic_icons/com.google.android.deskclock/ic_deskclock_hour.png', 'dynamic_icons/com.google.android.deskclock/ic_deskclock_minute.png', 'dynamic_icons/com.google.android.deskclock/ic_deskclock_second.png', 'com.google.android.contacts.png', 'com.google.android.documentsui.png', 'com.google.android.gm.png', 'com.google.android.apps.maps.png', 'com.google.android.apps.messaging.png', 'com.google.android.dialer.png', 'com.google.android.apps.photos.png', 'com.android.settings.png', 'com.google.android.youtube.png', 'com.abunawaf.icons.png', 'com.google.android.apps.docs.png', 'com.google.android.googlequicksearchbox.png', 'com.google.android.googlequicksearchbox.SearchActivity.png', 'com.android.stk.png', 'com.google.android.googlequicksearchbox.VoiceSearchActivity.png', 'com.google.android.apps.youtube.music.png']
+OK   بدون انهيار 
+OK   بدون تعليق 

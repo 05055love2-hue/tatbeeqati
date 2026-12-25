@@ -1,0 +1,58 @@
+total 7976
+drwxrwx--x  2 root sdcard_rw    4096 2026-12-25 16:13 .
+drwxrwx--x 12 root sdcard_rw    4096 2026-12-25 16:13 ..
+-rw-rw----  1 root sdcard_rw   28873 2026-12-25 16:13 icons-test.zip
+-rw-rw----  1 root sdcard_rw    7462 2026-12-25 16:13 ios.zip
+-rw-rw----  1 root sdcard_rw     109 2026-12-25 16:13 not-icons.zip
+-rw-rw----  1 root sdcard_rw   11493 2026-12-25 16:12 pack.apk
+-rw-rw----  1 root sdcard_rw 8071381 2026-12-25 16:13 styles.zip
+Row: 0 _data=/storage/emulated/0/Download/styles.zip
+Row: 1 _data=/storage/emulated/0/Download/ios.zip
+Row: 2 _data=/storage/emulated/0/Download/icons-test.zip
+Row: 3 _data=/storage/emulated/0/Download/not-icons.zip
+Row: 4 _data=/storage/emulated/0/Download/pack.apk
+OK   يفتح 
+OK   ما يسأل عن الشاشة الرئيسية من نفسه ['com.android.launcher3/.Launcher', '']
+OK   المجموعات الجاهزة موجودة ومختارة لقينا أيقونة لـ 10 من 12 تطبيق. اضغط أي تطبيق وغيّر أيقونته بنفسك.
+OK   اختيار ZIP من مدير الملفات 
+OK   طابق الأيقونات لقينا أيقونة لـ 9 من 12 تطبيق. اضغط أي تطبيق وغيّر أيقونته بنفسك.
+OK   فيه تطبيق نجربه ['أيقوناتي', 'برمجة أبو نواف • نسخة 1.0.20', 'التحقق من التحديث', '+ أضف ملف أيقونات', 'الأصلية', 'icons-test', 'كلاسيكي', 'زجاجي', 'داكن', 'لقينا أيقونة لـ 9 من 12 تطبيق. اضغط أي تطبيق وغيّر أيقونته بنفسك.', 'أيقوناتي', 'Calendar', 'Clock', 'Contacts', 'Email', 'Files', 'Gallery', 'Messaging', 'Phone', 'Search', 'Settings', 'WebView Browser Tester', 'ركّبها على جوالي']
+OK   قبل وبعد 
+OK   اختيار يدوي 
+OK   انحفظ الاختيار 
+OK   ملف بدون أيقونات يعطي رسالة 
+OK   اختر ملف ثاني 
+OK   اختيار APK 
+OK   حزمة APK اشتغلت لقينا أيقونة لـ 5 من 12 تطبيق. اضغط أي تطبيق وغيّر أيقونته بنفسك.
+OK   خيارات التركيب 
+OK   إضافة على الشاشة الحالية 
+OK   صارت الشاشة الرئيسية  match=0x108000 specificIndex=-1 isDefault=true
+com.abunawaf.icons/.HomeActivity
+OK   زر الهوم يفتحها 
+OK   يفتح تطبيق 
+OK   الإعدادات انفتحت 
+OK   البحث 
+OK   قائمة الضغط المطوّل 
+OK   يفتح تعديل الأيقونة 
+OK   رجوع الشاشة القديمة 
+OK   الشاشة القديمة رجعت 
+OK   يحفظ بعد الإغلاق 
+OK   اختيار ملف الآيفون 
+OK   الاسم من المجلد، والعادية قبل الغامقة {'Settings': ((10, 200, 60), (232, 237, 244)), 'Contacts': ((250, 120, 0), (232, 237, 244)), 'Files': ((200, 0, 200), (232, 237, 244))}
+OK   صور أبل المضغوطة 
+OK   انشال المربع الشفاف 
+OK   حزمة APK بخلفية مربعة: الخلفية انقصّت والزوايا دائرية (((200, 30, 90), (232, 237, 244)), (200, 30, 90))
+OK   إطار مختلف أو نص شفاف: Files (((240, 160, 0), (232, 237, 244)), (240, 160, 0))
+OK   إطار مختلف أو نص شفاف: Phone (((80, 40, 180), (232, 237, 244)), (80, 40, 180))
+OK   اختيار ملف الأشكال 
+OK   كل شكل مجموعة لحاله 
+OK   زوايا نظيفة: Settings [(232, 237, 244), (232, 237, 244), (232, 237, 244), (232, 237, 244)]
+OK   زوايا نظيفة: Contacts [(232, 237, 244), (232, 237, 244), (232, 237, 244), (232, 237, 244)]
+OK   زوايا نظيفة: Phone [(232, 237, 244), (232, 237, 244), (232, 237, 244), (232, 237, 244)]
+OK   الزجاجي بزوايا نظيفة [(232, 237, 244), (232, 237, 244), (232, 237, 244), (232, 237, 244)]
+OK   خيار الأيقونات بس 
+OK   انحفظ الملف ويشرح الخطوات 
+OK   القالب والتطبيقات الباقية بزوايا دائرية 
+OK   ملف السمة سليم ['icon_mask.png', 'com.android.calendar.png', 'dynamic_icons/', 'dynamic_icons/com.android.calendar/', 'dynamic_icons/com.android.calendar/ic_calendar_background.png', 'ic_calendar_background.png', 'com.android.deskclock.png', 'dynamic_icons/com.android.deskclock/', 'dynamic_icons/com.android.deskclock/ic_deskclock_background.png', 'dynamic_icons/com.android.deskclock/ic_deskclock_dial.png', 'dynamic_icons/com.android.deskclock/ic_deskclock_hour.png', 'dynamic_icons/com.android.deskclock/ic_deskclock_minute.png', 'dynamic_icons/com.android.deskclock/ic_deskclock_second.png', 'com.android.contacts.png', 'com.android.documentsui.png', 'com.android.gallery3d.png', 'com.android.messaging.png', 'com.android.dialer.png', 'com.android.settings.png', 'org.chromium.webview_shell.png', 'com.abunawaf.icons.png', 'com.android.email.png', 'com.android.quicksearchbox.png']
+OK   بدون انهيار 
+OK   بدون تعليق 
