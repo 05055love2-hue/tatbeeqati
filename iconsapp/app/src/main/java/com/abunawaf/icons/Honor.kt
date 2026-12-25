@@ -1,0 +1,169 @@
+package com.abunawaf.icons
+
+import android.content.Context
+import android.content.Intent
+import android.graphics.Bitmap
+import android.graphics.Canvas
+import android.graphics.LinearGradient
+import android.graphics.Paint
+import android.graphics.RectF
+import android.graphics.Shader
+import android.net.Uri
+import android.os.Build
+import android.os.Environment
+import android.provider.Settings
+import java.io.ByteArrayOutputStream
+import java.io.File
+import java.util.zip.CRC32
+import java.util.zip.ZipEntry
+import java.util.zip.ZipOutputStream
+
+/**
+ * هونر وهواوي: تطبيق «السمات» يقبل ملف سمة فيه أيقونات بس، فتتغير الأيقونات والشاشة تبقى مثل ما هي.
+ * ترتيب الملف مأخوذ من توثيق مشروع Glaze المفتوح (رخصة MIT، ‏© 2026 Duane).
+ */
+object Honor {
+    private const val HN = "com.hihonor.android.thememanager"
+    private const val HW = "com.huawei.android.thememanager"
+    private val sd: File get() = @Suppress("DEPRECATION") Environment.getExternalStorageDirectory()
+    private fun has(c: Context, p: String) = runCatching { c.packageManager.getPackageInfo(p, 0) }.isSuccess
+
+    /** null لو الجوال مو هونر ولا هواوي */
+    private fun kind(c: Context): String? {
+        val m = (Build.MANUFACTURER + " " + Build.BRAND).lowercase()
+        return when {
+            has(c, HN) || "honor" in m && !has(c, HW) || File(sd, "Honor/Themes").isDirectory -> "hnt"
+            has(c, HW) || "huawei" in m -> "hwt"
+            else -> null
+        }
+    }
+
+    fun here(c: Context) = kind(c) != null
+
+    fun allowed(c: Context) = if (Build.VERSION.SDK_INT >= 30) Environment.isExternalStorageManager()
+        else c.checkSelfPermission(android.Manifest.permission.WRITE_EXTERNAL_STORAGE) == android.content.pm.PackageManager.PERMISSION_GRANTED
+
+    fun askAll(c: Context) = Intent(Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION, Uri.parse("package:" + c.packageName))
+
+    /** يفتح السمات على صفحة الأيقونات المنزّلة */
+    fun openThemes(c: Context): Boolean {
+        val hn = kind(c) == "hnt"
+        val p = if (hn) HN else HW
+        val l = listOfNotNull(
+            if (hn) Intent(Intent.ACTION_VIEW, Uri.parse("hnt://www.honor.com/theme?remoteType=1006&resType=91")).setPackage(p) else null,
+            c.packageManager.getLaunchIntentForPackage(p))
+        return l.any { i -> runCatching { c.startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }.isSuccess }
+    }
+
+    private fun png(b: Bitmap) = ByteArrayOutputStream().also { b.compress(Bitmap.CompressFormat.PNG, 100, it) }.toByteArray()
+
+    /** 192 بكسل، والرسمة ما تتعدى 176 عشان تطلع بنفس حجم أيقونات الجوال */
+    private fun fit(b: Bitmap): Bitmap {
+        val px = IntArray(S * S); b.getPixels(px, 0, S, 0, 0, S, S)
+        var l = S; var t = S; var r = -1; var d = -1
+        for (y in 0 until S) for (x in 0 until S) if (px[y * S + x] ushr 24 > 24) {
+            if (x < l) l = x; if (x > r) r = x; if (y < t) t = y; if (y > d) d = y
+        }
+        val m = maxOf(r - l, d - t) + 1
+        if (m <= 176) return b
+        val k = 176f / m; val s = S * k; val o = (S - s) / 2
+        return Bitmap.createBitmap(S, S, Bitmap.Config.ARGB_8888).also {
+            Canvas(it).drawBitmap(b, null, RectF(o, o, o + s, o + s), Paint(Paint.FILTER_BITMAP_FLAG or Paint.ANTI_ALIAS_FLAG))
+        }
+    }
+
+    private fun ZipOutputStream.raw(n: String, d: ByteArray) {
+        putNextEntry(ZipEntry(n).apply { method = ZipEntry.STORED; size = d.size.toLong(); compressedSize = size; crc = CRC32().also { it.update(d) }.value })
+        write(d); closeEntry()
+    }
+    private fun ZipOutputStream.dir(n: String) { putNextEntry(ZipEntry(n)); closeEntry() }
+    private fun ZipOutputStream.add(n: String, d: ByteArray) { putNextEntry(ZipEntry(n)); write(d); closeEntry() }
+    private fun zip(f: ZipOutputStream.() -> Unit) = ByteArrayOutputStream().also { o -> ZipOutputStream(o).use { it.f() } }.toByteArray()
+
+    private fun preview(l: List<Pair<App, Bitmap>>): ByteArray {
+        val w = 720; val h = 1560
+        val b = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
+        val c = Canvas(b)
+        c.drawPaint(Paint().apply { shader = LinearGradient(0f, 0f, w.toFloat(), h.toFloat(), 0xFF2540E0.toInt(), 0xFF0E1A5C.toInt(), Shader.TileMode.CLAMP) })
+        val p = Paint(Paint.FILTER_BITMAP_FLAG or Paint.ANTI_ALIAS_FLAG)
+        l.take(24).forEachIndexed { i, (_, ic) ->
+            val x = 40f + (3 - i % 4) * 166; val y = 150f + (i / 4) * 210
+            c.drawBitmap(ic, null, RectF(x, y, x + 142, y + 142), p)
+        }
+        return ByteArrayOutputStream().also { b.compress(Bitmap.CompressFormat.JPEG, 90, it) }.toByteArray()
+    }
+
+    /** يكتب ملف السمة ويرجّع اسمها. يشتغل في الخلفية */
+    fun write(c: Context, apps: List<App>, icons: Map<String, Bitmap>, use: Set<String>): String {
+        val ext = kind(c) ?: "hnt"
+        val l = apps.filter { it.id in use }.mapNotNull { a -> icons[a.id]?.let { a to fit(it) } }
+        if (l.isEmpty()) throw ImportError("ما فيه أيقونات متغيّرة. أضف ملف أيقونات أول")
+        val n = Engine.prefs.getInt("theme", 0) + 1
+        val title = "أيقوناتي $n"
+        val clear = png(Bitmap.createBitmap(S, S, Bitmap.Config.ARGB_8888))
+        val done = HashSet<String>()
+        var calendar = false
+        val inner = zip {
+            fun put(name: String, d: ByteArray) { if (done.add(name)) raw(name, d) }
+            val many = l.groupingBy { it.first.pkg }.eachCount()
+            for ((a, b) in l) {
+                val d = png(b)
+                put(a.pkg + ".png", d)
+                // تطبيق له أكثر من أيقونة (مثل الهاتف والأسماء): كل وحدة باسمها
+                val own = runCatching { c.packageManager.getActivityInfo(a.comp, 0).let { it.icon != 0 && it.icon != it.applicationInfo.icon } }.getOrDefault(false)
+                if (own || many[a.pkg]!! > 1) put(a.comp.className + ".png", d)
+                // الساعة والتقويم أيقوناتهم متحركة في هونر: نخلي أيقونتك هي الخلفية ونخفي العقارب والتاريخ
+                if (a.pkg.endsWith(".deskclock")) {
+                    if (done.add("dyn")) dir("dynamic_icons/")
+                    val p = "dynamic_icons/${a.pkg}/"
+                    if (done.add(p)) {
+                        dir(p); raw(p + "ic_deskclock_background.png", d)
+                        for (x in listOf("dial", "hour", "minute", "second")) raw(p + "ic_deskclock_$x.png", clear)
+                    }
+                }
+                if (a.pkg in listOf("com.hihonor.calendar", "com.huawei.calendar", "com.android.calendar")) {
+                    calendar = true
+                    if (done.add("dyn")) dir("dynamic_icons/")
+                    val p = "dynamic_icons/com.android.calendar/"
+                    if (done.add(p)) { dir(p); raw(p + "ic_calendar_background.png", d) }
+                    put("ic_calendar_background.png", d)
+                }
+            }
+        }
+        val pic = preview(l)
+        val about = """<?xml version="1.0" encoding="UTF-8"?><HwTheme>
+<title>$title</title>
+<title-cn>$title</title-cn>
+<author>Abu Nawaf</author>
+<designer>Abu Nawaf</designer>
+<version>12</version>
+<font>Default</font>
+<font-cn>Default</font-cn>
+</HwTheme>
+"""
+        val out = zip {
+            dir("preview/")
+            add("description.xml", about.toByteArray())
+            for (x in listOf("preview_icons_0", "icon_small", "cover", "preview_unlock_0")) add("preview/$x.jpg", pic)
+            raw("icons", inner)
+            if (calendar) {
+                val x = """<?xml version="1.0" encoding="UTF-8"?><resources>
+    <color name="calendar_dynamic_date">#00000000</color>
+    <color name="calendar_dynamic">#00000000</color>
+    <color name="calendar_dynamic_shadow">#00000000</color>
+</resources>
+""".toByteArray()
+                add(if (ext == "hnt") "com.hihonor.android.launcher" else "com.huawei.android.launcher", zip { add("theme.xml", x); dir("night/"); add("night/theme.xml", x) })
+            }
+        }
+        val dir = File(sd, if (ext == "hnt") "Honor/Themes" else "Huawei/Themes").apply { mkdirs() }
+        val tmp = File(dir, ".ayqunati.tmp")
+        tmp.writeBytes(out)
+        val f = File(dir, "Ayqunati_$n.$ext")
+        if (!tmp.renameTo(f)) { tmp.copyTo(f, true); tmp.delete() }
+        Engine.prefs.edit().putInt("theme", n).apply()
+        // نخلي آخر نسختين بس، عشان ما تتكدّس عندك
+        dir.listFiles()?.forEach { x -> Regex("Ayqunati_(\\d+)\\.$ext").matchEntire(x.name)?.let { if (it.groupValues[1].toInt() < n - 1) x.delete() } }
+        return title
+    }
+}

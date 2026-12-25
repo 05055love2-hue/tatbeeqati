@@ -148,7 +148,7 @@ object Engine {
             if (g != gen) return
             val o = own.optString(a.id)
             val time = runCatching { File(a.info.applicationInfo.sourceDir).lastModified() }.getOrDefault(0)
-            val key = md5("3|${a.id}|$o|${if (o.isEmpty()) want + "|" + (m[a.id] ?: "") else ""}|$time") + ".png"
+            val key = md5("4|${a.id}|$o|${if (o.isEmpty()) want + "|" + (m[a.id] ?: "") else ""}|$time") + ".png"
             used += key
             val f = File(dir, key)
             val b = (if (f.exists()) BitmapFactory.decodeFile(f.path) else null) ?: render(a, p, m[a.id], o).also { r ->
@@ -166,6 +166,8 @@ object Engine {
         val r = HashMap<String, String>()
         val fl = p.filter
         for (a in l) (fl.items["${a.pkg}/${a.comp.className}"] ?: fl.byPkg[a.pkg])?.let { r[a.id] = it }
+        // تطبيقات هونر غالباً مو مكتوبة في الحزم: ناخذ أيقونة نفس التطبيق من هواوي أو قوقل أو سامسونج
+        for (a in l) if (a.id !in r) Names.twins(a.pkg, a.comp.className).firstNotNullOfOrNull { fl.byPkg[it] }?.let { r[a.id] = it }
         if (p.names.size > 12000) return r
         val low = HashMap<String, String>()
         fun flat(s: String) = s.lowercase().replace(Regex("[^a-z0-9]+"), "_")
@@ -215,7 +217,14 @@ object Engine {
         return out
     }
 
+    /** نحفظ الأصلية أول مرة، لأن بعد تركيب السمة النظام يعطينا الأيقونة الجديدة بدلها */
     fun original(a: App): Bitmap {
+        val f = File(File(ctx.filesDir, "orig").apply { mkdirs() }, md5(a.id) + ".png")
+        if (f.exists()) BitmapFactory.decodeFile(f.path)?.let { return it }
+        return draw(a).also { b -> runCatching { f.outputStream().use { b.compress(Bitmap.CompressFormat.PNG, 100, it) } } }
+    }
+
+    private fun draw(a: App): Bitmap {
         val b = Bitmap.createBitmap(S, S, Bitmap.Config.ARGB_8888)
         val d: Drawable = runCatching { a.info.getIcon(640) }.getOrNull() ?: ctx.packageManager.defaultActivityIcon
         val cv = Canvas(b)

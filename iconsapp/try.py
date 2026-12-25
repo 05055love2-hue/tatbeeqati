@@ -146,6 +146,22 @@ sh("shell", "input", "keyevent", "4"); time.sleep(1)
 ok("رجوع الشاشة القديمة", tap("مركّبة على جوالك") and tap("رجّع شاشتي القديمة")); time.sleep(2); sh("shell", "input", "keyevent", "3"); time.sleep(4); shot("18-back")
 ok("الشاشة القديمة رجعت", not find("ابحث عن تطبيق"))
 sh("shell", "am", "force-stop", PKG); sh("shell", "am", "start", "-W", "-n", PKG + "/.MainActivity"); ok("يحفظ بعد الإغلاق", bool(wait("لقينا أيقونة", 15))); shot("19-reopen")
+# --- هونر: الأيقونات بس ---
+sh("shell", "mkdir", "-p", "/sdcard/Honor/Themes"); sh("shell", "am", "force-stop", PKG); sh("shell", "am", "start", "-W", "-n", PKG + "/.MainActivity"); wait("لقينا أيقونة", 15); time.sleep(4)
+tap("ركّبها على جوالي"); shot("20-honor"); ok("خيار الأيقونات بس", tap("الأيقونات بس")); ok("يطلب السماح", bool(wait("نحتاج سماح", 8))); shot("21-allow")
+if API >= 30:
+    tap("افتح الصفحة"); time.sleep(3); shot("22-allow-page"); sh("shell", "appops", "set", PKG, "MANAGE_EXTERNAL_STORAGE", "allow"); time.sleep(1); sh("shell", "input", "keyevent", "4")
+else:
+    tap("افتح الصفحة"); time.sleep(2); any(tap(x, 3) for x in ("Allow", "ALLOW"))
+ok("انحفظ الملف ويشرح الخطوات", bool(wait("أيقوناتك جاهزة", 25))); shot("23-ready")
+sh("pull", "/sdcard/Honor/Themes/Ayqunati_1.hnt", f"{OUT}/theme.hnt")
+try:
+    z = zipfile.ZipFile(f"{OUT}/theme.hnt"); i = zipfile.ZipFile(io.BytesIO(z.read("icons"))); names = i.namelist()
+    ET.fromstring(z.read("description.xml")); assert z.testzip() is None and i.testzip() is None and "preview/" in z.namelist()
+    im = Image.open(io.BytesIO(i.read("com.android.settings.png"))); im.load()
+    ok("ملف السمة سليم", im.size == (192, 192) and im.getpixel((96, 20))[:3] == (40, 60, 80), str(names))
+    Image.open(io.BytesIO(z.read("preview/cover.jpg"))).save(f"{OUT}/24-cover.jpg")
+except Exception as e: ok("ملف السمة سليم", False, repr(e))
 log = sh("logcat", "-d"); open(f"{OUT}/log.txt", "w").write("\n".join(x for x in log.split("\n") if "AndroidRuntime" in x or " icons " in x or PKG in x)[-40000:])
 ok("بدون انهيار", f"Process: {PKG}" not in log)
 open(f"{OUT}/result.txt", "w").write("PASS" if not fails else "FAIL: " + " | ".join(fails))

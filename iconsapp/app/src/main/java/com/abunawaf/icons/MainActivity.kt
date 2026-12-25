@@ -38,6 +38,7 @@ class MainActivity : Activity() {
     private var pinning = false
     private var adding = false
     private var target: String? = null
+    private var waitAllow = false
     private lateinit var grid: Grid<App>
     private val tell = { show() }
 
@@ -116,7 +117,10 @@ class MainActivity : Activity() {
     override fun onDestroy() { Engine.listeners -= tell; super.onDestroy() }
     override fun onSaveInstanceState(b: Bundle) { super.onSaveInstanceState(b); b.putString("target", target) }
     override fun onNewIntent(i: Intent) { super.onNewIntent(i); shared(i) }
-    override fun onResume() { super.onResume(); show() }
+    override fun onResume() {
+        super.onResume(); show()
+        if (waitAllow) { waitAllow = false; if (Honor.allowed(this)) onlyIcons() }
+    }
 
     private fun homeOn() = packageManager.getComponentEnabledSetting(ComponentName(this, HomeActivity::class.java)) == PackageManager.COMPONENT_ENABLED_STATE_ENABLED
     private fun isHome() = packageManager.resolveActivity(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME), PackageManager.MATCH_DEFAULT_ONLY)?.activityInfo?.packageName == packageName
@@ -269,11 +273,59 @@ class MainActivity : Activity() {
     }
 
     // ---------- التركيب ----------
+    /** هونر وهواوي: الأيقونات بس، والشاشة ما تتغير */
+    private fun onlyIcons() {
+        if (!Honor.allowed(this)) {
+            sheet { s ->
+                addView(text("نحتاج سماح مرة وحدة", 20f, INK, true))
+                addView(text("عشان نحط ملف الأيقونات في مجلد السمات بجوالك. شغّل الزر في الصفحة الجاية وارجع هنا.", 15f, SOFT), gap(0, 6, 0, 18))
+                addView(button("افتح الصفحة", true) {
+                    s.dismiss()
+                    if (Build.VERSION.SDK_INT >= 30) { waitAllow = true; runCatching { startActivity(Honor.askAll(context)) }.onFailure { startActivity(Intent(Settings.ACTION_MANAGE_ALL_FILES_ACCESS_PERMISSION)) } }
+                    else requestPermissions(arrayOf(android.Manifest.permission.WRITE_EXTERNAL_STORAGE), 5)
+                })
+            }
+            return
+        }
+        adding = true; show()
+        val apps = Engine.apps; val icons = HashMap(Engine.icons)
+        val all = Engine.pack?.filter?.backs?.isNotEmpty() == true
+        val use = if (all) apps.filter { Engine.ownOf(it.id) != "O" }.map { it.id }.toSet() else Engine.found
+        Engine.work.execute {
+            val r = runCatching { Honor.write(applicationContext, apps, icons, use) }
+            Engine.main.post {
+                adding = false; show()
+                sheet { s ->
+                    r.onSuccess { t ->
+                        addView(text("أيقوناتك جاهزة", 20f, INK, true))
+                        addView(text("باقي آخر ضغطة من عندك، لأن هونر ما يسمح إلا لك تطبّقها:", 15f, SOFT), gap(0, 6, 0, 10))
+                        addView(text("١. اضغط الزر تحت، ويفتح تطبيق السمات على الأيقونات\n٢. اختر «$t»\n٣. اضغط «تطبيق»", 17f, INK, true).apply {
+                            background = box(Color.WHITE, 18); setPadding(dp(16), dp(14), dp(16), dp(14)); setLineSpacing(dp(6).toFloat(), 1f)
+                        }, gap(0, 0, 0, 10))
+                        addView(text("ما لقيتها في القائمة؟ اقفل السمات وافتحها مرة ثانية، أو أعد تشغيل الجوال.", 14f, SOFT), gap(0, 0, 0, 16))
+                        addView(button("افتح السمات", true) {
+                            s.dismiss()
+                            if (homeOn()) enableHome(false)     // نرجّع شاشته القديمة عشان يشوف الأيقونات عليها
+                            if (!Honor.openThemes(context)) toast("افتح تطبيق السمات من جوالك، بعدها الأيقونات")
+                        })
+                    }.onFailure {
+                        addView(text("ما قدرنا نجهّزها", 20f, INK, true))
+                        addView(text((it as? ImportError)?.say ?: "ما قدرنا نحفظ الملف في مجلد السمات. تأكد إن فيه مساحة في جوالك", 16f, SOFT), gap(0, 8, 0, 18))
+                        addView(button("طيب", true) { s.dismiss() })
+                    }
+                }
+            }
+        }
+    }
+
+    override fun onRequestPermissionsResult(code: Int, p: Array<out String>, r: IntArray) { if (code == 5 && Honor.allowed(this)) onlyIcons() }
+
     private fun how() = sheet { s ->
         if (isHome()) {
             addView(text("أيقوناتك مركّبة", 20f, INK, true))
             addView(text("أي تغيير تسويه هنا يطلع على شاشتك على طول.", 15f, SOFT), gap(0, 6, 0, 18))
-            addView(button("افتح شاشتي", true) { s.dismiss(); startActivity(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) })
+            if (Honor.here(context)) addView(button("أبي الأيقونات بس على شاشتي القديمة", true) { s.dismiss(); onlyIcons() }, gap(0, 0, 0, 8))
+            addView(button("افتح شاشتي", !Honor.here(context)) { s.dismiss(); startActivity(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) })
             addView(button("رجّع شاشتي القديمة", false) { s.dismiss(); enableHome(false); toast("رجعت شاشتك القديمة"); Engine.main.postDelayed({ show() }, 600) }, gap(0, 8, 0, 0))
             return@sheet
         }
@@ -283,7 +335,8 @@ class MainActivity : Activity() {
             addView(text(t, 17f, BLUE, true)); addView(text(d, 14f, SOFT), gap(0, 4, 0, 0))
             setOnClickListener { s.dismiss(); tap() }
         }
-        addView(opt("كلها مرة وحدة", "نعطيك شاشة رئيسية جديدة فيها كل تطبيقاتك بالأيقونات الجديدة. ترجع لشاشتك القديمة متى ما تبي، وترتيبها ما يروح.") { becomeHome() }, gap(0, 14, 0, 0))
+        if (Honor.here(context)) addView(opt("الأيقونات بس (الأفضل لجوالك)", "شاشتك وخلفيتك وترتيبك ما يتغير منها شي. تتبدّل الأيقونات بس، من تطبيق السمات في جوالك.") { onlyIcons() }, gap(0, 14, 0, 0))
+        addView(opt(if (Honor.here(context)) "شاشة جديدة كاملة" else "كلها مرة وحدة", "نعطيك شاشة رئيسية جديدة فيها كل تطبيقاتك بالأيقونات الجديدة. ترجع لشاشتك القديمة متى ما تبي، وترتيبها ما يروح.") { becomeHome() }, gap(0, 14, 0, 0))
         addView(opt("على شاشتي الحالية", "تبقى شاشتك مثل ما هي، وتضيف التطبيقات اللي تبيها وحدة وحدة. بعض الجوالات تحط علامة صغيرة على زاوية الأيقونة.") { pinning = true; show() }, gap(0, 10, 0, 0))
     }
 
