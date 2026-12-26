@@ -51,6 +51,8 @@ class PodsService : Service() {
     private var front = false
     private var musicAt = -1_000_000L
     private val quiet by lazy { Quiet(this) }
+    private val resume = Resume()
+    private val waitBack = object : Runnable { override fun run() { resume.check(now, audio.isMusicActive); if (resume.waiting) ui.postDelayed(this, 2000) } }
     private val alerts = Alerts()
     private val watch = EarWatch()
     private val audio get() = getSystemService(AudioManager::class.java)
@@ -103,10 +105,7 @@ class PodsService : Service() {
                     when (i.getIntExtra(BluetoothProfile.EXTRA_STATE, 0)) {
                         BluetoothProfile.STATE_CONNECTED -> if (earbuds(d)) { device = d; ui.postDelayed({ if (device == d) connected(label(d), level(d)) }, 2500) }
                         BluetoothProfile.STATE_DISCONNECTED -> if (d == device) {
-                            device = null; State.name = null; linked = false; watch.reset(); quiet.drop(); Place.save(this@PodsService)
-                            if (!getSystemService(PowerManager::class.java).isInteractive) stopScan()
-                            if (State.pods?.isSingle == true) State.pods = null
-                            changed()
+                            device = null; gone()
                         }
                     }
                 }
@@ -201,12 +200,29 @@ class PodsService : Service() {
     /** اتصلت سماعة: لو ما طلعت نافذتها قبل شوي، نطلعها الحين */
     fun connected(name: String, battery: Int?) {
         State.name = name; linked = true; watch.reset()
+        ui.removeCallbacks(waitBack); if (resume.back(now, audio.isMusicActive) && State.on("resume", true)) quiet.play()
         if (brain.age(now) > 12_000) { State.pods = Pods(name, single = battery, isSingle = true); State.seenAt = now }
         keep(); changed()
         if (now - lastShow > 20_000) show()
         Place.save(this)
         if (State.on("voice", false)) State.pods?.let(Sound::words)?.let { Sound.say(this, it) }
     }
+
+    /** انفصلت السماعة: رجّعها في العلبة أو ابتعد */
+    fun gone() {
+        val was = linked && (audio.isMusicActive || now - musicAt < 5_000)
+        State.name = null; linked = false; watch.reset(); quiet.drop(); Place.save(this)
+        if (!getSystemService(PowerManager::class.java).isInteractive) stopScan()
+        if (State.pods?.isSingle == true) State.pods = null
+        changed()
+        ui.removeCallbacks(waitBack)
+        // لو انتقل الصوت لسماعة أو سيارة ثانية نتركه
+        if (State.on("resume", true) && !elsewhere()) {
+            resume.gone(now, was)
+            if (was) { ui.postDelayed({ if (!linked && audio.isMusicActive && !elsewhere()) quiet.pause() }, 1200); ui.postDelayed(waitBack, 2000) }
+        } else resume.gone(now, false)
+    }
+    private fun elsewhere() = audio.getDevices(AudioManager.GET_DEVICES_OUTPUTS).any { it.type == android.media.AudioDeviceInfo.TYPE_BLUETOOTH_A2DP || it.type == 26 }
 
     /** نحفظ القراءة للسجل والويدجت، ونشوف هل تحتاج تنبيه */
     private fun keep() {

@@ -147,6 +147,12 @@ for kind, p, q in (("key", "key-pause", "key-play"), ("focus", "focus-pause", "f
     ok(f"ما يوقف وهي في الأذن {kind}", not any("pause" in x for x in tones()), tones())
     twice(ONE); ok(f"يوقف إذا شالها {kind}", until(lambda: any(p in x for x in tones()), True, 6), tones())
     time.sleep(1); twice(BOTH); ok(f"يكمل إذا رجعها {kind}", until(lambda: any(q in x for x in tones()), True, 6), tones())
+# --- يرجّعها في العلبة ثم يطلّعها ---
+link = lambda: bcast("--es", "connect", "Buds", "--ei", "battery", "70"); has = lambda w: any(w in x for x in tones())
+MARK = 0; MARK = len(tones()); bcast("--es", "tone", "key"); time.sleep(4); bcast("--ez", "gone", "true")
+ok("رجّعها في العلبة: يوقف", until(lambda: has("key-pause"), True, 8), tones()); time.sleep(3); link(); ok("طلّعها: يكمل", until(lambda: has("key-play"), True, 8), tones())
+time.sleep(3); MARK = 0; MARK = len(tones()); bcast("--ez", "gone", "true"); until(lambda: has("key-pause"), True, 8); time.sleep(4); bcast("--es", "tone", "focus"); time.sleep(5); MARK = 0; MARK = len(tones()); link(); time.sleep(4); ok("شغّل شي بنفسه: ما نتدخل", not tones(), tones())
+time.sleep(1); until(pop, False, 14)
 sh("shell", "am", "start", "-W", "-n", PKG + "/.MainActivity"); time.sleep(2); send(BOTH, -88); ok("السطر اللي يوضح", seek("المميزات") and until(lambda: find("السماعتين في أذنك"), True, 10)); shot("50-worn"); tap("تم"); sh("shell", "input", "keyevent", "3"); time.sleep(1)
 sh("shell", "input", "keyevent", "26"); time.sleep(2); sh("shell", "input", "keyevent", "224"); sh("shell", "wm", "dismiss-keyguard"); time.sleep(3)
 s = sh("shell", "dumpsys", "activity", "services", PKG); ok("الخدمة باقية بعد قفل الشاشة", "isForeground=true" in s)

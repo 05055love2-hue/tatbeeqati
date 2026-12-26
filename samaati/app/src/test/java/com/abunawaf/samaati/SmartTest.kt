@@ -31,6 +31,15 @@ class SmartTest {
         assertEquals(n, e.feed(0, 1100, false)); assertEquals(n, e.feed(0, 1200, false))                                      // ما فيه صوت أصلًا
         assertEquals(n, e.feed(2, 1300, false)); assertEquals(n, e.feed(2, 1400, false))                                      // ما نشغل شي ما وقفناه
     }
+    @Test fun resume() {
+        val r = Resume()
+        assertFalse(r.back(0, false))
+        r.gone(1000, true); assertTrue(r.back(60_000, false)); assertFalse(r.back(61_000, false))       // مرة وحدة
+        r.gone(1000, false); assertFalse(r.back(5000, false))                                          // ما كان فيه صوت
+        r.gone(1000, true); r.check(2000, true); assertTrue(r.back(9000, false))                       // ثواني الإيقاف ما تنحسب
+        r.gone(1000, true); r.check(9000, true); assertFalse(r.back(20_000, false))                    // شغّل شي بنفسه
+        r.gone(1000, true); assertFalse(r.back(20 * 60_000, false)); r.gone(0, true); assertFalse(r.back(5000, true))
+    }
     @Test fun earsFromPacket() {
         fun b(s: String) = s.split(" ").map { it.toInt(16).toByte() }.toByteArray()
         assertEquals(2, Reader.apple(b("07 19 01 14 20 2B 9A 8F 01 00 04 0F 26"))!!.ears); assertEquals(0, Reader.apple(b("07 19 01 14 20 55 88 F9 51 00 04 20"))!!.ears)

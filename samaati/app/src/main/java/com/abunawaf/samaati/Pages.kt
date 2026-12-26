@@ -113,9 +113,10 @@ class FeaturesActivity : Page("المميزات") {
             addView(toggle("اكتمل الشحن", "إشعار إذا قرأنا السماعتين 100% وهي في العلبة", State.on("full", true)) { _, v -> State.set("full", v) })
         }
         card("مع السماعة") {
-            addView(toggle("إيقاف الصوت إذا شلتها", "وترجعها لأذنك يكمل. لسماعات آبل المتصلة بجوالك", State.on("ears", true)) { _, v -> State.set("ears", v) })
+            addView(toggle("إيقاف الصوت إذا شلتها", "وترجعها لأذنك يكمل. لسماعات آبل، لأن أغلب السماعات الثانية ما تعرف إنك شلتها", State.on("ears", true)) { _, v -> State.set("ears", v) })
             worn = text("", 14f, accent, true).apply { background = box(if (night) 0xFF24352F.toInt() else 0xFFEDF3F0.toInt(), 14); setPadding(dp(14), dp(10), dp(14), dp(10)) }
             addView(worn, gap(0, 0, 0, 6))
+            addView(toggle("يكمل إذا طلّعت السماعة", "ترجّعها في العلبة يوقف الصوت، وتطلّعها وتتصل يكمل. لكل السماعات", State.on("resume", true)) { _, v -> State.set("resume", v) })
             addView(toggle("نطق الشحن", "صوت يقول لك كم الشحن أول ما تتصل", State.on("voice", false)) { b, v ->
                 State.set("voice", v)
                 if (v) Sound.say(this@FeaturesActivity, "نطق الشحن يشتغل") { ok -> if (!ok) { State.set("voice", false); b.isChecked = false; toast("جوالك ما فيه صوت عربي. نزّله من إعدادات «تحويل النص إلى كلام» وجرّب مرة ثانية") } }
@@ -148,7 +149,7 @@ class FeaturesActivity : Page("المميزات") {
         val s = when {
             State.linkedAt == 0L -> "وصّل سماعتك بجوالك، ونوضح لك هنا هل نحس فيها وهي في أذنك"
             n == null && now - State.linkedAt < 30_000 -> "ندوّر على إشارة سماعتك…"
-            n == null -> "سماعتك ما ترسل لنا هل هي في أذنك، فما نقدر نوقف الصوت. شف الخيار في تطبيق الشركة حق السماعة"
+            n == null -> "سماعتك ما ترسل لنا هل هي في أذنك، فهالميزة ما تشتغل معها. الميزة اللي تحتها تناسبها"
             now - State.wornAt > 60_000 -> "ما وصلنا شي من سماعتك من فترة. قرّب الجوال منها"
             n == 2 -> "نحس فيها: السماعتين في أذنك"
             n == 1 -> "نحس فيها: سماعة وحدة في أذنك"

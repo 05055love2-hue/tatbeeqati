@@ -65,3 +65,13 @@ object Stats {
         return if (pct >= 40) min * 100 / pct / 60 else null
     }
 }
+
+/** رجّع السماعة في العلبة والمقطع شغّال: نكمله إذا طلّعها. لو شغّل شي بنفسه بينهم، أو طوّل، ما نتدخل */
+class Resume(private val limit: Long = 10 * 60_000L) {
+    private var at = -1L
+    val waiting get() = at >= 0
+    fun gone(now: Long, wasPlaying: Boolean) { at = if (wasPlaying) now else -1 }
+    /** ننادَى كل كم ثانية والسماعة منفصلة */
+    fun check(now: Long, playing: Boolean) { if (at >= 0 && (now - at > limit || (playing && now - at > 4_000))) at = -1 }
+    fun back(now: Long, playing: Boolean): Boolean { check(now, false); val ok = at >= 0 && !playing; at = -1; return ok }
+}

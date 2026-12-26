@@ -81,6 +81,7 @@ class TestReceiver : BroadcastReceiver() {
         val d = i.getStringExtra("hex")?.chunked(2)?.map { it.toInt(16).toByte() }?.toByteArray()
         if (d != null) s.heard(Reader.apple(d) ?: Reader.fast(d) ?: return, i.getIntExtra("rssi", -50))
         i.getStringExtra("log")?.split(";")?.mapNotNull(Sample::of)?.forEach { Store.put(c, it) }
+        if (i.getBooleanExtra("gone", false)) s.gone()
         i.getStringExtra("tone")?.let { TestTone.play(c, it == "key") }
         i.getStringExtra("connect")?.let { s.connected(it, i.getIntExtra("battery", -1).takeIf { b -> b >= 0 }) }
     }
