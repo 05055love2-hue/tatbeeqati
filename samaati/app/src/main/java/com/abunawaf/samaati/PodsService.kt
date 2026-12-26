@@ -29,7 +29,6 @@ import android.os.Looper
 import android.os.ParcelUuid
 import android.os.PowerManager
 import android.os.SystemClock
-import android.view.KeyEvent
 import androidx.core.app.ServiceCompat
 import androidx.core.content.ContextCompat
 import androidx.core.content.IntentCompat
@@ -48,6 +47,10 @@ class PodsService : Service() {
     private var lastShow = -60_000L
     private var device: BluetoothDevice? = null
     private var linked = false
+        set(v) { field = v; State.linkedAt = if (v) SystemClock.elapsedRealtime() else 0L; if (!v) State.worn = null; ui.removeCallbacks(pace); if (v) pace.run() }
+    private var front = false
+    private var musicAt = -1_000_000L
+    private val quiet by lazy { Quiet(this) }
     private val alerts = Alerts()
     private val watch = EarWatch()
     private val audio get() = getSystemService(AudioManager::class.java)
@@ -67,7 +70,23 @@ class PodsService : Service() {
     /** أندرويد يضعف البحث الطويل بعد نص ساعة، فنجدده */
     private val renew = Runnable { stopScan(); scan() }
     /** الشاشة مقفلة: نوقف البحث لتوفير البطارية، إلا والسماعة متصلة ونحتاج نعرف إذا شالها */
-    private val sleep = Runnable { if (!(linked && State.on("ears", true) && State.pods?.ears != null)) stopScan() }
+    private val sleep = Runnable { if (!watching()) stopScan() }
+    /** السماعة متصلة ونحتاج نعرف إذا شالها. لو ما أرسلت شي خلال دقيقتين فهي من نوع ما يرسلها، ونوفر البطارية */
+    private fun watching() = linked && State.on("ears", true) && (State.worn != null || now - State.linkedAt < 120_000)
+    /** والصوت شغّال نبحث أسرع، عشان يوقف أول ما يشيلها */
+    private val pace: Runnable = object : Runnable {
+        override fun run() {
+            ui.removeCallbacks(this)
+            if (audio.isMusicActive) musicAt = now
+            tune()
+            if (linked) ui.postDelayed(this, 2000)
+        }
+    }
+    private fun tune() {
+        val want = front || (watching() && now - musicAt < 30_000)
+        if (want != fast) { fast = want; if (scanning) { stopScan(); scan() } }
+        if (!scanning && watching()) scan()
+    }
 
     private val events = object : BroadcastReceiver() {
         override fun onReceive(c: Context, i: Intent) {
@@ -84,7 +103,7 @@ class PodsService : Service() {
                     when (i.getIntExtra(BluetoothProfile.EXTRA_STATE, 0)) {
                         BluetoothProfile.STATE_CONNECTED -> if (earbuds(d)) { device = d; ui.postDelayed({ if (device == d) connected(label(d), level(d)) }, 2500) }
                         BluetoothProfile.STATE_DISCONNECTED -> if (d == device) {
-                            device = null; State.name = null; linked = false; watch.reset(); Place.save(this@PodsService)
+                            device = null; State.name = null; linked = false; watch.reset(); quiet.drop(); Place.save(this@PodsService)
                             if (!getSystemService(PowerManager::class.java).isInteractive) stopScan()
                             if (State.pods?.isSingle == true) State.pods = null
                             changed()
@@ -163,15 +182,15 @@ class PodsService : Service() {
         scanning = false
     }
     /** بحث أسرع والتطبيق مفتوح قدامه */
-    fun speed(on: Boolean) { if (fast != on) { fast = on; if (scanning) { stopScan(); scan() } } }
+    fun speed(on: Boolean) { front = on; tune() }
 
     // ---- السماعة ----
     fun heard(p: Pods, rssi: Int) {
-        val a = brain.feed(p, rssi, now, popup.open, State.mine)
+        val a = brain.feed(p, rssi, now, popup.open, State.mine, linked)
         if (a == Act.NONE) return
         State.pods = brain.last; State.seenAt = now
         keep(); changed()
-        p.ears?.let { if (linked && State.on("ears", true)) ears(it) }
+        p.ears?.let { if (linked) { State.worn = it; State.wornAt = now; if (State.on("ears", true)) ears(it) } }
         when (a) {
             Act.SHOW -> show()
             Act.HIDE -> popup.closeSoon()
@@ -201,12 +220,11 @@ class PodsService : Service() {
         }
     }
     private fun ears(n: Int) {
-        val k = when (watch.feed(n, now, audio.isMusicActive)) {
-            EarWatch.Do.PAUSE -> KeyEvent.KEYCODE_MEDIA_PAUSE
-            EarWatch.Do.PLAY -> KeyEvent.KEYCODE_MEDIA_PLAY
-            else -> return
+        when (watch.feed(n, now, audio.isMusicActive)) {
+            EarWatch.Do.PAUSE -> quiet.pause()
+            EarWatch.Do.PLAY -> quiet.play()
+            else -> {}
         }
-        audio.dispatchMediaKeyEvent(KeyEvent(KeyEvent.ACTION_DOWN, k)); audio.dispatchMediaKeyEvent(KeyEvent(KeyEvent.ACTION_UP, k))
     }
 
     private fun show() {

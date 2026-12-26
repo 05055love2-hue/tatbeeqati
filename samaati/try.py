@@ -134,6 +134,17 @@ shot("42-widget"); ok("الويدجت يعرض الشحن", find("آخر قرا�
 sh("shell", "input", "swipe", str(W//2), str(int(H*.85)), str(W//2), str(int(H*.2)), "250"); time.sleep(2.5); shot("43-icon")
 sh("shell", "input", "keyevent", "3"); time.sleep(12)
 sh("shell", "am", "broadcast", "-n", PKG + "/.TestReceiver", "-a", PKG + ".TEST", "--es", "connect", "Buds", "--ei", "battery", "70"); ok("سماعة عادية عند الاتصال", until(pop)); time.sleep(1.6); shot("9-single"); done()
+# --- يشيل السماعة من أذنه والصوت شغّال ---
+BOTH = "07 19 01 14 20 2B 9A 8F 01 00 04 0F 26 1A C4 2B"; ONE = BOTH.replace("20 2B", "20 23")
+def tones(): return [l.split("SamaatiTone: ")[-1].strip() for l in sh("logcat", "-d", "-s", "SamaatiTone:I").splitlines() if "SamaatiTone: " in l]
+def twice(h): send(h, -88); send(h, -88)
+time.sleep(12); until(pop, False)
+for kind, p, q in (("key", "key-pause", "key-play"), ("focus", "focus-pause", "focus-play")):
+    sh("logcat", "-c"); bcast("--es", "tone", kind); time.sleep(1.5); twice(BOTH); time.sleep(.8)
+    ok(f"ما يوقف وهي في الأذن {kind}", not any("pause" in x for x in tones()), tones())
+    twice(ONE); ok(f"يوقف إذا شالها {kind}", until(lambda: any(p in x for x in tones()), True, 6), tones())
+    time.sleep(1); twice(BOTH); ok(f"يكمل إذا رجعها {kind}", until(lambda: any(q in x for x in tones()), True, 6), tones())
+sh("shell", "am", "start", "-W", "-n", PKG + "/.MainActivity"); time.sleep(2); send(BOTH, -88); ok("السطر اللي يوضح", seek("المميزات") and until(lambda: find("السماعتين في أذنك"), True, 10)); shot("50-worn"); tap("تم"); sh("shell", "input", "keyevent", "3"); time.sleep(1)
 sh("shell", "input", "keyevent", "26"); time.sleep(2); sh("shell", "input", "keyevent", "224"); sh("shell", "wm", "dismiss-keyguard"); time.sleep(3)
 s = sh("shell", "dumpsys", "activity", "services", PKG); ok("الخدمة باقية بعد قفل الشاشة", "isForeground=true" in s)
 sh("shell", "am", "force-stop", PKG); sh("shell", "am", "start", "-W", "-n", PKG + "/.MainActivity"); time.sleep(4); calm(); sh("shell", "input", "keyevent", "3"); time.sleep(2)

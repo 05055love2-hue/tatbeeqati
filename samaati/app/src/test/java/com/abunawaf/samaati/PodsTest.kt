@@ -50,6 +50,15 @@ class PodsTest {
         assertEquals(Act.SHOW, x.feed(o, -55, 200, false, null))
         assertEquals(Act.NONE, Brain().feed(o, -40, 0, false, "AirPods Pro"))
     }
+    @Test fun wornInPocket() {
+        val e = Reader.apple(b(ears))!!; val x = Brain()
+        assertEquals(Act.NONE, x.feed(e, -90, 0, false, null))                       // مو متصلة: غريبة
+        assertEquals(Act.UPDATE, x.feed(e, -90, 100, false, null, true))             // متصلة وضعيفة: نسمعها
+        assertEquals(Act.UPDATE, x.feed(e, -60, 5000, false, null, true))
+        assertEquals(Act.NONE, x.feed(e, -92, 6000, false, null, true))              // توها قوية: هذي لغيره
+        assertEquals(Act.UPDATE, x.feed(e, -92, 10_000, false, null, true))
+        assertEquals(Act.NONE, x.feed(Reader.apple(b(pro))!!, -90, 11_000, false, null, true))
+    }
     @Test fun inEarsNoPopup() { assertEquals(Act.UPDATE, Brain().feed(Reader.apple(b(ears))!!, -40, 0, false, null)) }
     @Test fun remembersCase() {
         val x = Brain(); x.feed(Reader.apple(b(pro2))!!, -40, 0, false, null); x.feed(Reader.apple(b(ears))!!, -40, 5000, false, null)

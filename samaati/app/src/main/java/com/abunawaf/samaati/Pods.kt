@@ -86,10 +86,13 @@ class Brain {
     private var rssi = -100
     private var shownAt = -1_000_000L
 
-    fun feed(p0: Pods, r: Int, now: Long, showing: Boolean, mine: String?): Act {
+    fun feed(p0: Pods, r: Int, now: Long, showing: Boolean, mine: String?, linked: Boolean = false): Act {
         if (mine != null && p0.model != mine) return Act.NONE
-        if (r < FAR) return Act.NONE
         val old = last; val gap = now - at
+        // سماعته المتصلة تضعف إشارتها وهي في أذنه والجوال في جيبه، فما نتجاهلها. إلا لو توها كانت أقوى بكثير: هذي سماعة غيره
+        val his = linked && (old == null || old.model == p0.model)
+        if (r < FAR && !his) return Act.NONE
+        if (his && r < FAR && r < rssi - 25 && gap < 4_000) return Act.NONE
         // سماعتين قريبين: نخلي الأقرب
         if (old != null && old.model != p0.model && gap < 10_000 && r < rssi + 6) return Act.NONE
         val same = old?.model == p0.model && gap < 30 * 60_000

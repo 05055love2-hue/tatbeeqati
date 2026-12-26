@@ -114,6 +114,8 @@ class FeaturesActivity : Page("المميزات") {
         }
         card("مع السماعة") {
             addView(toggle("إيقاف الصوت إذا شلتها", "وترجعها لأذنك يكمل. لسماعات آبل المتصلة بجوالك", State.on("ears", true)) { _, v -> State.set("ears", v) })
+            worn = text("", 14f, accent, true).apply { background = box(if (night) 0xFF24352F.toInt() else 0xFFEDF3F0.toInt(), 14); setPadding(dp(14), dp(10), dp(14), dp(10)) }
+            addView(worn, gap(0, 0, 0, 6))
             addView(toggle("نطق الشحن", "صوت يقول لك كم الشحن أول ما تتصل", State.on("voice", false)) { b, v ->
                 State.set("voice", v)
                 if (v) Sound.say(this@FeaturesActivity, "نطق الشحن يشتغل") { ok -> if (!ok) { State.set("voice", false); b.isChecked = false; toast("جوالك ما فيه صوت عربي. نزّله من إعدادات «تحويل النص إلى كلام» وجرّب مرة ثانية") } }
@@ -138,7 +140,23 @@ class FeaturesActivity : Page("المميزات") {
             addView(button("أضف الويدجت", true) { if (!BatteryWidget.pin(this@FeaturesActivity)) toast("اضغط مطوّل على شاشتك الرئيسية، ثم الويدجت، واختر «سماعتي»") })
         }
     }
-    override fun onPause() { super.onPause(); BatteryWidget.refresh(this) }
+    private lateinit var worn: TextView
+    private val tick = object : Runnable { override fun run() { sense(); worn.postDelayed(this, 1000) } }
+    /** يوضح له هل نحس بالسماعة في أذنه، عشان يعرف وش المشكلة لو ما وقف الصوت */
+    private fun sense() {
+        val now = android.os.SystemClock.elapsedRealtime(); val n = State.worn
+        worn.text = when {
+            State.linkedAt == 0L -> "وصّل سماعتك بجوالك، ونوضح لك هنا هل نحس فيها وهي في أذنك"
+            n == null && now - State.linkedAt < 30_000 -> "ندوّر على إشارة سماعتك…"
+            n == null -> "سماعتك ما ترسل لنا هل هي في أذنك، فما نقدر نوقف الصوت. شف الخيار في تطبيق الشركة حق السماعة"
+            now - State.wornAt > 60_000 -> "ما وصلنا شي من سماعتك من فترة. قرّب الجوال منها"
+            n == 2 -> "نحس فيها: السماعتين في أذنك"
+            n == 1 -> "نحس فيها: سماعة وحدة في أذنك"
+            else -> "نحس إنها مو في أذنك. لو هي ملبوسة الحين، فنوعها ما يرسل هالمعلومة"
+        }
+    }
+    override fun onResume() { super.onResume(); PodsService.live?.speed(true); tick.run() }
+    override fun onPause() { super.onPause(); worn.removeCallbacks(tick); PodsService.live?.speed(false); BatteryWidget.refresh(this) }
 }
 
 class LogActivity : Page("سجل الشحن") {
