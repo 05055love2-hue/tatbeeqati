@@ -1,17 +1,17 @@
 # بناء وتجربة لانشر الزجاج (مستقل عن باقي التطبيقات) • برمجة أبو نواف
 # إذا نجحت التجربة ينحط الـ APK في فرع test-apk-glass، والتطبيق يتحدث منه
-name: لانشر الزجاج
+name: لانشر الزجاج تجربة الإخفاء
 
 on:
   push:
-    branches: ['glass-launcher']
+    branches: ['glass-hide-test']
     paths: ['glass/**', '.github/workflows/glass-launcher.yml']
   workflow_dispatch:
 
 permissions:
   contents: write
 
-concurrency: { group: glass, cancel-in-progress: true }
+concurrency: { group: glass-hide-test, cancel-in-progress: true }
 
 jobs:
   build:
@@ -78,7 +78,7 @@ jobs:
           tail -c 60000 build.log > res/build.log 2>/dev/null || true
           echo "${{ job.status }} ${GITHUB_SHA::7} run ${{ github.run_number }}" > res/status.txt
           cd res && git init -q -b out && git config user.name bot && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A && git commit -q -m "نتائج" && git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" out:refs/heads/test/glass-out
+          git add -A && git commit -q -m "نتائج" && git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" out:refs/heads/test/glass-hide-out
 
       - name: حط النسخة للتنزيل
         run: |
@@ -86,4 +86,4 @@ jobs:
           echo "{\"code\":${{ github.run_number }},\"name\":\"1.0.${{ github.run_number }}\",\"apk\":\"glass-launcher.apk\",\"size\":$(stat -c %s glass-launcher.apk)}" > version.json
           git init -q -b out && git config user.name bot && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A && git commit -q -m "لانشر الزجاج 1.0.${{ github.run_number }}"
-          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" out:refs/heads/test-apk-glass
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" out:refs/heads/test-apk-glass-hide
