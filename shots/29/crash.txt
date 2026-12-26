@@ -1,0 +1,62 @@
+
+----
+12-26 17:57:30.631  3552  3570 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.abunawaf.ioslauncher/.MainActivity (has extras)} from uid 0
+12-26 17:57:30.744  3552  3579 I ActivityManager: Start proc 6922:com.abunawaf.ioslauncher/u0a116 for activity {com.abunawaf.ioslauncher/com.abunawaf.ioslauncher.MainActivity}
+12-26 17:57:30.980  6922  6922 W RenderThread: type=1400 audit(0.0:23): avc: denied { write } for name="property_service" dev="tmpfs" ino=6844 scontext=u:r:untrusted_app:s0:c116,c256,c512,c768 tcontext=u:object_r:property_socket:s0 tclass=sock_file permissive=0 app=com.abunawaf.ioslauncher
+12-26 17:57:31.278  3552  3577 I ActivityTaskManager: Displayed com.abunawaf.ioslauncher/.MainActivity: +21ms
+12-26 17:57:35.562  3552  4726 I ActivityManager: Force stopping com.abunawaf.ioslauncher appid=10116 user=0: from pid 6967
+12-26 17:57:35.563  3552  4726 I ActivityManager: Killing 6922:com.abunawaf.ioslauncher/u0a116 (adj 0): stop com.abunawaf.ioslauncher
+12-26 17:57:35.564  3552  4726 W ActivityTaskManager: Force removing ActivityRecord{3180681 u0 com.abunawaf.ioslauncher/.MainActivity t9 f}: app died, no saved state
+12-26 17:57:38.630  6973  6973 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-26 17:57:38.631  6973  6973 I AndroidRuntime: Using default boot image
+12-26 17:57:38.631  6973  6973 I AndroidRuntime: Leaving lock profiling enabled
+12-26 17:57:38.672  6973  6973 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-26 17:57:38.676  6973  6973 D AndroidRuntime: Shutting down VM
+12-26 17:57:38.678  3552  3570 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.abunawaf.ioslauncher/.MainActivity (has extras)} from uid 0
+12-26 17:57:38.747  3552  3579 I ActivityManager: Start proc 6985:com.abunawaf.ioslauncher/u0a116 for activity {com.abunawaf.ioslauncher/com.abunawaf.ioslauncher.MainActivity}
+12-26 17:57:38.840  6985  6985 W RenderThread: type=1400 audit(0.0:24): avc: denied { write } for name="property_service" dev="tmpfs" ino=6844 scontext=u:r:untrusted_app:s0:c116,c256,c512,c768 tcontext=u:object_r:property_socket:s0 tclass=sock_file permissive=0 app=com.abunawaf.ioslauncher
+12-26 17:57:39.553  3552  3577 I ActivityTaskManager: Displayed com.abunawaf.ioslauncher/.MainActivity: +872ms
+12-26 17:57:44.565  7024  7024 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-26 17:57:44.566  7024  7024 I AndroidRuntime: Using default boot image
+12-26 17:57:44.566  7024  7024 I AndroidRuntime: Leaving lock profiling enabled
+12-26 17:57:44.610  7024  7024 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-26 17:57:44.668  6985  7038 D ProfileInstaller: Skipping profile installation for com.abunawaf.ioslauncher
+12-26 17:57:45.749  7024  7024 D AndroidRuntime: Shutting down VM
+12-26 17:57:45.834  7041  7041 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-26 17:57:45.835  7041  7041 I AndroidRuntime: Using default boot image
+12-26 17:57:45.835  7041  7041 I AndroidRuntime: Leaving lock profiling enabled
+12-26 17:57:45.876  7041  7041 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-26 17:57:45.889  7041  7041 D AndroidRuntime: Shutting down VM
+12-26 17:57:45.896  7041  7052 I AndroidRuntime: NOTE: attach of thread 'Binder:7041_2' failed
+12-26 17:57:47.268  7053  7053 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-26 17:57:47.269  7053  7053 I AndroidRuntime: Using default boot image
+12-26 17:57:47.269  7053  7053 I AndroidRuntime: Leaving lock profiling enabled
+12-26 17:57:47.311  7053  7053 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-26 17:57:48.441  7053  7053 D AndroidRuntime: Shutting down VM
+12-26 17:57:48.514  7069  7069 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-26 17:57:48.516  7069  7069 I AndroidRuntime: Using default boot image
+12-26 17:57:48.516  7069  7069 I AndroidRuntime: Leaving lock profiling enabled
+12-26 17:57:48.559  7069  7069 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-26 17:57:48.570  7069  7069 D AndroidRuntime: Shutting down VM
+12-26 17:57:50.940  7081  7081 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-26 17:57:50.941  7081  7081 I AndroidRuntime: Using default boot image
+12-26 17:57:50.941  7081  7081 I AndroidRuntime: Leaving lock profiling enabled
+12-26 17:57:50.982  7081  7081 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-26 17:57:52.061  7081  7081 D AndroidRuntime: Shutting down VM
+12-26 17:57:52.137  7097  7097 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-26 17:57:52.138  7097  7097 I AndroidRuntime: Using default boot image
+12-26 17:57:52.138  7097  7097 I AndroidRuntime: Leaving lock profiling enabled
+12-26 17:57:52.180  7097  7097 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-26 17:57:52.186  7097  7097 D AndroidRuntime: Shutting down VM
+12-26 17:57:55.513  3552  6909 I ActivityManager: Force stopping com.abunawaf.ioslauncher appid=10116 user=0: from pid 7111
+12-26 17:57:55.514  3552  6909 I ActivityManager: Killing 6985:com.abunawaf.ioslauncher/u0a116 (adj 0): stop com.abunawaf.ioslauncher
+12-26 17:57:55.518  3552  6909 W ActivityTaskManager: Force removing ActivityRecord{d3b9df7 u0 com.abunawaf.ioslauncher/.MainActivity t10 f}: app died, no saved state
+12-26 17:57:58.583  7116  7116 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-26 17:57:58.584  7116  7116 I AndroidRuntime: Using default boot image
+12-26 17:57:58.584  7116  7116 I AndroidRuntime: Leaving lock profiling enabled
+12-26 17:57:58.626  7116  7116 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-26 17:57:58.629  3552  3570 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.abunawaf.ioslauncher/.MainActivity (has extras)} from uid 0
+12-26 17:57:58.630  7116  7116 D AndroidRuntime: Shutting down VM
+12-26 17:57:58.678  3552  3579 I ActivityManager: Start proc 7128:com.abunawaf.ioslauncher/u0a116 for activity {com.abunawaf.ioslauncher/com.abunawaf.ioslauncher.MainActivity}
+12-26 17:57:58.940  7128  7128 W RenderThread: type=1400 audit(0.0:25): avc: denied { write } for name="property_service" dev="tmpfs" ino=6844 scontext=u:r:untrusted_app:s0:c116,c256,c512,c768 tcontext=u:object_r:property_socket:s0 tclass=sock_file permissive=0 app=com.abunawaf.ioslauncher
+12-26 17:57:59.573  3552  3577 I ActivityTaskManager: Displayed com.abunawaf.ioslauncher/.MainActivity: +909ms
