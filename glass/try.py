@@ -54,6 +54,18 @@ swipe(W//2, H*6//10, W//2, H*2//10); shot('02-drawer'); ok('كل التطبيق�
 if tap('ابحث في التطبيقات'):
     sh('input text e'); time.sleep(1.5); shot('03-search')
 sh('input keyevent KEYCODE_BACK'); time.sleep(1); home(); ok('زر الهوم يرجّع', not find('ابحث في التطبيقات'))
+# السحب لفوق بأكثر من طريقة: من الشريط تحت، سحبة قصيرة سريعة، مايلة، ومقوّسة تبدأ بالجنب
+def drawer_by(n, f):
+    f(); shot('02-up-' + n); ok('السحب لفوق ' + n, bool(find('ابحث في التطبيقات'))); home(); time.sleep(1)
+drawer_by('من الشريط', lambda: swipe(W//2, H*88//100, W//2, H*50//100, 300))
+drawer_by('قصيرة سريعة', lambda: swipe(W//2, H*60//100, W//2, H*57//100, 40))
+drawer_by('مايلة', lambda: swipe(W*30//100, H*65//100, W*62//100, H*30//100, 300))
+if api >= 30:
+    def arc():
+        x, y = W*40//100, H*62//100; m = [f'input motionevent DOWN {x} {y}']
+        for dx, dy in [(14, -2), (32, -6), (48, -14), (60, -40), (70, -120), (80, -260), (85, -480)]: m.append(f'input motionevent MOVE {x+dx} {y+dy}')
+        m.append(f'input motionevent UP {x+85} {y-480}'); sh('; '.join(m)); time.sleep(1.5)
+    drawer_by('مقوّسة', arc)
 tap('ضبط الزجاج'); shot('04-tune')
 tap('مفصول'); tap('زجاجية'); shot('05-tune2')
 p = find('نعومة الضباب')
