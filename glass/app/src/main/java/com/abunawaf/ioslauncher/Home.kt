@@ -20,7 +20,8 @@ import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectTapGestures
-import androidx.compose.foundation.gestures.detectVerticalDragGestures
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.PagerState
@@ -38,7 +39,11 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.PointerInputScope
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.input.pointer.util.VelocityTracker
+import androidx.compose.ui.input.pointer.util.addPointerInputChange
 import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInRoot
@@ -113,17 +118,7 @@ private fun Root(w: Int, h: Int) {
     CompositionLocalProvider(LocalBackdrop provides back) {
         Box(
             Modifier.fillMaxSize().drawBehind { drawImage(back.sharp, dstSize = IntSize(back.w, back.h)) }
-                .pointerInput(rtl) {
-                    var sum = 0f; var x = 0f; var done = false
-                    detectVerticalDragGestures(onDragStart = { sum = 0f; x = it.x; done = false }) { _, dy ->
-                        sum += dy
-                        if (!done && abs(sum) > 36.dp.toPx() && Nav.screen == "home") {
-                            done = true
-                            if (sum < 0) Nav.screen = "drawer"
-                            else Status.expand(view, if (rtl) x < size.width / 2 else x > size.width / 2)
-                        }
-                    }
-                }
+                .pointerInput(rtl) { swipeUpDown(rtl) { up, x -> if (up) Nav.screen = "drawer" else Status.expand(view, if (rtl) x < size.width / 2 else x > size.width / 2) } }
                 .pointerInput(Unit) { detectTapGestures(onLongPress = { if (Nav.screen == "home") Nav.screen = "tune" }, onTap = { if (Nav.screen == "tune") Nav.goHome() }) }
         ) {
             val a by animateFloatAsState(if (cover) 0f else 1f, tween(200), label = "home")
@@ -142,6 +137,46 @@ private fun Root(w: Int, h: Int) {
                 AnimatedVisibility(Nav.screen == "tune", Modifier.align(Alignment.BottomCenter), enter = slideInVertically(spring(.85f, Spring.StiffnessMediumLow)) { it } + fadeIn(), exit = slideOutVertically { it } + fadeOut()) { Tune() }
             }
             CompositionLocalProvider(LocalDim provides cover) { GlassBar(spot) }
+        }
+    }
+}
+
+/**
+ * السحب لفوق (كل التطبيقات) ولتحت (الإشعارات) على الرئيسية.
+ * نقرأ اللمسة قبل الصفحات والأيقونات، فإذا كانت الحركة لفوق أو لتحت أكثر من الجنب ناخذها حتى لو مالت
+ * أو بدت بالجنب شوي، والسحبة القصيرة السريعة تكفي. السحب بالجنب يبقى للصفحات زي ما هو.
+ */
+private suspend fun PointerInputScope.swipeUpDown(rtl: Boolean, act: (up: Boolean, x: Float) -> Unit) {
+    val slop = viewConfiguration.touchSlop
+    val need = 32.dp.toPx()
+    val fling = 900.dp.toPx()
+    awaitEachGesture {
+        val down = awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
+        val start = down.position
+        val vt = VelocityTracker().apply { addPointerInputChange(down) }
+        var mine = false
+        var done = false
+        while (true) {
+            val e = awaitPointerEvent(PointerEventPass.Initial)
+            if (e.changes.count { it.pressed } > 1) break
+            val c = e.changes.firstOrNull { it.id == down.id } ?: break
+            vt.addPointerInputChange(c)
+            val d = c.position - start
+            if (!c.pressed) {
+                if (mine && !done && Nav.screen == "home") {
+                    val vy = vt.calculateVelocity().y
+                    if (vy < -fling && d.y < -slop) act(true, start.x) else if (vy > fling && d.y > slop) act(false, start.x)
+                }
+                break
+            }
+            if (!mine && abs(d.y) > slop && abs(d.y) > abs(d.x)) {
+                if (Nav.screen != "home") break
+                mine = true
+            }
+            if (mine) {
+                c.consume()
+                if (!done && abs(d.y) > need && Nav.screen == "home") { done = true; act(d.y < 0, start.x) }
+            }
         }
     }
 }
