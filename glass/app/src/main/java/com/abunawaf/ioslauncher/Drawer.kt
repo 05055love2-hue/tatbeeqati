@@ -48,8 +48,10 @@ fun Drawer(spot: BarSpot) {
     val view = LocalView.current
     val label = stringResource(R.string.search_apps)
     val n = norm(q.trim())
-    val list = remember(n, Apps.list) { if (n.isEmpty()) Apps.list else Apps.list.filter { norm(it.label).contains(n) }.sortedBy { if (norm(it.label).startsWith(n)) 0 else 1 } }
-    val most = remember(Apps.list) { Apps.list.filter { Prefs.count(it.id) > 0 }.sortedByDescending { Prefs.count(it.id) }.take(4) }
+    val hid = Prefs.hidden.toSet()
+    val shown = remember(Apps.list, hid) { Apps.list.filter { it.id !in hid } }
+    val list = remember(n, shown) { if (n.isEmpty()) shown else shown.filter { norm(it.label).contains(n) }.sortedBy { if (norm(it.label).startsWith(n)) 0 else 1 } }
+    val most = remember(shown) { shown.filter { Prefs.count(it.id) > 0 }.sortedByDescending { Prefs.count(it.id) }.take(4) }
     val pull = with(LocalDensity.current) { 90.dp.toPx() }
     val nested = remember {
         object : NestedScrollConnection {
@@ -133,6 +135,11 @@ fun Tune() {
         Segments(listOf(false to stringResource(R.string.wall_default), true to stringResource(R.string.wall_mine)), Prefs.wall.isNotEmpty(), Modifier.fillMaxWidth()) {
             if (it) pick.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) else Prefs.wall = ""
         }
+        val hiddenCount = Prefs.hidden.count { it in Apps.byId }
+        Row(Modifier.fillMaxWidth().press(stringResource(R.string.hidden_apps)) { Prefs.save(); Nav.screen = "hidden" }.height(44.dp), Arrangement.SpaceBetween, Alignment.CenterVertically) {
+            T(stringResource(R.string.hidden_apps), 13.sp)
+            T(if (hiddenCount > 0) stringResource(R.string.hidden_count, hiddenCount) else stringResource(R.string.no_hidden_short), 13.sp, w = 600, c = Amber)
+        }
         Row(Modifier.fillMaxWidth().padding(top = 2.dp), Arrangement.SpaceBetween, Alignment.CenterVertically) {
             T(stringResource(R.string.credit, BuildConfig.VERSION_NAME), 11.5.sp, c = Color(0xFFCFDDE1))
             Box(Modifier.press { Updater.check(ctx, false) }.height(40.dp), Alignment.Center) {
@@ -152,4 +159,44 @@ fun Tune() {
 private fun Knob(n: String, v: Float, on: (Float) -> Unit) = Column {
     Row(Modifier.fillMaxWidth(), Arrangement.SpaceBetween) { T(n, 13.sp); T("${v.toInt()}%", 13.sp, c = Amber) }
     Slider(v, n, Modifier.fillMaxWidth(), on)
+}
+
+/** التطبيقات المخفية: نرجّعها من هنا */
+@Composable
+fun HiddenApps(spot: BarSpot) {
+    val apps = Prefs.hidden.mapNotNull { Apps.byId[it] }.sortedWith { a, b -> java.text.Collator.getInstance().compare(a.label, b.label) }
+    Column(
+        Modifier.fillMaxSize().pointerInput(Unit) { detectTapGestures { } }
+            .padding(top = spot.bottom + 14.dp).navigationBarsPadding().padding(horizontal = 16.dp)
+    ) {
+        Row(Modifier.fillMaxWidth().padding(bottom = 6.dp), Arrangement.SpaceBetween, Alignment.CenterVertically) {
+            T(stringResource(R.string.hidden_apps), 20.sp, w = 600)
+            GlassButton(stringResource(R.string.done), solid = true) { Nav.screen = "tune" }
+        }
+        T(stringResource(R.string.hidden_hint), 12.5.sp, Modifier.padding(bottom = 12.dp), c = Mist, lines = 2)
+        if (apps.isEmpty()) {
+            Box(Modifier.fillMaxWidth().glass(30.dp).padding(vertical = 28.dp, horizontal = 18.dp), Alignment.Center) {
+                T(stringResource(R.string.no_hidden), 15.sp, align = TextAlign.Center, lines = 2)
+            }
+        } else LazyColumnHidden(apps)
+    }
+}
+
+@Composable
+private fun LazyColumnHidden(apps: List<App>) {
+    androidx.compose.foundation.lazy.LazyColumn(
+        Modifier.fillMaxWidth().glass(30.dp), contentPadding = PaddingValues(vertical = 6.dp)
+    ) {
+        items(apps.size, key = { apps[it].id }) { i ->
+            val a = apps[i]
+            Row(Modifier.fillMaxWidth().height(68.dp).padding(horizontal = 16.dp), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) {
+                val art = Apps.icons[a.id]
+                Box(Modifier.size(46.dp).then(if (art == null || art.glass) Modifier.glass(15.dp) else Modifier)) {
+                    art?.let { androidx.compose.foundation.Image(it.img, null, Modifier.fillMaxSize(), filterQuality = androidx.compose.ui.graphics.FilterQuality.Medium) }
+                }
+                T(a.label, 15.sp, Modifier.weight(1f), w = 500)
+                GlassButton(stringResource(R.string.unhide), Modifier.semantics { contentDescription = "unhide:" + a.label }) { Prefs.unhide(a.id) }
+            }
+        }
+    }
 }

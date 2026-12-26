@@ -86,6 +86,25 @@ apps = [n for n in names if n not in skip]; ok('فيه تطبيقات بالرئ
 if apps:
     a, b = find(apps[0], x); sh(f'input swipe {a} {b} {a} {b} 900'); time.sleep(1.5); shot('10-menu'); ok('قائمة الضغطة الطويلة', bool(find('معلومات التطبيق')))
     home(); sh(f'input tap {a} {b}'); time.sleep(4); shot('11-open'); ok('فتح تطبيق', P not in top()); home(); ok('الرجوع للانشر', P in top())
+# إخفاء تطبيق: يختفي من الرئيسية وكل التطبيقات والبحث، يبقى بعد إعادة التشغيل، ويرجع من الإعدادات
+home(); time.sleep(1); x = ui(); names = [m for m in re.findall(r'content-desc="([^"]+)"', x)]
+apps = [n for n in names if n not in skip]
+asc = [n for n in apps if re.fullmatch(r'[A-Za-z][A-Za-z0-9 ]+', n)]
+nm = (asc or apps or [None])[0]; log.write(f'نخفي: {nm}\n')
+if nm:
+    a, b = find(nm, x); sh(f'input swipe {a} {b} {a} {b} 900'); time.sleep(1.5); shot('16-menu-hide'); ok('خيار أخفِ التطبيق', bool(find('أخفِ التطبيق')))
+    tap('أخفِ التطبيق'); time.sleep(2); shot('16-hidden-home'); ok('الإخفاء يشيله من الرئيسية', not find(nm))
+    swipe(W//2, H*6//10, W//2, H*2//10); shot('16-hidden-drawer'); ok('المخفي مو في كل التطبيقات', bool(find('ابحث في التطبيقات')) and not find(nm))
+    if nm in asc and tap('ابحث في التطبيقات'):
+        sh('input text ' + nm.split()[0]); time.sleep(1.5); shot('16-hidden-search'); ok('المخفي ما يطلع في البحث', not find(nm))
+        sh('input keyevent KEYCODE_BACK'); time.sleep(1)
+    home(); sh(f'am force-stop {P}'); time.sleep(3); home(); time.sleep(4)
+    ok('المخفي يبقى مخفي بعد إعادة التشغيل', not find(nm) and 'name="hidden"' in sh(f'cat /data/data/{P}/shared_prefs/glass.xml'))
+    tap('ضبط الزجاج'); shot('16-tune-hidden'); tap('التطبيقات المخفية'); time.sleep(1.5); shot('16-hidden-list'); ok('يطلع في التطبيقات المخفية', bool(find(nm)))
+    tap('unhide:' + nm); time.sleep(1.5); shot('16-unhidden'); ok('رجّعه يشيله من المخفية', not find(nm) and bool(find('ما فيه تطبيقات مخفية. اضغط ضغطة طويلة على أي تطبيق واختر «أخفِ التطبيق»')))
+    tap('تم'); time.sleep(1); tap('تم'); time.sleep(1.5); shot('16-back-home'); ok('رجع للرئيسية', bool(find(nm)))
+    swipe(W//2, H*6//10, W//2, H*2//10); ok('رجع لكل التطبيقات', bool(find(nm))); home()
+else: ok('تطبيق نخفيه', False)
 home(); tap('ضبط الزجاج'); tap('تحقق من التحديث'); time.sleep(6); shot('12-update'); ok('فحص التحديث', bool(find('عندك آخر نسخة'))); tap('تم')
 # نملي الرئيسية بأيقونات كثيرة عشان نجرّب الصفحات
 F = f'/data/data/{P}/shared_prefs/glass.xml'

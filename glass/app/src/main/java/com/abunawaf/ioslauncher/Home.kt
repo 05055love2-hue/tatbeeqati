@@ -108,11 +108,11 @@ private fun Root(w: Int, h: Int) {
             if (rtl) BarSpot(top, r, l) else BarSpot(top, l, r)
         }
     }
-    val ids = Prefs.home.filter { it in Apps.byId }
+    val ids = Prefs.home.filter { it in Apps.byId && it !in Prefs.hidden }
     val pages = 1 + (ids.size - PAGE1).coerceAtLeast(0).let { (it + PAGE - 1) / PAGE }
     val pager = rememberPagerState { pages }
     LaunchedEffect(Nav.homeTick) { if (pager.currentPage != 0) pager.animateScrollToPage(0) }
-    val cover = Nav.screen == "drawer" || Nav.screen == "menu"
+    val cover = Nav.screen == "drawer" || Nav.screen == "menu" || Nav.screen == "hidden"
     BackHandler(Nav.screen != "home" || Status.isHome) { if (Nav.screen != "home") Nav.goHome() else Nav.homeTick++ }
 
     CompositionLocalProvider(LocalBackdrop provides back) {
@@ -134,6 +134,7 @@ private fun Root(w: Int, h: Int) {
             CompositionLocalProvider(LocalDim provides true) {
                 AnimatedVisibility(Nav.screen == "drawer", enter = slideInVertically(spring(.85f, Spring.StiffnessMediumLow)) { it / 5 } + fadeIn(), exit = slideOutVertically { it / 6 } + fadeOut(tween(150))) { Drawer(spot) }
                 AnimatedVisibility(Nav.screen == "menu", enter = scaleIn(spring(.7f, 500f), .85f) + fadeIn(), exit = scaleOut(targetScale = .9f) + fadeOut(tween(120))) { AppMenu() }
+                AnimatedVisibility(Nav.screen == "hidden", enter = slideInVertically(spring(.85f, Spring.StiffnessMediumLow)) { it / 5 } + fadeIn(), exit = slideOutVertically { it / 6 } + fadeOut(tween(150))) { HiddenApps(spot) }
                 AnimatedVisibility(Nav.screen == "tune", Modifier.align(Alignment.BottomCenter), enter = slideInVertically(spring(.85f, Spring.StiffnessMediumLow)) { it } + fadeIn(), exit = slideOutVertically { it } + fadeOut()) { Tune() }
             }
             CompositionLocalProvider(LocalDim provides cover) { GlassBar(spot) }
@@ -210,7 +211,7 @@ private fun Pages(ids: List<String>, pager: PagerState, pages: Int, spot: BarSpo
                 repeat(pages.coerceAtMost(8)) { Spacer(Modifier.size(7.dp).background(Color.White.copy(alpha = if (it == pager.currentPage) 1f else .4f), CircleShape)) }
             }
         }
-        val dock = Prefs.dock.mapNotNull { Apps.byId[it] }
+        val dock = Prefs.dock.filter { it !in Prefs.hidden }.mapNotNull { Apps.byId[it] }
         Row(Modifier.padding(start = 14.dp, end = 14.dp, bottom = 12.dp).fillMaxWidth().glass(36.dp).height(88.dp).padding(horizontal = 10.dp), Arrangement.SpaceEvenly, Alignment.CenterVertically) {
             dock.take(4).forEach { Icon(it, 62.dp, false, inDock = true) }
         }
@@ -320,6 +321,9 @@ private fun AppMenu() {
                 if (a.id !in Prefs.dock) Item(stringResource(if (on) R.string.remove_home else R.string.add_home), if (on) "M5 12h14" else "M12 5v14M5 12h14") {
                     if (on) Prefs.home.remove(a.id) else { Prefs.home.add(a.id); Toast.makeText(ctx, R.string.added, Toast.LENGTH_SHORT).show() }
                     Prefs.save(); Nav.goHome()
+                }
+                Item(stringResource(R.string.hide_app), "M3 3l18 18M10.600 6.100A9.800 9.800 0 0 1 12 6c5.500 0 9 6 9 6a16.500 16.500 0 0 1-2.700 3.400M6.600 6.600C4.200 8.200 3 12 3 12s3.500 6 9 6a8.900 8.900 0 0 0 4.400-1.100M9.900 9.900a3 3 0 0 0 4.200 4.200") {
+                    Prefs.hide(a.id); Toast.makeText(ctx, R.string.hidden_done, Toast.LENGTH_LONG).show(); Nav.goHome()
                 }
                 Item(stringResource(R.string.info), "M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0M12 11v5M12 7.800v.1") { Apps.info(a); Nav.goHome() }
                 if (!a.system) Item(stringResource(R.string.uninstall), "M5 7h14M10 7V4.500h4V7M7 7l1 13h8l1-13", Color(0xFFFFA99B)) { Apps.uninstall(ctx, a); Nav.goHome() }

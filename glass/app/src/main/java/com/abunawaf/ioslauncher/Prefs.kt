@@ -20,6 +20,8 @@ object Prefs {
     var wall by mutableStateOf("")
     val home = mutableStateListOf<String>()
     val dock = mutableStateListOf<String>()
+    /** التطبيقات المخفية: ما تطلع في الرئيسية ولا قائمة التطبيقات ولا البحث */
+    val hidden = mutableStateListOf<String>()
     var ready = false
     private val counts = HashMap<String, Int>()
     var countsTick by mutableStateOf(0)
@@ -38,6 +40,7 @@ object Prefs {
         ready = sp.getBoolean("ready", false)
         home.addAll(sp.getString("home", "")!!.split("\n").filter { it.isNotEmpty() })
         dock.addAll(sp.getString("dock", "")!!.split("\n").filter { it.isNotEmpty() })
+        hidden.addAll(sp.getString("hidden", "")!!.split("\n").filter { it.isNotEmpty() })
         runCatching {
             val o = JSONObject(sp.getString("counts", "{}")!!)
             o.keys().forEach { counts[it] = o.getInt(it) }
@@ -48,8 +51,12 @@ object Prefs {
         sp.edit().putFloat("blur", blur).putFloat("clear", clear).putFloat("shine", shine)
             .putString("bar", bar).putString("iconStyle", iconStyle).putString("wall", wall)
             .putBoolean("ready", ready)
-            .putString("home", home.joinToString("\n")).putString("dock", dock.joinToString("\n")).apply()
+            .putString("home", home.joinToString("\n")).putString("dock", dock.joinToString("\n"))
+            .putString("hidden", hidden.joinToString("\n")).apply()
     }
+
+    fun hide(id: String) { if (id !in hidden) hidden.add(id); save() }
+    fun unhide(id: String) { hidden.remove(id); save() }
 
     fun count(id: String) = counts[id] ?: 0
 

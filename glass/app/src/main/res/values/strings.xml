@@ -46,4 +46,12 @@
     <string name="open_quick">افتح الإعدادات السريعة</string>
     <string name="page">الصفحات</string>
     <string name="icons_own">حقيقية</string>
+    <string name="hide_app">أخفِ التطبيق</string>
+    <string name="hidden_done">انخفى. ترجّعه من ضبط الزجاج ← التطبيقات المخفية</string>
+    <string name="hidden_apps">التطبيقات المخفية</string>
+    <string name="hidden_hint">ما تطلع في الرئيسية ولا في كل التطبيقات ولا في البحث</string>
+    <string name="no_hidden">ما فيه تطبيقات مخفية. اضغط ضغطة طويلة على أي تطبيق واختر «أخفِ التطبيق»</string>
+    <string name="no_hidden_short">ما فيه</string>
+    <string name="unhide">رجّعه</string>
+    <string name="hidden_count">%1$d · اعرضها</string>
 </resources>

@@ -46,4 +46,12 @@
     <string name="open_quick">Open quick settings</string>
     <string name="page">Pages</string>
     <string name="icons_own">Real</string>
+    <string name="hide_app">Hide app</string>
+    <string name="hidden_done">Hidden. Bring it back from Tune the glass → Hidden apps</string>
+    <string name="hidden_apps">Hidden apps</string>
+    <string name="hidden_hint">They don't show on home, in all apps or in search</string>
+    <string name="no_hidden">No hidden apps. Long press any app and choose Hide app</string>
+    <string name="no_hidden_short">None</string>
+    <string name="unhide">Unhide</string>
+    <string name="hidden_count">%1$d · Show</string>
 </resources>
