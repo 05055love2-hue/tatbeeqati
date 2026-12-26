@@ -1,0 +1,833 @@
+ACTIVITY MANAGER SERVICES (dumpsys activity services)
+  User 0 active services:
+  * ServiceRecord{52ccf88 u0 com.abunawaf.samaati/.PodsService}
+    intent={cmp=com.abunawaf.samaati/.PodsService}
+    packageName=com.abunawaf.samaati
+    processName=com.abunawaf.samaati
+    baseDir=/data/app/~~8b-R2kn4nyw9ccdcxj-zMQ==/com.abunawaf.samaati-DAfVoTiAZ_nhgQSsC9EUKQ==/base.apk
+    dataDir=/data/user/0/com.abunawaf.samaati
+    app=ProcessRecord{dd9bae3 4998:com.abunawaf.samaati/u0a192}
+    mAllowWhileInUsePermissionInFgsReason=PROC_STATE_TOP
+    allowUiJobScheduling=true
+    recentCallingPackage=com.abunawaf.samaati
+    recentCallingUid=10192
+    allowStartForeground=PROC_STATE_TOP
+    startForegroundCount=1
+    infoAllowStartForeground=[callingPackage: com.abunawaf.samaati; callingUid: 10192; uidState: TOP ; uidBFSL: [BFSL]; intent: Intent { cmp=com.abunawaf.samaati/.PodsService }; code:PROC_STATE_TOP; tempAllowListReason:<,reasonCode:SYSTEM_ALLOW_LISTED,duration:9223372036854775807,callingUid:-1>; targetSdkVersion:35; callerTargetSdkVersion:35; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+    isForeground=true foregroundId=1 types=00000010 foregroundNoti=Notification(channel=live shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x6a color=0xff12805a vis=PRIVATE)
+    createTime=-6s423ms startingBgTimeout=--
+    lastActivity=-6s422ms restartTime=-6s422ms createdFromFg=true
+    startRequested=true delayedStop=false stopIfKilled=false callStart=true lastStartId=1
+ startCommandResult=1
+me Memory Map:
+      Device Address    : Device Name    : Vol : AbsVol
+    BTAudio Volume Events:
+
+Profile: HeadsetService
+  mMaxHeadsetConnections: 5
+  DefaultMaxHeadsetConnections: 5
+  mActiveDevice: null
+  isInbandRingingEnabled: true
+  isInbandRingingSupported: true
+  mInbandRingingRuntimeDisable: false
+  mAudioRouteAllowed: true
+  mVoiceRecognitionStarted: false
+  mVoiceRecognitionTimeoutEvent: null
+  mVirtualCallStarted: false
+  mDialingOutTimeoutEvent: null
+  mForceScoAudio: false
+  mCreated: true
+  mStarted: true
+  AudioManager.isBluetoothScoOn(): false
+  Telecom.isInCall(): false
+  Telecom.isRinging(): false
+
+Profile: HearingAidService
+
+Profile: HidDeviceService
+
+Profile: HidHostService
+  mTargetDevice: null
+  mInputDevices:
+
+Profile: BluetoothMapService
+  mRemoteDevice: null
+  sRemoteDeviceName: null
+  mState: 0
+  mAppObserver: com.android.bluetooth.map.BluetoothMapAppObserver@1713c83
+  mIsWaitingAuthorization: false
+  mRemoveTimeoutMsg: false
+  mPermission: 0
+  mAccountChanged: false
+  mBluetoothMnsObexClient: null
+  mMasInstanceMap:
+    null : MasId: 0 Uri:null SMS/MMS:true
+  mEnabledAccounts:
+
+Profile: McpService
+Media Control Service  instance list:
+	MediaControlService instance:
+		Ccid = 1
+		Features:
+			PLAYER_NAME(BIT 1)
+			TRACK_CHANGED(BIT 4)
+			TRACK_TITLE(BIT 5)
+			TRACK_DURATION(BIT 6)
+			TRACK_POSITION(BIT 7)
+			PLAYBACK_SPEED(BIT 8)
+			SEEKING_SPEED(BIT 9)
+			PLAYING_ORDER(BIT 15)
+			PLAYING_ORDER_SUPPORTED(BIT 16)
+			MEDIA_STATE(BIT 17)
+			MEDIA_CONTROL_POINT(BIT 18)
+			MEDIA_CONTROL_POINT_OPCODES_SUPPORTED(BIT 19)
+			CONTENT_CONTROL_ID(BIT 22)
+			PLAYER_NAME(BIT 1)
+			TRACK_TITLE(BIT 5)
+			TRACK_DURATION(BIT 6)
+			TRACK_POSITION(BIT 7)
+			PLAYBACK_SPEED(BIT 8)
+			SEEKING_SPEED(BIT 9)
+			PLAYING_ORDER(BIT 15)
+			MEDIA_CONTROL_POINT_OPCODES_SUPPORTED(BIT 19)
+		Player name: 
+		CurrentPlaybackState = INACTIVE
+Profile: BluetoothOppService
+
+Profile: PanService
+  mMaxPanDevices: 5
+  mPanIfName: bt-pan
+  mTetherOn: false
+  mPanDevices:
+
+Profile: BluetoothPbapService
+
+Connection Events:
+  None
+
+Bond Events: 
+  Total Number of events: 0
+
+Link Key Types:
+
+AVRCP Native State:
+  Devices (0 / 5):
+
+A2DP State:
+  TxQueue:
+  Counts (enqueue/dequeue/readbuf)                        : 0 / 0 / 0
+  Last update time ago in ms (enqueue/dequeue/readbuf)    : 0 / 0 / 0
+  Frames per packet (total/max/ave)                       : 0 / 0 / 0
+  Counts (flushed/dropped/dropouts)                       : 0 / 0 / 0
+  Counts (max dropped)                                    : 0
+  Last update time ago in ms (flushed/dropped)            : 0 / 0
+  Counts (underflow)                                      : 0
+  Bytes (underflow)                                       : 0
+  Last update time ago in ms (underflow)                  : 0
+  Enqueue deviation counts (overdue/premature)            : 0 / 0
+  Enqueue overdue scheduling time in ms (total/max/ave)   : 0 / 0 / 0
+  Enqueue premature scheduling time in ms (total/max/ave) : 0 / 0 / 0
+  Dequeue deviation counts (overdue/premature)            : 0 / 0
+  Dequeue overdue scheduling time in ms (total/max/ave)   : 0 / 0 / 0
+  Dequeue premature scheduling time in ms (total/max/ave) : 0 / 0 / 0
+
+A2DP Source State: Enabled
+  Active peer: 00:00:00:00:00:00
+
+A2DP Sink State: Disabled
+
+Socket Events: 
+  Time        	Address          	State             	Role
+  07:39:49.690	00:00:00:00:00:00	STATE_LISTENING   	ROLE_LISTEN
+  07:39:49.691	00:00:00:00:00:00	STATE_LISTENING   	ROLE_LISTEN
+  07:39:49.691	00:00:00:00:00:00	STATE_LISTENING   	ROLE_LISTEN
+  07:39:49.692	00:00:00:00:00:00	STATE_LISTENING   	ROLE_LISTEN
+  07:39:49.695	00:00:00:00:00:00	STATE_LISTENING   	ROLE_LISTEN
+  07:39:49.695	00:00:00:00:00:00	STATE_LISTENING   	ROLE_LISTEN
+  07:39:49.696	00:00:00:00:00:00	STATE_LISTENING   	ROLE_LISTEN
+  07:39:49.714	00:00:00:00:00:00	STATE_LISTENING   	ROLE_LISTEN
+  07:39:49.766	00:00:00:00:00:00	STATE_LISTENING   	ROLE_LISTEN
+  07:39:49.766	00:00:00:00:00:00	STATE_LISTENING   	ROLE_LISTEN
+  07:39:49.767	00:00:00:00:00:00	STATE_LISTENING   	ROLE_LISTEN
+  07:39:49.767	00:00:00:00:00:00	STATE_LISTENING   	ROLE_LISTEN
+
+
+AVRCP Target Native Service: 0 devices
+
+Bluetooth Config:
+  Config Source: Not loaded
+  Devices loaded: 0
+  File created/tagged: 
+  File source: Empty
+
+Bluetooth HF Client BTA Statistics
+
+Bluetooth Wakelock Statistics:
+  Is acquired                    : false
+  Acquired/released count        : 1 / 1
+  Acquired/released error count  : 0 / 0
+  Last acquire/release error code: 0 / 0
+  Last acquired time (ms)        : 21
+  Acquired time min/max/avg (ms) : 21 / 21 / 21
+  Total acquired time (ms)       : 21
+  Total run time (ms)            : 71935
+
+Bluetooth Memory Allocation Statistics:
+  Total allocated/free/used counts : 0 / 0 / 0
+  Total allocated/free/used octets : 0 / 0 / 0
+
+Bluetooth Alarms Statistics:
+  Total Alarms: 0
+
+Coordinated Set Service Client:
+
+Hearing Access Service Client:
+  no instance
+
+Hearing Aid Manager:
+  Hearing Aid Audio HAL:
+    Counts (underflow)                                      : 0
+    Bytes (underflow)                                       : 0
+    Last update time ago in ms (underflow)                  : 0
+
+Device Groups Manager:
+  Not initialized 
+LeAudio Manager: 
+  Not initialized 
+  LE AudioHalClient:
+    Counts (underflow)                                      : 0
+    Bytes (underflow)                                       : 0
+    Last update time ago in ms (underflow)                  : 0
+
+ AudioSetConfigurationProvider not initialized: config provider: 0, pimpl: 0 
+  ----------------
+   ISO Manager:
+    Available credits: 12
+    Controller buffer size: 1021
+    Num of ISO traffic callbacks: 1
+    CISes:
+    BISes:
+  ----------------
+ 
+Le Audio Broadcaster:
+
+Volume Control Manager:
+
+
+connection_manager state:
+	no Low Energy connection attempts
+
+BT Quality Report Events: 
+Event queue is empty.
+ ----- shim::legacy::pan -----
+shim::legacy::pan Connections:0 roles configured:C.N[0x5] current:...[0x0] previous:...[0x0]
+shim::legacy::pan service_name_user:"Android Network User"
+shim::legacy::pan service_name_nap:"Android Network Access Point"
+ ----- shim::legacy::hid -----
+shim::legacy::hid status:BTIF_HH_ENABLED num_devices:0
+shim::legacy::hid status:BTIF_HH_ENABLED
+ ----- shim::legacy::bta::dm -----
+shim::legacy::bta::dm  last 0 search state transitions
+shim::legacy::bta::dm  current bta_dm_search_state:BTA_DM_SEARCH_IDLE
+shim::legacy::dumpsys Dumping shim legacy targets:1
+ ----- shim::legacy::record -----
+shim::legacy::stack Stack information ᛒᚼ
+shim::legacy::stack Classic inquiry:disabled
+shim::legacy::stack Le scan:disabled
+shim::legacy::stack Last 0 inquiry scans:
+ ----- shim::legacy::acl -----
+shim::acl Shadow le accept list              size:0   controller_max_size:16
+shim::acl Shadow le address resolution list  size:0   controller_max_size:16
+ ----- shim::legacy::l2cap -----
+ ----- shim::legacy::btm -----
+shim::legacy::btm  2026-12-26 07:39:49.554 Initialized btm history
+shim::legacy::btm  2026-12-26 07:39:49.682 PAN    Registered               : 00:00:00:00:00:00 
+shim::legacy::btm  2026-12-26 07:39:49.682 PAN    Role change              : 00:00:00:00:00:00 role:0x5
+shim::legacy::btm  2026-12-26 07:39:49.720 SCAN   Classic updated          : 00:00:00:00:00:00 inquiry_scan_enable:F page_scan_enable:F
+shim::legacy::btm  2026-12-26 07:39:49.720 SCAN   Classic updated          : 00:00:00:00:00:00 inquiry_scan_enable:F page_scan_enable:T
+shim::legacy::btm  2026-12-26 07:40:14.121 SCAN   Le scan started          : 00:00:00:00:00:00 
+shim::legacy::btm  2026-12-26 07:40:14.126 SCAN   Le scan stopped          : 00:00:00:00:00:00 duration_s: 0.024 results:0  
+shim::legacy::btm  2026-12-26 07:40:14.126 SCAN   Le scan started          : 00:00:00:00:00:00 
+shim::legacy::btm  2026-12-26 07:40:20.059 SCAN   Le scan stopped          : 00:00:00:00:00:00 duration_s: 5.933 results:0  
+shim::legacy::btm  2026-12-26 07:40:20.642 SCAN   Le scan started          : 00:00:00:00:00:00 
+shim::legacy::btm  2026-12-26 07:40:20.642 SCAN   Le scan stopped          : 00:00:00:00:00:00 duration_s: 0.000 results:0  
+shim::legacy::btm  2026-12-26 07:40:20.643 SCAN   Le scan started          : 00:00:00:00:00:00 
+shim::legacy::btm  2026-12-26 07:40:26.636 SCAN   Le scan stopped          : 00:00:00:00:00:00 duration_s: 5.993 results:0  
+shim::legacy::btm  2026-12-26 07:40:43.178 SCAN   Le scan started          : 00:00:00:00:00:00 
+shim::legacy::btm  2026-12-26 07:40:43.178 SCAN   Le scan stopped          : 00:00:00:00:00:00 duration_s: 0.001 results:0  
+shim::legacy::btm  2026-12-26 07:40:43.182 SCAN   Le scan started          : 00:00:00:00:00:00 
+shim::legacy::btm  2026-12-26 07:40:49.042 SCAN   Le scan stopped          : 00:00:00:00:00:00 duration_s: 5.860 results:0  
+shim::legacy::btm  2026-12-26 07:40:55.084 SCAN   Le scan started          : 00:00:00:00:00:00 
+shim::legacy::btm  2026-12-26 07:40:55.085 SCAN   Le scan stopped          : 00:00:00:00:00:00 duration_s: 0.001 results:0  
+shim::legacy::btm  2026-12-26 07:40:55.086 SCAN   Le scan started          : 00:00:00:00:00:00 
+shim::legacy::btm  2026-12-26 07:40:55.650 SCAN   Le scan stopped          : 00:00:00:00:00:00 duration_s: 0.564 results:0  
+ ----- Filtering as Developer -----
+{
+  title: "----- Gd Dumpsys ------",
+  init_flags: {
+    values: [
+      {
+        flag: "always_send_services_if_gatt_disc_done",
+        value: "true"
+      },
+      {
+        flag: "always_use_private_gatt_for_debugging",
+        value: "false"
+      },
+      {
+        flag: "asha_packet_drop_frequency_threshold",
+        value: "60"
+      },
+      {
+        flag: "asha_phy_update_retry_limit",
+        value: "5"
+      },
+      {
+        flag: "asynchronously_start_l2cap_coc",
+        value: "true"
+      },
+      {
+        flag: "bluetooth_quality_report_callback",
+        value: "true"
+      },
+      {
+        flag: "bta_dm_clear_conn_id_on_client_close",
+        value: "true"
+      },
+      {
+        flag: "btaa_hci",
+        value: "true"
+      },
+      {
+        flag: "btm_dm_flush_discovery_queue_on_search_cancel",
+        value: "false"
+      },
+      {
+        flag: "classic_discovery_only",
+        value: "false"
+      },
+      {
+        flag: "clear_hidd_interrupt_cid_on_disconnect",
+        value: "true"
+      },
+      {
+        flag: "default_log_level",
+        value: "4"
+      },
+      {
+        flag: "delay_hidh_cleanup_until_hidh_ready_start",
+        value: "true"
+      },
+      {
+        flag: "device_iot_config_logging",
+        value: "false"
+      },
+      {
+        flag: "dynamic_avrcp_version_enhancement",
+        value: "true"
+      },
+      {
+        flag: "finite_att_timeout",
+        value: "true"
+      },
+      {
+        flag: "gatt_robust_caching_client",
+        value: "true"
+      },
+      {
+        flag: "gatt_robust_caching_server",
+        value: "false"
+      },
+      {
+        flag: "gd_core",
+        value: "false"
+      },
+      {
+        flag: "gd_hal_snoop_logger_filtering",
+        value: "true"
+      },
+      {
+        flag: "gd_hal_snoop_logger_socket",
+        value: "true"
+      },
+      {
+        flag: "gd_l2cap",
+        value: "false"
+      },
+      {
+        flag: "gd_link_policy",
+        value: "false"
+      },
+      {
+        flag: "gd_remote_name_request",
+        value: "false"
+      },
+      {
+        flag: "gd_rust",
+        value: "false"
+      },
+      {
+        flag: "hci_adapter",
+        value: "0"
+      },
+      {
+        flag: "hfp_dynamic_version",
+        value: "true"
+      },
+      {
+        flag: "irk_rotation",
+        value: "false"
+      },
+      {
+        flag: "leaudio_targeted_announcement_reconnection_mode",
+        value: "true"
+      },
+      {
+        flag: "logging_explicit_tag_settings",
+        value: "{}"
+      },
+      {
+        flag: "pass_phy_update_callback",
+        value: "true"
+      },
+      {
+        flag: "pbap_pse_dynamic_version_upgrade",
+        value: "false"
+      },
+      {
+        flag: "periodic_advertising_adi",
+        value: "true"
+      },
+      {
+        flag: "private_gatt",
+        value: "true"
+      },
+      {
+        flag: "queue_l2cap_coc_while_encrypting",
+        value: "true"
+      },
+      {
+        flag: "read_encryption_key_size",
+        value: "true"
+      },
+      {
+        flag: "redact_log",
+        value: "true"
+      },
+      {
+        flag: "rust_event_loop",
+        value: "true"
+      },
+      {
+        flag: "sco_codec_select_lc3",
+        value: "false"
+      },
+      {
+        flag: "sco_codec_timeout_clear",
+        value: "false"
+      },
+      {
+        flag: "sdp_return_classic_services_when_le_discovery_fails",
+        value: "true"
+      },
+      {
+        flag: "sdp_serialization",
+        value: "true"
+      },
+      {
+        flag: "sdp_skip_rnr_if_known",
+        value: "true"
+      },
+      {
+        flag: "set_min_encryption",
+        value: "true"
+      },
+      {
+        flag: "subrating",
+        value: "true"
+      },
+      {
+        flag: "trigger_advertising_callbacks_on_first_resume_after_pause",
+        value: "true"
+      },
+      {
+        flag: "use_unified_connection_manager",
+        value: "false"
+      }
+    ]
+  },
+  wakelock_manager_data: {
+    title: "Bluetooth Wakelock Statistics",
+    is_acquired: false,
+    is_native: true,
+    acquired_count: 1,
+    released_count: 1,
+    acquired_error_count: 0,
+    released_error_count: 0,
+    last_acquire_error_code: 0,
+    last_release_error_code: 0,
+    last_acquired_timestamp_millis: 140,
+    last_released_timestamp_millis: 28647,
+    last_interval_millis: 140,
+    max_interval_millis: 140,
+    min_interval_millis: 140,
+    avg_interval_millis: 140,
+    total_interval_millis: 140,
+    total_time_since_reset_millis: 72261
+  },
+  shim_dumpsys_data: {
+    title: "----- Shim Dumpsys -----",
+    number_of_bundled_schemas: 8
+  },
+  hci_acl_manager_dumpsys_data: {
+    title: "----- Acl Manager Dumpsys -----",
+    le_filter_accept_list_count: 0,
+    le_filter_accept_list: [
+
+    ],
+    le_connectability_state: "ConnectabilityState::DISARMED",
+    le_create_connection_timeout_alarms_count: 0
+  },
+  hci_controller_dumpsys_data: {
+    title: "----- Hci Controller Dumpsys -----",
+    local_version_information: {
+      hci_version: "V_5_3",
+      hci_revision: 0,
+      lmp_version: "V_5_3",
+      manufacturer_name: 224,
+      lmp_subversion: 0
+    },
+    acl_buffer_size: {
+      data_packet_length: 1023,
+      total_num_packets: 10
+    },
+    sco_buffer_size: {
+      data_packet_length: 255,
+      total_num_packets: 10
+    },
+    iso_buffer_size: {
+      data_packet_length: 1021,
+      total_num_packets: 12
+    },
+    le_buffer_size: {
+      data_packet_length: 27,
+      total_num_packets: 20
+    },
+    le_connect_list_size: 16,
+    le_resolving_list_size: 16,
+    le_maximum_data_length: {
+      supported_max_tx_octets: 74,
+      supported_max_tx_time: 338,
+      supported_max_rx_octets: 64,
+      supported_max_rx_time: 328
+    },
+    le_maximum_advertising_data_length: 512,
+    le_suggested_default_data_length: 27,
+    le_number_supported_advertising_sets: 16,
+    le_periodic_advertiser_list_size: 8,
+    local_supported_commands: [
+      {
+        index: 0,
+        value: 243
+      },
+      {
+        index: 1,
+        value: 255
+      },
+      {
+        index: 2,
+        value: 239
+      },
+      {
+        index: 3,
+        value: 3
+      },
+      {
+        index: 4,
+        value: 206
+      },
+      {
+        index: 5,
+        value: 255
+      },
+      {
+        index: 6,
+        value: 131
+      },
+      {
+        index: 7,
+        value: 255
+      },
+      {
+        index: 8,
+        value: 63
+      },
+      {
+        index: 9,
+        value: 63
+      },
+      {
+        index: 10,
+        value: 255
+      },
+      {
+        index: 11,
+        value: 31
+      },
+      {
+        index: 12,
+        value: 254
+      },
+      {
+        index: 13,
+        value: 15
+      },
+      {
+        index: 14,
+        value: 232
+      },
+      {
+        index: 15,
+        value: 110
+      },
+      {
+        index: 16,
+        value: 255
+      },
+      {
+        index: 17,
+        value: 247
+      },
+      {
+        index: 18,
+        value: 131
+      },
+      {
+        index: 19,
+        value: 255
+      },
+      {
+        index: 20,
+        value: 252
+      },
+      {
+        index: 21,
+        value: 0
+      },
+      {
+        index: 22,
+        value: 4
+      },
+      {
+        index: 23,
+        value: 24
+      },
+      {
+        index: 24,
+        value: 227
+      },
+      {
+        index: 25,
+        value: 247
+      },
+      {
+        index: 26,
+        value: 255
+      },
+      {
+        index: 27,
+        value: 255
+      },
+      {
+        index: 28,
+        value: 127
+      },
+      {
+        index: 29,
+        value: 63
+      },
+      {
+        index: 30,
+        value: 0
+      },
+      {
+        index: 31,
+        value: 0
+      },
+      {
+        index: 32,
+        value: 254
+      },
+      {
+        index: 33,
+        value: 240
+      },
+      {
+        index: 34,
+        value: 251
+      },
+      {
+        index: 35,
+        value: 127
+      },
+      {
+        index: 36,
+        value: 254
+      },
+      {
+        index: 37,
+        value: 255
+      },
+      {
+        index: 38,
+        value: 255
+      },
+      {
+        index: 39,
+        value: 7
+      },
+      {
+        index: 40,
+        value: 192
+      },
+      {
+        index: 41,
+        value: 163
+      },
+      {
+        index: 42,
+        value: 255
+      },
+      {
+        index: 43,
+        value: 31
+      },
+      {
+        index: 44,
+        value: 154
+      },
+      {
+        index: 45,
+        value: 1
+      },
+      {
+        index: 46,
+        value: 3
+      },
+      {
+        index: 47,
+        value: 0
+      },
+      {
+        index: 48,
+        value: 0
+      },
+      {
+        index: 49,
+        value: 0
+      },
+      {
+        index: 50,
+        value: 0
+      },
+      {
+        index: 51,
+        value: 0
+      },
+      {
+        index: 52,
+        value: 0
+      },
+      {
+        index: 53,
+        value: 0
+      },
+      {
+        index: 54,
+        value: 0
+      },
+      {
+        index: 55,
+        value: 0
+      },
+      {
+        index: 56,
+        value: 0
+      },
+      {
+        index: 57,
+        value: 0
+      },
+      {
+        index: 58,
+        value: 0
+      },
+      {
+        index: 59,
+        value: 0
+      },
+      {
+        index: 60,
+        value: 0
+      },
+      {
+        index: 61,
+        value: 0
+      },
+      {
+        index: 62,
+        value: 0
+      },
+      {
+        index: 63,
+        value: 0
+      }
+    ],
+    extended_lmp_features_array: [
+      9735656339825229567,
+      2,
+      768
+    ],
+    le_local_supported_features: 70518849944063,
+    le_supported_states: 4398046511103,
+    vendor_capabilities: {
+      is_supported: 1,
+      max_advt_instances: 0,
+      offloaded_resolution_of_private_address: 0,
+      total_scan_results_storage: 0,
+      max_irk_list_sz: 16,
+      filtering_support: 1,
+      max_filter: 16,
+      activity_energy_info_support: 0,
+      version_supported: 262,
+      total_num_of_advt_tracked: 16,
+      extended_scan_support: 0,
+      debug_logging_supported: 0,
+      le_address_generation_offloading_support: 0,
+      a2dp_source_offload_capability_mask: 0,
+      bluetooth_quality_report_support: 0
+    }
+  },
+  activity_attribution_dumpsys_data: {
+    title_device_wakeup: "----- Device-based Wakeup Attribution Dumpsys -----",
+    num_device_wakeup: 0,
+    device_wakeup_attribution: [
+
+    ],
+    title_device_activity: "----- Device-based Activity Attribution Dumpsys -----",
+    num_device_activity: 0,
+    device_activity_aggregation: [
+
+    ],
+    title_app_wakeup: "----- App-based Wakeup Attribution Dumpsys -----",
+    num_app_wakeup: 0,
+    app_wakeup_attribution: [
+
+    ],
+    title_app_activity: "----- App-based Activity Attribution Dumpsys -----",
+    num_app_activity: 0,
+    app_activity_aggregation: [
+
+    ]
+  }
+}

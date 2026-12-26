@@ -1,0 +1,13 @@
+ACTIVITY MANAGER SERVICES (dumpsys activity services)
+  User 0 active services:
+  * ServiceRecord{f523715 u0 com.abunawaf.samaati/.PodsService}
+    intent={cmp=com.abunawaf.samaati/.PodsService}
+    packageName=com.abunawaf.samaati
+    processName=com.abunawaf.samaati
+    baseDir=/data/app/com.abunawaf.samaati-xeYRJOsCRD8wEtSRfEMcFg==/base.apk
+    dataDir=/data/user/0/com.abunawaf.samaati
+    app=ProcessRecord{f4f51da 3441:com.abunawaf.samaati/u0a116}
+    isForeground=true foregroundId=1 foregroundNoti=Notification(channel=live pri=0 contentView=null vibrate=null sound=null defaults=0x0 flags=0x6a color=0xff12805a vis=PRIVATE)
+    createTime=-6s346ms startingBgTimeout=--
+    lastActivity=-6s346ms restartTime=-6s346ms createdFromFg=true
+    startRequested=true delayedStop=false stopIfKilled=false callStart=true lastStartId=1
