@@ -56,7 +56,7 @@ PRO = "07 19 01 0E 20 54 AA B5 31 00 00 E0 0C A7 8A 60 4B D3 7D F4 60 4F 2C 73 E
 SHUT = PRO.replace("B5 31", "B5 39")
 LOW = "07 19 01 14 20 55 28 F9 51 00 04 20 50 03 CA D5 C9 AC 0F FA 84 78 94 5A 4D DF F5"
 
-sh("wait-for-device"); time.sleep(35); sh("logcat", "-c"); sh("shell", "settings", "put", "global", "hide_error_dialogs", "1")
+sh("wait-for-device"); time.sleep(35); W, H = map(int, re.findall(r"\d+", sh("shell", "wm", "size"))[-2:]); sh("logcat", "-c"); sh("shell", "settings", "put", "global", "hide_error_dialogs", "1")
 sh("install", "-r", "out/samaati.apk", t=200)
 sh("shell", "am", "start", "-W", "-n", PKG + "/.MainActivity"); time.sleep(4); calm(); shot("1-first"); ok("يفتح", find("سماعتي")); ok("يعرض الخطوات الناقصة", find("خطوات"))
 for p in ("BLUETOOTH_SCAN", "BLUETOOTH_CONNECT", "POST_NOTIFICATIONS", "ACCESS_FINE_LOCATION", "ACCESS_COARSE_LOCATION", "ACCESS_BACKGROUND_LOCATION"): sh("shell", "pm", "grant", PKG, "android.permission." + p)
@@ -94,9 +94,11 @@ def bcast(*e): sh("shell", "am", "broadcast", "-n", PKG + "/.TestReceiver", "-a"
 def down(): sh("shell", "input", "swipe", str(W//2), str(int(H*.8)), str(W//2), str(int(H*.45)), "300"); time.sleep(1)
 def seek(t, n=7):
     for _ in range(n):
-        if tap(t, 1): return True
+        n = find(t)
+        # تحت شريط الجوال ما ينضغط: ننزل الصفحة أول
+        if n and int(re.findall(r"\d+", n["bounds"])[3]) < H * .92 and tap(t, 1): return True
         down()
-    return False
+    return tap(t, 1)
 send("07 19 01 14 20 2B 29 8F 01 00 04 0F 26 1A C4 2B FA 2F B9 B6 08 CD 60 CB DF 75 AB"); time.sleep(2); n = sh("shell", "dumpsys", "notification", "--noredact"); ok("تنبيه الشحن الضعيف", "شحن السماعة ضعيف" in n and "اليمين 20%" in n)
 shot("19-low"); ok("ما يشغل صوت وهي في الأذن", seek("وين سماعتي") and seek("شغّل الصوت", 2) and not find("ملبوسة")); tap("تم")
 time.sleep(13); send(PRO); time.sleep(2); hit = pop(); done() if hit else None; until(pop, False); n = sh("shell", "dumpsys", "notification", "--noredact"); ok("تنبيه اكتمال الشحن", "اكتمل شحن السماعة" in n)
