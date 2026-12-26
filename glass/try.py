@@ -96,7 +96,7 @@ if nm:
     tap('أخفِ التطبيق'); time.sleep(2); shot('16-hidden-home'); ok('الإخفاء يشيله من الرئيسية', not find(nm))
     swipe(W//2, H*6//10, W//2, H*2//10); shot('16-hidden-drawer'); ok('المخفي مو في كل التطبيقات', bool(find('ابحث في التطبيقات')) and not find(nm))
     if nm in asc and tap('ابحث في التطبيقات'):
-        sh('input text ' + nm.split()[0]); time.sleep(1.5); shot('16-hidden-search'); ok('المخفي ما يطلع في البحث', not find(nm))
+        sh('input text ' + nm.split()[0]); time.sleep(1.5); shot('16-hidden-search'); ok('المخفي ما يطلع في البحث', bool(find('ما لقينا تطبيق بهذا الاسم')))
         sh('input keyevent KEYCODE_BACK'); time.sleep(1)
     home(); sh(f'am force-stop {P}'); time.sleep(3); home(); time.sleep(4)
     ok('المخفي يبقى مخفي بعد إعادة التشغيل', not find(nm) and 'name="hidden"' in sh(f'cat /data/data/{P}/shared_prefs/glass.xml'))
