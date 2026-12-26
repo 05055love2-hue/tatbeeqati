@@ -149,7 +149,7 @@ private fun Root(w: Int, h: Int) {
 private suspend fun PointerInputScope.swipeUpDown(rtl: Boolean, act: (up: Boolean, x: Float) -> Unit) {
     val slop = viewConfiguration.touchSlop
     val need = 32.dp.toPx()
-    val fling = 900.dp.toPx()
+    val fling = 500.dp.toPx()
     awaitEachGesture {
         val down = awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
         val start = down.position
@@ -162,16 +162,21 @@ private suspend fun PointerInputScope.swipeUpDown(rtl: Boolean, act: (up: Boolea
             val c = e.changes.firstOrNull { it.id == down.id } ?: break
             vt.addPointerInputChange(c)
             val d = c.position - start
-            if (!c.pressed) {
-                if (mine && !done && Nav.screen == "home") {
-                    val vy = vt.calculateVelocity().y
-                    if (vy < -fling && d.y < -slop) act(true, start.x) else if (vy > fling && d.y > slop) act(false, start.x)
-                }
-                break
-            }
             if (!mine && abs(d.y) > slop && abs(d.y) > abs(d.x)) {
                 if (Nav.screen != "home") break
                 mine = true
+            }
+            if (!c.pressed) {
+                if (mine) c.consume()
+                if (mine && !done && Nav.screen == "home") {
+                    // سرعة السحبة: من آخر الحركة، أو معدّلها كله لو اللمسات قليلة
+                    val ms = (c.uptimeMillis - down.uptimeMillis).coerceAtLeast(1L)
+                    val avg = d.y * 1000f / ms
+                    val v = vt.calculateVelocity().y
+                    val vy = if (abs(avg) > abs(v)) avg else v
+                    if (abs(d.y) > need || (abs(vy) > fling && abs(d.y) > 2 * slop && vy * d.y > 0)) act(d.y < 0, start.x)
+                }
+                break
             }
             if (mine) {
                 c.consume()
