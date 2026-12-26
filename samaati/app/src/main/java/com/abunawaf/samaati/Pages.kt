@@ -145,7 +145,7 @@ class FeaturesActivity : Page("المميزات") {
     /** يوضح له هل نحس بالسماعة في أذنه، عشان يعرف وش المشكلة لو ما وقف الصوت */
     private fun sense() {
         val now = android.os.SystemClock.elapsedRealtime(); val n = State.worn
-        worn.text = when {
+        val s = when {
             State.linkedAt == 0L -> "وصّل سماعتك بجوالك، ونوضح لك هنا هل نحس فيها وهي في أذنك"
             n == null && now - State.linkedAt < 30_000 -> "ندوّر على إشارة سماعتك…"
             n == null -> "سماعتك ما ترسل لنا هل هي في أذنك، فما نقدر نوقف الصوت. شف الخيار في تطبيق الشركة حق السماعة"
@@ -154,6 +154,7 @@ class FeaturesActivity : Page("المميزات") {
             n == 1 -> "نحس فيها: سماعة وحدة في أذنك"
             else -> "نحس إنها مو في أذنك. لو هي ملبوسة الحين، فنوعها ما يرسل هالمعلومة"
         }
+        if (worn.text.toString() != s) worn.text = s
     }
     override fun onResume() { super.onResume(); PodsService.live?.speed(true); tick.run() }
     override fun onPause() { super.onPause(); worn.removeCallbacks(tick); PodsService.live?.speed(false); BatteryWidget.refresh(this) }

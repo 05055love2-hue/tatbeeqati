@@ -58,6 +58,7 @@ class PodsTest {
         assertEquals(Act.NONE, x.feed(e, -92, 6000, false, null, true))              // توها قوية: هذي لغيره
         assertEquals(Act.UPDATE, x.feed(e, -92, 10_000, false, null, true))
         assertEquals(Act.NONE, x.feed(Reader.apple(b(pro))!!, -90, 11_000, false, null, true))
+        assertEquals(Act.UPDATE, x.feed(Reader.apple(b(pro))!!, -90, 25_000, false, null, true))    // سماعة قديمة سكتت
     }
     @Test fun inEarsNoPopup() { assertEquals(Act.UPDATE, Brain().feed(Reader.apple(b(ears))!!, -40, 0, false, null)) }
     @Test fun remembersCase() {

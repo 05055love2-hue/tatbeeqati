@@ -90,7 +90,7 @@ class Brain {
         if (mine != null && p0.model != mine) return Act.NONE
         val old = last; val gap = now - at
         // سماعته المتصلة تضعف إشارتها وهي في أذنه والجوال في جيبه، فما نتجاهلها. إلا لو توها كانت أقوى بكثير: هذي سماعة غيره
-        val his = linked && (old == null || old.model == p0.model)
+        val his = linked && (old == null || old.model == p0.model || gap > 10_000)
         if (r < FAR && !his) return Act.NONE
         if (his && r < FAR && r < rssi - 25 && gap < 4_000) return Act.NONE
         // سماعتين قريبين: نخلي الأقرب
