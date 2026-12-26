@@ -100,7 +100,7 @@ object TestTone {
         x.write(n, 0, n.size); x.setLoopPoints(0, n.size, -1); t = x
         val am = c.getSystemService(android.media.AudioManager::class.java)
         am.requestAudioFocus(android.media.AudioFocusRequest.Builder(android.media.AudioManager.AUDIOFOCUS_GAIN).setAudioAttributes(a).setOnAudioFocusChangeListener { f ->
-            if (!key) { if (f < 0) { x.pause(); say("focus-pause $f") } else { x.play(); say("focus-play") } }
+            if (!key && t === x) { if (f < 0) { x.pause(); say("focus-pause $f") } else { x.play(); say("focus-play") } }
         }.build())
         if (key) ses = android.media.session.MediaSession(c, "tone").apply {
             fun st(s: Int) = setPlaybackState(android.media.session.PlaybackState.Builder().setActions(6L or 512L).setState(s, 0, 1f).build())

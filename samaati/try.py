@@ -162,6 +162,6 @@ for i in range(3):
     send(PRO); up = until(pop, True, 5)
     if up: print("المحاولة", i + 1); break
 ok("النافذة بالشكل المختار بعد إعادة التشغيل", up); time.sleep(1.8); shot("14-popup-heart")
-log = sh("logcat", "-d"); open(f"{OUT}/log.txt", "w").write("\n".join(x for x in log.split("\n") if "AndroidRuntime" in x or PKG in x or "BtGatt" in x)[-40000:])
+log = sh("logcat", "-d"); L = log.split("\n"); [print("\n".join(L[i:i+14])) for i, x in enumerate(L) if "FATAL EXCEPTION" in x]; open(f"{OUT}/log.txt", "w").write("\n".join(x for x in log.split("\n") if "AndroidRuntime" in x or PKG in x or "BtGatt" in x)[-40000:])
 ok("بدون انهيار", f"Process: {PKG}" not in log); ok("بدون تعليق", f"ANR in {PKG}" not in log)
 open(f"{OUT}/result.txt", "w").write("PASS" if not fails else "FAIL: " + " | ".join(fails)); sys.exit(1 if fails else 0)
